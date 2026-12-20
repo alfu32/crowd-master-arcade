@@ -3,6 +3,7 @@ package com.crowdmasterarcade.model
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.files.FileHandle
 import java.io.File
+import java.security.MessageDigest
 
 object ResourceHome {
     private const val ROOT_FOLDER = ".crowdmaster"
@@ -19,6 +20,7 @@ object ResourceHome {
         if (initialized) return
         val root = root
         root.mkdirs()
+        retireUnchangedLevels(root)
         seedLevels(root)
         seedAssets(root)
         initialized = true
@@ -68,6 +70,22 @@ object ResourceHome {
         }
     }
 
+    /**
+     * Removes level files that an earlier version put there and nobody has edited, so the new
+     * campaigns replace them. An edited or user-made level does not match and is kept.
+     */
+    private fun retireUnchangedLevels(root: FileHandle) {
+        val retired = readPackagedResourceText("levels/retired.sha256") ?: return
+        parseIndex(retired).forEach { line ->
+            val hash = line.substringBefore(' ')
+            val file = root.child(line.substringAfter(' ').trim())
+            if (file.exists() && sha256(file.readBytes()) == hash) file.delete()
+        }
+    }
+
+    private fun sha256(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
     private fun seedLevels(root: FileHandle) {
         val index = Gdx.files.internal("levels/index.txt")
         if (index.exists()) {
@@ -89,20 +107,11 @@ object ResourceHome {
         }
     }
 
-    private fun seedOctdSources(root: FileHandle) {
-        packagedAssetEntries()
-            .filter { it.endsWith(".octd", ignoreCase = true) }
-            .forEach { name ->
-                copyMissingPackagedResource("assets/$name", root.child(name.substringAfterLast('/')))
-            }
-    }
-
     private fun seedAssets(root: FileHandle) {
         val assetRoot = root.child("assets")
         packagedAssetEntries().forEach { name ->
             copyMissingPackagedResource("assets/$name", assetRoot.child(name))
         }
-        seedOctdSources(root)
     }
 
     private fun packagedAssetEntries(): List<String> {

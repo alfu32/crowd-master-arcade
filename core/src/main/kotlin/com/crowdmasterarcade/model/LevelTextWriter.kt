@@ -5,6 +5,10 @@ import java.util.Locale
 object LevelTextWriter {
     fun write(level: LevelDefinition): String = buildString {
         appendLine("name: ${level.name}")
+        level.age?.let { appendLine("age: ${it.name.lowercase()}") }
+        level.season?.let { appendLine("season: ${it.name.lowercase()}") }
+        level.campaign?.let { appendLine("campaign: $it") }
+        if (level.unlocked) appendLine("unlocked: true")
         appendLine("road_length: ${number(level.roadLength)}")
         appendLine("road_width: ${number(level.roadWidth)}")
         appendLine("starting_soldiers: ${level.startingSoldiers}")
@@ -29,6 +33,11 @@ object LevelTextWriter {
         level.cards.forEach { card ->
             append("  - op: ${op(card.operation)}, param: ${target(card.target)}, val: ${number(card.value)}, ")
             append("x: ${number(card.x)}, z: ${number(card.z)}")
+            when (card.target) {
+                CardTarget.UNIT -> append(", unit: ${card.variant ?: "marksman"}")
+                CardTarget.WEAPON -> append(", weapon: ${card.variant ?: "explosive"}")
+                else -> Unit
+            }
             card.modelPath?.takeIf { it.isNotBlank() }?.let { append(", model: $it") }
             appendLine()
         }
@@ -97,5 +106,7 @@ object LevelTextWriter {
             CardTarget.BULLET_POWER -> "bulletpower"
             CardTarget.SOLDIER_LIFE -> "soldierlife"
             CardTarget.BULLET_RANGE -> "bulletrange"
+            CardTarget.UNIT -> "unit"
+            CardTarget.WEAPON -> "weapon"
         }
 }

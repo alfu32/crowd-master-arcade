@@ -15,7 +15,13 @@ data class LevelDefinition(
     val decorations: List<DecorationDefinition>,
     val backgroundDecorations: List<BackgroundDecorationDefinition>,
     val enemyBrigades: List<EnemyBrigadeDefinition>,
-    val bosses: List<BossDefinition>
+    val bosses: List<BossDefinition>,
+    val age: Age? = null,
+    val season: Season? = null,
+    /** Name of the campaign the level belongs to; the menu groups by it. */
+    val campaign: String? = null,
+    /** Playable without winning the level before it (the first battle of a side campaign). */
+    val unlocked: Boolean = false
 )
 
 data class LevelModelPaths(
@@ -55,7 +61,9 @@ data class CardDefinition(
     val value: Float,
     val x: Float,
     val z: Float,
-    val modelPath: String?
+    val modelPath: String?,
+    /** The unit class of a unit gate or the perk of a weapon gate. */
+    val variant: String? = null
 )
 
 data class EnemyBrigadeDefinition(

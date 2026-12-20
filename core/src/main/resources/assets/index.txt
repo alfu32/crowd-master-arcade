@@ -8,7 +8,6 @@ default-bulletrange-card.obj
 default-decoration.obj
 default-firepower-card.obj
 default-manpower-card.obj
-default-set.octd
 default-soldier.obj
 default-soldierlife-card.obj
 thorn.obj

@@ -47,6 +47,24 @@ class CampaignStats(
         save()
     }
 
+    /** Moves saved records to where their levels are now, so reordering keeps progress. */
+    fun reindex(levelNames: List<String>) {
+        if (records.isEmpty()) return
+        val numbers = mutableMapOf<String, Int>()
+        levelNames.forEachIndexed { index, name -> numbers.putIfAbsent(name, index + 1) }
+        val moved = records.values.mapNotNull { record ->
+            val number = if (levelNames.getOrNull(record.levelNumber - 1) == record.levelName) {
+                record.levelNumber
+            } else {
+                numbers[record.levelName]
+            }
+            number?.let { record.copy(levelNumber = it, totalLevels = levelNames.size) }
+        }
+        records.clear()
+        moved.forEach { records[it.levelNumber] = it }
+        save()
+    }
+
     fun recordSelectedLevel(levelNumber: Int) {
         lastSelectedLevel = levelNumber.coerceAtLeast(1)
         saveState()

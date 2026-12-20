@@ -1,0 +1,40 @@
+name: War of the Garden Worlds: Last Stand
+age: abundance
+season: spring
+campaign: War of the Garden Worlds
+road_length: 366
+road_width: 16
+starting_soldiers: 32
+fire_rate: 5.7
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 62
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 20, x: 4, z: 16
+  - op: plus, param: firepower, val: 1, x: -4, z: 16
+  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: gunner
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: pierce
+  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: minus, param: manpower, val: 12, x: 4, z: 136
+  - op: plus, param: unit, val: 2, x: 4, z: 176, unit: champion
+  - op: minus, param: manpower, val: 12, x: -4, z: 176
+  - op: plus, param: weapon, val: 1, x: -4, z: 216, weapon: pierce
+  - op: minus, param: manpower, val: 12, x: 4, z: 216
+
+enemy_brigades:
+  - name: verdant scouts, effective: 88, strength: 21, x: 2, z: 36, color: #C0392BFF
+  - name: verdant line, effective: 108, strength: 21, x: 2, z: 76, color: #D35400FF
+  - name: verdant phalanx, effective: 128, strength: 21, x: 0, z: 116, color: #8E44ADFF
+  - name: verdant guard, effective: 148, strength: 21, x: 4, z: 156, color: #B03A5BFF
+  - name: verdant host, effective: 168, strength: 21, x: -2, z: 196, color: #A93226FF
+  - name: verdant reserve, effective: 188, strength: 21, x: 2, z: 236, color: #7D3C98FF
+
+bosses:
+  - name: Verdant Champion, power: 14645, x: -3, z: 286
+  - name: The Gardener, power: 41845, x: 2, z: 320

@@ -1,6 +1,11 @@
 package com.crowdmasterarcade.controller
 
 import com.crowdmasterarcade.config.GameConfig
+import com.crowdmasterarcade.model.Age
+import com.crowdmasterarcade.model.GameEvent
+import com.crowdmasterarcade.model.UnitClass
+import com.crowdmasterarcade.model.WeaponPerk
+import com.crowdmasterarcade.model.emit
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.AppModelFactory
 import com.crowdmasterarcade.model.Card
@@ -10,6 +15,9 @@ import com.crowdmasterarcade.model.PlayerBrigade
 import com.crowdmasterarcade.model.Road
 
 object CardEffectSystem {
+    private const val MAX_PER_SPECIAL_CLASS = 12
+    private const val MAX_PERK_LEVEL = 3
+
     fun applyCard(appModel: AppModel, card: Card) {
         applyCard(appModel.player, card, appModel.runtimeConfig.maxFireRate, appModel.road.width, appModel)
     }
@@ -25,12 +33,20 @@ object CardEffectSystem {
         roadWidth: Float,
         appModel: AppModel?
     ) {
+        val before = player.soldiers.size
         when (card.target) {
             CardTarget.MANPOWER -> applyManpower(player, card)
             CardTarget.FIREPOWER -> applyFirepower(player, card, maxFireRate)
             CardTarget.BULLET_POWER -> appModel?.let { applyBulletPower(it, card) }
             CardTarget.SOLDIER_LIFE -> applySoldierLife(player, card)
             CardTarget.BULLET_RANGE -> appModel?.let { applyBulletRange(it, card) }
+            CardTarget.UNIT -> applyUnit(player, card)
+            CardTarget.WEAPON -> applyWeapon(player, card)
+        }
+        appModel?.let { announce(it, card) }
+        if (appModel != null && player.soldiers.size < before) {
+            // Lost troops leave the formation in a puff, so a bad gate is felt.
+            appModel.emit(GameEvent.Explosion(card.position.cpy(), 0.6f))
         }
         card.active = false
         val road = Road(roadWidth, 0f, -roadWidth / 2f, roadWidth / 2f)
@@ -90,14 +106,97 @@ object CardEffectSystem {
         }
     }
 
+    private fun applyUnit(player: PlayerBrigade, card: Card) {
+        val unitClass = unitClassOf(card)
+        val own = player.soldiers.count { it.unitClass == unitClass }
+        val amount = card.value.toInt()
+        val change = when (card.operation) {
+            CardOperation.PLUS -> amount
+            CardOperation.MINUS -> -amount
+            CardOperation.TIMES -> own * amount - own
+            CardOperation.DIV -> if (amount <= 0) 0 else own / amount - own
+        }
+        if (change > 0) {
+            val room = (MAX_PER_SPECIAL_CLASS - own).coerceAtLeast(0)
+            val recruits = AppModelFactory.createSoldiers(
+                change.coerceAtMost(room),
+                player.soldierHealth * unitClass.healthFactor
+            )
+            recruits.forEach {
+                it.unitClass = unitClass
+                it.worldPosition.set(player.position)
+            }
+            player.soldiers.addAll(recruits)
+        } else if (change < 0) {
+            var remaining = -change
+            for (index in player.soldiers.indices.reversed()) {
+                if (remaining == 0) break
+                if (player.soldiers[index].unitClass == unitClass) {
+                    player.soldiers.removeAt(index)
+                    remaining -= 1
+                }
+            }
+            if (player.soldiers.isEmpty()) player.alive = false
+        }
+    }
+
+    private fun applyWeapon(player: PlayerBrigade, card: Card) {
+        val perk = perkOf(card)
+        val level = player.perk(perk)
+        val amount = card.value.toInt()
+        player.perks[perk] = when (card.operation) {
+            CardOperation.PLUS -> level + amount
+            CardOperation.MINUS -> level - amount
+            CardOperation.TIMES -> level * amount
+            CardOperation.DIV -> if (amount <= 0) level else level / amount
+        }.coerceIn(0, MAX_PERK_LEVEL)
+    }
+
+    fun unitClassOf(card: Card): UnitClass =
+        UnitClass.entries.firstOrNull { it.name.equals(card.variant, ignoreCase = true) } ?: UnitClass.MARKSMAN
+
+    fun perkOf(card: Card): WeaponPerk =
+        WeaponPerk.entries.firstOrNull { it.name.equals(card.variant, ignoreCase = true) } ?: WeaponPerk.EXPLOSIVE
+
+    /** The figure and caption written on a gate. */
+    fun gateText(card: Card, age: Age): Pair<String, String> {
+        val value = card.value.toInt()
+        val label = when (card.operation) {
+            CardOperation.PLUS -> "+$value"
+            CardOperation.MINUS -> "-$value"
+            CardOperation.TIMES -> "x$value"
+            CardOperation.DIV -> "÷$value"
+        }
+        val title = when (card.target) {
+            CardTarget.MANPOWER -> "Troops"
+            CardTarget.FIREPOWER -> "Fire rate"
+            CardTarget.BULLET_POWER -> "Damage"
+            CardTarget.SOLDIER_LIFE -> "Armour"
+            CardTarget.BULLET_RANGE -> "Range"
+            CardTarget.UNIT -> age.unit(unitClassOf(card)).title
+            CardTarget.WEAPON -> perkOf(card).title
+        }
+        return label to title
+    }
+
+    fun isGood(card: Card): Boolean =
+        card.operation == CardOperation.PLUS || card.operation == CardOperation.TIMES
+
+    private fun announce(appModel: AppModel, card: Card) {
+        val (label, title) = gateText(card, appModel.age)
+        appModel.emit(GameEvent.Gate(card.position.cpy(), label, title, isGood(card)))
+    }
+
     fun addSoldiers(player: PlayerBrigade, count: Int) {
         if (count <= 0) return
         player.soldiers.addAll(AppModelFactory.createSoldiers(count, player.soldierHealth))
     }
 
     fun removeSoldiers(player: PlayerBrigade, count: Int) {
+        // Ordinary troopers leave first; recruited specialists are the last to go.
         repeat(count.coerceAtMost(player.soldiers.size).coerceAtLeast(0)) {
-            player.soldiers.removeAt(player.soldiers.lastIndex)
+            val trooper = player.soldiers.indexOfLast { it.unitClass == UnitClass.TROOPER }
+            player.soldiers.removeAt(if (trooper >= 0) trooper else player.soldiers.lastIndex)
         }
         if (player.soldiers.isEmpty()) player.alive = false
     }

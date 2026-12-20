@@ -58,7 +58,8 @@ object LevelCatalog {
         val folder = ResourceHome.levelsFolder()
         folder.mkdirs()
         val existing = resourceHomeLevelFiles().map { it.name() }.toSet()
-        var index = existing.size + 1
+        // New levels sort after every numbered level already there.
+        var index = (existing.mapNotNull { it.substringBefore('-').toIntOrNull() }.maxOrNull() ?: 0) + 1
         var name: String
         do {
             name = "${index.toString().padStart(3, '0')}-${slug(level.name)}.level"

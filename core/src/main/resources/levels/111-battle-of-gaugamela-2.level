@@ -1,0 +1,33 @@
+name: Battle of Gaugamela: Clash
+age: classical
+season: autumn
+campaign: Battle of Gaugamela
+road_length: 286
+road_width: 16
+starting_soldiers: 18
+fire_rate: 3.4
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 47
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 16, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 3, x: 4, z: 56, unit: marksman
+  - op: minus, param: manpower, val: 8, x: -4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: explosive
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: minus, param: manpower, val: 12, x: 4, z: 136
+
+enemy_brigades:
+  - name: immortal scouts, effective: 43, strength: 13, x: -2, z: 36, color: #C0392BFF
+  - name: immortal line, effective: 63, strength: 13, x: 2, z: 76, color: #D35400FF
+  - name: immortal phalanx, effective: 83, strength: 13, x: 4, z: 116, color: #8E44ADFF
+  - name: immortal guard, effective: 103, strength: 13, x: -2, z: 156, color: #B03A5BFF
+
+bosses:
+  - name: The King of Kings, power: 7095, x: 0, z: 216

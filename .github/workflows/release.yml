@@ -1,23 +1,28 @@
 name: Release
 
 on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
   workflow_dispatch:
     inputs:
       tag:
         description: "Release tag, e.g. 1.0.0"
         required: true
       android_version_code:
-        description: "Android versionCode"
+        description: "Android versionCode (defaults to the run number)"
         required: false
-        default: "1"
       draft:
         description: "Create GitHub release as draft"
         required: false
-        default: "true"
+        default: "false"
       prerelease:
         description: "Mark GitHub release as prerelease"
         required: false
         default: "false"
+
+env:
+  RELEASE_VERSION: ${{ inputs.tag || github.ref_name }}
 
 permissions:
   contents: write
@@ -31,33 +36,44 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - name: Install packaging checks
+        run: sudo apt-get update && sudo apt-get install -y appstream desktop-file-utils zsync
       - name: Fetch appimagetool
         run: |
           set -euo pipefail
           curl -fsSL -o "$RUNNER_TEMP/appimagetool.AppImage" \
-            https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x "$RUNNER_TEMP/appimagetool.AppImage"
       - name: Build Linux bundles
         env:
           APPIMAGETOOL: ${{ runner.temp }}/appimagetool.AppImage
         run: |
-          ./gradlew :lwjgl3:bundleLinuxTar :lwjgl3:bundleLinuxAppImage :lwjgl3:jar -PreleaseNumber="${{ inputs.tag }}"
+          ./gradlew :lwjgl3:bundleLinuxTar :lwjgl3:bundleLinuxAppImage :lwjgl3:jar -PreleaseNumber="${{ env.RELEASE_VERSION }}"
           mkdir -p dist
-          cp "lwjgl3/build/libs/crowd-master-arcade-${{ inputs.tag }}.jar" "dist/crowd-master-arcade-${{ inputs.tag }}-fat.jar"
+          cp "lwjgl3/build/libs/crowd-master-arcade-${{ env.RELEASE_VERSION }}.jar" "dist/crowd-master-arcade-${{ env.RELEASE_VERSION }}-fat.jar"
+      - name: Check AppImage metadata
+        run: |
+          set -euo pipefail
+          appdir="lwjgl3/build/appimage/Crowd Master Arcade.AppDir"
+          desktop-file-validate "$appdir/io.github.alfu32.CrowdMasterArcade.desktop"
+          appstreamcli validate --no-net "$appdir/usr/share/metainfo/io.github.alfu32.CrowdMasterArcade.appdata.xml"
+          test -f dist/*-x86_64.AppImage.zsync
       - uses: snapcore/action-build@v1
         id: snapcraft
         env:
-          CROWD_MASTER_ARCADE_SNAP_VERSION: ${{ inputs.tag }}
+          CROWD_MASTER_ARCADE_SNAP_VERSION: ${{ env.RELEASE_VERSION }}
       - name: Collect snap
         run: |
           mkdir -p dist
-          cp "${{ steps.snapcraft.outputs.snap }}" "dist/crowd-master-arcade-dist-${{ inputs.tag }}-linux.snap"
+          cp "${{ steps.snapcraft.outputs.snap }}" "dist/crowd-master-arcade-dist-${{ env.RELEASE_VERSION }}-linux.snap"
       - uses: actions/upload-artifact@v4
         with:
           name: crowd-master-arcade-linux
           path: |
             dist/*.tar.gz
             dist/*.AppImage
+            dist/*.AppImage.zsync
+            dist/*.AppImage.sha256
             dist/*.snap
             dist/*-fat.jar
 
@@ -70,12 +86,12 @@ jobs:
           distribution: temurin
           java-version: "21"
       - name: Build desktop jar
-        run: .\gradlew.bat :lwjgl3:jar -PreleaseNumber="${{ inputs.tag }}"
+        run: .\gradlew.bat :lwjgl3:jar -PreleaseNumber="${{ env.RELEASE_VERSION }}"
       - name: Build MSI
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
-          $version = "${{ inputs.tag }}"
+          $version = "${{ env.RELEASE_VERSION }}"
           $appName = "CrowdMasterArcade"
           $jarDir = "lwjgl3\build\libs"
           $jarName = "crowd-master-arcade-$version.jar"
@@ -90,7 +106,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
-          $version = "${{ inputs.tag }}"
+          $version = "${{ env.RELEASE_VERSION }}"
           $appName = "CrowdMasterArcade"
           $displayName = "Crowd Master Arcade"
           $publisher = "CN=7F0CBC95-8035-4AF2-9B17-C38D58351CE5"
@@ -103,9 +119,9 @@ jobs:
           Copy-Item -Path (Join-Path $appImage "*") -Destination $msixRoot -Recurse -Force
           $assetsDir = Join-Path $msixRoot "Assets"
           New-Item $assetsDir -ItemType Directory -Force | Out-Null
-          Copy-Item "assets\appicon.png" (Join-Path $assetsDir "Square150x150Logo.png")
-          Copy-Item "assets\appicon.png" (Join-Path $assetsDir "Square44x44Logo.png")
-          Copy-Item "assets\appicon.png" (Join-Path $assetsDir "StoreLogo.png")
+          Copy-Item "assets\msix\Square150x150Logo.png" (Join-Path $assetsDir "Square150x150Logo.png")
+          Copy-Item "assets\msix\Square44x44Logo.png" (Join-Path $assetsDir "Square44x44Logo.png")
+          Copy-Item "assets\msix\StoreLogo.png" (Join-Path $assetsDir "StoreLogo.png")
           $manifest = @(
             '<?xml version="1.0" encoding="utf-8"?>',
             '<Package',
@@ -188,7 +204,7 @@ jobs:
           Get-ChildItem "dist\installer" -Filter *.msi | ForEach-Object {
             & $signtool.FullName sign /fd SHA256 /f $pfxPath @passwordArgs /tr http://timestamp.digicert.com /td SHA256 $_.FullName
           }
-          Copy-Item $msixPath "dist\installer\crowd-master-arcade-${{ inputs.tag }}.msix" -Force
+          Copy-Item $msixPath "dist\installer\crowd-master-arcade-${{ env.RELEASE_VERSION }}.msix" -Force
       - uses: actions/upload-artifact@v4
         with:
           name: crowd-master-arcade-windows
@@ -207,35 +223,12 @@ jobs:
       - uses: android-actions/setup-android@v3
       - name: Install Android SDK components
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - name: Prepare Android signing keystore
-        env:
-          ANDROID_UPLOAD_KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
-          ANDROID_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
-          ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
-          ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          test -n "${ANDROID_UPLOAD_KEYSTORE_B64:-}"
-          test -n "${ANDROID_UPLOAD_STORE_PASSWORD:-}"
-          test -n "${ANDROID_UPLOAD_KEY_ALIAS:-}"
-          test -n "${ANDROID_UPLOAD_KEY_PASSWORD:-}"
-          keystore_path="$RUNNER_TEMP/crowd-master-arcade-upload.jks"
-          echo "$ANDROID_UPLOAD_KEYSTORE_B64" | base64 --decode > "$keystore_path"
-          chmod 600 "$keystore_path"
-          {
-            echo "ANDROID_UPLOAD_STORE_FILE=$keystore_path"
-            echo "ANDROID_UPLOAD_STORE_PASSWORD=$ANDROID_UPLOAD_STORE_PASSWORD"
-            echo "ANDROID_UPLOAD_KEY_ALIAS=$ANDROID_UPLOAD_KEY_ALIAS"
-            echo "ANDROID_UPLOAD_KEY_PASSWORD=$ANDROID_UPLOAD_KEY_PASSWORD"
-          } >> "$GITHUB_ENV"
-      - name: Build Android APK + AAB
-        run: ./gradlew :android:bundleAndroidApk :android:bundleAndroidAab -PreleaseNumber="${{ inputs.tag }}" -PandroidVersionCode="${{ inputs.android_version_code }}"
+      - name: Build Android debug APK
+        run: ./gradlew :android:bundleAndroidDebugApk -PreleaseNumber="$RELEASE_VERSION" -PandroidVersionCode="${{ inputs.android_version_code || github.run_number }}"
       - uses: actions/upload-artifact@v4
         with:
           name: crowd-master-arcade-android
-          path: |
-            dist/*.apk
-            dist/*.aab
+          path: dist/*.apk
 
   release:
     runs-on: ubuntu-latest
@@ -248,17 +241,18 @@ jobs:
       - name: Create or update GitHub release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ inputs.tag }}
-          DRAFT: ${{ inputs.draft }}
-          PRERELEASE: ${{ inputs.prerelease }}
+          TAG: ${{ env.RELEASE_VERSION }}
+          DRAFT: ${{ inputs.draft || 'false' }}
+          PRERELEASE: ${{ inputs.prerelease || 'false' }}
         run: |
           set -euo pipefail
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft="$DRAFT" --prerelease="$PRERELEASE"
+            gh release create "$TAG" --title "$TAG" --generate-notes --draft="$DRAFT" --prerelease="$PRERELEASE" \
+              || gh release view "$TAG" >/dev/null
           else
             gh release edit "$TAG" --draft="$DRAFT" --prerelease="$PRERELEASE"
           fi
-          files=$(find artifacts -type f \( -name "*.tar.gz" -o -name "*.AppImage" -o -name "*.snap" -o -name "*.jar" -o -name "*.msi" -o -name "*.msix" -o -name "*.apk" -o -name "*.aab" \))
+          files=$(find artifacts -type f \( -name "*.tar.gz" -o -name "*.AppImage" -o -name "*.AppImage.zsync" -o -name "*.AppImage.sha256" -o -name "*.snap" -o -name "*.jar" -o -name "*.msi" -o -name "*.msix" -o -name "*.apk" -o -name "*.aab" \))
           if [ -z "$files" ]; then
             echo "No release artifacts found."
             exit 1

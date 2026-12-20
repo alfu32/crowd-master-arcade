@@ -1,0 +1,33 @@
+name: The Silent Grid: Vanguard
+age: information
+season: spring
+campaign: The Silent Grid
+road_length: 286
+road_width: 16
+starting_soldiers: 21
+fire_rate: 4.6
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 55
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 12, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: siege
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: multishot
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: plus, param: bulletrange, val: 15, x: 4, z: 136
+
+enemy_brigades:
+  - name: network scouts, effective: 52, strength: 17, x: -4, z: 36, color: #C0392BFF
+  - name: network line, effective: 72, strength: 17, x: -2, z: 76, color: #D35400FF
+  - name: network phalanx, effective: 92, strength: 17, x: 2, z: 116, color: #8E44ADFF
+  - name: network guard, effective: 112, strength: 17, x: 0, z: 156, color: #B03A5BFF
+
+bosses:
+  - name: The Jammer, power: 13585, x: 0, z: 216

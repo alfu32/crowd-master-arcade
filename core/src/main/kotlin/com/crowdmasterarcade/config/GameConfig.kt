@@ -15,7 +15,7 @@ object GameConfig {
     const val SOLDIER_HEALTH = 10f
     const val SOLDIER_SPACING = 0.55f
     const val PLAYER_COLLISION_RADIUS = 1.3f
-    const val CARD_COLLISION_RADIUS = 1.0f
+    const val CARD_COLLISION_RADIUS = 1.15f
     const val PROJECTILE_COLLISION_RADIUS = 0.55f
     const val BOSS_COLLISION_RADIUS = 1.8f
     const val MAX_FIRE_RATE = 8f

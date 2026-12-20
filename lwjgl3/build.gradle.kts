@@ -3,6 +3,8 @@ plugins {
     application
 }
 
+import java.security.MessageDigest
+import java.time.LocalDate
 import org.gradle.api.tasks.bundling.Compression
 import org.gradle.jvm.tasks.Jar
 
@@ -145,6 +147,7 @@ fun CopySpec.desktopPayload(jdkCache: Provider<Directory>, includeUnixLauncher: 
     }
     from(rootProject.layout.projectDirectory.dir("core/src/main/resources")) {
         into("resources")
+        exclude("**/*.bak", "**/*.octd")
     }
     from({ resolveJdkRoot(jdkCache.get().asFile) }) {
         into("jre")
@@ -182,6 +185,12 @@ tasks.register<Tar>("bundleLinuxTar") {
     archiveFileName.set("$appSlug-dist-$bundleVersion-linux.tar.gz")
     compression = Compression.GZIP
     from(bundleLinuxDir.map { it.destinationDir })
+    // Unpacking the runtime archive loses the executable bits.
+    eachFile {
+        if (path.startsWith("jre/bin/") || path == "jre/lib/jspawnhelper" || path == appSlug) {
+            permissions { unix("rwxr-xr-x") }
+        }
+    }
 }
 
 tasks.register<Tar>("bundleMacArm64Tar") {
@@ -201,56 +210,80 @@ tasks.register<Zip>("bundleWin") {
 
 tasks.register("bundleLinuxAppImage") {
     dependsOn(bundleLinuxDir)
-    outputs.file(distDir.file("$appSlug-dist-$bundleVersion-linux.AppImage"))
+    val artifact = "$appSlug-$bundleVersion-x86_64.AppImage"
+    outputs.files(distDir.file(artifact), distDir.file("$artifact.zsync"), distDir.file("$artifact.sha256"))
     doLast {
+        val appId = "io.github.alfu32.CrowdMasterArcade"
+        // Lets AppImage managers (AppImageUpdate, AppImageLauncher, AppGlider and the like) find updates.
+        val updateInfo = (findProperty("appImageUpdateInfo") ?:
+            "gh-releases-zsync|alfu32|$appSlug|latest|$appSlug-*-x86_64.AppImage.zsync").toString()
         val appImageTool = System.getenv("APPIMAGETOOL") ?: "appimagetool"
         val bundleDir = distDir.dir("$appSlug-dist-$bundleVersion-linux").asFile
         val appDir = layout.buildDirectory.dir("appimage/$appDisplayName.AppDir").get().asFile
-        val outFile = distDir.file("$appSlug-dist-$bundleVersion-linux.AppImage").asFile
+        val outFile = distDir.file(artifact).asFile
         delete(appDir, outFile)
         val payload = appDir.resolve("usr/lib/$appSlug")
         val bin = appDir.resolve("usr/bin")
         val applications = appDir.resolve("usr/share/applications")
-        val iconDir = appDir.resolve("usr/share/icons/hicolor/512x512/apps")
-        listOf(payload, bin, applications, iconDir).forEach { it.mkdirs() }
-        copy { from(bundleDir); into(payload) }
-        bin.resolve(appSlug).writeText("#!/bin/sh\nexec \"${'$'}APPDIR/usr/lib/$appSlug/$appSlug\" \"${'$'}@\"\n")
-        bin.resolve(appSlug).setExecutable(true, false)
-        appDir.resolve("AppRun").writeText("#!/bin/sh\nexec \"${'$'}APPDIR/usr/bin/$appSlug\" \"${'$'}@\"\n")
-        appDir.resolve("AppRun").setExecutable(true, false)
-        val desktop = """
-            |[Desktop Entry]
-            |Name=$appDisplayName
-            |Comment=Arcade crowd runner
-            |Exec=$appSlug
-            |Icon=$appSlug
-            |Terminal=false
-            |Type=Application
-            |Categories=Game;ArcadeGame;
-            |
-        """.trimMargin()
-        appDir.resolve("$appSlug.desktop").writeText(desktop)
-        applications.resolve("$appSlug.desktop").writeText(desktop)
-        copy {
-            from(rootProject.layout.projectDirectory.file("assets/appicon.png"))
-            into(appDir)
-            rename { "$appSlug.png" }
+        val metainfo = appDir.resolve("usr/share/metainfo")
+        val icons = appDir.resolve("usr/share/icons/hicolor")
+        listOf(payload, bin, applications, metainfo).forEach { it.mkdirs() }
+        // The jar carries every resource; the loose copy of the bundle is not needed here.
+        copy { from(bundleDir) { exclude("resources/**", "*.md") }; into(payload) }
+        // Unpacking the runtime archive loses the executable bits.
+        payload.resolve("jre/bin").listFiles()?.forEach { it.setExecutable(true, false) }
+        payload.resolve("jre/lib/jspawnhelper").setExecutable(true, false)
+        payload.resolve(appSlug).setExecutable(true, false)
+
+        fun script(file: File, text: String) {
+            file.writeText(text)
+            file.setExecutable(true, false)
         }
-        copy {
-            from(rootProject.layout.projectDirectory.file("assets/appicon.png"))
-            into(iconDir)
-            rename { "$appSlug.png" }
+        script(bin.resolve(appSlug), """
+            |#!/bin/sh
+            |HERE="$(dirname -- "$(readlink -f -- "$0")")"
+            |exec "${'$'}HERE/../lib/crowd-master-arcade/crowd-master-arcade" "$@"
+            |""".trimMargin())
+        script(appDir.resolve("AppRun"), """
+            |#!/bin/sh
+            |HERE="$(dirname -- "$(readlink -f -- "$0")")"
+            |exec "${'$'}HERE/usr/bin/crowd-master-arcade" "$@"
+            |""".trimMargin())
+
+        val packaging = rootProject.projectDir.resolve("packaging/appimage")
+        fun filled(name: String) = packaging.resolve(name).readText()
+            .replace("@VERSION@", bundleVersion)
+            .replace("@DATE@", LocalDate.now().toString())
+        val desktop = filled("$appId.desktop")
+        appDir.resolve("$appId.desktop").writeText(desktop)
+        applications.resolve("$appId.desktop").writeText(desktop)
+        metainfo.resolve("$appId.appdata.xml").writeText(filled("$appId.appdata.xml"))
+
+        val iconSource = rootProject.projectDir.resolve("assets/icons")
+        listOf(16, 24, 32, 48, 64, 128, 256, 512).forEach { size ->
+            val target = icons.resolve("${size}x$size/apps/$appSlug.png")
+            target.parentFile.mkdirs()
+            iconSource.resolve("icon-$size.png").copyTo(target, overwrite = true)
         }
-        val process = ProcessBuilder(appImageTool, appDir.absolutePath, outFile.absolutePath)
-            .directory(rootProject.projectDir)
+        iconSource.resolve("icon-256.png").copyTo(appDir.resolve("$appSlug.png"), overwrite = true)
+        iconSource.resolve("icon-256.png").copyTo(appDir.resolve(".DirIcon"), overwrite = true)
+
+        // appimagetool writes the .zsync file into its working directory.
+        // -n: the online metadata check needs the screenshots already published; CI validates offline.
+        val process = ProcessBuilder(appImageTool, "-n", "-u", updateInfo, appDir.absolutePath, outFile.absolutePath)
+            .directory(distDir.asFile)
             .inheritIO()
         process.environment()["ARCH"] = "x86_64"
+        process.environment()["VERSION"] = bundleVersion
         if (appImageTool.endsWith(".AppImage")) {
             process.environment()["APPIMAGE_EXTRACT_AND_RUN"] = "1"
         }
         if (process.start().waitFor() != 0) {
             throw GradleException("appimagetool failed while building ${outFile.name}.")
         }
+        val digest = MessageDigest.getInstance("SHA-256").digest(outFile.readBytes())
+        distDir.file("$artifact.sha256").asFile
+            .writeText(digest.joinToString("") { "%02x".format(it) } + "  $artifact\n")
     }
 }
 

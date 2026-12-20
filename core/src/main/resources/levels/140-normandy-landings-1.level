@@ -1,0 +1,30 @@
+name: Normandy Landings: Vanguard
+age: modern
+season: summer
+campaign: Normandy Landings
+road_length: 246
+road_width: 16
+starting_soldiers: 20
+fire_rate: 4.4
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 54
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 12, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: marksman
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: explosive
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+
+enemy_brigades:
+  - name: bunker scouts, effective: 49, strength: 17, x: -4, z: 36, color: #C0392BFF
+  - name: bunker line, effective: 69, strength: 17, x: 4, z: 76, color: #D35400FF
+  - name: bunker phalanx, effective: 89, strength: 17, x: -4, z: 116, color: #8E44ADFF
+
+bosses:
+  - name: The Atlantic Battery, power: 12067, x: 0, z: 176

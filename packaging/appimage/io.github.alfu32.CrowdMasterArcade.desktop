@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Crowd Master Arcade
+GenericName=Crowd runner
+Comment=Lead your army through the ages in a 3D crowd runner
+Exec=crowd-master-arcade
+Icon=crowd-master-arcade
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=runner;crowd;strategy;army;arcade;
+StartupWMClass=Crowd Master Arcade
+X-AppImage-Name=Crowd Master Arcade
+X-AppImage-Version=@VERSION@

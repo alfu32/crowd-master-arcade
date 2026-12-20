@@ -19,6 +19,8 @@ import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.AppModelFactory
 import com.crowdmasterarcade.model.BackgroundDecorationDefinition
 import com.crowdmasterarcade.model.BossDefinition
+import com.crowdmasterarcade.model.Age
+import com.crowdmasterarcade.model.Season
 import com.crowdmasterarcade.model.CardDefinition
 import com.crowdmasterarcade.model.CardOperation
 import com.crowdmasterarcade.model.CardTarget
@@ -135,6 +137,8 @@ class LevelEditorView(
         prototypeButton(table, "Bullet power card", EditorPrototype.Card(CardTarget.BULLET_POWER))
         prototypeButton(table, "Soldier life card", EditorPrototype.Card(CardTarget.SOLDIER_LIFE))
         prototypeButton(table, "Bullet range card", EditorPrototype.Card(CardTarget.BULLET_RANGE))
+        prototypeButton(table, "Special unit gate", EditorPrototype.Card(CardTarget.UNIT))
+        prototypeButton(table, "Weapon upgrade gate", EditorPrototype.Card(CardTarget.WEAPON))
         prototypeButton(table, "Decoration", EditorPrototype.Decoration)
         prototypeButton(table, "Background decoration", EditorPrototype.BackgroundDecoration)
         prototypeButton(table, "Boss", EditorPrototype.Boss)
@@ -166,6 +170,9 @@ class LevelEditorView(
     private fun sceneProperties() {
         properties.add(VisLabel("Scene")).left().colspan(2).row()
         text("name", draft.name) { draft.name = it }
+        nullableText("age", draft.age?.name?.lowercase()) { value -> draft.age = value?.let(Age::parse) }
+        nullableText("season", draft.season?.name?.lowercase()) { value -> draft.season = value?.let(Season::parse) }
+        nullableText("campaign", draft.campaign) { draft.campaign = it }
         float("road_length", draft.roadLength) { draft.roadLength = it }
         float("road_width", draft.roadWidth) { draft.roadWidth = it }
         int("starting_soldiers", draft.startingSoldiers) { draft.startingSoldiers = it }
@@ -192,6 +199,11 @@ class LevelEditorView(
         enum("op", card.operation, CardOperation.entries.toTypedArray()) { card.operation = it }
         enum("param", card.target, CardTarget.entries.toTypedArray()) { card.target = it }
         float("val", card.value) { card.value = it }
+        when (card.target) {
+            CardTarget.UNIT -> nullableText("unit", card.variant) { card.variant = it }
+            CardTarget.WEAPON -> nullableText("weapon", card.variant) { card.variant = it }
+            else -> Unit
+        }
         float("x", card.x) { card.x = it }
         float("z", card.z) { card.z = it }
         nullablePath("model", card.modelPath) { card.modelPath = it }
@@ -433,7 +445,21 @@ class LevelEditorView(
     private fun insertPrototype(prototype: EditorPrototype, x: Float, z: Float) {
         mutate {
             when (prototype) {
-                is EditorPrototype.Card -> draft.cards += EditableCard(CardOperation.PLUS, prototype.target, 10f, x, z, null)
+                is EditorPrototype.Card -> draft.cards += EditableCard(
+                    CardOperation.PLUS,
+                    prototype.target,
+                    when (prototype.target) {
+                        CardTarget.UNIT -> 2f
+                        CardTarget.WEAPON -> 1f
+                        else -> 10f
+                    },
+                    x, z, null,
+                    when (prototype.target) {
+                        CardTarget.UNIT -> "marksman"
+                        CardTarget.WEAPON -> "explosive"
+                        else -> null
+                    }
+                )
                 EditorPrototype.Enemy -> draft.enemies += EditableEnemy(25, 10f, null, x, z, null, null)
                 EditorPrototype.Decoration -> draft.decorations += EditableDecoration("decoration ${draft.decorations.size + 1}", 1f, x, z, "assets/default-decoration.obj", null)
                 EditorPrototype.BackgroundDecoration -> draft.backgroundDecorations += EditableDecoration("background decoration ${draft.backgroundDecorations.size + 1}", 1f, x, z, "assets/default-decoration.obj", null)
@@ -728,7 +754,11 @@ class LevelEditorView(
         val decorations: MutableList<EditableDecoration>,
         val backgroundDecorations: MutableList<EditableDecoration>,
         val enemies: MutableList<EditableEnemy>,
-        val bosses: MutableList<EditableBoss>
+        val bosses: MutableList<EditableBoss>,
+        var age: Age?,
+        var season: Season?,
+        var campaign: String?,
+        var unlocked: Boolean
     ) {
         fun toDefinition(): LevelDefinition =
             LevelDefinition(
@@ -742,7 +772,11 @@ class LevelEditorView(
                 maxFireRate = maxFireRate,
                 modelPaths = LevelModelPaths(soldierModel, bossModel, manpowerCardModel, firepowerCardModel, bulletPowerCardModel, soldierLifeCardModel, bulletRangeCardModel),
                 colors = LevelColors(playerColor, enemyColor, bossColor, decorationColor),
-                cards = cards.map { CardDefinition(it.operation, it.target, it.value, it.x, it.z, it.modelPath) },
+                age = age,
+                season = season,
+                campaign = campaign,
+                unlocked = unlocked,
+                cards = cards.map { CardDefinition(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant) },
                 decorations = decorations.map { DecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
                 backgroundDecorations = backgroundDecorations.map { BackgroundDecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
                 enemyBrigades = enemies.map { EnemyBrigadeDefinition(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color) },
@@ -771,7 +805,11 @@ class LevelEditorView(
                     enemyColor = level.colors.enemy,
                     bossColor = level.colors.boss,
                     decorationColor = level.colors.decoration,
-                    cards = level.cards.map { EditableCard(it.operation, it.target, it.value, it.x, it.z, it.modelPath) }.toMutableList(),
+                    age = level.age,
+                    season = level.season,
+                    campaign = level.campaign,
+                    unlocked = level.unlocked,
+                    cards = level.cards.map { EditableCard(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant) }.toMutableList(),
                     decorations = level.decorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
                     backgroundDecorations = level.backgroundDecorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
                     enemies = level.enemyBrigades.map { EditableEnemy(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
@@ -780,7 +818,7 @@ class LevelEditorView(
         }
     }
 
-    private data class EditableCard(var operation: CardOperation, var target: CardTarget, var value: Float, var x: Float, var z: Float, var modelPath: String?)
+    private data class EditableCard(var operation: CardOperation, var target: CardTarget, var value: Float, var x: Float, var z: Float, var modelPath: String?, var variant: String?)
     private data class EditableEnemy(var effective: Int, var unitStrength: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?)
     private data class EditableDecoration(var name: String, var power: Float, var x: Float, var z: Float, var modelPath: String, var color: LevelColor?)
     private data class EditableBoss(var power: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?)

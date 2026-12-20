@@ -29,12 +29,41 @@ GRADLE_USER_HOME=.gradle-user gradle :lwjgl3:run -Dlevels.dir=/path/to/levels
 GRADLE_USER_HOME=.gradle-user gradle test
 ```
 
+## Campaigns, ages and gates
+
+Fourteen ages run from the Ancient to the Galactic. Each has two battle campaigns of three levels
+inspired by a famous (or, later on, imagined) engagement; four season campaigns and The Gauntlet
+(the original levels) sit beside them.
+
+A level names its place with `age:`, `season:`, `campaign:` and, for a level playable without
+winning the one before, `unlocked: true`. Without `age:` the age follows from the level's place
+in the list. Two kinds of gate join the others:
+
+```yaml
+cards:
+  - op: plus, param: unit, val: 2, x: -4, z: 40, unit: siege        # marksman, gunner, siege, champion
+  - op: plus, param: weapon, val: 1, x: 4, z: 40, weapon: explosive  # explosive, pierce, multishot, shield
+```
+
+## Assets and packaging
+
+- `tools/import_models.py <ascension>/app/art/models core/src/main/resources/assets/models` bakes the models.
+- `tools/generate_levels.py` writes the battle and season campaigns.
+- `tools/make_icons.sh` and `tools/make_font.py` render the icons and the display font.
+- `./gradlew :lwjgl3:bundleLinuxAppImage` builds the AppImage, its `.zsync` update file and checksum
+  (needs `appimagetool`, or set `APPIMAGETOOL`).
+- Screenshots: run the jar with `-Dcma.capture=<folder> -Dcma.level=<name part> -Dcma.frames=600`.
+- Store texts and screenshots are in `store/`.
+
+The game needs OpenGL 3 (OpenGL ES 3 on Android).
+
 Controls:
 
+- `W` / `S`: march faster / slower
 - `A` / left arrow: move left
 - `D` / right arrow: move right
 - mouse/touch drag: steer horizontally
-- `N`: load next level
+- `C`: continue after a victory
 - `R`: restart
 - `Esc`: quit
 

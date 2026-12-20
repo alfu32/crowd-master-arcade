@@ -1,0 +1,40 @@
+name: Siege of Helios Station: Last Stand
+age: fusion
+season: summer
+campaign: Siege of Helios Station
+road_length: 366
+road_width: 16
+starting_soldiers: 29
+fire_rate: 5.0
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 58
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 20, x: 4, z: 16
+  - op: plus, param: firepower, val: 1, x: -4, z: 16
+  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: champion
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: shield
+  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: plus, param: soldierlife, val: 8, x: 4, z: 136
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 176
+  - op: plus, param: soldierlife, val: 8, x: -4, z: 176
+  - op: plus, param: weapon, val: 1, x: -4, z: 216, weapon: explosive
+  - op: plus, param: bulletrange, val: 15, x: 4, z: 216
+
+enemy_brigades:
+  - name: helios scouts, effective: 78, strength: 19, x: 2, z: 36, color: #C0392BFF
+  - name: helios line, effective: 98, strength: 19, x: 0, z: 76, color: #D35400FF
+  - name: helios phalanx, effective: 118, strength: 19, x: 4, z: 116, color: #8E44ADFF
+  - name: helios guard, effective: 138, strength: 19, x: -4, z: 156, color: #B03A5BFF
+  - name: helios host, effective: 158, strength: 19, x: 2, z: 196, color: #A93226FF
+  - name: helios reserve, effective: 178, strength: 19, x: 2, z: 236, color: #7D3C98FF
+
+bosses:
+  - name: Helios Champion, power: 11457, x: -3, z: 286
+  - name: The Sun Warden, power: 32737, x: 2, z: 320

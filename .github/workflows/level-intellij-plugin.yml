@@ -1,6 +1,9 @@
 name: Level Editor Plugins
 
 on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
   workflow_dispatch:
     inputs:
       tag:
@@ -9,7 +12,7 @@ on:
       draft:
         description: "Create GitHub release as draft"
         required: false
-        default: "true"
+        default: "false"
       prerelease:
         description: "Mark GitHub release as prerelease"
         required: false
@@ -34,7 +37,7 @@ jobs:
         id: vars
         run: |
           set -euo pipefail
-          tag="${{ inputs.tag }}"
+          tag="${{ inputs.tag || github.ref_name }}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Build IntelliJ plugin
         run: ./gradlew :level-intellij-plugin:buildPlugin -PreleaseNumber="${{ steps.vars.outputs.tag }}"
@@ -61,12 +64,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.vars.outputs.tag }}
-          DRAFT: ${{ inputs.draft }}
-          PRERELEASE: ${{ inputs.prerelease }}
+          DRAFT: ${{ inputs.draft || 'false' }}
+          PRERELEASE: ${{ inputs.prerelease || 'false' }}
         run: |
           set -euo pipefail
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft="$DRAFT" --prerelease="$PRERELEASE"
+            gh release create "$TAG" --title "$TAG" --generate-notes --draft="$DRAFT" --prerelease="$PRERELEASE" \
+              || gh release view "$TAG" >/dev/null
           else
             gh release edit "$TAG" --draft="$DRAFT" --prerelease="$PRERELEASE"
           fi

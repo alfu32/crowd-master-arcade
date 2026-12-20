@@ -1,0 +1,36 @@
+name: The Long Night of Luna: Clash
+age: fusion
+season: winter
+campaign: The Long Night of Luna
+road_length: 326
+road_width: 16
+starting_soldiers: 26
+fire_rate: 5.1
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 58
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 16, x: 4, z: 16
+  - op: plus, param: firepower, val: 1, x: -4, z: 16
+  - op: plus, param: unit, val: 3, x: -4, z: 56, unit: marksman
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: explosive
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: minus, param: manpower, val: 12, x: 4, z: 136
+  - op: plus, param: unit, val: 2, x: 4, z: 176, unit: champion
+  - op: minus, param: manpower, val: 12, x: -4, z: 176
+
+enemy_brigades:
+  - name: lunar scouts, effective: 69, strength: 19, x: 2, z: 36, color: #C0392BFF
+  - name: lunar line, effective: 89, strength: 19, x: -2, z: 76, color: #D35400FF
+  - name: lunar phalanx, effective: 109, strength: 19, x: 2, z: 116, color: #8E44ADFF
+  - name: lunar guard, effective: 129, strength: 19, x: 2, z: 156, color: #B03A5BFF
+  - name: lunar host, effective: 149, strength: 19, x: 0, z: 196, color: #A93226FF
+
+bosses:
+  - name: The Night Marshal, power: 25312, x: 0, z: 256

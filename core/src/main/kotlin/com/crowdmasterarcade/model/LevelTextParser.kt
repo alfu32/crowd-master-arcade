@@ -31,6 +31,7 @@ object LevelTextParser {
                             "cards" -> cards += CardDefinition(
                                 operation = parseOperation(item.required("op")),
                                 target = parseTarget(item.required("param")),
+                                variant = parseVariant(parseTarget(item.required("param")), item),
                                 value = item.float("val"),
                                 x = item.coordinate("x", 0f),
                                 z = item.coordinate("z"),
@@ -86,7 +87,13 @@ object LevelTextParser {
                 }
             }
 
+        val age = values["age"]?.let { Age.parse(it) ?: throw LevelParseException("Unknown age: $it") }
+
         return LevelDefinition(
+            age = age,
+            season = values["season"]?.let { Season.parse(it) ?: throw LevelParseException("Unknown season: $it") },
+            campaign = values["campaign"]?.takeIf { it.isNotBlank() },
+            unlocked = values["unlocked"]?.lowercase() == "true",
             name = values["name"] ?: "Untitled Level",
             roadLength = values.float("road_length", GameConfig.ROAD_LENGTH),
             roadWidth = values.float("road_width", GameConfig.ROAD_WIDTH),
@@ -157,7 +164,24 @@ object LevelTextParser {
             "bulletpower", "bullet_power", "projectile_power", "projectile_damage", "bullet_damage" -> CardTarget.BULLET_POWER
             "soldierlife", "soldier_life", "player_life", "health", "soldier_health" -> CardTarget.SOLDIER_LIFE
             "bulletrange", "bullet_range", "projectile_range", "projectile_length", "range" -> CardTarget.BULLET_RANGE
+            "unit", "units", "troop", "troops" -> CardTarget.UNIT
+            "weapon", "upgrade", "perk" -> CardTarget.WEAPON
             else -> error("Unknown card target: $value")
+        }
+
+    private fun parseVariant(target: CardTarget, item: Map<String, String>): String? =
+        when (target) {
+            CardTarget.UNIT -> {
+                val name = item.required("unit").canonical()
+                UnitClass.entries.firstOrNull { it != UnitClass.TROOPER && it.name.lowercase() == name }
+                    ?.name?.lowercase() ?: error("Unknown unit class: $name")
+            }
+            CardTarget.WEAPON -> {
+                val name = item.required("weapon").canonical()
+                WeaponPerk.entries.firstOrNull { it.name.lowercase() == name }
+                    ?.name?.lowercase() ?: error("Unknown weapon upgrade: $name")
+            }
+            else -> null
         }
 
     private fun Map<String, String>.required(key: String): String =

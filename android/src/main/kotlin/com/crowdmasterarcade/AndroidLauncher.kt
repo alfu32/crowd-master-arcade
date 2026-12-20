@@ -11,6 +11,7 @@ class AndroidLauncher : AndroidApplication() {
         val resourceBase = getExternalFilesDir(null) ?: filesDir
         System.setProperty("crowdmaster.home", File(resourceBase, ".crowdmaster").absolutePath)
         val config = AndroidApplicationConfiguration().apply {
+            useGL30 = true
             useImmersiveMode = true
             useAccelerometer = false
             useCompass = false

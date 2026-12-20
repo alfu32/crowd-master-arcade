@@ -4,6 +4,9 @@ import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Input
 import com.badlogic.gdx.graphics.GL20
+import com.badlogic.gdx.graphics.Pixmap
+import com.badlogic.gdx.graphics.PixmapIO
+import com.crowdmasterarcade.controller.Autopilot
 import com.crowdmasterarcade.controller.GameController
 import com.crowdmasterarcade.controller.InputController
 import com.crowdmasterarcade.model.AppModel
@@ -19,7 +22,8 @@ import com.crowdmasterarcade.view.CampaignMenuView
 import com.crowdmasterarcade.view.GameView
 import com.crowdmasterarcade.view.LevelEditorView
 
-class CrowdDefenseGame : ApplicationAdapter() {
+class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapter() {
+    private var frame = 0
     private lateinit var appModel: AppModel
     private lateinit var levels: List<LevelDefinition>
     private lateinit var controller: GameController
@@ -37,15 +41,38 @@ class CrowdDefenseGame : ApplicationAdapter() {
         ResourceHome.initialize()
         levels = LevelCatalog.load()
         campaignStats = CampaignStats()
+        campaignStats.reindex(levels.map { it.name })
         levelIndex = campaignStats.lastSelectedLevel(levels.size) - 1
         controller = GameController()
         inputController = InputController()
         inputState = InputState()
         menuView = createMenuView()
         Gdx.input.inputProcessor = menuView.stage
+        capture?.level?.let { wanted ->
+            // "edit:<name>" opens the level editor instead of playing.
+            val name = wanted.removePrefix("edit:")
+            val index = levels.indexOfFirst { it.name.contains(name) }.coerceAtLeast(0)
+            if (wanted.startsWith("edit:")) openEditor(index) else startGame(index, campaign = false)
+        }
     }
 
     override fun render() {
+        renderScreen()
+        capture?.let { captureFrame(it) }
+    }
+
+    /** Saves the frames the capture asks for, then leaves. */
+    private fun captureFrame(capture: Capture) {
+        frame += 1
+        if (frame in capture.frames) {
+            val pixmap = Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
+            PixmapIO.writePNG(Gdx.files.absolute("${capture.directory}/${capture.name}-$frame.png"), pixmap, 6, true)
+            pixmap.dispose()
+        }
+        if (frame >= (capture.frames.maxOrNull() ?: 0)) Gdx.app.exit()
+    }
+
+    private fun renderScreen() {
         when (screen) {
             AppScreen.MENU -> renderMenu()
             AppScreen.GAME -> renderGame()
@@ -91,12 +118,23 @@ class CrowdDefenseGame : ApplicationAdapter() {
         }
 
         val previousState = appModel.gameState
-        inputController.readInput(inputState)
-        controller.changeAppModelState(appModel, inputState, Gdx.graphics.deltaTime)
+        if (capture == null) {
+            inputController.readInput(inputState)
+            controller.changeAppModelState(appModel, inputState, Gdx.graphics.deltaTime)
+        } else {
+            // Footage plays itself at a steady step, however slowly frames are drawn.
+            Autopilot.steer(appModel, inputState)
+            controller.changeAppModelState(appModel, inputState, 1f / 60f)
+        }
         if (previousState == GameState.RUNNING && appModel.gameState in setOf(GameState.WON, GameState.LOST)) {
             recordCompletionIfNeeded()
         }
-        view?.presentAppModel(appModel)
+        // Footage only draws the run-up to each shot: particles need it, the rest is waste.
+        if (capture == null || capture.frames.any { it - frame in 0..45 }) {
+            view?.presentAppModel(appModel)
+        } else {
+            appModel.events.clear()
+        }
     }
 
     private fun loadLevel(index: Int): AppModel {
@@ -161,6 +199,8 @@ class CrowdDefenseGame : ApplicationAdapter() {
         val base = levels.getOrNull(levelIndex) ?: return
         val newLevel = base.copy(
             name = "New Level ${levels.size + 1}",
+            campaign = "My levels",
+            unlocked = true,
             cards = emptyList(),
             decorations = emptyList(),
             backgroundDecorations = emptyList(),
@@ -190,6 +230,7 @@ class CrowdDefenseGame : ApplicationAdapter() {
 
     private fun reloadLevels(preferredIndex: Int) {
         levels = LevelCatalog.load()
+        campaignStats.reindex(levels.map { it.name })
         levelIndex = preferredIndex.coerceIn(0, (levels.size - 1).coerceAtLeast(0))
         campaignStats.recordSelectedLevel(levelIndex + 1)
         menuView.refresh(levels, campaignStats)
@@ -269,3 +310,6 @@ class CrowdDefenseGame : ApplicationAdapter() {
         EDITOR
     }
 }
+
+/** Screenshots to take: the level (by part of its name; null for the menu) and the frame numbers. */
+data class Capture(val directory: String, val name: String, val level: String?, val frames: Set<Int>)

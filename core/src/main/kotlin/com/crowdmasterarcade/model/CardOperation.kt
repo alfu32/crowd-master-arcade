@@ -12,5 +12,7 @@ enum class CardTarget {
     FIREPOWER,
     BULLET_POWER,
     SOLDIER_LIFE,
-    BULLET_RANGE
+    BULLET_RANGE,
+    UNIT,
+    WEAPON
 }

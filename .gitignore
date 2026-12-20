@@ -12,3 +12,5 @@ out/
 .secrets
 dist
 *.snap
+local.properties
+.lwjgl/

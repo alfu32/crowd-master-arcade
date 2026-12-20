@@ -1,129 +1,175 @@
 package com.crowdmasterarcade.view
 
 import com.badlogic.gdx.Gdx
-import com.badlogic.gdx.files.FileHandle
+import com.badlogic.gdx.graphics.Camera
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
+import com.badlogic.gdx.graphics.Mesh
 import com.badlogic.gdx.graphics.OrthographicCamera
 import com.badlogic.gdx.graphics.PerspectiveCamera
+import com.badlogic.gdx.graphics.Pixmap
+import com.badlogic.gdx.graphics.Texture
+import com.badlogic.gdx.graphics.VertexAttribute
 import com.badlogic.gdx.graphics.VertexAttributes.Usage
-import com.badlogic.gdx.graphics.g3d.Environment
-import com.badlogic.gdx.graphics.g3d.Material
-import com.badlogic.gdx.graphics.g3d.Model
-import com.badlogic.gdx.graphics.g3d.ModelBatch
-import com.badlogic.gdx.graphics.g3d.ModelInstance
-import com.badlogic.gdx.graphics.g3d.attributes.BlendingAttribute
-import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute
-import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight
-import com.badlogic.gdx.graphics.g3d.environment.DirectionalShadowLight
-import com.badlogic.gdx.graphics.g3d.loader.ObjLoader
-import com.badlogic.gdx.graphics.g3d.utils.DepthShaderProvider
-import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder
+import com.badlogic.gdx.graphics.g2d.BitmapFont
+import com.badlogic.gdx.graphics.g2d.GlyphLayout
+import com.badlogic.gdx.graphics.g2d.SpriteBatch
+import com.badlogic.gdx.graphics.glutils.FrameBuffer
+import com.badlogic.gdx.graphics.glutils.ShaderProgram
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer
 import com.badlogic.gdx.math.Intersector
+import com.badlogic.gdx.math.Matrix4
 import com.badlogic.gdx.math.Plane
 import com.badlogic.gdx.math.Vector3
+import com.badlogic.gdx.utils.GdxRuntimeException
+import com.crowdmasterarcade.controller.CardEffectSystem
+import com.crowdmasterarcade.model.Age
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.Boss
 import com.crowdmasterarcade.model.Card
-import com.crowdmasterarcade.model.CardOperation
 import com.crowdmasterarcade.model.CardTarget
 import com.crowdmasterarcade.model.Decoration
+import com.crowdmasterarcade.model.GameState
 import com.crowdmasterarcade.model.LevelColor
-import com.crowdmasterarcade.model.LevelModelPaths
-import com.crowdmasterarcade.model.ResourceHome
-import java.io.ByteArrayInputStream
-import java.io.File
+import com.crowdmasterarcade.model.Projectile
+import com.crowdmasterarcade.model.ProjectileStyle
+import com.crowdmasterarcade.model.RegularSoldier
+import com.crowdmasterarcade.model.Rgb
+import com.crowdmasterarcade.model.RoadStyle
+import com.crowdmasterarcade.model.Season
+import com.crowdmasterarcade.model.UnitClass
+import com.crowdmasterarcade.view.gfx.FxBatch
+import com.crowdmasterarcade.view.gfx.InstancedMesh
+import com.crowdmasterarcade.view.gfx.Models
+import com.crowdmasterarcade.view.gfx.Shaders
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.sin
+import kotlin.math.sqrt
+import kotlin.random.Random
 
+/** Draws the battlefield: instanced models with shadows, scenery for the age, effects and gate text. */
 class WorldRenderer {
     private companion object {
-        const val SHADOW_MAP_SIZE = 8192
-        const val SHADOW_VIEWPORT = 150f
-        const val SHADOW_NEAR = 1f
-        const val SHADOW_FAR = 500f
-        const val SHADOW_LOOKAHEAD_Z = 18f
+        const val SHADOW_SIZE = 2048
         const val ROAD_START_Z = -28f
+        const val VIEW_DISTANCE = 110f
+        const val PI_F = PI.toFloat()
+
+        /** Models and boss meshes of the bundled placeholders are replaced by the age's own. */
+        const val PLACEHOLDER_SOLDIER = "assets/default-soldier.obj"
+        const val PLACEHOLDER_BOSS = "assets/default-boss.obj"
+        val PLACEHOLDER_SCENERY = setOf(
+            "assets/default-decoration.obj", "assets/bannner.obj", "assets/triumphal-arch.obj",
+            "assets/bigpill.obj", "assets/tunnel_section.obj", "assets/thorn.obj"
+        )
+        val FLYERS = listOf("drone", "fighter", "skimmer", "frigate", "cruiser", "battleship", "bomber", "hover")
     }
 
-    private val camera = PerspectiveCamera(50f, Gdx.graphics.width.toFloat(), Gdx.graphics.height.toFloat())
+    /** One scenery object at a fixed distance along the march. */
+    private class Prop(val mesh: InstancedMesh, val x: Float, val z: Float, val yaw: Float, val scale: Float, val tint: Rgb, val tintAll: Float)
+
+    private val camera = PerspectiveCamera(50f, 1280f, 720f)
     private val editorCamera = OrthographicCamera()
-    private val environment = Environment()
-    private val shadowSettings = ShadowSettings()
-    private val shadowLight = DirectionalShadowLight(
-        SHADOW_MAP_SIZE,
-        SHADOW_MAP_SIZE,
-        SHADOW_VIEWPORT,
-        SHADOW_VIEWPORT,
-        SHADOW_NEAR,
-        SHADOW_FAR
-    )
-    private val mainLight = DirectionalLight()
-    private val fillLight = DirectionalLight()
-        .set(0.005f, 0.005f, 0.005f, 1.2f, 1.8f, 0.5f)
-        .setColor(Color(0.005f, 0.005f, 0.005f, 0.15f))
-    private val modelBatch = ModelBatch(SketchShaderProvider({ shadowSettings }, { shadowLight }))
-    private val shadowBatch = ModelBatch(DepthShaderProvider())
+    private val models: Models
+    private val fx = FxBatch()
+    private val glowFx = FxBatch()
+    private val modelShader: ShaderProgram
+    private val depthShader: ShaderProgram
+    private val fxShader: ShaderProgram
+    private val skyShader: ShaderProgram
+    private val skyMesh: Mesh
+    private val shadowBuffer: FrameBuffer
+    private val lightCamera = OrthographicCamera(46f, 46f)
+    private val spriteBatch = SpriteBatch()
+    private val font: BitmapFont
+    private val layout = GlyphLayout()
     private val selectionRenderer = ShapeRenderer()
-    private val assets = RenderAssets()
-    private val text3d = Text3dRenderer(assets)
-    private var activeBatch = modelBatch
-    private val shadowCenter = Vector3()
-    private val shadowDirection = Vector3(-0.5f, -1.8f, 1.2f)
+    private val screenMatrix = Matrix4()
     private val roadPlane = Plane(Vector3.Y, 0f)
     private val pickOut = Vector3()
     private val projectTmp = Vector3()
     private val editorTarget = Vector3()
     private var editorCameraInitialized = false
-    private var editorRoadExtensionEndZ: Float? = null
+    private val sunDirection = Vector3(0.45f, 0.82f, -0.36f).nor()
+    private val camRight = Vector3()
+    private val camUp = Vector3()
+    private val sideX = Vector3(1f, 0f, 0f)
+    private val alongY = Vector3(0f, 1f, 0f)
+    private val alongZ = Vector3(0f, 0f, 1f)
+    private val tmpA = Vector3()
+    private val tmpB = Vector3()
 
+    val effects = Effects()
     val editorCameraController = EditorOrthoCameraController(editorCamera, editorTarget)
 
+    private var sceneModel: AppModel? = null
+    private val scenery = ArrayList<Prop>()
+    private var time = 0f
+    private var lastTravelled = 0f
+    private var sinceVolley = 1f
+    private var seenVolley = 0
+
     init {
-        shadowLight.set(0.62f, 0.62f, 0.62f, -0.5f, -1.8f, 1.2f)
-        shadowLight.setColor(Color(0.62f, 0.62f, 0.62f, 0.5f))
-        mainLight.set(0.78f, 0.78f, 0.78f, -0.5f, -1.8f, 1.2f)
-        mainLight.color.set(0.78f, 0.78f, 0.78f, 1f)
-        environment.set(ColorAttribute(ColorAttribute.AmbientLight, 0.42f, 0.42f, 0.42f, 1f))
-        environment.set(ColorAttribute(ColorAttribute.Specular, 0.2f, 0.2f, 0.2f, 0.95f))
-        environment.add(shadowLight)
-        environment.add(mainLight)
-        environment.add(fillLight)
-        environment.shadowMap = shadowLight
-        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
+        if (Gdx.gl30 == null) throw GdxRuntimeException("OpenGL 3.0 or OpenGL ES 3.0 is required")
+        models = Models()
+        modelShader = Shaders.model()
+        depthShader = Shaders.depth()
+        fxShader = Shaders.fx()
+        skyShader = Shaders.sky()
+        skyMesh = Mesh(true, 6, 0, VertexAttribute(Usage.Position, 3, "a_position"))
+        skyMesh.setVertices(floatArrayOf(-1f, -1f, 0f, 1f, -1f, 0f, 1f, 1f, 0f, -1f, -1f, 0f, 1f, 1f, 0f, -1f, 1f, 0f))
+        shadowBuffer = FrameBuffer(Pixmap.Format.RGBA8888, SHADOW_SIZE, SHADOW_SIZE, true)
+        font = gameFont()
     }
 
     fun render(appModel: AppModel) {
-        assets.useModelPaths(appModel.levelData.modelPaths)
-        editorRoadExtensionEndZ = null
+        val delta = Gdx.graphics.deltaTime.coerceAtMost(0.05f)
+        val frozen = appModel.gameState == GameState.PAUSED
+        prepareScene(appModel)
+        val scroll = (appModel.travelled - lastTravelled).coerceIn(0f, 5f)
+        lastTravelled = appModel.travelled
+        appModel.events.forEach(effects::handle)
+        appModel.events.clear()
+        if (!frozen) {
+            time += delta
+            effects.update(delta * appModel.runtimeConfig.gameSpeed.coerceIn(0.5f, 2f), scroll)
+            sinceVolley += delta
+            if (appModel.player.volley != seenVolley) {
+                seenVolley = appModel.player.volley
+                sinceVolley = 0f
+            }
+        }
 
-        camera.viewportWidth = Gdx.graphics.width.toFloat()
-        camera.viewportHeight = Gdx.graphics.height.toFloat()
-        camera.position.set(appModel.player.position.x * 0.35f, 6.5f, -11f)
-        camera.lookAt(appModel.player.position.x * 0.2f, 0f, 15f)
-        camera.near = 0.1f
-        camera.far = 500f
+        val width = Gdx.graphics.width
+        val height = Gdx.graphics.height
+        camera.viewportWidth = width.toFloat()
+        camera.viewportHeight = height.toFloat()
+        // A narrow window needs a wider view to keep the whole road in sight.
+        camera.fieldOfView = (50f * max(1f, 1.4f / (width.toFloat() / height.coerceAtLeast(1)))).coerceAtMost(75f)
+        val shake = effects.shake
+        val shakeX = sin(time * 61f) * shake * 0.35f
+        val shakeY = sin(time * 47f) * shake * 0.3f
+        val followX = appModel.player.position.x
+        camera.position.set(followX * 0.35f + shakeX, 7.4f + shakeY, -10.5f)
+        camera.up.set(Vector3.Y)
+        camera.direction.set(followX * 0.2f + shakeX, 0f, 12f).sub(camera.position).nor()
+        camera.near = 0.3f
+        camera.far = 400f
         camera.update()
 
-        activeBatch = shadowBatch
-        shadowCenter.set(appModel.player.position.x, appModel.player.position.y, appModel.player.position.z + SHADOW_LOOKAHEAD_Z)
-        shadowLight.begin(shadowCenter, shadowDirection)
-        shadowBatch.begin(shadowLight.camera)
-        renderSceneModels(appModel)
-        shadowBatch.end()
-        shadowLight.end()
-
-        activeBatch = modelBatch
-        modelBatch.begin(camera)
-        renderSceneModels(appModel)
-        appModel.cards.filter { it.active }.forEach { card ->
-            text3d.renderCardText(modelBatch, environment, card)
-        }
-        appModel.bosses.filter { it.active && it.alive }.forEach { boss ->
-            text3d.renderBossText(modelBatch, environment, boss)
-        }
-        modelBatch.end()
+        fill(appModel, camera.position.z, camera.position.z + VIEW_DISTANCE, lod = true)
+        models.uploadAll()
+        renderShadows(appModel.player.position.x, 16f)
+        Gdx.gl.glViewport(0, 0, Gdx.graphics.backBufferWidth, Gdx.graphics.backBufferHeight)
+        renderSky(appModel)
+        renderModels(appModel, camera, fog = true)
+        renderEffects(appModel, camera)
+        models.clearAll()
+        renderLabels(appModel)
     }
 
     fun renderEditor(
@@ -134,27 +180,575 @@ class WorldRenderer {
         viewportHeight: Int,
         selection: EditorSelectionBox?
     ) {
-        assets.useModelPaths(appModel.levelData.modelPaths)
+        time += Gdx.graphics.deltaTime
+        prepareScene(appModel)
+        lastTravelled = appModel.travelled
+        appModel.events.clear()
+        effects.clear()
         setupEditorCamera(appModel, viewportWidth, viewportHeight)
-        editorRoadExtensionEndZ = maxSceneZ(appModel) + 6f
-
-        activeBatch = shadowBatch
-        shadowCenter.set(editorTarget)
-        shadowLight.begin(shadowCenter, shadowDirection)
-        shadowBatch.begin(shadowLight.camera)
-        renderSceneModels(appModel)
-        shadowBatch.end()
-        shadowLight.end()
-
-        activeBatch = modelBatch
+        fill(appModel, ROAD_START_Z, maxSceneZ(appModel) + 6f, lod = false)
+        models.uploadAll()
+        renderShadows(editorTarget.x, editorTarget.z)
         Gdx.gl.glViewport(viewportX, viewportY, viewportWidth, viewportHeight)
-        modelBatch.begin(editorCamera)
-        renderSceneModels(appModel)
-        modelBatch.end()
-
+        renderModels(appModel, editorCamera, fog = false)
+        renderEffects(appModel, editorCamera)
+        models.clearAll()
         selection?.let { renderSelectionBox(it) }
-        editorRoadExtensionEndZ = null
     }
+
+    // ---- scene content ----
+
+    private fun prepareScene(appModel: AppModel) {
+        if (sceneModel === appModel) return
+        sceneModel = appModel
+        effects.clear()
+        effects.style = appModel.age.projectile
+        lastTravelled = appModel.travelled
+        seenVolley = appModel.player.volley
+        buildScenery(appModel)
+    }
+
+    /** Ground colours of the age, moved toward the season. */
+    private fun groundColors(appModel: AppModel): Pair<Rgb, Rgb> {
+        val theme = appModel.age.theme
+        return when (appModel.levelData.season) {
+            Season.SPRING -> mix(theme.ground, Rgb(0.45f, 0.68f, 0.30f), 0.45f) to mix(theme.groundAccent, Rgb(0.72f, 0.80f, 0.38f), 0.45f)
+            Season.SUMMER -> mix(theme.ground, Rgb(0.74f, 0.66f, 0.34f), 0.3f) to mix(theme.groundAccent, Rgb(0.60f, 0.58f, 0.28f), 0.3f)
+            Season.AUTUMN -> mix(theme.ground, Rgb(0.62f, 0.45f, 0.22f), 0.55f) to mix(theme.groundAccent, Rgb(0.72f, 0.36f, 0.14f), 0.45f)
+            Season.WINTER -> mix(theme.ground, Rgb(0.90f, 0.93f, 0.98f), 0.82f) to mix(theme.groundAccent, Rgb(0.72f, 0.80f, 0.90f), 0.75f)
+            null -> theme.ground to theme.groundAccent
+        }
+    }
+
+    private fun foliage(appModel: AppModel, random: Random): Rgb {
+        val crystal = appModel.age.theme.flora == com.crowdmasterarcade.model.Flora.CRYSTAL
+        val choices = when {
+            crystal -> listOf(Rgb(0.35f, 0.85f, 0.95f), Rgb(0.75f, 0.45f, 0.95f), Rgb(0.45f, 0.65f, 1f))
+            appModel.levelData.season == Season.SPRING -> listOf(Rgb(0.42f, 0.70f, 0.28f), Rgb(0.95f, 0.66f, 0.76f), Rgb(0.34f, 0.62f, 0.26f))
+            appModel.levelData.season == Season.AUTUMN -> listOf(Rgb(0.86f, 0.48f, 0.12f), Rgb(0.72f, 0.22f, 0.12f), Rgb(0.88f, 0.68f, 0.18f))
+            appModel.levelData.season == Season.WINTER -> listOf(Rgb(0.86f, 0.90f, 0.95f), Rgb(0.45f, 0.55f, 0.52f), Rgb(0.93f, 0.95f, 1f))
+            else -> listOf(Rgb(0.23f, 0.46f, 0.20f), Rgb(0.31f, 0.55f, 0.22f), Rgb(0.20f, 0.40f, 0.22f))
+        }
+        return choices[random.nextInt(choices.size)]
+    }
+
+    private fun buildScenery(appModel: AppModel) {
+        scenery.clear()
+        val random = Random(appModel.levelData.name.hashCode())
+        val half = appModel.road.width / 2f
+        val age = appModel.age
+        val end = appModel.road.length + 90f
+        val white = Rgb(1f, 1f, 1f)
+        val rockTint = if (appModel.levelData.season == Season.WINTER) Rgb(0.82f, 0.85f, 0.9f) else mix(age.theme.ground, Rgb(0.45f, 0.45f, 0.47f), 0.7f)
+        var z = -20f
+        while (z < end) {
+            for (side in listOf(-1f, 1f)) {
+                repeat(2) {
+                    val x = side * (half + 1.6f + random.nextFloat() * 14f)
+                    val at = z + random.nextFloat() * 5f
+                    val roll = random.nextFloat()
+                    scenery += when {
+                        roll < 0.55f -> Prop(models.tree(age.theme.flora), x, at, random.nextFloat() * 6f, 0.7f + random.nextFloat() * 0.8f, foliage(appModel, random), 1f)
+                        roll < 0.75f -> Prop(models.rock(), x, at, random.nextFloat() * 6f, 0.4f + random.nextFloat() * 0.9f, rockTint, 1f)
+                        else -> Prop(models.tuft(), x, at, random.nextFloat() * 6f, 0.8f + random.nextFloat(), foliage(appModel, random), 1f)
+                    }
+                }
+                scenery += Prop(models.pillar(), side * (half + 0.55f), z, 0f, 0.8f, mix(age.theme.road, white, 0.35f), 1f)
+            }
+            z += 5f
+        }
+        if (age.buildings.isEmpty()) return
+        z = -6f
+        var side = 1f
+        while (z < end) {
+            val name = age.buildings[random.nextInt(age.buildings.size)]
+            val mesh = models.baked(age.buildingKey(name))
+            val scale = (4.2f / max(mesh.data.width, mesh.data.depth).coerceAtLeast(0.5f)).coerceAtMost(2.6f)
+            val x = side * (half + 4.2f + random.nextFloat() * 3f)
+            scenery += Prop(mesh, x, z, -side * PI_F / 2f, scale, Rgb(0.75f, 0.35f, 0.25f), 0f)
+            side = -side
+            z += 7.5f
+        }
+        // Keep trees out of the buildings.
+        val built = scenery.filter { it.mesh.data.width > 1.9f }
+        scenery.removeAll { prop ->
+            prop.mesh.data.width <= 1.9f && built.any { abs(it.x - prop.x) < 2.8f && abs(it.z - prop.z) < 2.8f }
+        }
+    }
+
+    /** Gathers this frame's instances of every model. */
+    private fun fill(appModel: AppModel, fromZ: Float, toZ: Float, lod: Boolean) {
+        val editor = !lod
+        val half = appModel.road.width / 2f
+        val theme = appModel.age.theme
+
+        // The ground and road are static quads; their pattern scrolls in the shader.
+        val (ground, _) = groundColors(appModel)
+        val middle = (fromZ + toZ) / 2f
+        val span = toZ - fromZ + 120f
+        models.plane().add(0f, -0.1f, middle, 0f, 90f, ground.r, ground.g, ground.b, 1f, length = span / 90f)
+        val road = if (appModel.levelData.season == Season.WINTER && theme.roadStyle == RoadStyle.DIRT) {
+            mix(theme.road, Rgb(0.9f, 0.92f, 0.96f), 0.4f)
+        } else {
+            theme.road
+        }
+        roadMesh(theme.roadStyle).add(0f, -0.03f, middle, 0f, appModel.road.width, road.r, road.g, road.b, 1f, length = span / appModel.road.width)
+        val rail = mix(theme.road, Rgb(1f, 1f, 1f), 0.25f)
+        for (x in listOf(appModel.road.leftBoundary - 0.2f, appModel.road.rightBoundary + 0.2f)) {
+            models.rail().add(x, 0f, middle, 0f, 1f, rail.r, rail.g, rail.b, 1f, length = span)
+        }
+
+        val offset = appModel.travelled
+        scenery.forEach { prop ->
+            val z = prop.z - offset
+            if (z > fromZ - 4f && z < toZ) {
+                prop.mesh.add(prop.x, 0f, z, prop.yaw, prop.scale, prop.tint.r, prop.tint.g, prop.tint.b, prop.tintAll)
+            }
+        }
+
+        appModel.backgroundDecorations.forEach { if (it.active) addDecoration(it, appModel, half) }
+        appModel.decorations.forEach { if (it.active) addDecoration(it, appModel, half) }
+
+        val crowded = appModel.enemyBrigades.sumOf { if (it.alive) it.soldiers.size else 0 } > 700
+        addPlayer(appModel, editor)
+        appModel.enemyBrigades.forEach { brigade ->
+            if (!brigade.alive) return@forEach
+            val custom = brigade.modelPath != PLACEHOLDER_SOLDIER
+            val color = brigade.color
+            brigade.soldiers.forEach { soldier ->
+                val z = soldier.worldPosition.z
+                if (soldier.alive && z > fromZ && z < toZ) {
+                    val far = lod && (z > 22f || crowded && z > 10f)
+                    val mesh = if (custom) models.obj(brigade.modelPath) else models.baked(appModel.age.enemyKey, far)
+                    addSoldier(mesh, soldier, color, PI_F, if (custom) 1f else scaleOf(mesh, 0.82f), custom, false)
+                }
+            }
+        }
+
+        var bossIndex = 0
+        appModel.bosses.forEach { boss ->
+            val index = bossIndex++
+            if (boss.active && boss.alive && boss.position.z < toZ) addBoss(appModel, boss, index)
+        }
+
+        appModel.cards.forEach { card ->
+            if (card.active && card.position.z > fromZ && card.position.z < toZ) addGate(appModel, card)
+        }
+
+        effects.corpses.forEach { corpse ->
+            val custom = corpse.modelKey.endsWith(".obj")
+            val mesh = when {
+                custom && corpse.modelKey != PLACEHOLDER_SOLDIER -> models.obj(corpse.modelKey)
+                custom -> models.baked(appModel.age.enemyKey, true)
+                corpse.friendly -> models.baked(corpse.modelKey)
+                else -> models.baked(appModel.age.enemyKey, true)
+            }
+            mesh.add(
+                corpse.position.x, corpse.position.y, corpse.position.z, corpse.yaw, scaleOf(mesh, 0.82f),
+                corpse.color.r, corpse.color.g, corpse.color.b, pitch = corpse.pitch
+            )
+        }
+
+        addMissiles(appModel)
+    }
+
+    private fun roadMesh(style: RoadStyle): InstancedMesh {
+        // One plane per road surface, so each can have its own shader pattern.
+        return models.prop("road-$style") { box(0f, -0.02f, 0f, 1f, 0.02f, 1f, com.crowdmasterarcade.view.gfx.Paint.TEAM) }
+    }
+
+    /** Figures stand about one unit high; wide machines are shrunk to fit their place in the ranks. */
+    private fun scaleOf(mesh: InstancedMesh, figure: Float): Float {
+        val width = mesh.data.width
+        return if (width > 0.9f) min(figure, 1.3f / width) else figure
+    }
+
+    private fun addSoldier(
+        mesh: InstancedMesh, soldier: RegularSoldier, color: LevelColor, yaw: Float, scale: Float,
+        custom: Boolean, friendly: Boolean, hover: Float = 0f
+    ) {
+        val p = soldier.worldPosition
+        val recoil = if (friendly) -0.14f * max(0f, 1f - sinceVolley * 9f) else 0f
+        mesh.add(
+            p.x, hover, p.z, yaw, scale, color.red, color.green, color.blue,
+            tintAll = if (custom) 1f else 0f,
+            phase = time * 10f + soldier.id % 13 * 0.9f,
+            swing = if (hover > 0f) 0f else 0.65f,
+            flash = if (soldier.hitFlash > 0f) 0.75f else 0f,
+            pitch = recoil
+        )
+    }
+
+    private fun addPlayer(appModel: AppModel, editor: Boolean) {
+        val player = appModel.player
+        val custom = appModel.levelData.modelPaths.soldier != PLACEHOLDER_SOLDIER
+        val specials = HashMap<UnitClass, String>()
+        player.soldiers.forEach { soldier ->
+            if (!soldier.alive) return@forEach
+            if (soldier.unitClass == UnitClass.TROOPER) {
+                val mesh = if (custom) {
+                    models.obj(appModel.levelData.modelPaths.soldier)
+                } else {
+                    models.baked(appModel.age.unit(UnitClass.TROOPER).key, !editor && player.soldiers.size > 500)
+                }
+                addSoldier(mesh, soldier, player.color, 0f, if (custom) 1f else scaleOf(mesh, 0.82f), custom, true)
+            } else {
+                val key = specials.getOrPut(soldier.unitClass) { appModel.age.unit(soldier.unitClass).key }
+                val mesh = models.baked(key)
+                val flying = FLYERS.any { it in key }
+                val size = if (soldier.unitClass == UnitClass.CHAMPION) 1.02f else 0.9f
+                val scale = min(size, 1.15f / mesh.data.width.coerceAtLeast(0.1f))
+                val hover = if (flying) 0.7f + sin(time * 3f + soldier.id % 7) * 0.12f else 0f
+                addSoldier(mesh, soldier, player.color, 0f, scale, false, true, hover)
+            }
+        }
+    }
+
+    private fun bossMesh(appModel: AppModel, boss: Boss, index: Int): Pair<InstancedMesh, Float> {
+        if (boss.modelPath != PLACEHOLDER_BOSS) return models.obj(boss.modelPath) to 1f
+        val names = appModel.age.bosses
+        val mesh = models.baked(appModel.age.modelKey(names[index % names.size]))
+        val scale = min(boss.hitHalfWidth * 2.3f / mesh.data.width.coerceAtLeast(0.3f), 4.4f / mesh.data.height.coerceAtLeast(0.3f))
+        return mesh to scale
+    }
+
+    private fun addBoss(appModel: AppModel, boss: Boss, index: Int) {
+        val (mesh, scale) = bossMesh(appModel, boss, index)
+        val color = boss.color
+        val custom = boss.modelPath != PLACEHOLDER_BOSS
+        val flying = !custom && FLYERS.any { it in appModel.age.bosses[index % appModel.age.bosses.size] }
+        mesh.add(
+            boss.position.x, if (flying) 1.1f + sin(time * 2f) * 0.2f else 0f, boss.position.z, PI_F, scale,
+            color.red, color.green, color.blue, tintAll = if (custom) 1f else 0f,
+            phase = time * 5f, swing = 0.35f, flash = if (boss.hitFlash > 0f) 0.45f else 0f
+        )
+    }
+
+    private fun addDecoration(decoration: Decoration, appModel: AppModel, half: Float) {
+        val p = decoration.position
+        val color = decoration.color
+        if (decoration.modelPath !in PLACEHOLDER_SCENERY) {
+            models.obj(decoration.modelPath).add(p.x, 0f, p.z, 0f, 1f, color.red, color.green, color.blue, 1f)
+            return
+        }
+        val age = appModel.age
+        if (abs(p.x) < half - 1f) {
+            // A landmark on the road itself becomes a gateway to march through.
+            val stone = mix(age.theme.road, Rgb(1f, 1f, 1f), 0.45f)
+            for (x in listOf(-half - 0.7f, half + 0.7f)) {
+                models.pillar().add(x, 0f, p.z, 0f, 1.7f, stone.r, stone.g, stone.b, 1f)
+                models.gatePost().add(x, 0.9f, p.z, 0f, 1.7f, stone.r, stone.g, stone.b, 1f)
+            }
+            val span = appModel.road.width + 1.8f
+            models.beam().add(0f, 4.75f, p.z, PI_F / 2f, 1f, stone.r, stone.g, stone.b, 1f, length = span)
+            models.banner().add(0f, 4.05f, p.z, PI_F / 2f, 1f, color.red, color.green, color.blue, 1f, length = span * 0.45f)
+        } else if (age.buildings.isNotEmpty()) {
+            val mesh = models.baked(age.buildingKey(age.buildings.first()))
+            mesh.add(p.x, 0f, p.z, PI_F, 3.5f / max(mesh.data.width, 0.5f), color.red, color.green, color.blue)
+        }
+    }
+
+    private fun gateColor(card: Card): Rgb =
+        when {
+            !CardEffectSystem.isGood(card) -> Rgb(0.96f, 0.24f, 0.22f)
+            card.target == CardTarget.UNIT -> Rgb(1f, 0.72f, 0.12f)
+            card.target == CardTarget.WEAPON -> Rgb(0.7f, 0.35f, 1f)
+            card.operation == com.crowdmasterarcade.model.CardOperation.TIMES -> Rgb(0.1f, 0.85f, 0.55f)
+            else -> Rgb(0.14f, 0.6f, 1f)
+        }
+
+    private fun addGate(appModel: AppModel, card: Card) {
+        val c = gateColor(card)
+        val x = card.position.x
+        val z = card.position.z
+        models.gatePost().add(x - 1.3f, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
+        models.gatePost().add(x + 1.3f, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
+        models.beam().add(x, 2.2f, z, PI_F / 2f, 1.3f, c.r, c.g, c.b, 1f, glow = 0.35f, length = 2f)
+        val panel = 0.72f + 0.05f * sin(time * 4f + card.id)
+        fx.quad(x, 1.2f, z, sideX, alongY, 1.2f, 1.05f, c.r, c.g, c.b, panel, 2)
+        fx.quad(x, 0.02f, z, sideX, alongZ, 1.6f, 0.9f, c.r, c.g, c.b, 0.45f, 0)
+
+        // What the gate gives hovers above it.
+        val bob = 3.95f + sin(time * 2.4f + card.id) * 0.12f
+        when (card.target) {
+            CardTarget.UNIT -> {
+                val mesh = models.baked(appModel.age.unit(CardEffectSystem.unitClassOf(card)).key)
+                val scale = min(1.2f / mesh.data.height.coerceAtLeast(0.3f), 1.5f / mesh.data.width.coerceAtLeast(0.3f))
+                mesh.add(x, bob - 0.75f, z, PI_F + sin(time * 1.4f) * 0.7f, scale, 1f, 0.78f, 0.2f)
+            }
+            CardTarget.WEAPON -> models.shell().add(x, bob - 0.4f, z, time * 2f, 2.2f, c.r, c.g, c.b, 1f, roll = 0.5f, glow = 0.7f)
+            else -> if (card.modelPath !in setOf(
+                    appModel.levelData.modelPaths.manpowerCard, appModel.levelData.modelPaths.firepowerCard,
+                    appModel.levelData.modelPaths.bulletPowerCard, appModel.levelData.modelPaths.soldierLifeCard,
+                    appModel.levelData.modelPaths.bulletRangeCard
+                )
+            ) {
+                models.obj(card.modelPath).add(x, bob - 0.75f, z, 0f, 1f, c.r, c.g, c.b, 1f)
+            }
+        }
+    }
+
+    private fun addMissiles(appModel: AppModel) {
+        val energyEnemy = Rgb(0.35f, 0.9f, 1f)
+        var drawn = 0
+        appModel.projectiles.forEach { projectile ->
+            if (!projectile.active || drawn >= 2500) return@forEach
+            drawn++
+            if (projectile.gravity > 0f) {
+                addShell(projectile)
+                return@forEach
+            }
+            val p = projectile.position
+            val v = projectile.velocity
+            val speed = sqrt(v.x * v.x + v.y * v.y + v.z * v.z).coerceAtLeast(0.01f)
+            val heavy = 0.8f + ((projectile.damage - 10f) / 90f).coerceIn(0f, 1.4f)
+            tmpA.set(v).scl(1f / speed)
+            // The streak's width stays turned toward the camera.
+            tmpB.set(camera.position).sub(p).crs(tmpA).nor()
+            val yaw = atan2(v.x, v.z)
+            when (projectile.style) {
+                ProjectileStyle.SPEAR, ProjectileStyle.ARROW, ProjectileStyle.BOLT -> {
+                    val size = if (projectile.style == ProjectileStyle.SPEAR) 1.6f * heavy else 1.25f * heavy
+                    models.arrow().add(p.x, p.y, p.z, yaw, size, 0.95f, 0.9f, 0.8f, 1f)
+                    // A trail of disturbed air keeps a flight of arrows readable.
+                    glowFx.quad(p.x, p.y, p.z - 0.55f, tmpB, tmpA, 0.035f * heavy, 0.5f, 1f, 0.95f, 0.8f, 0.55f, 3)
+                }
+                ProjectileStyle.BALL -> {
+                    glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.09f * heavy, 0.09f * heavy, 1f, 0.82f, 0.45f, 1f, 0)
+                    glowFx.quad(p.x, p.y, p.z - 0.3f, tmpB, tmpA, 0.04f * heavy, 0.34f, 0.95f, 0.9f, 0.8f, 0.6f, 3)
+                }
+                ProjectileStyle.TRACER -> {
+                    glowFx.quad(p.x, p.y, p.z - 0.35f, tmpB, tmpA, 0.07f * heavy, 0.55f, 1f, 0.78f, 0.25f, 0.95f, 3)
+                    glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.07f * heavy, 0.07f * heavy, 1f, 0.97f, 0.8f, 1f, 0)
+                }
+                ProjectileStyle.ENERGY -> {
+                    val c = if (projectile.pierce > 0) Rgb(0.95f, 0.45f, 1f) else energyEnemy
+                    glowFx.quad(p.x, p.y, p.z - 0.4f, tmpB, tmpA, 0.13f * heavy, 0.65f, c.r, c.g, c.b, 0.9f, 3)
+                    glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.16f * heavy, 0.16f * heavy, c.r, c.g, c.b, 0.9f, 0)
+                    glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.06f * heavy, 0.06f * heavy, 1f, 1f, 1f, 1f, 0)
+                }
+            }
+            if (projectile.splashRadius > 0f) {
+                glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.28f, 0.28f, 1f, 0.45f, 0.1f, 0.8f, 0)
+            }
+        }
+    }
+
+    private fun addShell(projectile: Projectile) {
+        val p = projectile.position
+        val energy = projectile.style == ProjectileStyle.ENERGY
+        models.shell().add(p.x, p.y, p.z, time * 5f, 1.1f, 0.25f, 0.22f, 0.2f, 1f, pitch = time * 9f, glow = if (energy) 1f else 0f)
+        if (energy) {
+            glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.6f, 0.6f, 0.4f, 0.8f, 1f, 0.85f, 0)
+        } else {
+            glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.42f, 0.42f, 1f, 0.55f, 0.15f, 0.75f, 0)
+        }
+        if (Gdx.graphics.frameId % 2L == 0L) {
+            effects.particle(p.x, p.y, p.z, 0.5f, 0.14f, 0.4f, 0.55f, 0.55f, 0.55f, 0.5f)
+        }
+    }
+
+    // ---- passes ----
+
+    private fun renderShadows(centerX: Float, centerZ: Float) {
+        lightCamera.position.set(sunDirection).scl(60f).add(centerX, 0f, centerZ)
+        lightCamera.up.set(Vector3.Z)
+        lightCamera.direction.set(sunDirection).scl(-1f)
+        lightCamera.near = 1f
+        lightCamera.far = 140f
+        lightCamera.update()
+        shadowBuffer.begin()
+        Gdx.gl.glClearColor(1f, 1f, 1f, 1f)
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT or GL20.GL_DEPTH_BUFFER_BIT)
+        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
+        Gdx.gl.glDepthMask(true)
+        Gdx.gl.glDisable(GL20.GL_BLEND)
+        Gdx.gl.glDisable(GL20.GL_CULL_FACE)
+        depthShader.bind()
+        depthShader.setUniformMatrix("u_projView", lightCamera.combined)
+        models.drawAll({ !isFlatGround(it) }) { it.draw(depthShader) }
+        shadowBuffer.end()
+    }
+
+    private fun isFlatGround(mesh: InstancedMesh): Boolean = mesh.data.height < 0.05f
+
+    private fun renderSky(appModel: AppModel) {
+        val theme = appModel.age.theme
+        val (top, horizon) = skyColors(appModel)
+        Gdx.gl.glDisable(GL20.GL_DEPTH_TEST)
+        Gdx.gl.glDisable(GL20.GL_BLEND)
+        skyShader.bind()
+        skyShader.setUniformf("u_top", top.r, top.g, top.b)
+        skyShader.setUniformf("u_horizon", horizon.r, horizon.g, horizon.b)
+        // Where the far end of the ground meets the sky on screen.
+        projectTmp.set(camera.position.x, 0f, camera.position.z + 160f).prj(camera.combined)
+        skyShader.setUniformf("u_horizonY", projectTmp.y)
+        skyShader.setUniformf("u_stars", if (theme.skyTop.b < 0.45f && theme.skyTop.r < 0.1f) 1f else 0f)
+        skyMesh.render(skyShader, GL20.GL_TRIANGLES)
+        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
+    }
+
+    private fun skyColors(appModel: AppModel): Pair<Rgb, Rgb> {
+        val theme = appModel.age.theme
+        return if (appModel.levelData.season == Season.WINTER) {
+            mix(theme.skyTop, Rgb(0.55f, 0.64f, 0.76f), 0.5f) to mix(theme.horizon, Rgb(0.88f, 0.91f, 0.95f), 0.6f)
+        } else {
+            theme.skyTop to theme.horizon
+        }
+    }
+
+    private fun renderModels(appModel: AppModel, view: Camera, fog: Boolean) {
+        val theme = appModel.age.theme
+        val (top, horizon) = skyColors(appModel)
+        val (_, accent) = groundColors(appModel)
+        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
+        Gdx.gl.glDepthMask(true)
+        Gdx.gl.glDisable(GL20.GL_BLEND)
+        Gdx.gl.glDisable(GL20.GL_CULL_FACE)
+        shadowBuffer.colorBufferTexture.bind(1)
+        Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0)
+        modelShader.bind()
+        modelShader.setUniformMatrix("u_projView", view.combined)
+        modelShader.setUniformMatrix("u_shadowProj", lightCamera.combined)
+        modelShader.setUniformi("u_shadowMap", 1)
+        modelShader.setUniformf("u_shadowTexel", 1f / SHADOW_SIZE)
+        modelShader.setUniformf("u_sunDir", sunDirection)
+        modelShader.setUniformf("u_sunColor", theme.sunlight.r * 0.78f, theme.sunlight.g * 0.78f, theme.sunlight.b * 0.78f)
+        val sky = mix(Rgb(0.62f, 0.64f, 0.70f), top, 0.22f)
+        val bounce = mix(Rgb(0.36f, 0.34f, 0.32f), theme.ground, 0.25f)
+        modelShader.setUniformf("u_skyColor", sky.r, sky.g, sky.b)
+        modelShader.setUniformf("u_groundColor", bounce.r, bounce.g, bounce.b)
+        modelShader.setUniformf("u_fogColor", horizon.r, horizon.g, horizon.b)
+        modelShader.setUniformf("u_eye", view.position)
+        if (fog) modelShader.setUniformf("u_fog", 42f, 118f) else modelShader.setUniformf("u_fog", 1000f, 2000f)
+        modelShader.setUniformf("u_scroll", appModel.travelled)
+        modelShader.setUniformf("u_roadHalf", appModel.road.width / 2f)
+        modelShader.setUniformf("u_time", time)
+
+        val road = roadMesh(theme.roadStyle)
+        val ground = models.plane()
+        val surface = when (theme.roadStyle) {
+            RoadStyle.DIRT -> 2
+            RoadStyle.COBBLE -> 3
+            RoadStyle.ASPHALT -> 4
+            RoadStyle.PLATING -> 5
+        }
+        modelShader.setUniformf("u_accent", accent.r, accent.g, accent.b)
+        modelShader.setUniformi("u_surface", 1)
+        ground.draw(modelShader)
+        modelShader.setUniformi("u_surface", surface)
+        if (theme.roadStyle == RoadStyle.PLATING) modelShader.setUniformf("u_accent", 0.25f, 0.85f, 1f)
+        road.draw(modelShader)
+        modelShader.setUniformi("u_surface", 0)
+        models.drawAll({ it !== road && it !== ground }) { it.draw(modelShader) }
+    }
+
+    private fun renderEffects(appModel: AppModel, view: Camera) {
+        camRight.set(view.direction).crs(view.up).nor()
+        camUp.set(camRight).crs(view.direction).nor()
+        effects.particles.forEach { p ->
+            val t = 1f - p.life / p.span
+            val size = p.from + (p.to - p.from) * t
+            val alpha = p.a * min(1f, p.life / p.span * 2.2f)
+            val batch = if (p.additive) glowFx else fx
+            if (p.flat) {
+                batch.quad(p.x, p.y, p.z, sideX, alongZ, size, size, p.r, p.g, p.b, alpha, p.kind)
+            } else {
+                batch.quad(p.x, p.y, p.z, camRight, camUp, size, size, p.r, p.g, p.b, alpha, p.kind)
+            }
+        }
+        addWeather(appModel)
+
+        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
+        Gdx.gl.glDepthMask(false)
+        Gdx.gl.glEnable(GL20.GL_BLEND)
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
+        fxShader.bind()
+        fxShader.setUniformMatrix("u_projView", view.combined)
+        fxShader.setUniformf("u_time", time)
+        fx.flush(fxShader)
+        // The second batch holds light, which adds.
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE)
+        glowFx.flush(fxShader)
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
+        Gdx.gl.glDepthMask(true)
+        Gdx.gl.glDisable(GL20.GL_BLEND)
+    }
+
+    /** Snow, leaves, petals or summer dust drifting through the view, by season. */
+    private fun addWeather(appModel: AppModel) {
+        val season = appModel.levelData.season ?: return
+        val count = if (season == Season.WINTER) 260 else 90
+        val random = Random(91)
+        repeat(count) { i ->
+            val speed = 0.7f + random.nextFloat()
+            val x = -16f + random.nextFloat() * 32f + sin(time * speed + i) * 0.6f
+            val y = 8f - ((time * speed * (if (season == Season.SUMMER) 0.15f else 1f) + random.nextFloat() * 8f) % 8f)
+            val z = ((random.nextFloat() * 48f - appModel.travelled) % 48f + 48f) % 48f - 6f
+            when (season) {
+                Season.WINTER -> fx.quad(x, y, z, camRight, camUp, 0.055f, 0.055f, 1f, 1f, 1f, 0.9f, 0)
+                Season.AUTUMN -> fx.quad(x, y, z, camRight, camUp, 0.09f, 0.05f, 0.85f, 0.4f + (i % 3) * 0.13f, 0.1f, 0.95f, 4)
+                Season.SPRING -> fx.quad(x, y, z, camRight, camUp, 0.06f, 0.045f, 1f, 0.72f, 0.82f, 0.9f, 4)
+                Season.SUMMER -> glowFx.quad(x, y * 0.5f, z, camRight, camUp, 0.035f, 0.035f, 1f, 0.9f, 0.55f, 0.55f, 0)
+            }
+        }
+    }
+
+    // ---- words over the battlefield ----
+
+    private fun renderLabels(appModel: AppModel) {
+        val width = Gdx.graphics.width.toFloat()
+        val height = Gdx.graphics.height.toFloat()
+        screenMatrix.setToOrtho2D(0f, 0f, width, height)
+        spriteBatch.projectionMatrix = screenMatrix
+        Gdx.gl.glDisable(GL20.GL_DEPTH_TEST)
+        spriteBatch.begin()
+        appModel.cards.asSequence()
+            .filter { it.active && it.position.z > -2f && it.position.z < 58f }
+            .sortedByDescending { it.position.z }
+            .forEach { card ->
+                val (figure, title) = CardEffectSystem.gateText(card, appModel.age)
+                word(figure, card.position.x, 1.6f, card.position.z, 1.1f, Color.WHITE)
+                word(title.uppercase(), card.position.x, 0.5f, card.position.z, 0.5f, Color.WHITE)
+            }
+        var index = 0
+        appModel.bosses.forEach { boss ->
+            val i = index++
+            if (!boss.active || !boss.alive || boss.position.z > 60f) return@forEach
+            val (mesh, scale) = bossMesh(appModel, boss, i)
+            val top = mesh.data.maxY * scale + 1.1f
+            word(boss.name, boss.position.x, top + 0.55f, boss.position.z, 0.55f, Color.WHITE)
+            word(boss.health.coerceAtLeast(0f).toInt().toString(), boss.position.x, top, boss.position.z, 0.5f, Color.GOLD)
+        }
+        val count = appModel.player.soldiers.size
+        if (count > 0) {
+            val front = appModel.player.soldiers.maxOf { it.worldPosition.z }
+            word(count.toString(), appModel.player.position.x, 2.3f, min(front, 2.5f), 0.6f, Color.WHITE)
+        }
+        effects.texts.forEach { text ->
+            val c = Color(text.color.r, text.color.g, text.color.b, min(1f, text.life * 2f))
+            word(text.text.uppercase(), text.position.x, text.position.y, text.position.z, text.size * 0.62f, c)
+        }
+        spriteBatch.end()
+        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
+    }
+
+    /** Draws [text] centred on a world point, [size] world units high. */
+    private fun word(text: String, x: Float, y: Float, z: Float, size: Float, color: Color) {
+        projectTmp.set(x, y, z).sub(camera.position)
+        val distance = projectTmp.dot(camera.direction)
+        if (distance < 1f) return
+        val pixelsPerUnit = camera.projection.values[Matrix4.M11] * Gdx.graphics.height / 2f / distance
+        val scale = (size * pixelsPerUnit / font.data.capHeight * font.scaleY).coerceAtMost(2f)
+        if (scale * 64f < 7f) return
+        font.data.setScale(scale)
+        layout.setText(font, text, color, 0f, com.badlogic.gdx.utils.Align.left, false)
+        camera.project(projectTmp.set(x, y, z))
+        font.draw(spriteBatch, layout, projectTmp.x - layout.width / 2f, projectTmp.y + layout.height / 2f)
+        font.data.setScale(1f)
+    }
+
+    // ---- level editor ----
 
     fun editorWorldAt(
         screenX: Int,
@@ -221,7 +815,7 @@ class WorldRenderer {
         }
         constrainEditorTarget(appModel)
         editorCamera.near = 0.1f
-        editorCamera.far = 400f
+        editorCamera.far = 600f
         editorCamera.update()
     }
 
@@ -234,6 +828,7 @@ class WorldRenderer {
     }
 
     private fun renderSelectionBox(selection: EditorSelectionBox) {
+        Gdx.gl.glDisable(GL20.GL_DEPTH_TEST)
         Gdx.gl.glLineWidth(2f)
         selectionRenderer.projectionMatrix = editorCamera.combined
         selectionRenderer.begin(ShapeRenderer.ShapeType.Line)
@@ -243,52 +838,6 @@ class WorldRenderer {
         }
         selectionRenderer.end()
         Gdx.gl.glLineWidth(1f)
-    }
-
-    private fun renderSceneModels(appModel: AppModel) {
-        renderRoad(appModel)
-        appModel.backgroundDecorations.filter { it.active }.forEach(::renderDecoration)
-        renderSoldiers(
-            appModel.player.soldiers,
-            assets.soldier(appModel.levelData.modelPaths.soldier, appModel.player.color.toGdxColor())
-        )
-        appModel.enemyBrigades.filter { it.alive }.forEach {
-            renderSoldiers(it.soldiers, assets.soldier(it.modelPath, it.color.toGdxColor()), flipped = true)
-        }
-        appModel.cards.filter { it.active }.forEach(::renderCard)
-        appModel.decorations.filter { it.active }.forEach(::renderDecoration)
-        appModel.projectiles.filter { it.active }.forEach {
-            assets.projectile.transform.setToTranslation(it.position)
-            assets.projectile.transform.scale(projectileVisualScale(it.damage), projectileVisualScale(it.damage), projectileVisualScale(it.damage))
-            activeBatch.render(assets.projectile, environment)
-        }
-        appModel.bosses.filter { it.active && it.alive }.forEach { boss ->
-            val instance = assets.boss(boss.modelPath, boss.color.toGdxColor())
-            instance.transform.setToTranslation(boss.position)
-            activeBatch.render(instance, environment)
-        }
-    }
-
-    private fun renderRoad(appModel: AppModel) {
-        val centerZ = ROAD_START_Z + appModel.road.length / 2f
-        assets.road.transform.setToTranslation(0f, -0.08f, centerZ)
-        assets.road.transform.scale(appModel.road.width, 1f, appModel.road.length)
-        activeBatch.render(assets.road, environment)
-        editorRoadExtensionEndZ?.let { endZ ->
-            val roadEndZ = ROAD_START_Z + appModel.road.length
-            if (endZ > roadEndZ + 0.5f) {
-                val extensionLength = endZ - roadEndZ
-                assets.roadExtension.transform.setToTranslation(0f, -0.09f, roadEndZ + extensionLength * 0.5f)
-                assets.roadExtension.transform.scale(appModel.road.width, 1f, extensionLength)
-                activeBatch.render(assets.roadExtension, environment)
-            }
-        }
-        assets.leftRail.transform.setToTranslation(appModel.road.leftBoundary - 0.15f, 0.05f, centerZ)
-        assets.leftRail.transform.scale(1f, 1f, appModel.road.length)
-        assets.rightRail.transform.setToTranslation(appModel.road.rightBoundary + 0.15f, 0.05f, centerZ)
-        assets.rightRail.transform.scale(1f, 1f, appModel.road.length)
-        activeBatch.render(assets.leftRail, environment)
-        activeBatch.render(assets.rightRail, environment)
     }
 
     private fun maxSceneZ(appModel: AppModel): Float {
@@ -303,53 +852,22 @@ class WorldRenderer {
         return maxZ
     }
 
-    private fun renderSoldiers(
-        soldiers: Iterable<com.crowdmasterarcade.model.RegularSoldier>,
-        instance: ModelInstance,
-        flipped: Boolean = false
-    ) {
-        soldiers.filter { it.alive }.forEach { soldier ->
-            instance.transform.setToTranslation(soldier.worldPosition)
-            if (flipped) instance.transform.rotate(Vector3.Y, 180f)
-            activeBatch.render(instance, environment)
-        }
-    }
-
-    private fun renderCard(card: Card) {
-        val color = cardColor(card)
-        val instance = assets.card(card, color)
-        instance.transform.setToTranslation(card.position)
-        activeBatch.render(instance, environment)
-    }
-
-    private fun renderDecoration(decoration: Decoration) {
-        val instance = assets.decoration(decoration.modelPath, decoration.color.toGdxColor())
-        instance.transform.setToTranslation(decoration.position)
-        activeBatch.render(instance, environment)
-    }
-
-    private fun cardColor(card: Card): Color =
-        when (card.operation) {
-            CardOperation.PLUS -> Color(0.12f, 0.74f, 0.24f, 1f)
-            CardOperation.MINUS -> Color(0.88f, 0.24f, 0.22f, 1f)
-            CardOperation.TIMES -> Color(0.2f, 0.48f, 0.9f, 1f)
-            CardOperation.DIV -> Color(0.9f, 0.66f, 0.14f, 1f)
-        }
-
-    private fun projectileVisualScale(damage: Float): Float {
-        val normalized = ((damage - 10f) / 70f).coerceIn(0f, 1f)
-        return 0.45f + normalized * 1.55f
-    }
-
-    private fun LevelColor.toGdxColor(): Color =
-        Color(red, green, blue, alpha)
+    private fun mix(a: Rgb, b: Rgb, t: Float) = Rgb(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t)
 
     fun dispose() {
-        assets.dispose()
-        modelBatch.dispose()
-        shadowBatch.dispose()
+        models.dispose()
+        fx.dispose()
+        glowFx.dispose()
+        modelShader.dispose()
+        depthShader.dispose()
+        fxShader.dispose()
+        skyShader.dispose()
+        skyMesh.dispose()
+        shadowBuffer.dispose()
+        spriteBatch.dispose()
+        font.region.texture.dispose()
+        font.dispose()
         selectionRenderer.dispose()
-        shadowLight.dispose()
     }
 
     data class EditorSelectionBox(
@@ -375,521 +893,22 @@ class WorldRenderer {
         fun edges(): List<Pair<Vector3, Vector3>> {
             val c = corners()
             return listOf(
-                c[0] to c[1],
-                c[0] to c[2],
-                c[0] to c[4],
-                c[3] to c[1],
-                c[3] to c[2],
-                c[3] to c[7],
-                c[5] to c[1],
-                c[5] to c[4],
-                c[5] to c[7],
-                c[6] to c[2],
-                c[6] to c[4],
-                c[6] to c[7]
+                c[0] to c[1], c[0] to c[2], c[0] to c[4], c[3] to c[1], c[3] to c[2], c[3] to c[7],
+                c[5] to c[1], c[5] to c[4], c[5] to c[7], c[6] to c[2], c[6] to c[4], c[6] to c[7]
             )
         }
     }
+}
 
-    private class RenderAssets {
-        private val builder = ModelBuilder()
-        private val objLoader = ObjLoader()
-        private val ownedModels = mutableListOf<Model>()
-        private var currentPaths: LevelModelPaths? = null
-
-        val road = instance(box(1f, 0.12f, 1f, Color(0.24f, 0.27f, 0.28f, 1f)))
-        val roadExtension = instance(box(1f, 0.1f, 1f, Color(0.24f, 0.27f, 0.28f, 0.6f)))
-        val leftRail = instance(box(0.12f, 0.16f, 1f, Color(0.92f, 0.86f, 0.42f, 1f)))
-        val rightRail = instance(box(0.12f, 0.16f, 1f, Color(0.92f, 0.86f, 0.42f, 1f)))
-        val projectile = instance(sphere(0.18f, Color(1f, 0.9f, 0.2f, 1f)))
-        val textBlock = instance(box(0.055f, 0.055f, 0.035f, Color.BLACK))
-        private val decorationInstances = mutableMapOf<String, ModelInstance>()
-        private val soldierInstances = mutableMapOf<String, ModelInstance>()
-        private val bossInstances = mutableMapOf<String, ModelInstance>()
-        private val cardInstances = mutableMapOf<String, ModelInstance>()
-        private val coloredDecorationInstances = mutableMapOf<ColoredInstanceKey, ModelInstance>()
-        private val coloredSoldierInstances = mutableMapOf<ColoredInstanceKey, ModelInstance>()
-        private val coloredBossInstances = mutableMapOf<ColoredInstanceKey, ModelInstance>()
-        private val coloredCardInstances = mutableMapOf<ColoredInstanceKey, ModelInstance>()
-
-        var soldier = instance(box(0.36f, 0.8f, 0.36f, Color.WHITE))
-            private set
-        var boss = instance(box(2.4f, 2.6f, 2.4f, Color.WHITE))
-            private set
-        var manpowerCard = instance(box(1.2f, 1.2f, 0.22f, Color.WHITE))
-            private set
-        var firepowerCard = instance(box(1.2f, 1.2f, 0.22f, Color.WHITE))
-            private set
-        var bulletPowerCard = instance(box(1.2f, 1.2f, 0.22f, Color.WHITE))
-            private set
-        var soldierLifeCard = instance(box(1.2f, 1.2f, 0.22f, Color.WHITE))
-            private set
-        var bulletRangeCard = instance(box(1.2f, 1.2f, 0.22f, Color.WHITE))
-            private set
-        var manpowerCardTopY = modelTopY(manpowerCard.model)
-            private set
-        var firepowerCardTopY = modelTopY(firepowerCard.model)
-            private set
-        var bulletPowerCardTopY = modelTopY(bulletPowerCard.model)
-            private set
-        var soldierLifeCardTopY = modelTopY(soldierLifeCard.model)
-            private set
-        var bulletRangeCardTopY = modelTopY(bulletRangeCard.model)
-            private set
-        var bossTopY = modelTopY(boss.model)
-            private set
-
-        fun useModelPaths(paths: LevelModelPaths) {
-            if (paths == currentPaths) return
-            currentPaths = paths
-            soldier = instance(loadObj(paths.soldier, fallback = { box(0.36f, 0.8f, 0.36f, Color.WHITE) }))
-            boss = instance(loadObj(paths.boss, fallback = { box(2.4f, 2.6f, 2.4f, Color.WHITE) }))
-            manpowerCard = instance(loadObj(paths.manpowerCard, fallback = { box(1.2f, 1.2f, 0.22f, Color.WHITE) }))
-            firepowerCard = instance(loadObj(paths.firepowerCard, fallback = { box(1.2f, 1.2f, 0.22f, Color.WHITE) }))
-            bulletPowerCard = instance(loadObj(paths.bulletPowerCard, fallback = { box(1.2f, 1.2f, 0.22f, Color.WHITE) }))
-            soldierLifeCard = instance(loadObj(paths.soldierLifeCard, fallback = { box(1.2f, 1.2f, 0.22f, Color.WHITE) }))
-            bulletRangeCard = instance(loadObj(paths.bulletRangeCard, fallback = { box(1.2f, 1.2f, 0.22f, Color.WHITE) }))
-            manpowerCardTopY = modelTopY(manpowerCard.model)
-            firepowerCardTopY = modelTopY(firepowerCard.model)
-            bulletPowerCardTopY = modelTopY(bulletPowerCard.model)
-            soldierLifeCardTopY = modelTopY(soldierLifeCard.model)
-            bulletRangeCardTopY = modelTopY(bulletRangeCard.model)
-            bossTopY = modelTopY(boss.model)
-        }
-
-        fun soldier(path: String, color: Color): ModelInstance =
-            coloredInstance(ColoredInstanceKey(path, colorKey(color)), soldierBase(path), coloredSoldierInstances, color)
-
-        private fun soldierBase(path: String): ModelInstance =
-            if (currentPaths?.soldier == path) {
-                soldier
-            } else {
-                soldierInstances.getOrPut(path) {
-                    instance(loadObj(path, fallback = { box(0.36f, 0.8f, 0.36f, Color.WHITE) }))
-                }
-            }
-
-        fun boss(path: String, color: Color): ModelInstance =
-            coloredInstance(ColoredInstanceKey(path, colorKey(color)), bossBase(path), coloredBossInstances, color)
-
-        private fun bossBase(path: String): ModelInstance =
-            if (currentPaths?.boss == path) {
-                boss
-            } else {
-                bossInstances.getOrPut(path) {
-                    instance(loadObj(path, fallback = { box(2.4f, 2.6f, 2.4f, Color.WHITE) }))
-                }
-            }
-
-        fun card(card: Card, color: Color): ModelInstance =
-            coloredInstance(ColoredInstanceKey(card.modelPath, colorKey(color)), cardBase(card), coloredCardInstances, color)
-
-        private fun cardBase(card: Card): ModelInstance {
-            val defaultPath = cardDefaultPath(card.target)
-            if (defaultPath == card.modelPath) {
-                return defaultCardInstance(card.target)
-            }
-            return cardInstances.getOrPut(card.modelPath) {
-                instance(loadObj(card.modelPath, fallback = { box(1.2f, 1.2f, 0.22f, Color.WHITE) }))
-            }
-        }
-
-        fun cardTopY(card: Card): Float =
-            if (cardDefaultPath(card.target) == card.modelPath) {
-                defaultCardTopY(card.target)
-            } else {
-                modelTopY(cardBase(card).model)
-            }
-
-        private fun cardDefaultPath(target: CardTarget): String? =
-            when (target) {
-                CardTarget.MANPOWER -> currentPaths?.manpowerCard
-                CardTarget.FIREPOWER -> currentPaths?.firepowerCard
-                CardTarget.BULLET_POWER -> currentPaths?.bulletPowerCard
-                CardTarget.SOLDIER_LIFE -> currentPaths?.soldierLifeCard
-                CardTarget.BULLET_RANGE -> currentPaths?.bulletRangeCard
-            }
-
-        private fun defaultCardInstance(target: CardTarget): ModelInstance =
-            when (target) {
-                CardTarget.MANPOWER -> manpowerCard
-                CardTarget.FIREPOWER -> firepowerCard
-                CardTarget.BULLET_POWER -> bulletPowerCard
-                CardTarget.SOLDIER_LIFE -> soldierLifeCard
-                CardTarget.BULLET_RANGE -> bulletRangeCard
-            }
-
-        private fun defaultCardTopY(target: CardTarget): Float =
-            when (target) {
-                CardTarget.MANPOWER -> manpowerCardTopY
-                CardTarget.FIREPOWER -> firepowerCardTopY
-                CardTarget.BULLET_POWER -> bulletPowerCardTopY
-                CardTarget.SOLDIER_LIFE -> soldierLifeCardTopY
-                CardTarget.BULLET_RANGE -> bulletRangeCardTopY
-            }
-
-        fun bossTopY(path: String): Float =
-            if (currentPaths?.boss == path) bossTopY else modelTopY(bossBase(path).model)
-
-        fun decoration(path: String, color: Color): ModelInstance =
-            coloredInstance(ColoredInstanceKey(path, colorKey(color)), decorationBase(path), coloredDecorationInstances, color)
-
-        private fun decorationBase(path: String): ModelInstance =
-            decorationInstances.getOrPut(path) {
-                instance(loadObj(path, fallback = { box(2f, 2f, 2f, Color.WHITE) }))
-            }
-
-        private fun coloredInstance(
-            key: ColoredInstanceKey,
-            base: ModelInstance,
-            cache: MutableMap<ColoredInstanceKey, ModelInstance>,
-            color: Color
-        ): ModelInstance =
-            cache.getOrPut(key) {
-                instance(base.model).also { tint(it, color) }
-            }
-
-        private fun tint(instance: ModelInstance, color: Color) {
-            instance.materials.forEach { material ->
-                material.set(ColorAttribute.createDiffuse(color))
-                if (color.a < 0.999f) {
-                    material.set(BlendingAttribute(true, GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA, color.a))
-                } else {
-                    material.remove(BlendingAttribute.Type)
-                }
-            }
-        }
-
-        private fun colorKey(color: Color): Int =
-            ((color.r.coerceIn(0f, 1f) * 255f + 0.5f).toInt() shl 24) or
-                ((color.g.coerceIn(0f, 1f) * 255f + 0.5f).toInt() shl 16) or
-                ((color.b.coerceIn(0f, 1f) * 255f + 0.5f).toInt() shl 8) or
-                (color.a.coerceIn(0f, 1f) * 255f + 0.5f).toInt()
-
-        private fun loadObj(path: String, fallback: () -> Model): Model {
-            val file = resolve(path)
-            if (!file.exists()) return fallback()
-            return try {
-                objLoader.loadModel(objWithNormals(file))
-                    .also(::normalizeModelToMinOrigin)
-                    .also(ownedModels::add)
-            } catch (_: RuntimeException) {
-                fallback()
-            }
-        }
-
-        private fun resolve(path: String): FileHandle {
-            val external = File(path)
-            if (external.isAbsolute && external.exists()) return Gdx.files.absolute(path)
-            return ResourceHome.resolve(path)
-        }
-
-        private fun objWithNormals(file: FileHandle): FileHandle {
-            val text = file.readString("UTF-8")
-            if (text.lineSequence().any { it.trimStart().startsWith("vn ") }) return file
-
-            val vertices = mutableListOf<Vector3>()
-            val output = StringBuilder(text.length + text.length / 4)
-            var normalIndex = 0
-
-            text.lineSequence().forEach { line ->
-                val trimmed = line.trim()
-                when {
-                    trimmed.startsWith("v ") -> {
-                        val parts = trimmed.split(WHITESPACE)
-                        if (parts.size >= 4) {
-                            vertices += Vector3(parts[1].toFloat(), parts[2].toFloat(), parts[3].toFloat())
-                        }
-                        output.append(line).append('\n')
-                    }
-                    trimmed.startsWith("f ") -> {
-                        val faceTokens = trimmed.substring(2).trim().split(WHITESPACE).filter { it.isNotBlank() }
-                        val normal = faceNormal(faceTokens, vertices)
-                        normalIndex += 1
-                        output.append("vn ")
-                            .append(normal.x).append(' ')
-                            .append(normal.y).append(' ')
-                            .append(normal.z).append('\n')
-                        output.append("f ")
-                            .append(faceTokens.joinToString(" ") { token -> tokenWithNormal(token, normalIndex) })
-                            .append('\n')
-                    }
-                    else -> output.append(line).append('\n')
-                }
-            }
-
-            return InMemoryFileHandle(file.path(), output.toString())
-        }
-
-        private fun faceNormal(faceTokens: List<String>, vertices: List<Vector3>): Vector3 {
-            if (faceTokens.size < 3) return Vector3.Y.cpy()
-            val a = vertices.getOrNull(vertexIndex(faceTokens[0], vertices.size)) ?: return Vector3.Y.cpy()
-            val b = vertices.getOrNull(vertexIndex(faceTokens[1], vertices.size)) ?: return Vector3.Y.cpy()
-            val c = vertices.getOrNull(vertexIndex(faceTokens[2], vertices.size)) ?: return Vector3.Y.cpy()
-            val normal = TEMP_NORMAL_A.set(b).sub(a).crs(TEMP_NORMAL_B.set(c).sub(a))
-            if (normal.len2() < 0.000001f) return Vector3.Y.cpy()
-            return normal.nor().cpy()
-        }
-
-        private fun vertexIndex(faceToken: String, vertexCount: Int): Int {
-            val raw = faceToken.substringBefore('/').toIntOrNull() ?: return -1
-            return if (raw > 0) raw - 1 else vertexCount + raw
-        }
-
-        private fun tokenWithNormal(token: String, normalIndex: Int): String {
-            val parts = token.split('/')
-            return when (parts.size) {
-                1 -> "${parts[0]}//$normalIndex"
-                2 -> "${parts[0]}/${parts[1]}/$normalIndex"
-                else -> "${parts[0]}/${parts[1]}/$normalIndex"
-            }
-        }
-
-        private fun box(width: Float, height: Float, depth: Float, color: Color): Model {
-            val material = Material(ColorAttribute.createDiffuse(color))
-            if (color.a < 0.999f) {
-                material.set(BlendingAttribute(true, GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA, color.a))
-            }
-            val model = builder.createBox(
-                width,
-                height,
-                depth,
-                material,
-                (Usage.Position or Usage.Normal).toLong()
-            )
-            ownedModels.add(model)
-            return model
-        }
-
-        private fun sphere(radius: Float, color: Color): Model {
-            val model = builder.createSphere(
-                radius,
-                radius,
-                radius,
-                12,
-                12,
-                Material(ColorAttribute.createDiffuse(color)),
-                (Usage.Position or Usage.Normal).toLong()
-            )
-            ownedModels.add(model)
-            return model
-        }
-
-        private fun instance(model: Model) = ModelInstance(model)
-
-        private fun modelTopY(model: Model): Float = modelBounds(model).maxY
-
-        private fun normalizeModelToMinOrigin(model: Model) {
-            var minX = Float.POSITIVE_INFINITY
-            var minY = Float.POSITIVE_INFINITY
-            var minZ = Float.POSITIVE_INFINITY
-            var maxX = Float.NEGATIVE_INFINITY
-            var maxZ = Float.NEGATIVE_INFINITY
-
-            model.meshes.forEach { mesh ->
-                val position = mesh.getVertexAttribute(Usage.Position) ?: return@forEach
-                val vertexSize = mesh.vertexSize / 4
-                val positionOffset = position.offset / 4
-                val vertices = FloatArray(mesh.numVertices * vertexSize)
-                mesh.getVertices(vertices)
-                for (vertex in 0 until mesh.numVertices) {
-                    val base = vertex * vertexSize + positionOffset
-                    minX = min(minX, vertices[base])
-                    minY = min(minY, vertices[base + 1])
-                    minZ = min(minZ, vertices[base + 2])
-                    maxX = max(maxX, vertices[base])
-                    maxZ = max(maxZ, vertices[base + 2])
-                }
-            }
-
-            if (!minX.isFinite() || !minY.isFinite() || !minZ.isFinite() || !maxX.isFinite() || !maxZ.isFinite()) return
-
-            val centerX = (minX + maxX) * 0.5f
-            val centerZ = (minZ + maxZ) * 0.5f
-
-            model.meshes.forEach { mesh ->
-                val position = mesh.getVertexAttribute(Usage.Position) ?: return@forEach
-                val vertexSize = mesh.vertexSize / 4
-                val positionOffset = position.offset / 4
-                val vertices = FloatArray(mesh.numVertices * vertexSize)
-                mesh.getVertices(vertices)
-                for (vertex in 0 until mesh.numVertices) {
-                    val base = vertex * vertexSize + positionOffset
-                    vertices[base] -= centerX
-                    vertices[base + 1] -= minY
-                    vertices[base + 2] -= centerZ
-                }
-                mesh.setVertices(vertices)
-            }
-        }
-
-        private fun modelBounds(model: Model): ModelBounds {
-            var minY = Float.POSITIVE_INFINITY
-            var maxY = Float.NEGATIVE_INFINITY
-            model.meshes.forEach { mesh ->
-                val position = mesh.getVertexAttribute(Usage.Position) ?: return@forEach
-                val vertexSize = mesh.vertexSize / 4
-                val positionOffset = position.offset / 4
-                val vertices = FloatArray(mesh.numVertices * vertexSize)
-                mesh.getVertices(vertices)
-                for (vertex in 0 until mesh.numVertices) {
-                    val base = vertex * vertexSize + positionOffset
-                    val y = vertices[base + 1]
-                    minY = min(minY, y)
-                    maxY = max(maxY, y)
-                }
-            }
-            if (!minY.isFinite() || !maxY.isFinite()) return ModelBounds(0f, 0f)
-            return ModelBounds(minY, maxY)
-        }
-
-        private data class ModelBounds(val minY: Float, val maxY: Float)
-        private data class ColoredInstanceKey(val path: String, val color: Int)
-
-        companion object {
-            private val WHITESPACE = Regex("\\s+")
-            private val TEMP_NORMAL_A = Vector3()
-            private val TEMP_NORMAL_B = Vector3()
-        }
-
-        private class InMemoryFileHandle(path: String, private val text: String) : FileHandle(path) {
-            override fun exists(): Boolean = true
-            override fun read() = ByteArrayInputStream(text.toByteArray(Charsets.UTF_8))
-            override fun readString(charset: String?): String = text
-            override fun length(): Long = text.toByteArray(Charsets.UTF_8).size.toLong()
-        }
-
-        fun dispose() {
-            ownedModels.distinct().forEach(Model::dispose)
-        }
-    }
-
-    private class Text3dRenderer(private val assets: RenderAssets) {
-        fun renderCardText(modelBatch: ModelBatch, environment: Environment, card: Card) {
-            val cardTopOffset = assets.cardTopY(card)
-            val cardTopY = card.position.y + cardTopOffset
-            val target = targetTop(card)
-            val smallCell = if (target.length > 8) 0.055f else 0.07f
-            val largeCell = 0.14f
-            val targetBaselineY = cardTopY + 0.58f
-            val operationBaselineY = targetBaselineY + glyphHeight(largeCell) + 0.18f
-            renderLine(modelBatch, environment, operationLabel(card), card.position.x, operationBaselineY, card.position.z - 0.14f, largeCell)
-            renderLine(modelBatch, environment, target, card.position.x, targetBaselineY, card.position.z - 0.14f, smallCell)
-        }
-
-        fun renderBossText(modelBatch: ModelBatch, environment: Environment, boss: Boss) {
-            val baseY = boss.position.y + assets.bossTopY(boss.modelPath) + 0.82f
-            val z = boss.position.z - 0.22f
-            renderLine(modelBatch, environment, boss.name, boss.position.x, baseY + glyphHeight(0.1f) + 0.18f, z, 0.1f)
-            renderLine(
-                modelBatch,
-                environment,
-                "${boss.health.coerceAtLeast(0f).toInt()}/${boss.maxHealth.toInt()}",
-                boss.position.x,
-                baseY,
-                z,
-                0.095f
-            )
-        }
-
-        private fun renderLine(
-            modelBatch: ModelBatch,
-            environment: Environment,
-            text: String,
-            centerX: Float,
-            baselineY: Float,
-            z: Float,
-            cell: Float
-        ) {
-            val upper = text.uppercase()
-            val width = upper.sumOf { (glyph(it).firstOrNull()?.length ?: 0) + 1 }.coerceAtLeast(1) - 1
-            var cursorX = centerX + width * cell * 0.5f
-            upper.forEach { char ->
-                val glyph = glyph(char)
-                val glyphWidth = glyph.firstOrNull()?.length ?: 0
-                glyph.forEachIndexed { row, bits ->
-                    bits.forEachIndexed { col, bit ->
-                        if (bit == '1') {
-                            assets.textBlock.transform.setToTranslation(
-                                cursorX - col * cell,
-                                baselineY - row * cell,
-                                z
-                            )
-                            assets.textBlock.transform.rotate(Vector3.Y, 180f)
-                            assets.textBlock.transform.scale(cell / 0.055f, cell / 0.055f, 1f)
-                            modelBatch.render(assets.textBlock, environment)
-                        }
-                    }
-                }
-                cursorX -= glyphWidth * cell + cell
-            }
-        }
-
-        private fun glyphHeight(cell: Float): Float = 5f * cell
-
-        private fun operationLabel(card: Card): String =
-            when (card.operation) {
-                CardOperation.PLUS -> "+${card.value.toInt()}"
-                CardOperation.MINUS -> "-${card.value.toInt()}"
-                CardOperation.TIMES -> "X${card.value.toInt()}"
-                CardOperation.DIV -> "/${card.value.toInt()}"
-            }
-
-        private fun targetTop(card: Card): String =
-            when (card.target) {
-                CardTarget.MANPOWER -> "MANPOWER"
-                CardTarget.FIREPOWER -> "FIREPOWER"
-                CardTarget.BULLET_POWER -> "BULLET POWER"
-                CardTarget.SOLDIER_LIFE -> "SOLDIER LIFE"
-                CardTarget.BULLET_RANGE -> "BULLET RANGE"
-            }
-
-        private fun glyph(char: Char): List<String> =
-            GLYPHS[char] ?: GLYPHS[' ']!!
-
-        companion object {
-            private val GLYPHS = mapOf(
-                ' ' to listOf("000", "000", "000", "000", "000"),
-                '+' to listOf("00100", "00100", "11111", "00100", "00100"),
-                '-' to listOf("00000", "00000", "11111", "00000", "00000"),
-                '/' to listOf("00001", "00010", "00100", "01000", "10000"),
-                '0' to listOf("111", "101", "101", "101", "111"),
-                '1' to listOf("010", "110", "010", "010", "111"),
-                '2' to listOf("111", "001", "111", "100", "111"),
-                '3' to listOf("111", "001", "111", "001", "111"),
-                '4' to listOf("101", "101", "111", "001", "001"),
-                '5' to listOf("111", "100", "111", "001", "111"),
-                '6' to listOf("111", "100", "111", "101", "111"),
-                '7' to listOf("111", "001", "010", "010", "010"),
-                '8' to listOf("111", "101", "111", "101", "111"),
-                '9' to listOf("111", "101", "111", "001", "111"),
-                'A' to listOf("01110", "10001", "11111", "10001", "10001"),
-                'B' to listOf("11110", "10001", "11110", "10001", "11110"),
-                'C' to listOf("01111", "10000", "10000", "10000", "01111"),
-                'D' to listOf("11110", "10001", "10001", "10001", "11110"),
-                'E' to listOf("11111", "10000", "11110", "10000", "11111"),
-                'F' to listOf("11111", "10000", "11110", "10000", "10000"),
-                'G' to listOf("01111", "10000", "10011", "10001", "01111"),
-                'H' to listOf("10001", "10001", "11111", "10001", "10001"),
-                'I' to listOf("111", "010", "010", "010", "111"),
-                'J' to listOf("00111", "00010", "00010", "10010", "01100"),
-                'K' to listOf("10001", "10010", "11100", "10010", "10001"),
-                'L' to listOf("10000", "10000", "10000", "10000", "11111"),
-                'M' to listOf("10001", "11011", "10101", "10001", "10001"),
-                'N' to listOf("10001", "11001", "10101", "10011", "10001"),
-                'O' to listOf("01110", "10001", "10001", "10001", "01110"),
-                'P' to listOf("11110", "10001", "11110", "10000", "10000"),
-                'Q' to listOf("01110", "10001", "10001", "10011", "01111"),
-                'R' to listOf("11110", "10001", "11110", "10010", "10001"),
-                'S' to listOf("01111", "10000", "01110", "00001", "11110"),
-                'T' to listOf("11111", "00100", "00100", "00100", "00100"),
-                'U' to listOf("10001", "10001", "10001", "10001", "01110"),
-                'V' to listOf("10001", "10001", "10001", "01010", "00100"),
-                'W' to listOf("10001", "10001", "10101", "11011", "10001"),
-                'X' to listOf("10001", "01010", "00100", "01010", "10001"),
-                'Y' to listOf("10001", "01010", "00100", "00100", "00100"),
-                'Z' to listOf("11111", "00010", "00100", "01000", "11111")
-            )
-        }
-    }
+/** The outlined display font, filtered smoothly at any size. */
+fun gameFont(): BitmapFont {
+    val texture = Texture(Gdx.files.internal("fonts/game.png"), true)
+    texture.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear)
+    val font = BitmapFont(
+        Gdx.files.internal("fonts/game.fnt"),
+        com.badlogic.gdx.graphics.g2d.TextureRegion(texture),
+        false
+    )
+    font.setUseIntegerPositions(false)
+    return font
 }

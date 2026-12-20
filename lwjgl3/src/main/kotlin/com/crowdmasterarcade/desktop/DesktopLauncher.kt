@@ -2,6 +2,7 @@ package com.crowdmasterarcade.desktop
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration
+import com.crowdmasterarcade.Capture
 import com.crowdmasterarcade.CrowdDefenseGame
 import com.crowdmasterarcade.model.ResourceHome
 import java.io.File
@@ -9,13 +10,27 @@ import java.io.PrintWriter
 
 fun main() {
     try {
+        // -Dcma.capture=<folder> [-Dcma.level=<name>] [-Dcma.frames=a,b] takes store screenshots.
+        val capture = System.getProperty("cma.capture")?.let { directory ->
+            Capture(
+                directory,
+                System.getProperty("cma.name") ?: "shot",
+                System.getProperty("cma.level"),
+                (System.getProperty("cma.frames") ?: "300").split(",").map { it.trim().toInt() }.toSet()
+            )
+        }
         val config = Lwjgl3ApplicationConfiguration().apply {
             setTitle("Crowd Master Arcade")
-            setWindowedMode(1280, 720)
+            // Instanced drawing needs OpenGL 3.
+            setOpenGLEmulation(Lwjgl3ApplicationConfiguration.GLEmulation.GL30, 3, 2)
+            setBackBufferConfig(8, 8, 8, 8, 24, 0, 4)
+            setWindowIcon(*listOf(128, 64, 32).map { "icons/icon-$it.png" }.toTypedArray())
+            setWindowedMode(capture?.let { System.getProperty("cma.width")?.toInt() } ?: 1280,
+                capture?.let { System.getProperty("cma.height")?.toInt() } ?: 720)
             useVsync(true)
             setForegroundFPS(60)
         }
-        Lwjgl3Application(CrowdDefenseGame(), config)
+        Lwjgl3Application(CrowdDefenseGame(capture), config)
     } catch (throwable: Throwable) {
         writeCrashLog(throwable)
         throw throwable

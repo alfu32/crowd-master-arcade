@@ -1,0 +1,33 @@
+name: Battle of Agincourt: Clash
+age: medieval
+season: autumn
+campaign: Battle of Agincourt
+road_length: 286
+road_width: 16
+starting_soldiers: 19
+fire_rate: 3.6
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 48
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 16, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 3, x: -4, z: 56, unit: siege
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: multishot
+  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: minus, param: manpower, val: 12, x: 4, z: 136
+
+enemy_brigades:
+  - name: armoured scouts, effective: 46, strength: 14, x: -4, z: 36, color: #C0392BFF
+  - name: armoured line, effective: 66, strength: 14, x: 4, z: 76, color: #D35400FF
+  - name: armoured phalanx, effective: 86, strength: 14, x: 4, z: 116, color: #8E44ADFF
+  - name: armoured guard, effective: 106, strength: 14, x: 0, z: 156, color: #B03A5BFF
+
+bosses:
+  - name: The Constable, power: 9372, x: 0, z: 216

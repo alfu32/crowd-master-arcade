@@ -1,0 +1,40 @@
+name: Battle of Culloden
+age: enlightenment
+season: spring
+campaign: Spring Campaign
+road_length: 366
+road_width: 16
+starting_soldiers: 27
+fire_rate: 4.5
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 55
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 20, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: gunner
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: pierce
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: minus, param: manpower, val: 12, x: 4, z: 136
+  - op: times, param: manpower, val: 2, x: -4, z: 176
+  - op: minus, param: manpower, val: 12, x: 4, z: 176
+  - op: plus, param: unit, val: 2, x: -4, z: 216, unit: marksman
+  - op: minus, param: manpower, val: 12, x: 4, z: 216
+
+enemy_brigades:
+  - name: moor scouts, effective: 70, strength: 17, x: 0, z: 36, color: #C0392BFF
+  - name: moor line, effective: 90, strength: 17, x: 4, z: 76, color: #D35400FF
+  - name: moor phalanx, effective: 110, strength: 17, x: 2, z: 116, color: #8E44ADFF
+  - name: moor guard, effective: 130, strength: 17, x: 2, z: 156, color: #B03A5BFF
+  - name: moor host, effective: 150, strength: 17, x: -2, z: 196, color: #A93226FF
+  - name: moor reserve, effective: 170, strength: 17, x: 2, z: 236, color: #7D3C98FF
+
+bosses:
+  - name: Moor Champion, power: 8890, x: -3, z: 286
+  - name: The Highland Chief, power: 25400, x: 2, z: 320

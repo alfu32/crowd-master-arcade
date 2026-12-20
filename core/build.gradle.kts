@@ -17,7 +17,7 @@ dependencies {
 val generateAssetIndex by tasks.registering {
     val assetsDir = packagedAssetsDir.asFile
     val indexFile = packagedAssetsDir.file("index.txt").asFile
-    inputs.files(fileTree(assetsDir) { exclude("index.txt", "**/*.bak") })
+    inputs.files(fileTree(assetsDir) { exclude("index.txt", "**/*.bak", "**/*.octd") })
     outputs.file(indexFile)
     doLast {
         val entries = assetsDir
@@ -25,6 +25,10 @@ val generateAssetIndex by tasks.registering {
             .filter { it.isFile }
             .map { it.relativeTo(assetsDir).invariantSeparatorsPath }
             .filter { it != "index.txt" && !it.endsWith(".bak", ignoreCase = true) }
+            // Model sources are for authoring; the game never reads them.
+            .filter { !it.endsWith(".octd", ignoreCase = true) }
+            // Baked models are read from the program, so an update replaces them.
+            .filter { !it.startsWith("models/") }
             .sorted()
             .toList()
         indexFile.parentFile.mkdirs()
@@ -34,7 +38,7 @@ val generateAssetIndex by tasks.registering {
 
 tasks.named<ProcessResources>("processResources") {
     dependsOn(generateAssetIndex)
-    exclude("**/*.bak")
+    exclude("**/*.bak", "**/*.octd")
 }
 
 tasks.test {

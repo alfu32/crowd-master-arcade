@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.alfu32.CrowdMasterArcade</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>Crowd Master Arcade</name>
+  <summary>Lead your army through the ages</summary>
+  <description>
+    <p>Steer a growing army down the road of history, from bronze-age spears to galactic fleets. Pick the right gates, recruit special units, upgrade your weapons and bring down the enemy commanders.</p>
+    <ul>
+      <li>Battle campaigns for fourteen ages, inspired by famous engagements</li>
+      <li>Spring, summer, autumn and winter campaigns</li>
+      <li>Gates for troops, firepower, special units and weapon upgrades</li>
+      <li>Built-in level editor</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.alfu32.CrowdMasterArcade.desktop</launchable>
+  <developer id="io.github.alfu32">
+    <name>K3D0</name>
+  </developer>
+  <url type="homepage">https://github.com/alfu32/crowd-master-arcade</url>
+  <url type="bugtracker">https://github.com/alfu32/crowd-master-arcade/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/alfu32/crowd-master-arcade/work/store/screenshots/01-marathon.png</image>
+      <caption>A phalanx marching through classical Greece</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/alfu32/crowd-master-arcade/work/store/screenshots/04-winter.png</image>
+      <caption>A winter battle with field guns</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/alfu32/crowd-master-arcade/work/store/screenshots/06-galactic.png</image>
+      <caption>Energy weapons in the Galactic Age</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-fantasy">mild</content_attribute>
+  </content_rating>
+  <provides>
+    <binary>crowd-master-arcade</binary>
+  </provides>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

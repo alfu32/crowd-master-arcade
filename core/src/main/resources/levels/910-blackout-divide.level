@@ -1,0 +1,61 @@
+name: Blackout Divide
+age: medieval
+campaign: The Gauntlet
+road_length: 309
+road_width: 16
+starting_soldiers: 22
+fire_rate: 6
+max_fire_rate: 92
+projectile_pool: 5000
+projectile_length: 56
+soldier_model: assets/default-soldier.obj
+boss_model: assets/default-boss.obj
+manpower_card_model: assets/default-manpower-card.obj
+firepower_card_model: assets/default-firepower-card.obj
+bulletpower_card_model: assets/default-bulletpower-card.obj
+soldierlife_card_model: assets/default-soldierlife-card.obj
+bulletrange_card_model: assets/default-bulletrange-card.obj
+player_color: #1FB8EBFF
+enemy_color: #9E2B49FF
+boss_color: #30459CFF
+decoration_color: #665F59FF
+
+background_decorations:
+  - name: Blackout Divide monument, power: 999999, x: 0, z: 128,  model: assets/triumphal-arch.obj,  color: #DFCC72FF
+  - name: Blackout Divide sentinel, power: 999999, x: 0, z: 204,  model: assets/bigpill.obj,  color: #7B8A7AFF
+
+decorations:
+  - name: Blackout Divide first banner, power: 999999, x: 0, z: 103,  model: assets/bannner.obj,  color: #665F59FF
+  - name: Blackout Divide second banner, power: 999999, x: 0, z: 206,  model: assets/bannner.obj,  color: #665F59FF
+
+cards:
+  - op: plus, param: unit, val: 2, x: -6, z: 70, unit: gunner
+  - op: plus, param: weapon, val: 1, x: -6, z: 113, weapon: pierce
+  - op: plus,  param: manpower, val: 22, x: 0, z: 16
+  - op: times,  param: firepower, val: 2, x: -5, z: 23
+  - op: plus,  param: soldierlife, val: 7, x: 5, z: 32
+  - op: minus,  param: manpower, val: 15, x: -2, z: 42
+  - op: plus,  param: bulletpower, val: 8, x: 2, z: 56
+  - op: times,  param: manpower, val: 3, x: -4, z: 64
+  - op: div,  param: firepower, val: 3, x: 4, z: 81
+  - op: plus,  param: manpower, val: 34, x: 0, z: 88
+  - op: times,  param: firepower, val: 4, x: -5, z: 97
+  - op: plus,  param: soldierlife, val: 10, x: 5, z: 107
+  - op: times,  param: bulletpower, val: 2, x: -2, z: 121
+  - op: plus,  param: bulletrange, val: 13, x: -4, z: 48
+  - op: times,  param: bulletrange, val: 2, x: 4, z: 94
+
+enemy_brigades:
+  - name: blackout vanguard, effective: 135, strength: 12, x: 0, z: 24,  color: #333C27FF
+  - name: right shell, effective: 168, strength: 12, x: -6, z: 40,  color: #DD95C2FF
+  - name: center shell, effective: 215, strength: 13, x: 6, z: 68,  color: #DFCC72FF
+  - name: left shell, effective: 277, strength: 14, x: -4, z: 101,  color: #7B8A7AFF
+  - name: divide wall, effective: 355, strength: 14, x: 4, z: 125,  color: #985880FF
+  - name: cross line, effective: 420, strength: 15, x: -6, z: 154,  color: #27333CFF
+  - name: blind ridge, effective: 420, strength: 16, x: 6, z: 210,  color: #C2DD95FF
+  - name: last blackout, effective: 420, strength: 16, x: 0, z: 266,  color: #72DFCCFF
+
+bosses:
+  - name: Divider General, power: 57750, x: 0, z: 341,  color: #95C2DDFF
+  - name: Blackout Engine, power: 110250, x: 0, z: 389,  color: #CC72DFFF
+  - name: Night Splitter, power: 299250, x: 0, z: 437,  model: assets/bigbot.obj,  color: #8A7A7BFF

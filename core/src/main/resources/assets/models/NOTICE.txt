@@ -1,0 +1,4 @@
+The models in this folder are baked from "Ascension - Rise of Man".
+Copyright (c) 2026 alfu32. All rights reserved.
+They are used in Crowd Master Arcade by their author and are not covered by this
+repository's licence.

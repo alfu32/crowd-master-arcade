@@ -6,10 +6,13 @@ import com.crowdmasterarcade.model.EnemyBrigade
 import com.crowdmasterarcade.model.PlayerBrigade
 import com.crowdmasterarcade.model.RegularSoldier
 import com.crowdmasterarcade.model.Road
+import com.crowdmasterarcade.model.UnitClass
 import kotlin.math.ceil
 import kotlin.math.min
 
 object FormationSystem {
+    private const val SPECIAL_SPACING = 1.25f
+
     fun recalculateFormation(
         soldiers: MutableList<RegularSoldier>,
         roadWidth: Float = GameConfig.ROAD_WIDTH,
@@ -32,12 +35,26 @@ object FormationSystem {
     }
 
     fun recalculatePlayerFormation(player: PlayerBrigade, road: Road) {
+        val width = playerFormationWidth(player.position.x, road, player.formationSpacing)
+        val specials = player.soldiers.filter { it.unitClass != UnitClass.TROOPER }
+        if (specials.isEmpty()) {
+            recalculateFormation(player.soldiers, width, zDirection = 1f, spacing = player.formationSpacing)
+            return
+        }
         recalculateFormation(
-            player.soldiers,
-            playerFormationWidth(player.position.x, road, player.formationSpacing),
+            player.soldiers.filterTo(mutableListOf()) { it.unitClass == UnitClass.TROOPER },
+            width,
             zDirection = 1f,
             spacing = player.formationSpacing
         )
+        // Specialists are larger and ride behind the troopers, in wider rows.
+        val spacing = SPECIAL_SPACING
+        val columns = (maxFormationWidthAt(player.position.x, road, spacing) / spacing).toInt().coerceIn(1, 4)
+        specials.forEachIndexed { index, soldier ->
+            val row = index / columns
+            val rowWidth = minOf(columns, specials.size - row * columns)
+            soldier.localOffset.set((index % columns - (rowWidth - 1) / 2f) * spacing, 0f, -(row + 1) * spacing)
+        }
     }
 
     fun recalculateEnemyFormation(enemy: EnemyBrigade, road: Road) {

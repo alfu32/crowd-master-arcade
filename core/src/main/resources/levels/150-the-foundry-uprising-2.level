@@ -1,0 +1,36 @@
+name: The Foundry Uprising: Clash
+age: automation
+season: summer
+campaign: The Foundry Uprising
+road_length: 326
+road_width: 16
+starting_soldiers: 25
+fire_rate: 4.8
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 56
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 16, x: 4, z: 16
+  - op: plus, param: firepower, val: 1, x: -4, z: 16
+  - op: plus, param: unit, val: 3, x: 4, z: 56, unit: champion
+  - op: minus, param: manpower, val: 8, x: -4, z: 56
+  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: shield
+  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: times, param: manpower, val: 2, x: -4, z: 136
+  - op: plus, param: soldierlife, val: 8, x: 4, z: 136
+  - op: plus, param: unit, val: 2, x: 4, z: 176, unit: marksman
+  - op: plus, param: bulletrange, val: 15, x: -4, z: 176
+
+enemy_brigades:
+  - name: foundry scouts, effective: 64, strength: 18, x: 2, z: 36, color: #C0392BFF
+  - name: foundry line, effective: 84, strength: 18, x: 2, z: 76, color: #D35400FF
+  - name: foundry phalanx, effective: 104, strength: 18, x: -4, z: 116, color: #8E44ADFF
+  - name: foundry guard, effective: 124, strength: 18, x: -2, z: 156, color: #B03A5BFF
+  - name: foundry host, effective: 144, strength: 18, x: -2, z: 196, color: #A93226FF
+
+bosses:
+  - name: The Overseer, power: 21896, x: 0, z: 256

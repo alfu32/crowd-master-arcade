@@ -166,7 +166,9 @@ class CmaLevelLexer : LexerBase() {
             "bulletrange",
             "bullet_range",
             "projectile_range",
-            "range"
+            "range",
+            "unit",
+            "weapon"
         )
         private val categories = setOf("cards", "decorations", "enemy_brigades", "bosses", "enemies", "boss")
     }

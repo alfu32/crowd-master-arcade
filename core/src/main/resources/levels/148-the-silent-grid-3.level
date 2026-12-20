@@ -1,0 +1,40 @@
+name: The Silent Grid: Last Stand
+age: information
+season: spring
+campaign: The Silent Grid
+road_length: 366
+road_width: 16
+starting_soldiers: 27
+fire_rate: 4.7
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 56
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 20, x: 4, z: 16
+  - op: plus, param: firepower, val: 1, x: -4, z: 16
+  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: siege
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: multishot
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: times, param: manpower, val: 2, x: 4, z: 136
+  - op: plus, param: soldierlife, val: 8, x: -4, z: 136
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 176
+  - op: plus, param: bulletrange, val: 15, x: -4, z: 176
+  - op: plus, param: weapon, val: 1, x: 4, z: 216, weapon: explosive
+  - op: plus, param: bulletrange, val: 15, x: -4, z: 216
+
+enemy_brigades:
+  - name: network scouts, effective: 73, strength: 18, x: 0, z: 36, color: #C0392BFF
+  - name: network line, effective: 93, strength: 18, x: -4, z: 76, color: #D35400FF
+  - name: network phalanx, effective: 113, strength: 18, x: 0, z: 116, color: #8E44ADFF
+  - name: network guard, effective: 133, strength: 18, x: -4, z: 156, color: #B03A5BFF
+  - name: network host, effective: 153, strength: 18, x: 0, z: 196, color: #A93226FF
+  - name: network reserve, effective: 173, strength: 18, x: 4, z: 236, color: #7D3C98FF
+
+bosses:
+  - name: Network Champion, power: 9864, x: -3, z: 286
+  - name: The Jammer, power: 28183, x: 2, z: 320

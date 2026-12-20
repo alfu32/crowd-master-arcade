@@ -1,0 +1,31 @@
+name: Battle of the Granicus
+age: classical
+season: spring
+campaign: Spring Campaign
+unlocked: true
+road_length: 246
+road_width: 16
+starting_soldiers: 15
+fire_rate: 3.3
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 47
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 12, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 2, x: 4, z: 56, unit: gunner
+  - op: minus, param: manpower, val: 8, x: -4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: pierce
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+
+enemy_brigades:
+  - name: river guard scouts, effective: 32, strength: 13, x: -4, z: 36, color: #C0392BFF
+  - name: river guard line, effective: 52, strength: 13, x: 0, z: 76, color: #D35400FF
+  - name: river guard phalanx, effective: 72, strength: 13, x: 0, z: 116, color: #8E44ADFF
+
+bosses:
+  - name: The River Satrap, power: 4300, x: 0, z: 176

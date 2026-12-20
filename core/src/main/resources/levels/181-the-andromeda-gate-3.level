@@ -1,0 +1,40 @@
+name: The Andromeda Gate: Last Stand
+age: galactic
+season: winter
+campaign: The Andromeda Gate
+road_length: 366
+road_width: 16
+starting_soldiers: 33
+fire_rate: 5.9
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 64
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 20, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: champion
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: shield
+  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: times, param: manpower, val: 2, x: 4, z: 136
+  - op: plus, param: soldierlife, val: 8, x: -4, z: 136
+  - op: times, param: manpower, val: 2, x: 4, z: 176
+  - op: plus, param: soldierlife, val: 8, x: -4, z: 176
+  - op: plus, param: unit, val: 2, x: -4, z: 216, unit: marksman
+  - op: plus, param: bulletrange, val: 15, x: 4, z: 216
+
+enemy_brigades:
+  - name: andromedan scouts, effective: 91, strength: 22, x: 0, z: 36, color: #C0392BFF
+  - name: andromedan line, effective: 111, strength: 22, x: 0, z: 76, color: #D35400FF
+  - name: andromedan phalanx, effective: 131, strength: 22, x: 4, z: 116, color: #8E44ADFF
+  - name: andromedan guard, effective: 151, strength: 22, x: 2, z: 156, color: #B03A5BFF
+  - name: andromedan host, effective: 171, strength: 22, x: 0, z: 196, color: #A93226FF
+  - name: andromedan reserve, effective: 191, strength: 22, x: 2, z: 236, color: #7D3C98FF
+
+bosses:
+  - name: Andromedan Champion, power: 15708, x: -3, z: 286
+  - name: The Gatekeeper, power: 44881, x: 2, z: 320

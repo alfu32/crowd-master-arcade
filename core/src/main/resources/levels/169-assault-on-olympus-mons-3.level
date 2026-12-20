@@ -1,0 +1,40 @@
+name: Assault on Olympus Mons: Last Stand
+age: starfaring
+season: summer
+campaign: Assault on Olympus Mons
+road_length: 366
+road_width: 16
+starting_soldiers: 31
+fire_rate: 5.5
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 61
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 20, x: 4, z: 16
+  - op: plus, param: firepower, val: 1, x: -4, z: 16
+  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: champion
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: shield
+  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: times, param: manpower, val: 2, x: 4, z: 136
+  - op: plus, param: soldierlife, val: 8, x: -4, z: 136
+  - op: times, param: manpower, val: 2, x: -4, z: 176
+  - op: plus, param: soldierlife, val: 8, x: 4, z: 176
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 216
+  - op: plus, param: bulletrange, val: 15, x: -4, z: 216
+
+enemy_brigades:
+  - name: red legion scouts, effective: 84, strength: 21, x: 0, z: 36, color: #C0392BFF
+  - name: red legion line, effective: 104, strength: 21, x: 4, z: 76, color: #D35400FF
+  - name: red legion phalanx, effective: 124, strength: 21, x: -4, z: 116, color: #8E44ADFF
+  - name: red legion guard, effective: 144, strength: 21, x: 2, z: 156, color: #B03A5BFF
+  - name: red legion host, effective: 164, strength: 21, x: -2, z: 196, color: #A93226FF
+  - name: red legion reserve, effective: 184, strength: 21, x: 4, z: 236, color: #7D3C98FF
+
+bosses:
+  - name: Red Legion Champion, power: 13583, x: -3, z: 286
+  - name: The Summit Lord, power: 38809, x: 2, z: 320

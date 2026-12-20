@@ -50,7 +50,11 @@ object AppModelFactory {
         }
         val projectileLifeSeconds = levelDefinition.projectileLength / GameConfig.PROJECTILE_SPEED
 
+        val age = levelDefinition.age
+            ?: Age.forLevel(campaignContext.levelNumber, campaignContext.totalLevels)
+
         return AppModel(
+            age = age,
             gameState = GameState.RUNNING,
             player = player,
             enemyBrigades = enemies,
@@ -66,7 +70,9 @@ object AppModelFactory {
                 startingSoldiers = levelDefinition.startingSoldiers,
                 modelPaths = levelDefinition.modelPaths,
                 levelNumber = campaignContext.levelNumber,
-                totalLevels = campaignContext.totalLevels
+                totalLevels = campaignContext.totalLevels,
+                season = levelDefinition.season,
+                campaign = levelDefinition.campaign
             ),
             runtimeConfig = RuntimeConfig(
                 maxFireRate = levelDefinition.maxFireRate,
@@ -107,10 +113,13 @@ object AppModelFactory {
                 CardTarget.BULLET_POWER -> levelModels.bulletPowerCard
                 CardTarget.SOLDIER_LIFE -> levelModels.soldierLifeCard
                 CardTarget.BULLET_RANGE -> levelModels.bulletRangeCard
+                CardTarget.UNIT -> levelModels.manpowerCard
+                CardTarget.WEAPON -> levelModels.firepowerCard
             },
             position = Vector3(definition.x, 0.7f, definition.z + zOffset),
             speed = GameConfig.CARD_SPEED,
-            active = true
+            active = true,
+            variant = definition.variant
         )
 
     private fun enemy(

@@ -2,7 +2,9 @@ package com.crowdmasterarcade.view
 
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.Stage
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.scenes.scene2d.Touchable
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.scenes.scene2d.InputEvent
@@ -13,6 +15,7 @@ import com.crowdmasterarcade.model.LevelDefinition
 import com.kotcrab.vis.ui.widget.VisDialog
 import com.kotcrab.vis.ui.widget.VisLabel
 import com.kotcrab.vis.ui.widget.VisScrollPane
+import com.kotcrab.vis.ui.widget.VisSelectBox
 import com.kotcrab.vis.ui.widget.VisTable
 import com.kotcrab.vis.ui.widget.VisTextButton
 
@@ -40,6 +43,8 @@ class CampaignMenuView(
     private lateinit var resetButton: VisTextButton
     private lateinit var exitButton: VisTextButton
     private var selectedIndex = initialSelection.coerceIn(0, (levels.size - 1).coerceAtLeast(0))
+    private val campaignSelect by lazy { VisSelectBox<String>() }
+    private var syncingSelect = false
 
     init {
         UiRenderer.ensureVisUiLoaded()
@@ -93,6 +98,20 @@ class CampaignMenuView(
     private fun build() {
         root.clearChildren()
         root.add(VisLabel("Crowd Master Arcade")).left().colspan(2).padBottom(12f).row()
+        val chooser = VisTable(true)
+        chooser.add(VisLabel("Campaign")).padRight(10f)
+        chooser.add(campaignSelect).width(420f)
+        root.add(chooser).left().colspan(2).padBottom(10f).row()
+        campaignSelect.addListener(object : ChangeListener() {
+            override fun changed(event: ChangeEvent?, actor: Actor?) {
+                if (syncingSelect) return
+                val index = levels.indexOfFirst { campaignTitle(it) == campaignSelect.selected }
+                if (index >= 0) {
+                    selectedIndex = index
+                    buildRows()
+                }
+            }
+        })
         root.add(headerRow()).left().colspan(2).row()
 
         buildRows()
@@ -118,7 +137,13 @@ class CampaignMenuView(
 
     private fun buildRows() {
         rowsTable.clearChildren()
+        val campaign = levels.getOrNull(selectedIndex)?.let(::campaignTitle)
+        syncingSelect = true
+        campaignSelect.setItems(*levels.map(::campaignTitle).distinct().toTypedArray())
+        campaign?.let { campaignSelect.selected = it }
+        syncingSelect = false
         levels.forEachIndexed { index, level ->
+            if (campaignTitle(level) != campaign) return@forEachIndexed
             val record = stats.recordForLevel(index + 1)
             val possible = record?.possiblePoints ?: 0f
             val points = record?.playerPoints ?: 0f
@@ -135,6 +160,14 @@ class CampaignMenuView(
             rowsTable.add(Stack(rowButton, rowContent)).left().width(860f).height(28f).padBottom(3f).row()
         }
         updateActionState()
+    }
+
+    /** Age campaigns are named with their age, so the list reads as the march through history. */
+    private fun campaignTitle(level: LevelDefinition): String {
+        val campaign = level.campaign ?: return "My levels"
+        val age = level.age
+        val sideCampaign = campaign.endsWith(" Campaign") || campaign == "The Gauntlet" || campaign == "My levels"
+        return if (age == null || sideCampaign) campaign else "${age.title}  -  $campaign"
     }
 
     private fun updateActionState() {
@@ -192,7 +225,8 @@ class CampaignMenuView(
         levels.isNotEmpty() && isAccessible(selectedIndex)
 
     private fun isAccessible(index: Int): Boolean =
-        index == 0 || stats.recordForLevel(index)?.won == true
+        index == 0 || levels[index].unlocked || stats.recordForLevel(index)?.won == true ||
+            stats.recordForLevel(index + 1)?.won == true
 
     private fun showStatus(text: String) {
         statusLabel.setText(text)

@@ -2,11 +2,21 @@ name: crowd-master-arcade
 title: Crowd Master Arcade
 base: core24
 adopt-info: crowd-master-arcade
-summary: Arcade crowd runner
+summary: Lead your army through the ages in a 3D crowd runner
 description: |
-  Crowd Master Arcade is a 3D arcade crowd runner packaged from the
-  repository Gradle build. The snap ships the runnable desktop jar,
-  bundled runtime assets, and a compact Java runtime built with jlink.
+  Steer a growing army down the road of history, from bronze-age spears to
+  galactic fleets. Every gate is a choice: more troops, faster fire, harder
+  hits, a catapult or a tank at your side, explosive or piercing rounds.
+  Choose well and bring down the enemy commanders.
+
+  * Battle campaigns for fourteen ages, inspired by famous engagements from
+    Megiddo and Marathon to Waterloo, Stalingrad and beyond the stars
+  * Spring, summer, autumn and winter campaigns with snow, falling leaves
+    and blossom
+  * Special units and weapon upgrades offered as in-game gates
+  * Arrows, cannon shells, tracers and energy bolts, with explosions that
+    send enemies flying
+  * A built-in level editor for your own battles
 icon: snap/gui/icon.png
 
 grade: stable
@@ -118,6 +128,7 @@ parts:
 
       install -m 0644 "$APP_JAR" "$CRAFT_PART_INSTALL/opt/crowd-master-arcade/crowd-master-arcade.jar"
       cp -a core/src/main/resources "$CRAFT_PART_INSTALL/opt/crowd-master-arcade/resources"
+      find "$CRAFT_PART_INSTALL/opt/crowd-master-arcade/resources" \( -name '*.octd' -o -name '*.bak' \) -delete
       install -m 0644 snap/gui/crowd-master-arcade.desktop "$CRAFT_PART_INSTALL/snap/gui/crowd-master-arcade.desktop"
       install -m 0644 snap/gui/icon.png "$CRAFT_PART_INSTALL/snap/gui/icon.png"
 

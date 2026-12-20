@@ -76,6 +76,7 @@ android {
 
     androidResources {
         ignoreAssetsPatterns.add("!*.bak")
+        ignoreAssetsPatterns.add("!*.octd")
     }
 
     packaging {

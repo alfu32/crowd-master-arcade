@@ -1,0 +1,65 @@
+name: Ash Cathedral
+age: industrial
+campaign: The Gauntlet
+road_length: 427
+road_width: 18
+starting_soldiers: 30
+fire_rate: 4
+max_fire_rate: 112
+projectile_pool: 5000
+projectile_length: 74
+soldier_model: assets/default-soldier.obj
+boss_model: assets/default-boss.obj
+manpower_card_model: assets/default-manpower-card.obj
+firepower_card_model: assets/default-firepower-card.obj
+bulletpower_card_model: assets/default-bulletpower-card.obj
+soldierlife_card_model: assets/default-soldierlife-card.obj
+bulletrange_card_model: assets/default-bulletrange-card.obj
+player_color: #1FB8EBFF
+enemy_color: #AB3D33FF
+boss_color: #4A49A2FF
+decoration_color: #71685DFF
+
+background_decorations:
+  - name: Ash Cathedral monument, power: 999999, x: 0, z: 170,  model: assets/triumphal-arch.obj,  color: #A93D2EFF
+  - name: Ash Cathedral sentinel, power: 999999, x: 0, z: 246,  model: assets/clown-head.obj,  color: #D266FFFF
+
+decorations:
+  - name: Ash Cathedral first banner, power: 999999, x: 0, z: 142,  model: assets/bannner.obj,  color: #71685DFF
+  - name: Ash Cathedral second banner, power: 999999, x: 0, z: 285,  model: assets/bannner.obj,  color: #71685DFF
+
+cards:
+  - op: plus, param: unit, val: 2, x: 6, z: 46, unit: siege
+  - op: plus, param: weapon, val: 1, x: 6, z: 112, weapon: multishot
+  - op: plus,  param: manpower, val: 32, x: -7, z: 20
+  - op: times,  param: firepower, val: 2, x: 7, z: 34
+  - op: plus,  param: soldierlife, val: 10, x: -1, z: 40
+  - op: minus,  param: manpower, val: 22, x: 1, z: 60
+  - op: plus,  param: bulletpower, val: 12, x: -6, z: 68
+  - op: times,  param: manpower, val: 3, x: 6, z: 86
+  - op: div,  param: firepower, val: 3, x: 0, z: 100
+  - op: plus,  param: manpower, val: 52, x: -7, z: 106
+  - op: times,  param: firepower, val: 4, x: 7, z: 126
+  - op: plus,  param: soldierlife, val: 14, x: -1, z: 134
+  - op: times,  param: bulletpower, val: 2, x: 1, z: 152
+  - op: minus,  param: manpower, val: 22, x: -6, z: 166
+  - op: plus,  param: bulletrange, val: 16, x: -4, z: 74
+  - op: times,  param: bulletrange, val: 2, x: 4, z: 132
+
+enemy_brigades:
+  - name: ash sentries, effective: 242, strength: 15, x: -7, z: 38,  color: #2D1C77FF
+  - name: ash choir left, effective: 288, strength: 16, x: 7, z: 66,  color: #46F39CFF
+  - name: ash choir right, effective: 362, strength: 17, x: -2, z: 98,  color: #A93D2EFF
+  - name: ash nave, effective: 480, strength: 18, x: 2, z: 115,  color: #D266FFFF
+  - name: ash transept, effective: 600, strength: 19, x: -7, z: 134,  color: #2DE265FF
+  - name: ash altar, effective: 600, strength: 20, x: 7, z: 190,  color: #772D1CFF
+  - name: ash reliquary, effective: 600, strength: 21, x: 0, z: 246,  color: #9C46F3FF
+  - name: ash tower, effective: 600, strength: 22, x: -7, z: 265,  color: #2EA93DFF
+  - name: ash crypt, effective: 600, strength: 23, x: 7, z: 321,  color: #FFD266FF
+  - name: final choir, effective: 600, strength: 24, x: -2, z: 377,  color: #652DE2FF
+
+bosses:
+  - name: Ash Deacon, power: 29000, x: 0, z: 454,  color: #F39C46FF
+  - name: Choir Engine, power: 67000, x: 0, z: 502,  color: #3D2EA9FF
+  - name: Cathedral Heart, power: 102000, x: 0, z: 550,  color: #66FFD2FF
+  - name: Fallen Bell, power: 475000, x: 0, z: 598,  model: assets/clown-head.obj,  color: #E2652DFF

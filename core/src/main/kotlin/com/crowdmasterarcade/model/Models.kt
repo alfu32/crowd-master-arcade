@@ -17,6 +17,10 @@ data class AppModel(
     val runtimeConfig: RuntimeConfig,
     val scoreData: ScoreData,
     var introRoadPosition: Float = -10f,
+    val age: Age = Age.ANCIENT,
+    val events: MutableList<GameEvent> = mutableListOf(),
+    /** How far the ground has scrolled under the player. */
+    var travelled: Float = 0f,
     var completionRecorded: Boolean = false
 ) {
     val running: Boolean
@@ -35,8 +39,12 @@ data class PlayerBrigade(
     var fireCooldown: Float,
     var alive: Boolean,
     val color: LevelColor,
-    val formationSpacing: Float
-)
+    val formationSpacing: Float,
+    val perks: MutableMap<WeaponPerk, Int> = mutableMapOf(),
+    var volley: Int = 0
+) {
+    fun perk(perk: WeaponPerk): Int = perks[perk] ?: 0
+}
 
 data class EnemyBrigade(
     val id: Long,
@@ -56,7 +64,12 @@ data class RegularSoldier(
     var localOffset: Vector3,
     var worldPosition: Vector3,
     var health: Float,
-    var alive: Boolean
+    var alive: Boolean,
+    var unitClass: UnitClass = UnitClass.TROOPER,
+    var knockX: Float = 0f,
+    var knockZ: Float = 0f,
+    var hitFlash: Float = 0f,
+    var cooldown: Float = 0f
 )
 
 data class Card(
@@ -67,7 +80,8 @@ data class Card(
     val modelPath: String,
     var position: Vector3,
     var speed: Float,
-    var active: Boolean
+    var active: Boolean,
+    val variant: String? = null
 )
 
 data class Projectile(
@@ -76,7 +90,13 @@ data class Projectile(
     var velocity: Vector3,
     var damage: Float,
     var remainingLife: Float,
-    var active: Boolean
+    var active: Boolean,
+    var style: ProjectileStyle = ProjectileStyle.TRACER,
+    var unitClass: UnitClass = UnitClass.TROOPER,
+    var splashRadius: Float = 0f,
+    var pierce: Int = 0,
+    var gravity: Float = 0f,
+    val hitIds: MutableList<Long> = mutableListOf()
 )
 
 data class Decoration(
@@ -112,7 +132,8 @@ data class Boss(
     val hitHalfDepth: Float,
     var speed: Float,
     var active: Boolean,
-    var alive: Boolean
+    var alive: Boolean,
+    var hitFlash: Float = 0f
 )
 
 data class RuntimeConfig(
@@ -128,7 +149,9 @@ data class LevelData(
     val startingSoldiers: Int,
     val modelPaths: LevelModelPaths,
     val levelNumber: Int,
-    val totalLevels: Int
+    val totalLevels: Int,
+    val season: Season? = null,
+    val campaign: String? = null
 )
 
 data class ScoreData(

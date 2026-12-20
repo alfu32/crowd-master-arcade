@@ -1,0 +1,36 @@
+name: The Ceres Blockade: Clash
+age: expansion
+season: autumn
+campaign: The Ceres Blockade
+road_length: 326
+road_width: 16
+starting_soldiers: 27
+fire_rate: 5.2
+max_fire_rate: 40
+projectile_pool: 3000
+projectile_length: 59
+player_color: #1F8FEBFF
+enemy_color: #C0392BFF
+boss_color: #7D3C98FF
+
+cards:
+  - op: plus, param: manpower, val: 16, x: -4, z: 16
+  - op: plus, param: firepower, val: 1, x: 4, z: 16
+  - op: plus, param: unit, val: 3, x: -4, z: 56, unit: champion
+  - op: minus, param: manpower, val: 8, x: 4, z: 56
+  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: shield
+  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: times, param: manpower, val: 2, x: 4, z: 136
+  - op: plus, param: bulletrange, val: 15, x: -4, z: 136
+  - op: plus, param: weapon, val: 1, x: -4, z: 176, weapon: explosive
+  - op: plus, param: bulletrange, val: 15, x: 4, z: 176
+
+enemy_brigades:
+  - name: belt scouts, effective: 71, strength: 20, x: 4, z: 36, color: #C0392BFF
+  - name: belt line, effective: 91, strength: 20, x: -4, z: 76, color: #D35400FF
+  - name: belt phalanx, effective: 111, strength: 20, x: 2, z: 116, color: #8E44ADFF
+  - name: belt guard, effective: 131, strength: 20, x: 4, z: 156, color: #B03A5BFF
+  - name: belt host, effective: 151, strength: 20, x: -4, z: 196, color: #A93226FF
+
+bosses:
+  - name: The Blockade Master, power: 26450, x: 0, z: 256
