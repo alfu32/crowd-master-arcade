@@ -2,39 +2,88 @@ name: Battle of Blenheim
 age: enlightenment
 season: summer
 campaign: Summer Campaign
-road_length: 366
+scenery: village
+time: dusk
+road_length: 618
 road_width: 16
-starting_soldiers: 27
-fire_rate: 4.5
-max_fire_rate: 40
+starting_soldiers: 26
+fire_rate: 3.9
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 55
+projectile_length: 38
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 20, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: gunner
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: pierce
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: plus, param: soldierlife, val: 8, x: -4, z: 136
-  - op: plus, param: bulletpower, val: 6, x: 4, z: 176
-  - op: plus, param: soldierlife, val: 8, x: -4, z: 176
-  - op: plus, param: weapon, val: 1, x: 4, z: 216, weapon: pierce
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 216
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 52, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 52, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 86, width: 8, weapon: pierce
+  - op: plus, param: manpower, val: 18, x: 4, z: 86, width: 8
+  - op: plus, param: firepower, val: 1, x: -4, z: 120, width: 8
+  - op: plus, param: manpower, val: 20, x: 4, z: 120, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 154, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 154, width: 8
+  - op: plus, param: unit, val: 2, x: -4, z: 188, width: 8, unit: siege
+  - op: plus, param: unit, val: 3, x: 4, z: 188, width: 8, unit: champion
+  - op: plus, param: weapon, val: 1, x: -5, z: 222, width: 5.5, weapon: pierce
+  - op: div, param: firepower, val: 2, x: 0, z: 222, width: 5.5
+  - op: minus, param: manpower, val: 14, x: 5, z: 222, width: 5.5
+  - op: times, param: manpower, val: 2, x: -4, z: 256, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 256, width: 8, weapon: explosive
+  - op: plus, param: manpower, val: 20, x: -4, z: 290, width: 8
+  - op: plus, param: unit, val: 2, x: 4, z: 290, width: 8, unit: gunner
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 324, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 324, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 358, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 358, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 392, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 392, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 426, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 426, width: 8
+  - op: plus, param: manpower, val: 14, x: -4, z: 460, width: 8
+  - op: plus, param: supply, val: 1, x: 4, z: 460, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 494, width: 8, weapon: explosive
+  - op: plus, param: priest, val: 1, x: 4, z: 494, width: 8
 
 enemy_brigades:
-  - name: riverline scouts, effective: 70, strength: 17, x: -2, z: 36, color: #C0392BFF
-  - name: riverline line, effective: 90, strength: 17, x: 4, z: 76, color: #D35400FF
-  - name: riverline phalanx, effective: 110, strength: 17, x: -2, z: 116, color: #8E44ADFF
-  - name: riverline guard, effective: 130, strength: 17, x: -4, z: 156, color: #B03A5BFF
-  - name: riverline host, effective: 150, strength: 17, x: 0, z: 196, color: #A93226FF
-  - name: riverline reserve, effective: 170, strength: 17, x: -4, z: 236, color: #7D3C98FF
+  - name: riverline line, effective: 87, strength: 17, x: -2, z: 31, unit: fusilier, color: #B03A5BFF
+  - name: riverline van, effective: 60, strength: 17, x: -2, z: 65, unit: fusilier, color: #B03A5BFF
+  - name: riverline rear, effective: 60, strength: 17, x: 2, z: 76, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: riverline wedge, effective: 101, strength: 17, x: -4, z: 99, unit: light_infantry@enlightenment, color: #D35400FF, shape: wedge
+  - name: riverline left column, effective: 66, strength: 17, x: -5, z: 133, unit: fusilier, color: #A93226FF, shape: column
+  - name: riverline right column, effective: 66, strength: 17, x: 5, z: 135, unit: fusilier, color: #C0392BFF, shape: column
+  - name: riverline chargers, effective: 63, strength: 17, x: -2, z: 173, unit: lancer, color: #A93226FF, shape: wedge, charge: 2
+  - name: riverline left column, effective: 75, strength: 17, x: -5, z: 201, unit: fusilier, color: #7D3C98FF, shape: column
+  - name: riverline right column, effective: 75, strength: 17, x: 5, z: 203, unit: fusilier, color: #D35400FF, shape: column
+  - name: riverline chargers, effective: 60, strength: 17, x: 2, z: 218, unit: lancer, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: riverline skirmishers, effective: 107, strength: 17, x: 0, z: 235, unit: fusilier, color: #B03A5BFF, shape: loose
+  - name: riverline wedge, effective: 140, strength: 17, x: 2, z: 269, unit: fusilier, color: #C0392BFF, shape: wedge
+  - name: riverline left column, effective: 90, strength: 17, x: -5, z: 303, unit: fusilier, color: #7D3C98FF, shape: column
+  - name: riverline right column, effective: 90, strength: 17, x: 5, z: 305, unit: fusilier, color: #B03A5BFF, shape: column
+  - name: riverline van, effective: 101, strength: 17, x: 0, z: 337, unit: light_infantry@enlightenment, color: #A93226FF
+  - name: riverline rear, effective: 101, strength: 17, x: 0, z: 348, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: riverline chargers, effective: 90, strength: 17, x: 4, z: 377, unit: lancer, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: riverline wedge, effective: 134, strength: 17, x: 0, z: 382, unit: fusilier, color: #C0392BFF, shape: wedge
+  - name: riverline chargers, effective: 95, strength: 17, x: -2, z: 411, unit: lancer, color: #A93226FF, shape: wedge, charge: 3
+  - name: riverline chargers, effective: 75, strength: 17, x: 0, z: 422, unit: lancer, color: #A93226FF, shape: wedge, charge: 3
+  - name: riverline wedge, effective: 182, strength: 17, x: 4, z: 439, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: wedge
+  - name: riverline wedge, effective: 143, strength: 17, x: 4, z: 450, unit: light_infantry@enlightenment, color: #A93226FF, shape: wedge
+  - name: riverline wedge, effective: 188, strength: 17, x: 4, z: 473, unit: fusilier, color: #D35400FF, shape: wedge
+  - name: riverline wedge, effective: 197, strength: 17, x: 0, z: 507, unit: fusilier, color: #7D3C98FF, shape: wedge
+  - name: riverline chargers, effective: 84, strength: 17, x: 4, z: 524, unit: lancer, color: #C0392BFF, shape: wedge, charge: 3
+  - name: riverline household guard, effective: 260, strength: 17, x: 0, z: 534, unit: light_infantry@enlightenment, color: #A93226FF
 
 bosses:
-  - name: Riverline Champion, power: 8890, x: -3, z: 286
-  - name: The Marshal of the Danube, power: 25400, x: 2, z: 320
+  - name: Riverline Lieutenant, power: 6258, x: 4, z: 146, rank: mini, unit: lancer
+  - name: Riverline Lieutenant, power: 8111, x: 0, z: 282, rank: mini, unit: lancer
+  - name: Riverline Champion, power: 18078, x: -3, z: 286, rank: big, unit: lancer
+  - name: Riverline Lieutenant, power: 9964, x: -4, z: 418, rank: mini, unit: lancer
+  - name: The Marshal of the Danube, power: 44500, x: 0, z: 552, rank: ultra, unit: cannon
+
+emplacements:
+  - kind: tower, x: 10, z: 446, health: 1, power: 21
+  - kind: tower, x: -10, z: 480, health: 1, power: 21
+  - kind: redoubt, x: 10, z: 487, health: 2, power: 28

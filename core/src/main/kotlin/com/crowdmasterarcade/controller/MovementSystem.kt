@@ -6,23 +6,39 @@ import com.crowdmasterarcade.model.InputState
 import com.crowdmasterarcade.model.RegularSoldier
 
 object MovementSystem {
+    private const val HOMING_SPEED = 0.9f
+
     fun update(appModel: AppModel, inputState: InputState, deltaTime: Float) {
         val player = appModel.player
         player.position.x += inputState.moveX.coerceIn(-1f, 1f) * player.lateralSpeed * deltaTime
         player.position.x += inputState.dragDeltaX * 0.025f
         player.position.x = FormationSystem.clampPlayerCenterX(player, appModel.road)
 
-        val scrollDistance = GameConfig.WORLD_SCROLL_SPEED * deltaTime
+        // The march halts to watch the last commander fall.
+        val scrollDistance = if (appModel.finale > 0f) 0f else GameConfig.WORLD_SCROLL_SPEED * deltaTime
         val dz = -scrollDistance
         appModel.travelled += scrollDistance
         if (appModel.introRoadPosition < 0f) {
             appModel.introRoadPosition = (appModel.introRoadPosition + scrollDistance).coerceAtMost(0f)
         }
         appModel.cards.filter { it.active }.forEach { it.position.z += dz }
+        appModel.emplacements.forEach { it.position.z += dz }
         appModel.decorations.filter { it.active }.forEach { it.position.z += dz }
         appModel.enemyBrigades.filter { it.alive }.forEach { enemy ->
-            enemy.position.z += dz
-            enemy.soldiers.filter { it.alive }.forEach { it.worldPosition.z += dz }
+            // A charge starts once the foe is in sight.
+            val advance = dz - if (enemy.position.z < 34f && appModel.finale == 0f) enemy.charge * deltaTime else 0f
+            // And it closes in on the column, so a wave cannot simply be walked around.
+            val drift = if (enemy.position.z in 0f..22f && appModel.finale == 0f) {
+                (player.position.x - enemy.position.x).coerceIn(-1f, 1f) * HOMING_SPEED * deltaTime
+            } else {
+                0f
+            }
+            enemy.position.z += advance
+            enemy.position.x += drift
+            enemy.soldiers.filter { it.alive }.forEach {
+                it.worldPosition.z += advance
+                it.worldPosition.x += drift
+            }
         }
         appModel.enemyBrigades.forEach { enemy ->
             enemy.soldiers.forEach { react(it, deltaTime) }

@@ -2,29 +2,83 @@ name: Battle of Verdun: Vanguard
 age: industrial
 season: winter
 campaign: Battle of Verdun
-road_length: 246
+scenery: plains
+time: noon
+marksman_name: Sharpshooter
+champion_name: Armoured car
+champion_model_key: armoured_car@industrial
+road_length: 516
 road_width: 16
-starting_soldiers: 19
-fire_rate: 4.2
-max_fire_rate: 40
+starting_soldiers: 21
+fire_rate: 3.8
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 52
+projectile_length: 37
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: siege
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: multishot
-  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: plus, param: soldierlife, val: 4, x: -5, z: 52, width: 5.5
+  - op: plus, param: manpower, val: 20, x: 0, z: 52, width: 5.5
+  - op: plus, param: soldierlife, val: 4, x: 5, z: 52, width: 5.5
+  - op: plus, param: weapon, val: 1, x: -5, z: 86, width: 5.5, weapon: multishot
+  - op: minus, param: soldierlife, val: 3, x: 0, z: 86, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: 5, z: 86, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: -5, z: 120, width: 5.5
+  - op: plus, param: supply, val: 1, x: 0, z: 120, width: 5.5
+  - op: plus, param: medic, val: 1, x: 5, z: 120, width: 5.5
+  - op: plus, param: medic, val: 1, x: -4, z: 154, width: 8
+  - op: plus, param: manpower, val: 18, x: 4, z: 154, width: 8
+  - op: plus, param: supply, val: 1, x: -5, z: 188, width: 5.5
+  - op: plus, param: unit, val: 2, x: 0, z: 188, width: 5.5, unit: champion
+  - op: times, param: manpower, val: 2, x: 5, z: 188, width: 5.5
+  - op: times, param: manpower, val: 2, x: -4, z: 222, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 222, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 256, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 256, width: 8, unit: siege
+  - op: times, param: manpower, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 290, width: 8
+  - op: div, param: firepower, val: 2, x: -5, z: 324, width: 5.5
+  - op: plus, param: manpower, val: 10, x: 0, z: 324, width: 5.5
+  - op: plus, param: unit, val: 2, x: 5, z: 324, width: 5.5, unit: siege
+  - op: plus, param: firepower, val: 1, x: -4, z: 358, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 358, width: 8
+  - op: plus, param: priest, val: 1, x: -5, z: 392, width: 5.5
+  - op: div, param: firepower, val: 2, x: 0, z: 392, width: 5.5
+  - op: plus, param: priest, val: 1, x: 5, z: 392, width: 5.5
 
 enemy_brigades:
-  - name: trench scouts, effective: 45, strength: 16, x: -4, z: 36, color: #C0392BFF
-  - name: trench line, effective: 65, strength: 16, x: 2, z: 76, color: #D35400FF
-  - name: trench phalanx, effective: 85, strength: 16, x: -4, z: 116, color: #8E44ADFF
+  - name: trench line, effective: 80, strength: 16, x: 4, z: 31, unit: machine_gunner, color: #D35400FF
+  - name: trench line, effective: 92, strength: 16, x: -4, z: 65, unit: rifleman, color: #D35400FF
+  - name: trench chargers, effective: 56, strength: 16, x: -4, z: 105, unit: cuirassier@gunpowder, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: trench left column, effective: 65, strength: 16, x: -5, z: 133, unit: rifleman, color: #A93226FF, shape: column
+  - name: trench right column, effective: 65, strength: 16, x: 5, z: 135, unit: rifleman, color: #C0392BFF, shape: column
+  - name: trench line, effective: 122, strength: 16, x: -4, z: 167, unit: rifleman, color: #A93226FF
+  - name: trench van, effective: 68, strength: 16, x: 4, z: 178, unit: machine_gunner, color: #A93226FF
+  - name: trench rear, effective: 68, strength: 16, x: -4, z: 189, unit: rifleman, color: #7D3C98FF
+  - name: trench skirmishers, effective: 104, strength: 16, x: 0, z: 201, unit: machine_gunner, color: #A93226FF, shape: loose
+  - name: trench left column, effective: 65, strength: 16, x: -5, z: 212, unit: rifleman, color: #7D3C98FF, shape: column
+  - name: trench right column, effective: 65, strength: 16, x: 5, z: 214, unit: rifleman, color: #D35400FF, shape: column
+  - name: trench left column, effective: 83, strength: 16, x: -5, z: 235, unit: machine_gunner, color: #C0392BFF, shape: column
+  - name: trench right column, effective: 83, strength: 16, x: 5, z: 237, unit: machine_gunner, color: #7D3C98FF, shape: column
+  - name: trench line, effective: 151, strength: 16, x: -4, z: 269, unit: rifleman, color: #A93226FF
+  - name: trench chargers, effective: 89, strength: 16, x: 2, z: 309, unit: armoured_car, color: #C0392BFF, shape: wedge, charge: 3
+  - name: trench wedge, effective: 169, strength: 16, x: -4, z: 337, unit: machine_gunner, color: #A93226FF, shape: wedge
+  - name: trench van, effective: 116, strength: 16, x: 2, z: 371, unit: rifleman, color: #C0392BFF
+  - name: trench rear, effective: 116, strength: 16, x: -2, z: 382, unit: rifleman, color: #7D3C98FF
+  - name: trench line, effective: 190, strength: 16, x: -2, z: 405, unit: machine_gunner, color: #D35400FF
+  - name: trench household guard, effective: 252, strength: 16, x: 0, z: 432, unit: rifleman, color: #B03A5BFF
 
 bosses:
-  - name: The Iron Crown, power: 10549, x: 0, z: 176
+  - name: Trench Lieutenant, power: 6036, x: 4, z: 146, rank: mini, unit: field_gun
+  - name: Trench Champion, power: 16519, x: 3, z: 252, rank: big, unit: field_gun
+  - name: Trench Lieutenant, power: 8154, x: 0, z: 282, rank: mini, unit: field_gun
+  - name: The Iron Crown, power: 27958, x: 0, z: 450, rank: ultra, unit: field_gun
+
+emplacements:
+  - kind: tower, x: -10, z: 276, health: 1, power: 21
+  - kind: tower, x: -10, z: 344, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 378, health: 1, power: 25

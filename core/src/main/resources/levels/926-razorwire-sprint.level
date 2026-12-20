@@ -29,6 +29,11 @@ decorations:
   - name: Razorwire Sprint final marker, power: 999999, x: 0, z: 293, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 49
+  - op: plus, param: strike, val: 1, x: -5, z: 127
+  - op: plus, param: strike, val: 2, x: -5, z: 205
+  - op: plus, param: medic, val: 1, x: -5, z: 74
+  - op: plus, param: priest, val: 1, x: 0, z: 160
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: pierce
   - op: plus, param: manpower, val: 44, x: -6, z: 18
@@ -47,17 +52,23 @@ cards:
   - op: times, param: firepower, val: 2, x: -6, z: 218
 
 enemy_brigades:
-  - name: razor scouts, effective: 348, strength: 18, x: -6, z: 29, color: #5CE1E6FF
-  - name: razor left hook, effective: 403, strength: 19, x: 6, z: 54, color: #FF5C8AFF
-  - name: razor right hook, effective: 458, strength: 20, x: -3, z: 83, color: #A8FF60FF
-  - name: razor breaker line, effective: 513, strength: 21, x: 3, z: 114, color: #C56CFFFF
-  - name: razor kill box, effective: 568, strength: 22, x: 0, z: 147, color: #FFE66DFF
-  - name: razor reserve, effective: 623, strength: 23, x: -6, z: 185, color: #FFB347FF
-  - name: razor last wall, effective: 678, strength: 24, x: 6, z: 225, color: #5CE1E6FF
-  - name: razor death guard, effective: 733, strength: 25, x: 0, z: 268, color: #FF5C8AFF
+  - name: razor scouts, effective: 260, strength: 18, x: -6, z: 29, color: #5CE1E6FF
+  - name: razor left hook, effective: 260, strength: 19, x: 6, z: 54, color: #FF5C8AFF
+  - name: razor right hook, effective: 260, strength: 20, x: -3, z: 83, color: #A8FF60FF
+  - name: razor breaker line, effective: 260, strength: 21, x: 3, z: 114, color: #C56CFFFF
+  - name: razor kill box, effective: 260, strength: 22, x: 0, z: 147, color: #FFE66DFF
+  - name: razor reserve, effective: 260, strength: 23, x: -6, z: 185, color: #FFB347FF
+  - name: razor last wall, effective: 260, strength: 24, x: 6, z: 225, color: #5CE1E6FF
+  - name: razor death guard, effective: 260, strength: 25, x: 0, z: 268, color: #FF5C8AFF
 
 bosses:
-  - name: Razorwire Sprint Vanguard, power: 48500, x: -3, z: 294, color: #FF5C8AFF
-  - name: Razorwire Sprint Engine, power: 112500, x: 3, z: 332, model: assets/bigbot.obj, color: #C56CFFFF
-  - name: Razor King, power: 558000, x: 0, z: 370, model: assets/clown-head.obj, color: #FFB347FF
+  - name: Razorwire Sprint Vanguard, power: 400932, x: -3, z: 294, color: #FF5C8AFF
+  - name: Razorwire Sprint Engine, power: 900000, x: 3, z: 332, model: assets/bigbot.obj, color: #C56CFFFF
+  - name: Razor King, power: 900000, x: 0, z: 370, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
+  - name: Lieutenant, power: 46186, x: 4, z: 98, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 46186, x: 0, z: 196, rank: mini, unit: main_battle_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 79, health: 1, power: 22
+  - kind: air_defence, x: 10, z: 157, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 235, health: 2, power: 29

@@ -19,6 +19,7 @@ import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.viewport.ExtendViewport
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.GameState
+import com.crowdmasterarcade.model.Support
 import com.crowdmasterarcade.model.UnitClass
 import com.crowdmasterarcade.model.WeaponPerk
 import com.kotcrab.vis.ui.VisUI
@@ -29,7 +30,8 @@ class UiRenderer(
     private val onContinue: () -> Unit,
     private val onRetry: () -> Unit,
     private val onMenu: () -> Unit,
-    private val onNextLevel: () -> Unit
+    private val onNextLevel: () -> Unit,
+    private val onStrike: () -> Unit
 ) {
     val stage = Stage(ExtendViewport(1280f, 720f))
     private val font = gameFont().apply { data.setScale(1f) }
@@ -58,6 +60,8 @@ class UiRenderer(
     private val dialogText = label(0.4f, Color(0.8f, 0.86f, 1f, 1f))
     private val buttons = Table()
     private var dialogState: GameState? = null
+    private val orange = rounded(Color(0.92f, 0.45f, 0.08f, 1f))
+    private val strikeButton = button("", orange, 0.4f, onStrike)
 
     init {
         ensureVisUiLoaded()
@@ -74,7 +78,9 @@ class UiRenderer(
         army.defaults().left()
         army.add(armyLabel).row()
         army.add(statsLabel).row()
-        army.add(perkLabel).height(0f)
+        perkLabel.setWrap(true)
+        perkLabel.setAlignment(Align.left)
+        army.add(perkLabel).width(640f).height(0f)
 
         val bar = com.badlogic.gdx.scenes.scene2d.Group()
         val back = Image(track)
@@ -90,8 +96,11 @@ class UiRenderer(
         root.add(bar).top().padTop(12f).expandX().size(PROGRESS_WIDTH, 14f)
         root.add(pauseButton).right().top().size(64f, 56f).row()
         root.add().expand().colspan(3).row()
-        root.add(army).left().bottom()
-        root.add().colspan(2)
+        // A row of its own, so that the wide strike button does not widen the pause column.
+        val footer = Table()
+        footer.add(army).left().bottom().expandX()
+        footer.add(strikeButton).right().bottom().size(390f, 84f)
+        root.add(footer).colspan(3).growX()
         stage.addActor(root)
 
         banner.setFillParent(true)
@@ -130,13 +139,22 @@ class UiRenderer(
                 "  ·  Armour ${player.soldierHealth.toInt()}  ·  Speed ${"%.1f".format(appModel.runtimeConfig.gameSpeed)}"
         )
         val perks = WeaponPerk.entries.filter { player.perk(it) > 0 }.joinToString("  ·  ") { "${it.title} ${player.perk(it)}" }
-        perkLabel.setText(perks)
-        perkLabel.isVisible = perks.isNotEmpty()
-        army.getCell(perkLabel).height(if (perks.isEmpty()) 0f else perkLabel.prefHeight)
+        val helpers = Support.entries.filter { appModel.support(it) > 0 }
+            .joinToString("  ·  ") { "${appModel.age.supportName(it)} ${appModel.support(it)}" }
+        val extras = listOf(perks, helpers).filter { it.isNotEmpty() }.joinToString("  ·  ")
+        perkLabel.setText(extras)
+        perkLabel.isVisible = extras.isNotEmpty()
+        army.getCell(perkLabel).height(if (extras.isEmpty()) 0f else perkLabel.prefHeight)
         army.invalidateHierarchy()
 
         progressFill.width = 14f + (PROGRESS_WIDTH - 14f) * progress(appModel)
         pauseButton.isVisible = appModel.gameState == GameState.RUNNING
+        // The button appears once there is something to call in, or something to call it on.
+        val charges = appModel.strikeCharges
+        strikeButton.isVisible = appModel.gameState == GameState.RUNNING && appModel.finale == 0f &&
+            (charges > 0 || appModel.emplacements.any { it.alive && it.position.z in 0f..40f })
+        strikeButton.setText("${appModel.age.strikeName.uppercase()}  x$charges\n[SPACE]")
+        strikeButton.color.a = if (charges > 0) 1f else 0.4f
 
         // The age and battle are announced while the army marches in.
         val intro = appModel.gameState == GameState.RUNNING && appModel.travelled < INTRO_TRAVEL

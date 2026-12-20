@@ -28,6 +28,9 @@ decorations:
   - name: Last Supply Line second banner, power: 999999, x: 0, z: 263,  model: assets/bannner.obj,  color: #69615BFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 88
+  - op: plus, param: strike, val: 2, x: 5, z: 206
+  - op: plus, param: medic, val: 1, x: -5, z: 70
   - op: plus, param: unit, val: 2, x: -6, z: 36, unit: champion
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: shield
   - op: plus,  param: manpower, val: 28, x: -3, z: 20
@@ -46,17 +49,22 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 150
 
 enemy_brigades:
-  - name: broken convoy, effective: 198, strength: 14, x: -4, z: 36,  color: #2B362BFF
-  - name: flank haul, effective: 244, strength: 15, x: 4, z: 52,  color: #FFAE89FF
-  - name: road block, effective: 304, strength: 16, x: -7, z: 68,  color: #5886DAFF
-  - name: ammo line, effective: 408, strength: 17, x: 7, z: 101,  color: #D468E9FF
-  - name: ration line, effective: 526, strength: 18, x: 0, z: 142,  color: #AD6736FF
-  - name: supply core, effective: 600, strength: 19, x: -2, z: 160,  color: #2B2B36FF
-  - name: convoy lock, effective: 600, strength: 20, x: 2, z: 182,  color: #89FFAEFF
-  - name: final haul, effective: 600, strength: 21, x: -4, z: 204,  color: #DA5886FF
-  - name: last convoy, effective: 600, strength: 22, x: 4, z: 231,  color: #E9D468FF
+  - name: broken convoy, effective: 260, strength: 14, x: -4, z: 36,  color: #2B362BFF
+  - name: flank haul, effective: 260, strength: 15, x: 4, z: 52,  color: #FFAE89FF
+  - name: road block, effective: 260, strength: 16, x: -7, z: 68,  color: #5886DAFF
+  - name: ammo line, effective: 260, strength: 17, x: 7, z: 101,  color: #D468E9FF
+  - name: ration line, effective: 260, strength: 18, x: 0, z: 142,  color: #AD6736FF
+  - name: supply core, effective: 260, strength: 19, x: -2, z: 160,  color: #2B2B36FF
+  - name: convoy lock, effective: 260, strength: 20, x: 2, z: 182,  color: #89FFAEFF
+  - name: final haul, effective: 260, strength: 21, x: -4, z: 204,  color: #DA5886FF
+  - name: last convoy, effective: 260, strength: 22, x: 4, z: 231,  color: #E9D468FF
 
 bosses:
-  - name: Quartermaster Voss, power: 34000, x: 0, z: 313,  color: #AE89FFFF
-  - name: Supply Tyrant, power: 84000, x: 0, z: 361,  color: #86DA58FF
-  - name: The Last Wagon, power: 449000, x: 0, z: 409,  model: assets/bigbot.obj,  color: #68E9D4FF
+  - name: Quartermaster Voss, power: 228565, x: 0, z: 313,  color: #AE89FFFF
+  - name: Supply Tyrant, power: 564690, x: 0, z: 361,  color: #86DA58FF
+  - name: The Last Wagon, power: 900000, x: 0, z: 409,  model: assets/bigbot.obj,  color: #68E9D4FF, rank: ultra
+  - name: Lieutenant, power: 24685, x: 0, z: 156, rank: mini, unit: lancer
+
+emplacements:
+  - kind: tower, x: -10, z: 103, health: 1, power: 20
+  - kind: redoubt, x: 10, z: 229, health: 2, power: 27

@@ -29,6 +29,14 @@ decorations:
   - name: Bone-Saw Pass final marker, power: 999999, x: 0, z: 349, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 49
+  - op: plus, param: strike, val: 1, x: 5, z: 102
+  - op: plus, param: strike, val: 1, x: 5, z: 164
+  - op: plus, param: strike, val: 1, x: 5, z: 226
+  - op: plus, param: strike, val: 2, x: 5, z: 288
+  - op: plus, param: medic, val: 1, x: -5, z: 74
+  - op: plus, param: priest, val: 1, x: -5, z: 170
+  - op: plus, param: supply, val: 1, x: -5, z: 250
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: pierce
   - op: plus, param: manpower, val: 76, x: -6, z: 18
@@ -47,17 +55,25 @@ cards:
   - op: times, param: firepower, val: 2, x: -6, z: 218
 
 enemy_brigades:
-  - name: bonesaw scouts, effective: 636, strength: 26, x: -6, z: 37, color: #FFE66DFF
-  - name: bonesaw left hook, effective: 691, strength: 27, x: 6, z: 68, color: #FFB347FF
-  - name: bonesaw right hook, effective: 746, strength: 28, x: -3, z: 105, color: #5CE1E6FF
-  - name: bonesaw breaker line, effective: 800, strength: 29, x: 3, z: 144, color: #FF5C8AFF
-  - name: bonesaw kill box, effective: 800, strength: 30, x: 0, z: 185, color: #A8FF60FF
-  - name: bonesaw reserve, effective: 800, strength: 31, x: -6, z: 233, color: #C56CFFFF
-  - name: bonesaw last wall, effective: 800, strength: 32, x: 6, z: 284, color: #FFE66DFF
-  - name: bonesaw death guard, effective: 800, strength: 33, x: 0, z: 338, color: #FFB347FF
+  - name: bonesaw scouts, effective: 260, strength: 26, x: -6, z: 37, color: #FFE66DFF
+  - name: bonesaw left hook, effective: 260, strength: 27, x: 6, z: 68, color: #FFB347FF
+  - name: bonesaw right hook, effective: 260, strength: 28, x: -3, z: 105, color: #5CE1E6FF
+  - name: bonesaw breaker line, effective: 260, strength: 29, x: 3, z: 144, color: #FF5C8AFF
+  - name: bonesaw kill box, effective: 260, strength: 30, x: 0, z: 185, color: #A8FF60FF
+  - name: bonesaw reserve, effective: 260, strength: 31, x: -6, z: 233, color: #C56CFFFF
+  - name: bonesaw last wall, effective: 260, strength: 32, x: 6, z: 284, color: #FFE66DFF
+  - name: bonesaw death guard, effective: 260, strength: 33, x: 0, z: 338, color: #FFB347FF
 
 bosses:
-  - name: Bone-Saw Pass Vanguard, power: 104500, x: -3, z: 369, color: #FFB347FF
-  - name: Bone-Saw Pass Engine, power: 232500, x: 3, z: 407, model: assets/bigbot.obj, color: #FF5C8AFF
-  - name: The Bone Mill, power: 846000, x: 0, z: 445, model: assets/clown-head.obj, color: #C56CFFFF
+  - name: Bone-Saw Pass Vanguard, power: 900000, x: -3, z: 369, color: #FFB347FF
+  - name: Bone-Saw Pass Engine, power: 900000, x: 3, z: 407, model: assets/bigbot.obj, color: #FF5C8AFF
+  - name: The Bone Mill, power: 900000, x: 0, z: 445, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
+  - name: Lieutenant, power: 92888, x: 0, z: 123, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 92888, x: 4, z: 246, rank: mini, unit: grav_skimmer
 
+emplacements:
+  - kind: tower, x: -10, z: 70, health: 1, power: 27
+  - kind: tower, x: 10, z: 132, health: 1, power: 27
+  - kind: air_defence, x: -10, z: 194, health: 1, power: 31
+  - kind: tower, x: 10, z: 256, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 318, health: 2, power: 34

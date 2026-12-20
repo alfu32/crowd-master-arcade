@@ -2,29 +2,74 @@ name: Battle of Austerlitz: Vanguard
 age: enlightenment
 season: winter
 campaign: Battle of Austerlitz
-road_length: 246
+scenery: village
+time: dawn
+road_length: 482
 road_width: 16
-starting_soldiers: 18
-fire_rate: 3.9
-max_fire_rate: 40
+starting_soldiers: 20
+fire_rate: 3.6
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 50
+projectile_length: 36
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: gunner
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: pierce
-  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 52, width: 8
+  - op: plus, param: bulletpower, val: 3, x: 4, z: 52, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 86, width: 8
+  - op: plus, param: supply, val: 1, x: 4, z: 86, width: 8
+  - op: minus, param: manpower, val: 20, x: -4, z: 120, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 120, width: 8
+  - op: plus, param: priest, val: 1, x: -4, z: 154, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 154, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 188, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 188, width: 8
+  - op: plus, param: bulletpower, val: 4, x: -4, z: 222, width: 8
+  - op: plus, param: soldierlife, val: 4, x: 4, z: 222, width: 8
+  - op: plus, param: unit, val: 2, x: -4, z: 256, width: 8, unit: champion
+  - op: plus, param: bulletpower, val: 4, x: 4, z: 256, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 290, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 290, width: 8, unit: champion
+  - op: plus, param: bulletpower, val: 3, x: -4, z: 324, width: 8
+  - op: minus, param: soldierlife, val: 3, x: 4, z: 324, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 358, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 358, width: 8
 
 enemy_brigades:
-  - name: coalition scouts, effective: 41, strength: 15, x: 4, z: 36, color: #C0392BFF
-  - name: coalition line, effective: 61, strength: 15, x: -2, z: 76, color: #D35400FF
-  - name: coalition phalanx, effective: 81, strength: 15, x: 0, z: 116, color: #8E44ADFF
+  - name: coalition line, effective: 64, strength: 15, x: 4, z: 31, unit: fusilier, color: #D35400FF
+  - name: coalition line, effective: 74, strength: 15, x: 2, z: 65, unit: fusilier, color: #A93226FF
+  - name: coalition van, effective: 53, strength: 15, x: -2, z: 99, unit: fusilier, color: #A93226FF
+  - name: coalition rear, effective: 53, strength: 15, x: 2, z: 110, unit: fusilier, color: #A93226FF
+  - name: coalition van, effective: 61, strength: 15, x: 0, z: 133, unit: fusilier, color: #7D3C98FF
+  - name: coalition rear, effective: 61, strength: 15, x: 0, z: 144, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: coalition line, effective: 82, strength: 15, x: -2, z: 144, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: coalition left column, effective: 61, strength: 15, x: -5, z: 167, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
+  - name: coalition right column, effective: 61, strength: 15, x: 5, z: 169, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
+  - name: coalition van, effective: 56, strength: 15, x: 0, z: 178, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: coalition rear, effective: 56, strength: 15, x: 0, z: 189, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: coalition skirmishers, effective: 90, strength: 15, x: 0, z: 201, unit: light_infantry@enlightenment, color: #C0392BFF, shape: loose
+  - name: coalition line, effective: 93, strength: 15, x: -2, z: 212, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: coalition line, effective: 122, strength: 15, x: -2, z: 235, unit: fusilier, color: #8E44ADFF
+  - name: coalition line, effective: 98, strength: 15, x: -4, z: 246, unit: fusilier, color: #B03A5BFF
+  - name: coalition van, effective: 85, strength: 15, x: -4, z: 269, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: coalition rear, effective: 85, strength: 15, x: 4, z: 280, unit: fusilier, color: #C0392BFF
+  - name: coalition skirmishers, effective: 114, strength: 15, x: 0, z: 303, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
+  - name: coalition van, effective: 98, strength: 15, x: 2, z: 337, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: coalition rear, effective: 98, strength: 15, x: -2, z: 348, unit: fusilier, color: #7D3C98FF
+  - name: coalition line, effective: 117, strength: 15, x: -2, z: 348, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: coalition line, effective: 162, strength: 15, x: -4, z: 371, unit: fusilier, color: #7D3C98FF
+  - name: coalition household guard, effective: 201, strength: 15, x: 0, z: 398, unit: light_infantry@enlightenment, color: #8E44ADFF
 
 bosses:
-  - name: The Field Marshal, power: 8272, x: 0, z: 176
+  - name: Coalition Lieutenant, power: 4256, x: -4, z: 146, rank: mini, unit: lancer
+  - name: Coalition Champion, power: 11376, x: 3, z: 218, rank: big, unit: lancer
+  - name: Coalition Lieutenant, power: 5846, x: 4, z: 282, rank: mini, unit: lancer
+  - name: The Field Marshal, power: 19251, x: 0, z: 416, rank: ultra, unit: cannon
+
+emplacements:
+  - kind: tower, x: -10, z: 276, health: 1, power: 20
+  - kind: tower, x: 10, z: 283, health: 1, power: 20

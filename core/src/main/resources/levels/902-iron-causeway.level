@@ -29,6 +29,8 @@ decorations:
   - name: The Iron Causeway second banner, power: 999999, x: 0, z: 235,  model: assets/bannner.obj,  color: #77736AFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 188
+  - op: plus, param: medic, val: 1, x: 0, z: 135
   - op: plus, param: unit, val: 2, x: -6, z: 48, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 113, weapon: pierce
   - op: plus,  param: manpower, val: 20, x: 0, z: 16
@@ -51,20 +53,24 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 127
 
 enemy_brigades:
-  - name: bridge picket, effective: 140, strength: 14, x: 0, z: 24,  color: #333C27FF
-  - name: right column, effective: 187, strength: 15, x: -6, z: 40,  color: #DD95C2FF
-  - name: center wall, effective: 234, strength: 16, x: 6, z: 63,  color: #DFCC72FF
-  - name: left hooks, effective: 292, strength: 16, x: -4, z: 90,  color: #7B8A7AFF
-  - name: steel reserve, effective: 360, strength: 17, x: 4, z: 110,  color: #985880FF
-  - name: causeway block, effective: 427, strength: 18, x: -6, z: 133,  color: #27333CFF
-  - name: gate watch, effective: 306, strength: 19, x: 6, z: 175,  color: #C2DD95FF
-  - name: hammer flank, effective: 375, strength: 19, x: 0, z: 208,  color: #72DFCCFF
-  - name: redoubt, effective: 526, strength: 20, x: -6, z: 224,  color: #7A7B8AFF
-  - name: black standard, effective: 600, strength: 22, x: 6, z: 274,  color: #809858FF
-  - name: final shield, effective: 600, strength: 22, x: -4, z: 330,  color: #3C2733FF
+  - name: bridge picket, effective: 260, strength: 14, x: 0, z: 24,  color: #333C27FF
+  - name: right column, effective: 260, strength: 15, x: -6, z: 40,  color: #DD95C2FF
+  - name: center wall, effective: 260, strength: 16, x: 6, z: 63,  color: #DFCC72FF
+  - name: left hooks, effective: 260, strength: 16, x: -4, z: 90,  color: #7B8A7AFF
+  - name: steel reserve, effective: 260, strength: 17, x: 4, z: 110,  color: #985880FF
+  - name: causeway block, effective: 260, strength: 18, x: -6, z: 133,  color: #27333CFF
+  - name: gate watch, effective: 260, strength: 19, x: 6, z: 175,  color: #C2DD95FF
+  - name: hammer flank, effective: 260, strength: 19, x: 0, z: 208,  color: #72DFCCFF
+  - name: redoubt, effective: 260, strength: 20, x: -6, z: 224,  color: #7A7B8AFF
+  - name: black standard, effective: 260, strength: 22, x: 6, z: 274,  color: #809858FF
+  - name: final shield, effective: 260, strength: 22, x: -4, z: 330,  color: #3C2733FF
 
 bosses:
-  - name: Marshal Ferrum, power: 54000, x: 0, z: 417,  color: #95C2DDFF
-  - name: Duchess Vanta, power: 91000, x: 0, z: 465,  color: #CC72DFFF
-  - name: The Gate Engine, power: 165000, x: 0, z: 513,  color: #8A7A7BFF
-  - name: Iron Crown, power: 337000, x: 0, z: 561,  model: assets/clown-head.obj,  color: #588098FF
+  - name: Marshal Ferrum, power: 246278, x: 0, z: 417,  color: #95C2DDFF
+  - name: Duchess Vanta, power: 415025, x: 0, z: 465,  color: #CC72DFFF
+  - name: The Gate Engine, power: 752517, x: 0, z: 513,  color: #8A7A7BFF
+  - name: Iron Crown, power: 900000, x: 0, z: 561,  model: assets/clown-head.obj,  color: #588098FF, rank: ultra
+  - name: Lieutenant, power: 4520, x: 0, z: 208, rank: mini, unit: scout
+
+emplacements:
+  - kind: tower, x: -10, z: 218, health: 1, power: 15

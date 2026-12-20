@@ -10,10 +10,13 @@ page's screenshots are set by hand in the publisher dashboard
 
 | File | Caption |
 | --- | --- |
+| 08-launch.png | Choose your battle |
 | 01-marathon.png | March a phalanx through classical Greece |
 | 02-agincourt.png | Every gate is a choice |
+| 07-finale.png | Bring down the commander |
 | 03-sekigahara.png | Autumn at Sekigahara |
-| 04-winter.png | Recruit field guns in a winter battle |
-| 05-stalingrad.png | Tanks and shield walls |
+| 04-winter.png | Call an artillery barrage at Verdun |
+| 05-stalingrad.png | Air support over the snow |
 | 06-galactic.png | Energy weapons at the Last Horizon |
-| 07-kadesh.png | It starts with spears |
+
+Gameplay footage (1920x1080): `store/videos/gameplay-1.mp4`, `store/videos/gameplay-2.mp4`.

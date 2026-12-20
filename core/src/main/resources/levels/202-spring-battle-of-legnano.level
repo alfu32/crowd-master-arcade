@@ -2,32 +2,81 @@ name: Battle of Legnano
 age: medieval
 season: spring
 campaign: Spring Campaign
-road_length: 286
+scenery: rocks
+time: noon
+road_length: 516
 road_width: 16
 starting_soldiers: 21
-fire_rate: 3.9
-max_fire_rate: 40
+fire_rate: 3.5
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 51
+projectile_length: 36
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 3, x: 4, z: 56, unit: champion
-  - op: minus, param: manpower, val: 8, x: -4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: shield
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: -4, z: 136
-  - op: plus, param: bulletrange, val: 15, x: 4, z: 136
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 52, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 52, width: 8
+  - op: plus, param: manpower, val: 40, x: -5, z: 86, width: 5.5
+  - op: plus, param: priest, val: 1, x: 0, z: 86, width: 5.5
+  - op: div, param: firepower, val: 2, x: 5, z: 86, width: 5.5
+  - op: div, param: firepower, val: 2, x: -5, z: 120, width: 5.5
+  - op: plus, param: unit, val: 2, x: 0, z: 120, width: 5.5, unit: champion
+  - op: minus, param: soldierlife, val: 3, x: 5, z: 120, width: 5.5
+  - op: plus, param: strike, val: 1, x: -4, z: 154, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 154, width: 8
+  - op: plus, param: weapon, val: 1, x: -5, z: 188, width: 5.5, weapon: shield
+  - op: minus, param: manpower, val: 20, x: 0, z: 188, width: 5.5
+  - op: plus, param: bulletpower, val: 4, x: 5, z: 188, width: 5.5
+  - op: minus, param: soldierlife, val: 3, x: -5, z: 222, width: 5.5
+  - op: plus, param: priest, val: 1, x: 0, z: 222, width: 5.5
+  - op: div, param: manpower, val: 2, x: 5, z: 222, width: 5.5
+  - op: plus, param: firepower, val: 1, x: -4, z: 256, width: 8
+  - op: plus, param: soldierlife, val: 4, x: 4, z: 256, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 290, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 290, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 324, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 324, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 358, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 358, width: 8
+  - op: plus, param: bulletpower, val: 4, x: -4, z: 392, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 392, width: 8
 
 enemy_brigades:
-  - name: imperial lance scouts, effective: 51, strength: 15, x: 2, z: 36, color: #C0392BFF
-  - name: imperial lance line, effective: 71, strength: 15, x: 2, z: 76, color: #D35400FF
-  - name: imperial lance phalanx, effective: 91, strength: 15, x: -4, z: 116, color: #8E44ADFF
-  - name: imperial lance guard, effective: 111, strength: 15, x: 4, z: 156, color: #B03A5BFF
+  - name: imperial lance line, effective: 63, strength: 14, x: 0, z: 31, unit: crossbowman, color: #D35400FF
+  - name: imperial lance line, effective: 74, strength: 14, x: -4, z: 65, unit: crossbowman, color: #B03A5BFF
+  - name: imperial lance chargers, effective: 44, strength: 14, x: -2, z: 105, unit: knight, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: imperial lance left column, effective: 55, strength: 14, x: -5, z: 133, unit: crossbowman, color: #8E44ADFF, shape: column
+  - name: imperial lance right column, effective: 55, strength: 14, x: 5, z: 135, unit: crossbowman, color: #B03A5BFF, shape: column
+  - name: imperial lance left column, effective: 47, strength: 14, x: -5, z: 144, unit: pikeman, color: #C0392BFF, shape: column
+  - name: imperial lance right column, effective: 47, strength: 14, x: 5, z: 146, unit: pikeman, color: #B03A5BFF, shape: column
+  - name: imperial lance left column, effective: 60, strength: 14, x: -5, z: 167, unit: crossbowman, color: #D35400FF, shape: column
+  - name: imperial lance right column, effective: 60, strength: 14, x: 5, z: 169, unit: crossbowman, color: #A93226FF, shape: column
+  - name: imperial lance van, effective: 55, strength: 14, x: 2, z: 178, unit: pikeman, color: #A93226FF
+  - name: imperial lance rear, effective: 55, strength: 14, x: -2, z: 189, unit: crossbowman, color: #B03A5BFF
+  - name: imperial lance line, effective: 110, strength: 14, x: -4, z: 201, unit: crossbowman, color: #B03A5BFF
+  - name: imperial lance chargers, effective: 49, strength: 14, x: -2, z: 218, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 2
+  - name: imperial lance skirmishers, effective: 96, strength: 14, x: 0, z: 235, unit: pikeman, color: #D35400FF, shape: loose
+  - name: imperial lance left column, effective: 77, strength: 14, x: -5, z: 269, unit: pikeman, color: #7D3C98FF, shape: column
+  - name: imperial lance right column, effective: 77, strength: 14, x: 5, z: 271, unit: pikeman, color: #C0392BFF, shape: column
+  - name: imperial lance left column, effective: 82, strength: 14, x: -5, z: 303, unit: crossbowman, color: #C0392BFF, shape: column
+  - name: imperial lance right column, effective: 82, strength: 14, x: 5, z: 305, unit: crossbowman, color: #C0392BFF, shape: column
+  - name: imperial lance line, effective: 145, strength: 14, x: 0, z: 337, unit: crossbowman, color: #A93226FF
+  - name: imperial lance skirmishers, effective: 90, strength: 14, x: 0, z: 348, unit: pikeman, color: #B03A5BFF, shape: loose
+  - name: imperial lance line, effective: 156, strength: 14, x: 4, z: 371, unit: pikeman, color: #D35400FF
+  - name: imperial lance line, effective: 164, strength: 14, x: 4, z: 405, unit: crossbowman, color: #C0392BFF
+  - name: imperial lance household guard, effective: 200, strength: 14, x: 0, z: 432, unit: crossbowman, color: #B03A5BFF
 
 bosses:
-  - name: The Red Emperor, power: 12750, x: 0, z: 216
+  - name: Imperial Lance Lieutenant, power: 3958, x: 4, z: 146, rank: mini, unit: knight
+  - name: Imperial Lance Champion, power: 10833, x: 3, z: 252, rank: big, unit: knight
+  - name: Imperial Lance Lieutenant, power: 5345, x: 4, z: 282, rank: mini, unit: knight
+  - name: The Red Emperor, power: 22499, x: 0, z: 450, rank: ultra, unit: knight
+
+emplacements:
+  - kind: tower, x: 10, z: 242, health: 1, power: 18
+  - kind: tower, x: 10, z: 378, health: 1, power: 18
+  - kind: redoubt, x: -10, z: 385, health: 2, power: 25

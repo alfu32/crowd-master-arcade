@@ -2,35 +2,117 @@ name: The Andromeda Gate: Clash
 age: galactic
 season: winter
 campaign: The Andromeda Gate
-road_length: 326
+scenery: village
+time: noon
+road_length: 754
 road_width: 16
-starting_soldiers: 30
-fire_rate: 5.9
-max_fire_rate: 40
+starting_soldiers: 31
+fire_rate: 4.9
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 64
+projectile_length: 43
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 3, x: -4, z: 56, unit: gunner
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: pierce
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: minus, param: manpower, val: 12, x: -4, z: 136
-  - op: times, param: manpower, val: 2, x: -4, z: 176
-  - op: minus, param: manpower, val: 12, x: 4, z: 176
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 52, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 52, width: 8
+  - op: div, param: firepower, val: 2, x: -4, z: 86, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 86, width: 8
+  - op: plus, param: supply, val: 1, x: -4, z: 120, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 120, width: 8, weapon: explosive
+  - op: plus, param: medic, val: 1, x: -4, z: 154, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 154, width: 8, weapon: explosive
+  - op: plus, param: manpower, val: 20, x: -4, z: 188, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 188, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 222, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 222, width: 8, unit: air
+  - op: times, param: manpower, val: 2, x: -4, z: 256, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 256, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 290, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 290, width: 8
+  - op: div, param: manpower, val: 2, x: -5, z: 324, width: 5.5
+  - op: plus, param: manpower, val: 10, x: 0, z: 324, width: 5.5
+  - op: plus, param: supply, val: 1, x: 5, z: 324, width: 5.5
+  - op: minus, param: soldierlife, val: 3, x: -5, z: 358, width: 5.5
+  - op: div, param: manpower, val: 2, x: 0, z: 358, width: 5.5
+  - op: plus, param: priest, val: 1, x: 5, z: 358, width: 5.5
+  - op: plus, param: medic, val: 1, x: -4, z: 392, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 392, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 426, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 426, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 460, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 460, width: 8, unit: siege
+  - op: div, param: firepower, val: 2, x: -4, z: 494, width: 8
+  - op: plus, param: medic, val: 1, x: 4, z: 494, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 528, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 528, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 562, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 562, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 596, width: 8, weapon: shield
+  - op: plus, param: weapon, val: 1, x: 4, z: 596, width: 8, weapon: explosive
+  - op: plus, param: weapon, val: 1, x: -4, z: 630, width: 8, weapon: explosive
+  - op: plus, param: bulletpower, val: 3, x: 4, z: 630, width: 8
 
 enemy_brigades:
-  - name: andromedan scouts, effective: 80, strength: 22, x: -4, z: 36, color: #C0392BFF
-  - name: andromedan line, effective: 100, strength: 22, x: -2, z: 76, color: #D35400FF
-  - name: andromedan phalanx, effective: 120, strength: 22, x: -2, z: 116, color: #8E44ADFF
-  - name: andromedan guard, effective: 140, strength: 22, x: -4, z: 156, color: #B03A5BFF
-  - name: andromedan host, effective: 160, strength: 22, x: -2, z: 196, color: #A93226FF
+  - name: andromedan line, effective: 83, strength: 25, x: -4, z: 31, unit: shock_marine, color: #B03A5BFF
+  - name: andromedan skirmishers, effective: 70, strength: 25, x: 0, z: 65, unit: shock_marine, color: #C0392BFF, shape: loose
+  - name: andromedan left column, effective: 55, strength: 25, x: -5, z: 99, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: andromedan right column, effective: 55, strength: 25, x: 5, z: 101, unit: shock_marine, color: #A93226FF, shape: column
+  - name: andromedan wedge, effective: 94, strength: 25, x: -4, z: 133, unit: shock_marine, color: #B03A5BFF, shape: wedge
+  - name: andromedan skirmishers, effective: 72, strength: 25, x: 0, z: 144, unit: shock_marine, color: #7D3C98FF, shape: loose
+  - name: andromedan wedge, effective: 98, strength: 25, x: 0, z: 167, unit: shock_marine, color: #C0392BFF, shape: wedge
+  - name: andromedan van, effective: 60, strength: 25, x: -2, z: 178, unit: shock_marine, color: #C0392BFF
+  - name: andromedan rear, effective: 60, strength: 25, x: 2, z: 189, unit: shock_marine, color: #B03A5BFF
+  - name: andromedan wedge, effective: 104, strength: 25, x: -4, z: 201, unit: shock_marine, color: #A93226FF, shape: wedge
+  - name: andromedan skirmishers, effective: 75, strength: 25, x: 0, z: 212, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: andromedan chargers, effective: 58, strength: 25, x: 2, z: 241, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: andromedan chargers, effective: 53, strength: 25, x: -2, z: 252, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: andromedan line, effective: 111, strength: 25, x: -4, z: 269, unit: shock_marine, color: #C0392BFF
+  - name: andromedan wedge, effective: 100, strength: 25, x: -2, z: 280, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: andromedan chargers, effective: 62, strength: 25, x: 4, z: 309, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: andromedan left column, effective: 60, strength: 25, x: -5, z: 314, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: andromedan right column, effective: 60, strength: 25, x: 5, z: 316, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: andromedan line, effective: 119, strength: 25, x: 2, z: 337, unit: shock_marine, color: #C0392BFF
+  - name: andromedan chargers, effective: 56, strength: 25, x: -2, z: 354, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 2
+  - name: andromedan chargers, effective: 68, strength: 25, x: 0, z: 377, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: andromedan chargers, effective: 70, strength: 25, x: 0, z: 411, unit: shock_marine, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: andromedan chargers, effective: 72, strength: 25, x: 4, z: 445, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: andromedan chargers, effective: 60, strength: 25, x: 2, z: 456, unit: shock_marine, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: andromedan line, effective: 134, strength: 25, x: -4, z: 473, unit: shock_marine, color: #C0392BFF
+  - name: andromedan line, effective: 139, strength: 25, x: 4, z: 507, unit: shock_marine, color: #C0392BFF
+  - name: andromedan wedge, effective: 117, strength: 25, x: -2, z: 518, unit: shock_marine, color: #C0392BFF, shape: wedge
+  - name: andromedan chargers, effective: 77, strength: 25, x: 2, z: 547, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: andromedan line, effective: 119, strength: 25, x: 4, z: 552, unit: shock_marine, color: #7D3C98FF
+  - name: andromedan line, effective: 147, strength: 25, x: 2, z: 575, unit: shock_marine, color: #C0392BFF
+  - name: andromedan line, effective: 120, strength: 25, x: 4, z: 586, unit: shock_marine, color: #B03A5BFF
+  - name: andromedan line, effective: 151, strength: 25, x: 2, z: 609, unit: shock_marine, color: #C0392BFF
+  - name: andromedan wedge, effective: 154, strength: 25, x: -2, z: 643, unit: shock_marine, color: #7D3C98FF, shape: wedge
+  - name: andromedan line, effective: 126, strength: 25, x: -2, z: 654, unit: shock_marine, color: #A93226FF
+  - name: andromedan household guard, effective: 254, strength: 25, x: 0, z: 670, unit: shock_marine, color: #8E44ADFF
 
 bosses:
-  - name: The Gatekeeper, power: 33281, x: 0, z: 256
+  - name: Andromedan Lieutenant, power: 7479, x: 0, z: 146, rank: mini, unit: battleship
+  - name: Andromedan Lieutenant, power: 9316, x: 4, z: 282, rank: mini, unit: battleship
+  - name: Andromedan Champion, power: 22671, x: -3, z: 354, rank: big, unit: battleship
+  - name: Andromedan Lieutenant, power: 11151, x: 0, z: 418, rank: mini, unit: battleship
+  - name: Andromedan Lieutenant, power: 12986, x: 0, z: 554, rank: mini, unit: battleship
+  - name: The Gatekeeper, power: 47085, x: 0, z: 688, rank: ultra, unit: battleship
+
+emplacements:
+  - kind: tower, x: -10, z: 140, health: 1, power: 28
+  - kind: tower, x: 10, z: 174, health: 1, power: 28
+  - kind: tower, x: 10, z: 242, health: 1, power: 28
+  - kind: tower, x: -10, z: 276, health: 1, power: 28
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 35
+  - kind: tower, x: 10, z: 378, health: 1, power: 28
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 35
+  - kind: tower, x: 10, z: 514, health: 1, power: 28
+  - kind: tower, x: -10, z: 521, health: 1, power: 28
+  - kind: air_defence, x: -10, z: 548, health: 1, power: 32
+  - kind: tower, x: -10, z: 616, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 623, health: 2, power: 35
+  - kind: air_defence, x: -10, z: 630, health: 1, power: 32

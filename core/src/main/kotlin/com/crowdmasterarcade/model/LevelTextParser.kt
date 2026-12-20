@@ -11,6 +11,7 @@ object LevelTextParser {
         val backgroundDecorations = mutableListOf<BackgroundDecorationDefinition>()
         val enemies = mutableListOf<EnemyBrigadeDefinition>()
         val bosses = mutableListOf<BossDefinition>()
+        val emplacements = mutableListOf<EmplacementDefinition>()
         var section = ""
 
         text.lineSequence()
@@ -35,7 +36,16 @@ object LevelTextParser {
                                 value = item.float("val"),
                                 x = item.coordinate("x", 0f),
                                 z = item.coordinate("z"),
-                                modelPath = item["model"]
+                                modelPath = item["model"],
+                                halfWidth = item.float("width", 0f) / 2f
+                            )
+                            "emplacements" -> emplacements += EmplacementDefinition(
+                                kind = EmplacementKind.entries.firstOrNull { it.name.equals(item.required("kind"), ignoreCase = true) }
+                                    ?: error("Unknown emplacement: ${item["kind"]}"),
+                                x = item.coordinate("x"),
+                                z = item.coordinate("z"),
+                                health = item.float("health", 1f),
+                                power = item.float("power", 10f)
                             )
                             "decorations" -> decorations += DecorationDefinition(
                                 name = item["name"] ?: "decoration ${decorations.size + 1}",
@@ -60,7 +70,10 @@ object LevelTextParser {
                                 x = item.coordinate("x", 0f),
                                 z = item.coordinate("z"),
                                 modelPath = item["model"],
-                                color = item.color("color")
+                                color = item.color("color"),
+                                unit = item["unit"],
+                                charge = item.float("charge", 0f),
+                                shape = item["shape"]
                             )
                             "bosses", "boss" -> bosses += BossDefinition(
                                 power = item.float("power"),
@@ -68,7 +81,12 @@ object LevelTextParser {
                                 x = item.coordinate("x", 0f),
                                 z = item.coordinate("z"),
                                 modelPath = item["model"],
-                                color = item.color("color")
+                                color = item.color("color"),
+                                rank = item["rank"]?.let { rank ->
+                                    BossRank.entries.firstOrNull { it.name.equals(rank, ignoreCase = true) }
+                                        ?: error("Unknown boss rank: $rank")
+                                } ?: BossRank.BIG,
+                                unit = item["unit"]
                             )
                         }
                     } catch (exception: RuntimeException) {
@@ -118,6 +136,16 @@ object LevelTextParser {
                 decoration = values.color("decoration_color") ?: LevelColor.DECORATION
             ),
             cards = cards,
+            emplacements = emplacements,
+            scenery = values["scenery"]?.lowercase(),
+            time = values["time"]?.lowercase(),
+            unitNames = UnitClass.entries.mapNotNull { unit ->
+                values["${unit.name.lowercase()}_name"]?.let { unit to it }
+            }.toMap(),
+            unitModels = UnitClass.entries.mapNotNull { unit ->
+                values["${unit.name.lowercase()}_model_key"]?.let { unit to it }
+            }.toMap(),
+            aircraft = values["aircraft"]?.lowercase() != "none",
             decorations = decorations,
             backgroundDecorations = backgroundDecorations,
             enemyBrigades = enemies,
@@ -166,6 +194,10 @@ object LevelTextParser {
             "bulletrange", "bullet_range", "projectile_range", "projectile_length", "range" -> CardTarget.BULLET_RANGE
             "unit", "units", "troop", "troops" -> CardTarget.UNIT
             "weapon", "upgrade", "perk" -> CardTarget.WEAPON
+            "strike", "airstrike", "air_support" -> CardTarget.STRIKE
+            "medic", "healer" -> CardTarget.MEDIC
+            "priest", "chaplain" -> CardTarget.PRIEST
+            "supply", "supplies" -> CardTarget.SUPPLY
             else -> error("Unknown card target: $value")
         }
 

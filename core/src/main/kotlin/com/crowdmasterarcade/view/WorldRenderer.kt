@@ -23,6 +23,12 @@ import com.badlogic.gdx.math.Plane
 import com.badlogic.gdx.math.Vector3
 import com.badlogic.gdx.utils.GdxRuntimeException
 import com.crowdmasterarcade.controller.CardEffectSystem
+import com.crowdmasterarcade.view.gfx.Trees
+import com.crowdmasterarcade.model.Support
+import com.crowdmasterarcade.model.Flora
+import com.crowdmasterarcade.model.EmplacementKind
+import com.crowdmasterarcade.model.BossRank
+import com.crowdmasterarcade.controller.ShootingSystem
 import com.crowdmasterarcade.model.Age
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.Boss
@@ -70,7 +76,14 @@ class WorldRenderer {
     }
 
     /** One scenery object at a fixed distance along the march. */
-    private class Prop(val mesh: InstancedMesh, val x: Float, val z: Float, val yaw: Float, val scale: Float, val tint: Rgb, val tintAll: Float)
+    private class Prop(
+        val mesh: InstancedMesh, val x: Float, val z: Float, val yaw: Float, val scale: Float, val tint: Rgb, val tintAll: Float,
+        /** How far the wind bends it; 0 for anything built of stone. */
+        val wind: Float = 0f
+    )
+
+    /** Sky and sunlight for the hour the battle is fought. */
+    private class Hour(val top: Rgb?, val horizon: Rgb?, val mix: Float, val sun: Rgb, val dim: Float, val sunHeight: Float)
 
     private val camera = PerspectiveCamera(50f, 1280f, 720f)
     private val editorCamera = OrthographicCamera()
@@ -112,6 +125,8 @@ class WorldRenderer {
     private var lastTravelled = 0f
     private var sinceVolley = 1f
     private var seenVolley = 0
+    /** How far the camera has turned to watch the last commander fall. */
+    private var focus = 0f
 
     init {
         if (Gdx.gl30 == null) throw GdxRuntimeException("OpenGL 3.0 or OpenGL ES 3.0 is required")
@@ -136,7 +151,10 @@ class WorldRenderer {
         appModel.events.clear()
         if (!frozen) {
             time += delta
-            effects.update(delta * appModel.runtimeConfig.gameSpeed.coerceIn(0.5f, 2f), scroll)
+            // The last blast plays out in slow motion.
+            val pace = if (effects.finale >= 0f) 0.8f else appModel.runtimeConfig.gameSpeed.coerceIn(0.5f, 2f)
+            effects.update(delta * pace, scroll)
+            if (effects.finale >= 0f) focus = min(1f, focus + delta * 0.7f)
             sinceVolley += delta
             if (appModel.player.volley != seenVolley) {
                 seenVolley = appModel.player.volley
@@ -156,7 +174,15 @@ class WorldRenderer {
         val followX = appModel.player.position.x
         camera.position.set(followX * 0.35f + shakeX, 7.4f + shakeY, -10.5f)
         camera.up.set(Vector3.Y)
-        camera.direction.set(followX * 0.2f + shakeX, 0f, 12f).sub(camera.position).nor()
+        tmpA.set(followX * 0.2f + shakeX, 0f, 12f)
+        appModel.bosses.firstOrNull { it.rank == BossRank.ULTRA && !it.alive }?.let { fallen ->
+            val ease = focus * focus * (3f - 2f * focus)
+            tmpA.lerp(tmpB.set(fallen.position.x, 2.2f, fallen.position.z), ease)
+            camera.position.lerp(
+                tmpB.set(fallen.position.x * 0.5f + shakeX, 8.5f + shakeY, fallen.position.z - 19f), ease
+            )
+        }
+        camera.direction.set(tmpA).sub(camera.position).nor()
         camera.near = 0.3f
         camera.far = 400f
         camera.update()
@@ -202,6 +228,9 @@ class WorldRenderer {
         if (sceneModel === appModel) return
         sceneModel = appModel
         effects.clear()
+        effects.airborne = appModel.aircraft != null
+        sunDirection.set(0.45f, hour(appModel).sunHeight, -0.36f).nor()
+        focus = 0f
         effects.style = appModel.age.projectile
         lastTravelled = appModel.travelled
         seenVolley = appModel.player.volley
@@ -221,7 +250,7 @@ class WorldRenderer {
     }
 
     private fun foliage(appModel: AppModel, random: Random): Rgb {
-        val crystal = appModel.age.theme.flora == com.crowdmasterarcade.model.Flora.CRYSTAL
+        val crystal = appModel.age.theme.flora == Flora.CRYSTAL
         val choices = when {
             crystal -> listOf(Rgb(0.35f, 0.85f, 0.95f), Rgb(0.75f, 0.45f, 0.95f), Rgb(0.45f, 0.65f, 1f))
             appModel.levelData.season == Season.SPRING -> listOf(Rgb(0.42f, 0.70f, 0.28f), Rgb(0.95f, 0.66f, 0.76f), Rgb(0.34f, 0.62f, 0.26f))
@@ -232,6 +261,23 @@ class WorldRenderer {
         return choices[random.nextInt(choices.size)]
     }
 
+    private fun species(appModel: AppModel): List<Trees.Species> {
+        val season = appModel.levelData.season
+        return when (appModel.age.theme.flora) {
+            Flora.CRYSTAL -> listOf(Trees.Species.CRYSTAL)
+            Flora.CYPRESS -> listOf(Trees.Species.CYPRESS, Trees.Species.OAK, Trees.Species.PALM, Trees.Species.POPLAR)
+            Flora.PINE -> listOf(Trees.Species.PINE, Trees.Species.FIR, Trees.Species.BIRCH, Trees.Species.OAK)
+            Flora.BROADLEAF -> listOf(Trees.Species.OAK, Trees.Species.BIRCH, Trees.Species.POPLAR, Trees.Species.FIR)
+        }.let { kinds ->
+            when (season) {
+                Season.SPRING -> if (Trees.Species.CRYSTAL in kinds) kinds else kinds + Trees.Species.BLOSSOM
+                Season.WINTER -> if (Trees.Species.CRYSTAL in kinds) kinds else
+                    listOf(Trees.Species.FIR, Trees.Species.PINE, Trees.Species.DEAD, Trees.Species.BIRCH)
+                else -> kinds
+            }
+        }
+    }
+
     private fun buildScenery(appModel: AppModel) {
         scenery.clear()
         val random = Random(appModel.levelData.name.hashCode())
@@ -239,18 +285,30 @@ class WorldRenderer {
         val age = appModel.age
         val end = appModel.road.length + 90f
         val white = Rgb(1f, 1f, 1f)
+        val style = appModel.levelData.scenery ?: listOf("forest", "village", "plains", "rocks")[random.nextInt(4)]
         val rockTint = if (appModel.levelData.season == Season.WINTER) Rgb(0.82f, 0.85f, 0.9f) else mix(age.theme.ground, Rgb(0.45f, 0.45f, 0.47f), 0.7f)
+        val kinds = species(appModel)
+        // A wood favours one or two kinds, so that no two places look alike.
+        val favoured = kinds[random.nextInt(kinds.size)]
+        fun kind() = if (random.nextFloat() < 0.5f) favoured else kinds[random.nextInt(kinds.size)]
+        val trees = when (style) { "forest" -> 0.86f; "village" -> 0.55f; "plains" -> 0.3f; else -> 0.3f }
+        val rocks = if (style == "rocks") 0.45f else 0.12f
+        val perStep = if (style == "forest") 7 else 4
+        fun tree(x: Float, z: Float, scale: Float) = Prop(
+            models.tree(kind(), random.nextInt(Trees.VARIANTS)), x, z, random.nextFloat() * 6f, scale,
+            foliage(appModel, random), 0.25f, 0.011f
+        )
         var z = -20f
         while (z < end) {
             for (side in listOf(-1f, 1f)) {
-                repeat(2) {
-                    val x = side * (half + 1.6f + random.nextFloat() * 14f)
+                repeat(perStep) {
+                    val x = side * (half + 1.7f + random.nextFloat() * 17f)
                     val at = z + random.nextFloat() * 5f
                     val roll = random.nextFloat()
                     scenery += when {
-                        roll < 0.55f -> Prop(models.tree(age.theme.flora), x, at, random.nextFloat() * 6f, 0.7f + random.nextFloat() * 0.8f, foliage(appModel, random), 1f)
-                        roll < 0.75f -> Prop(models.rock(), x, at, random.nextFloat() * 6f, 0.4f + random.nextFloat() * 0.9f, rockTint, 1f)
-                        else -> Prop(models.tuft(), x, at, random.nextFloat() * 6f, 0.8f + random.nextFloat(), foliage(appModel, random), 1f)
+                        roll < trees -> tree(x, at, 0.65f + random.nextFloat() * 0.6f)
+                        roll < trees + rocks -> Prop(models.rock(), x, at, random.nextFloat() * 6f, 0.4f + random.nextFloat() * (if (style == "rocks") 2.2f else 0.9f), rockTint, 1f)
+                        else -> Prop(models.tuft(), x, at, random.nextFloat() * 6f, 0.8f + random.nextFloat(), foliage(appModel, random), 1f, 0.3f)
                     }
                 }
                 scenery += Prop(models.pillar(), side * (half + 0.55f), z, 0f, 0.8f, mix(age.theme.road, white, 0.35f), 1f)
@@ -258,21 +316,24 @@ class WorldRenderer {
             z += 5f
         }
         if (age.buildings.isEmpty()) return
+        val gap = when (style) { "village" -> 4.5f; "forest" -> 22f; "plains" -> 13f; else -> 18f }
         z = -6f
         var side = 1f
         while (z < end) {
             val name = age.buildings[random.nextInt(age.buildings.size)]
             val mesh = models.baked(age.buildingKey(name))
             val scale = (4.2f / max(mesh.data.width, mesh.data.depth).coerceAtLeast(0.5f)).coerceAtMost(2.6f)
-            val x = side * (half + 4.2f + random.nextFloat() * 3f)
+            val x = side * (half + 4.4f + random.nextFloat() * 4f)
             scenery += Prop(mesh, x, z, -side * PI_F / 2f, scale, Rgb(0.75f, 0.35f, 0.25f), 0f)
             side = -side
-            z += 7.5f
+            z += gap * (0.8f + random.nextFloat() * 0.5f)
         }
-        // Keep trees out of the buildings.
-        val built = scenery.filter { it.mesh.data.width > 1.9f }
+        // Keep trees out of the buildings and clear of the strongpoints.
+        val built = scenery.filter { it.wind == 0f && it.mesh.data.width > 1.9f }
         scenery.removeAll { prop ->
-            prop.mesh.data.width <= 1.9f && built.any { abs(it.x - prop.x) < 2.8f && abs(it.z - prop.z) < 2.8f }
+            (prop.wind > 0f || prop.mesh.data.width <= 1.9f) &&
+                (built.any { abs(it.x - prop.x) < 2.8f && abs(it.z - prop.z) < 2.8f } ||
+                    appModel.emplacements.any { abs(it.position.x - prop.x) < 2.6f && abs(it.position.z + appModel.travelled - prop.z) < 3f })
         }
     }
 
@@ -302,7 +363,10 @@ class WorldRenderer {
         scenery.forEach { prop ->
             val z = prop.z - offset
             if (z > fromZ - 4f && z < toZ) {
-                prop.mesh.add(prop.x, 0f, z, prop.yaw, prop.scale, prop.tint.r, prop.tint.g, prop.tint.b, prop.tintAll)
+                prop.mesh.add(
+                    prop.x, 0f, z, prop.yaw, prop.scale, prop.tint.r, prop.tint.g, prop.tint.b, prop.tintAll,
+                    phase = prop.x * 0.7f + prop.z * 0.4f, swing = -prop.wind
+                )
             }
         }
 
@@ -319,7 +383,12 @@ class WorldRenderer {
                 val z = soldier.worldPosition.z
                 if (soldier.alive && z > fromZ && z < toZ) {
                     val far = lod && (z > 22f || crowded && z > 10f)
-                    val mesh = if (custom) models.obj(brigade.modelPath) else models.baked(appModel.age.enemyKey, far)
+                    val unit = brigade.unit
+                    val mesh = when {
+                        unit != null -> models.baked(appModel.age.modelKey(unit), far)
+                        custom -> models.obj(brigade.modelPath)
+                        else -> models.baked(appModel.age.enemyKey, far)
+                    }
                     addSoldier(mesh, soldier, color, PI_F, if (custom) 1f else scaleOf(mesh, 0.82f), custom, false)
                 }
             }
@@ -328,8 +397,12 @@ class WorldRenderer {
         var bossIndex = 0
         appModel.bosses.forEach { boss ->
             val index = bossIndex++
-            if (boss.active && boss.alive && boss.position.z < toZ) addBoss(appModel, boss, index)
+            val wreck = boss.rank == BossRank.ULTRA && !boss.alive && effects.finale in 0f..3.2f
+            if (boss.active && (boss.alive || wreck) && boss.position.z < toZ) addBoss(appModel, boss, index)
         }
+        addEmplacements(appModel, fromZ, toZ)
+        addSupports(appModel)
+        addFlyers(appModel)
 
         appModel.cards.forEach { card ->
             if (card.active && card.position.z > fromZ && card.position.z < toZ) addGate(appModel, card)
@@ -344,7 +417,7 @@ class WorldRenderer {
                 else -> models.baked(appModel.age.enemyKey, true)
             }
             mesh.add(
-                corpse.position.x, corpse.position.y, corpse.position.z, corpse.yaw, scaleOf(mesh, 0.82f),
+                corpse.position.x, corpse.position.y, corpse.position.z, corpse.yaw, scaleOf(mesh, corpse.scale),
                 corpse.color.r, corpse.color.g, corpse.color.b, pitch = corpse.pitch
             )
         }
@@ -389,39 +462,137 @@ class WorldRenderer {
                 val mesh = if (custom) {
                     models.obj(appModel.levelData.modelPaths.soldier)
                 } else {
-                    models.baked(appModel.age.unit(UnitClass.TROOPER).key, !editor && player.soldiers.size > 500)
+                    models.baked(appModel.unitKey(UnitClass.TROOPER), !editor && player.soldiers.size > 500)
                 }
                 addSoldier(mesh, soldier, player.color, 0f, if (custom) 1f else scaleOf(mesh, 0.82f), custom, true)
             } else {
-                val key = specials.getOrPut(soldier.unitClass) { appModel.age.unit(soldier.unitClass).key }
+                val key = specials.getOrPut(soldier.unitClass) { appModel.unitKey(soldier.unitClass) }
                 val mesh = models.baked(key)
-                val flying = FLYERS.any { it in key }
+                val flying = soldier.unitClass == UnitClass.AIR || FLYERS.any { it in key }
                 val size = if (soldier.unitClass == UnitClass.CHAMPION) 1.02f else 0.9f
-                val scale = min(size, 1.15f / mesh.data.width.coerceAtLeast(0.1f))
-                val hover = if (flying) 0.7f + sin(time * 3f + soldier.id % 7) * 0.12f else 0f
+                val scale = min(size, (if (soldier.unitClass == UnitClass.AIR) 1.7f else 1.15f) / mesh.data.width.coerceAtLeast(0.1f))
+                val bob = sin(time * 3f + soldier.id % 7) * 0.12f
+                val hover = when {
+                    soldier.unitClass == UnitClass.AIR -> ShootingSystem.AIR_HEIGHT + bob
+                    flying -> 0.7f + bob
+                    else -> 0f
+                }
                 addSoldier(mesh, soldier, player.color, 0f, scale, false, true, hover)
             }
         }
     }
 
+    private fun bossUnit(appModel: AppModel, boss: Boss, index: Int): String =
+        boss.unit ?: appModel.age.bosses[index % appModel.age.bosses.size]
+
     private fun bossMesh(appModel: AppModel, boss: Boss, index: Int): Pair<InstancedMesh, Float> {
-        if (boss.modelPath != PLACEHOLDER_BOSS) return models.obj(boss.modelPath) to 1f
-        val names = appModel.age.bosses
-        val mesh = models.baked(appModel.age.modelKey(names[index % names.size]))
-        val scale = min(boss.hitHalfWidth * 2.3f / mesh.data.width.coerceAtLeast(0.3f), 4.4f / mesh.data.height.coerceAtLeast(0.3f))
+        if (boss.unit == null && boss.modelPath != PLACEHOLDER_BOSS) return models.obj(boss.modelPath) to 1f
+        val mesh = models.baked(appModel.age.modelKey(bossUnit(appModel, boss, index)))
+        val tall = when (boss.rank) {
+            BossRank.MINI -> 2.6f
+            BossRank.BIG -> 4.4f
+            BossRank.ULTRA -> 6.8f
+        }
+        val scale = min(boss.hitHalfWidth * 2.3f / mesh.data.width.coerceAtLeast(0.3f), tall / mesh.data.height.coerceAtLeast(0.3f))
         return mesh to scale
     }
 
     private fun addBoss(appModel: AppModel, boss: Boss, index: Int) {
         val (mesh, scale) = bossMesh(appModel, boss, index)
         val color = boss.color
-        val custom = boss.modelPath != PLACEHOLDER_BOSS
-        val flying = !custom && FLYERS.any { it in appModel.age.bosses[index % appModel.age.bosses.size] }
+        val custom = boss.unit == null && boss.modelPath != PLACEHOLDER_BOSS
+        val flying = !custom && FLYERS.any { it in bossUnit(appModel, boss, index) }
+        // A dying giant shudders, flashes and sinks into its own fire.
+        val dying = if (boss.alive) 0f else effects.finale
+        val shudder = if (dying > 0f) sin(time * 70f) * 0.12f else 0f
         mesh.add(
-            boss.position.x, if (flying) 1.1f + sin(time * 2f) * 0.2f else 0f, boss.position.z, PI_F, scale,
+            boss.position.x + shudder,
+            (if (flying) 1.1f + sin(time * 2f) * 0.2f else 0f) - dying * 0.55f,
+            boss.position.z, PI_F, scale,
             color.red, color.green, color.blue, tintAll = if (custom) 1f else 0f,
-            phase = time * 5f, swing = 0.35f, flash = if (boss.hitFlash > 0f) 0.45f else 0f
+            phase = time * 5f, swing = 0.35f,
+            flash = if (boss.hitFlash > 0f || dying > 0f && sin(time * 26f) > 0.3f) 0.45f else 0f,
+            roll = dying * 0.09f
         )
+    }
+
+    private fun addEmplacements(appModel: AppModel, fromZ: Float, toZ: Float) {
+        appModel.emplacements.forEach { post ->
+            val p = post.position
+            if (p.z < fromZ - 3f || p.z > toZ) return@forEach
+            val mesh = models.baked(appModel.age.emplacementKey(post.kind))
+            val wide = if (post.kind == EmplacementKind.REDOUBT) 4.2f else 2.4f
+            val tall = if (post.kind == EmplacementKind.REDOUBT) 3.6f else 4.2f
+            var scale = min(wide / max(mesh.data.width, mesh.data.depth).coerceAtLeast(0.3f), tall / mesh.data.height.coerceAtLeast(0.3f))
+            // Ruins stay as a low, burnt stump.
+            if (!post.alive) scale *= 0.7f
+            val shade = if (post.alive) 1f else 0.16f
+            mesh.add(
+                p.x, if (post.alive) 0f else -0.5f, p.z, if (p.x > 0f) PI_F * 1.25f else PI_F * 0.75f, scale,
+                0.85f * shade, 0.12f * shade, 0.12f * shade, if (post.alive) 0f else 0.85f,
+                flash = if (post.hitFlash > 0f) 0.6f else 0f
+            )
+            if (post.alive) {
+                fx.quad(p.x, 0.02f, p.z, sideX, alongZ, wide * 0.8f, wide * 0.8f, 0.9f, 0.15f, 0.1f, 0.35f, 1)
+            } else if (Gdx.graphics.frameId % 7L == 0L) {
+                effects.particle(p.x, 0.8f, p.z, 1.6f, 0.4f, 1.6f, 0.15f, 0.14f, 0.13f, 0.5f)?.vy = 1.4f
+            }
+        }
+        // Shells in the air, and the ground they are about to hit.
+        appModel.incoming.forEach { shell ->
+            val t = (shell.elapsed / shell.duration).coerceIn(0f, 1f)
+            val x = shell.from.x + (shell.target.x - shell.from.x) * t
+            val y = shell.from.y + (shell.target.y - shell.from.y) * t + sin(t * PI_F) * 3f
+            val z = shell.from.z + (shell.target.z - shell.from.z) * t
+            models.shell().add(x, y, z, time * 6f, 1.7f, 0.2f, 0.16f, 0.14f, 1f, pitch = time * 8f)
+            glowFx.quad(x, y, z, camRight, camUp, 0.55f, 0.55f, 1f, 0.4f, 0.1f, 0.85f, 0)
+            effects.particle(x, y, z, 0.35f, 0.18f, 0.4f, 0.4f, 0.38f, 0.36f, 0.45f)
+            fx.quad(shell.target.x, 0.04f, shell.target.z, sideX, alongZ, 1.7f, 1.7f, 1f, 0.2f, 0.1f, 0.3f + 0.6f * t, 1)
+        }
+    }
+
+    /** Healers, priests and wagons march along the flanks of the column. */
+    private fun addSupports(appModel: AppModel) {
+        val player = appModel.player
+        if (player.soldiers.isEmpty()) return
+        val left = player.soldiers.minOf { it.worldPosition.x }
+        val right = player.soldiers.maxOf { it.worldPosition.x }
+        val half = appModel.road.width / 2f - 0.5f
+        var slot = 0
+        Support.entries.forEach { support ->
+            val mesh = models.baked(appModel.age.supportKey(support))
+            val color = when (support) {
+                Support.MEDIC -> Rgb(0.95f, 0.97f, 0.95f)
+                Support.PRIEST -> Rgb(0.95f, 0.78f, 0.25f)
+                Support.SUPPLY -> Rgb(0.25f, 0.65f, 0.3f)
+            }
+            repeat(appModel.support(support)) {
+                val side = if (slot % 2 == 0) -1f else 1f
+                val x = (if (side < 0f) left - 1f else right + 1f).coerceIn(-half, half)
+                val z = 0.4f + (slot / 2) * 1.5f
+                val scale = min(0.95f, 1.5f / max(mesh.data.width, mesh.data.depth).coerceAtLeast(0.3f))
+                mesh.add(x, 0f, z, 0f, scale, color.r, color.g, color.b, phase = time * 8f + slot, swing = 0.5f)
+                fx.quad(x, 0.03f, z, sideX, alongZ, 0.7f, 0.7f, color.r, color.g, color.b, 0.55f, 1)
+                slot++
+            }
+        }
+    }
+
+    private fun addFlyers(appModel: AppModel) {
+        val aircraft = appModel.aircraft
+        effects.flyers.forEach { flyer ->
+            val p = flyer.position
+            val v = flyer.velocity
+            if (aircraft != null && flyer.gravity == 0f) {
+                val mesh = models.baked(appModel.age.modelKey(aircraft))
+                mesh.add(p.x, p.y, p.z, 0f, 2.6f / max(mesh.data.width, 0.3f), 0.2f, 0.65f, 1f)
+                glowFx.quad(p.x, p.y + 0.2f, p.z - 2f, sideX, alongZ, 0.16f, 1.6f, 1f, 0.9f, 0.7f, 0.5f, 3)
+            } else {
+                val pitch = -atan2(v.y, sqrt(v.x * v.x + v.z * v.z))
+                models.arrow().add(p.x, p.y, p.z, atan2(v.x, v.z), 2.4f, 0.95f, 0.9f, 0.8f, 1f, pitch = pitch)
+                glowFx.quad(p.x, p.y, p.z, camRight, camUp, 0.22f, 0.22f, 1f, 0.55f, 0.15f, 0.8f, 0)
+            }
+        }
     }
 
     private fun addDecoration(decoration: Decoration, appModel: AppModel, half: Float) {
@@ -451,6 +622,9 @@ class WorldRenderer {
     private fun gateColor(card: Card): Rgb =
         when {
             !CardEffectSystem.isGood(card) -> Rgb(0.96f, 0.24f, 0.22f)
+            card.target == CardTarget.STRIKE -> Rgb(1f, 0.45f, 0.05f)
+            card.target == CardTarget.MEDIC || card.target == CardTarget.PRIEST || card.target == CardTarget.SUPPLY ->
+                Rgb(0.25f, 0.85f, 0.35f)
             card.target == CardTarget.UNIT -> Rgb(1f, 0.72f, 0.12f)
             card.target == CardTarget.WEAPON -> Rgb(0.7f, 0.35f, 1f)
             card.operation == com.crowdmasterarcade.model.CardOperation.TIMES -> Rgb(0.1f, 0.85f, 0.55f)
@@ -461,22 +635,39 @@ class WorldRenderer {
         val c = gateColor(card)
         val x = card.position.x
         val z = card.position.z
-        models.gatePost().add(x - 1.3f, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
-        models.gatePost().add(x + 1.3f, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
-        models.beam().add(x, 2.2f, z, PI_F / 2f, 1.3f, c.r, c.g, c.b, 1f, glow = 0.35f, length = 2f)
+        val half = if (card.halfWidth > 0f) card.halfWidth - 0.15f else 1.3f
+        models.gatePost().add(x - half, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
+        models.gatePost().add(x + half, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
+        models.beam().add(x, 2.2f, z, PI_F / 2f, 1.3f, c.r, c.g, c.b, 1f, glow = 0.35f, length = half * 2f / 1.3f)
         val panel = 0.72f + 0.05f * sin(time * 4f + card.id)
-        fx.quad(x, 1.2f, z, sideX, alongY, 1.2f, 1.05f, c.r, c.g, c.b, panel, 2)
-        fx.quad(x, 0.02f, z, sideX, alongZ, 1.6f, 0.9f, c.r, c.g, c.b, 0.45f, 0)
+        fx.quad(x, 1.2f, z, sideX, alongY, half - 0.1f, 1.05f, c.r, c.g, c.b, panel, 2)
+        fx.quad(x, 0.02f, z, sideX, alongZ, half + 0.3f, 0.9f, c.r, c.g, c.b, 0.45f, 0)
 
         // What the gate gives hovers above it.
         val bob = 3.95f + sin(time * 2.4f + card.id) * 0.12f
         when (card.target) {
             CardTarget.UNIT -> {
-                val mesh = models.baked(appModel.age.unit(CardEffectSystem.unitClassOf(card)).key)
+                val mesh = models.baked(appModel.unitKey(CardEffectSystem.unitClassOf(card)))
                 val scale = min(1.2f / mesh.data.height.coerceAtLeast(0.3f), 1.5f / mesh.data.width.coerceAtLeast(0.3f))
                 mesh.add(x, bob - 0.75f, z, PI_F + sin(time * 1.4f) * 0.7f, scale, 1f, 0.78f, 0.2f)
             }
             CardTarget.WEAPON -> models.shell().add(x, bob - 0.4f, z, time * 2f, 2.2f, c.r, c.g, c.b, 1f, roll = 0.5f, glow = 0.7f)
+            CardTarget.MEDIC, CardTarget.PRIEST, CardTarget.SUPPLY -> {
+                val mesh = models.baked(appModel.age.supportKey(Support.valueOf(card.target.name)))
+                val scale = min(1.2f / mesh.data.height.coerceAtLeast(0.3f), 1.6f / max(mesh.data.width, mesh.data.depth).coerceAtLeast(0.3f))
+                mesh.add(x, bob - 0.75f, z, PI_F + time, scale, 0.3f, 0.9f, 0.4f)
+            }
+            CardTarget.STRIKE -> {
+                val aircraft = appModel.aircraft
+                if (aircraft != null) {
+                    val mesh = models.baked(appModel.age.modelKey(aircraft))
+                    mesh.add(x, bob - 0.3f, z, time * 1.2f, 1.8f / max(mesh.data.width, 0.3f), 1f, 0.55f, 0.1f)
+                } else {
+                    repeat(3) { i ->
+                        models.arrow().add(x + (i - 1) * 0.4f, bob - 0.2f, z, 0f, 1.5f, 1f, 0.6f, 0.2f, 1f, pitch = 1.3f, glow = 0.6f)
+                    }
+                }
+            }
             else -> if (card.modelPath !in setOf(
                     appModel.levelData.modelPaths.manpowerCard, appModel.levelData.modelPaths.firepowerCard,
                     appModel.levelData.modelPaths.bulletPowerCard, appModel.levelData.modelPaths.soldierLifeCard,
@@ -565,6 +756,7 @@ class WorldRenderer {
         Gdx.gl.glDisable(GL20.GL_BLEND)
         Gdx.gl.glDisable(GL20.GL_CULL_FACE)
         depthShader.bind()
+        depthShader.setUniformf("u_wind", time)
         depthShader.setUniformMatrix("u_projView", lightCamera.combined)
         models.drawAll({ !isFlatGround(it) }) { it.draw(depthShader) }
         shadowBuffer.end()
@@ -590,17 +782,27 @@ class WorldRenderer {
 
     private fun skyColors(appModel: AppModel): Pair<Rgb, Rgb> {
         val theme = appModel.age.theme
-        return if (appModel.levelData.season == Season.WINTER) {
+        val (top, horizon) = if (appModel.levelData.season == Season.WINTER) {
             mix(theme.skyTop, Rgb(0.55f, 0.64f, 0.76f), 0.5f) to mix(theme.horizon, Rgb(0.88f, 0.91f, 0.95f), 0.6f)
         } else {
             theme.skyTop to theme.horizon
         }
+        val hour = hour(appModel)
+        return mix(top, hour.top ?: top, hour.mix) to mix(horizon, hour.horizon ?: horizon, hour.mix)
+    }
+
+    private fun hour(appModel: AppModel): Hour = when (appModel.levelData.time) {
+        "dawn" -> Hour(Rgb(0.35f, 0.42f, 0.70f), Rgb(1f, 0.76f, 0.66f), 0.7f, Rgb(1f, 0.82f, 0.72f), 0.95f, 0.45f)
+        "dusk" -> Hour(Rgb(0.24f, 0.18f, 0.42f), Rgb(0.98f, 0.52f, 0.26f), 0.75f, Rgb(1f, 0.68f, 0.45f), 0.95f, 0.4f)
+        "night" -> Hour(Rgb(0.02f, 0.03f, 0.10f), Rgb(0.14f, 0.20f, 0.38f), 0.85f, Rgb(0.55f, 0.68f, 1f), 0.6f, 0.8f)
+        else -> Hour(null, null, 0f, Rgb(1f, 1f, 1f), 1f, 0.82f)
     }
 
     private fun renderModels(appModel: AppModel, view: Camera, fog: Boolean) {
         val theme = appModel.age.theme
         val (top, horizon) = skyColors(appModel)
         val (_, accent) = groundColors(appModel)
+        val hour = hour(appModel)
         Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
         Gdx.gl.glDepthMask(true)
         Gdx.gl.glDisable(GL20.GL_BLEND)
@@ -613,7 +815,9 @@ class WorldRenderer {
         modelShader.setUniformi("u_shadowMap", 1)
         modelShader.setUniformf("u_shadowTexel", 1f / SHADOW_SIZE)
         modelShader.setUniformf("u_sunDir", sunDirection)
-        modelShader.setUniformf("u_sunColor", theme.sunlight.r * 0.78f, theme.sunlight.g * 0.78f, theme.sunlight.b * 0.78f)
+        val light = 0.78f * hour.dim
+        modelShader.setUniformf("u_sunColor", theme.sunlight.r * hour.sun.r * light, theme.sunlight.g * hour.sun.g * light, theme.sunlight.b * hour.sun.b * light)
+        modelShader.setUniformf("u_wind", time)
         val sky = mix(Rgb(0.62f, 0.64f, 0.70f), top, 0.22f)
         val bounce = mix(Rgb(0.36f, 0.34f, 0.32f), theme.ground, 0.25f)
         modelShader.setUniformf("u_skyColor", sky.r, sky.g, sky.b)
@@ -654,7 +858,15 @@ class WorldRenderer {
             if (p.flat) {
                 batch.quad(p.x, p.y, p.z, sideX, alongZ, size, size, p.r, p.g, p.b, alpha, p.kind)
             } else {
-                batch.quad(p.x, p.y, p.z, camRight, camUp, size, size, p.r, p.g, p.b, alpha, p.kind)
+                // A sprite reaching under the ground would be cut off along a straight line.
+                // Drawn nearer the eye and smaller it looks the same and clears the road.
+                val eye = view.position
+                val low = p.y - size
+                val k = if (low < 0f) ((eye.y - 0.1f) / (eye.y - low)).coerceIn(0.05f, 1f) else 1f
+                batch.quad(
+                    eye.x + (p.x - eye.x) * k, eye.y + (p.y - eye.y) * k, eye.z + (p.z - eye.z) * k,
+                    camRight, camUp, size * k, size * k, p.r, p.g, p.b, alpha, p.kind
+                )
             }
         }
         addWeather(appModel)
@@ -707,7 +919,7 @@ class WorldRenderer {
             .filter { it.active && it.position.z > -2f && it.position.z < 58f }
             .sortedByDescending { it.position.z }
             .forEach { card ->
-                val (figure, title) = CardEffectSystem.gateText(card, appModel.age)
+                val (figure, title) = CardEffectSystem.gateText(card, appModel.age, appModel.levelData.unitNames)
                 word(figure, card.position.x, 1.6f, card.position.z, 1.1f, Color.WHITE)
                 word(title.uppercase(), card.position.x, 0.5f, card.position.z, 0.5f, Color.WHITE)
             }
@@ -717,11 +929,21 @@ class WorldRenderer {
             if (!boss.active || !boss.alive || boss.position.z > 60f) return@forEach
             val (mesh, scale) = bossMesh(appModel, boss, i)
             val top = mesh.data.maxY * scale + 1.1f
-            word(boss.name, boss.position.x, top + 0.55f, boss.position.z, 0.55f, Color.WHITE)
+            word(boss.name, boss.position.x, top + 0.55f, boss.position.z, if (boss.rank == BossRank.ULTRA) 0.75f else 0.55f, Color.WHITE)
             word(boss.health.coerceAtLeast(0f).toInt().toString(), boss.position.x, top, boss.position.z, 0.5f, Color.GOLD)
         }
+        appModel.emplacements.forEach { post ->
+            if (!post.alive || post.position.z > 50f || post.position.z < -1f) return@forEach
+            val title = when (post.kind) {
+                EmplacementKind.TOWER -> "TOWER"
+                EmplacementKind.REDOUBT -> "REDOUBT"
+                EmplacementKind.AIR_DEFENCE -> "AIR DEFENCE"
+            }
+            word(title, post.position.x * 0.92f, 4.7f, post.position.z, 0.45f, Color.SALMON)
+            word("I".repeat(kotlin.math.ceil(post.health).toInt().coerceIn(1, 5)), post.position.x * 0.92f, 4.1f, post.position.z, 0.45f, Color.GOLD)
+        }
         val count = appModel.player.soldiers.size
-        if (count > 0) {
+        if (count > 0 && appModel.finale == 0f) {
             val front = appModel.player.soldiers.maxOf { it.worldPosition.z }
             word(count.toString(), appModel.player.position.x, 2.3f, min(front, 2.5f), 0.6f, Color.WHITE)
         }

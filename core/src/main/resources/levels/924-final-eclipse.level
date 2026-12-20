@@ -28,6 +28,11 @@ decorations:
   - name: Final Eclipse second banner, power: 999999, x: 0, z: 358,  model: assets/bannner.obj,  color: #5A666CFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 68
+  - op: plus, param: strike, val: 1, x: 5, z: 185
+  - op: plus, param: strike, val: 2, x: -5, z: 302
+  - op: plus, param: medic, val: 1, x: 0, z: 88
+  - op: plus, param: priest, val: 1, x: -5, z: 166
   - op: plus, param: unit, val: 2, x: -6, z: 36, unit: champion
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: shield
   - op: plus,  param: manpower, val: 40, x: -3, z: 20
@@ -48,20 +53,26 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 5, z: 160
 
 enemy_brigades:
-  - name: eclipse scouts, effective: 329, strength: 16, x: -5, z: 36,  color: #2B362BFF
-  - name: eclipse flank, effective: 418, strength: 17, x: 5, z: 55,  color: #FFAE89FF
-  - name: eclipse wall, effective: 536, strength: 18, x: -8, z: 77,  color: #5886DAFF
-  - name: eclipse brace, effective: 600, strength: 19, x: 8, z: 128,  color: #D468E9FF
-  - name: eclipse lock, effective: 600, strength: 20, x: 0, z: 184,  color: #AD6736FF
-  - name: eclipse core, effective: 600, strength: 21, x: -3, z: 202,  color: #2B2B36FF
-  - name: eclipse crown, effective: 600, strength: 22, x: 3, z: 224,  color: #89FFAEFF
-  - name: eclipse tomb, effective: 600, strength: 23, x: -5, z: 246,  color: #DA5886FF
-  - name: eclipse final, effective: 600, strength: 24, x: 5, z: 273,  color: #E9D468FF
-  - name: the last eclipse, effective: 600, strength: 25, x: -8, z: 300,  color: #36AD67FF
+  - name: eclipse scouts, effective: 260, strength: 16, x: -5, z: 36,  color: #2B362BFF
+  - name: eclipse flank, effective: 260, strength: 17, x: 5, z: 55,  color: #FFAE89FF
+  - name: eclipse wall, effective: 260, strength: 18, x: -8, z: 77,  color: #5886DAFF
+  - name: eclipse brace, effective: 260, strength: 19, x: 8, z: 128,  color: #D468E9FF
+  - name: eclipse lock, effective: 260, strength: 20, x: 0, z: 184,  color: #AD6736FF
+  - name: eclipse core, effective: 260, strength: 21, x: -3, z: 202,  color: #2B2B36FF
+  - name: eclipse crown, effective: 260, strength: 22, x: 3, z: 224,  color: #89FFAEFF
+  - name: eclipse tomb, effective: 260, strength: 23, x: -5, z: 246,  color: #DA5886FF
+  - name: eclipse final, effective: 260, strength: 24, x: 5, z: 273,  color: #E9D468FF
+  - name: the last eclipse, effective: 260, strength: 25, x: -8, z: 300,  color: #36AD67FF
 
 bosses:
-  - name: Eclipse Herald, power: 34000, x: 0, z: 411,  color: #AE89FFFF
-  - name: Black Sun, power: 81000, x: 0, z: 459,  color: #86DA58FF
-  - name: Eclipse Throne, power: 117000, x: 0, z: 507,  color: #68E9D4FF
-  - name: World Breaker, power: 152000, x: 0, z: 555,  color: #6736ADFF
-  - name: The Last Light, power: 520000, x: 0, z: 603,  model: assets/bigbot.obj,  color: #2B362BFF
+  - name: Eclipse Herald, power: 270565, x: 0, z: 411,  color: #AE89FFFF
+  - name: Black Sun, power: 644582, x: 0, z: 459,  color: #86DA58FF
+  - name: Eclipse Throne, power: 900000, x: 0, z: 507,  color: #68E9D4FF
+  - name: World Breaker, power: 900000, x: 0, z: 555,  color: #6736ADFF
+  - name: The Last Light, power: 900000, x: 0, z: 603,  model: assets/bigbot.obj,  color: #2B362BFF, rank: ultra
+  - name: Lieutenant, power: 41412, x: -4, z: 205, rank: mini, unit: tank
+
+emplacements:
+  - kind: tower, x: -10, z: 98, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 215, health: 1, power: 25
+  - kind: redoubt, x: -10, z: 332, health: 2, power: 28

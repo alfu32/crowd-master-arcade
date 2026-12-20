@@ -29,6 +29,14 @@ decorations:
   - name: Doomsday Circuit final marker, power: 999999, x: 0, z: 450, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 54
+  - op: plus, param: strike, val: 1, x: 5, z: 143
+  - op: plus, param: strike, val: 1, x: 5, z: 232
+  - op: plus, param: strike, val: 1, x: 5, z: 320
+  - op: plus, param: strike, val: 2, x: -5, z: 409
+  - op: plus, param: medic, val: 1, x: 5, z: 74
+  - op: plus, param: priest, val: 1, x: 5, z: 160
+  - op: plus, param: supply, val: 1, x: -5, z: 250
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: pierce
   - op: plus, param: manpower, val: 84, x: -9, z: 18
@@ -47,17 +55,25 @@ cards:
   - op: times, param: firepower, val: 2, x: -9, z: 218
 
 enemy_brigades:
-  - name: doomsday scouts, effective: 708, strength: 28, x: -9, z: 51, color: #A8FF60FF
-  - name: doomsday left hook, effective: 763, strength: 29, x: 9, z: 93, color: #C56CFFFF
-  - name: doomsday right hook, effective: 800, strength: 30, x: -4, z: 144, color: #FFE66DFF
-  - name: doomsday breaker line, effective: 800, strength: 31, x: 4, z: 198, color: #FFB347FF
-  - name: doomsday kill box, effective: 800, strength: 32, x: 0, z: 255, color: #5CE1E6FF
-  - name: doomsday reserve, effective: 800, strength: 33, x: -9, z: 321, color: #FF5C8AFF
-  - name: doomsday last wall, effective: 800, strength: 34, x: 9, z: 390, color: #A8FF60FF
-  - name: doomsday death guard, effective: 800, strength: 35, x: 0, z: 465, color: #C56CFFFF
+  - name: doomsday scouts, effective: 260, strength: 28, x: -9, z: 51, color: #A8FF60FF
+  - name: doomsday left hook, effective: 260, strength: 29, x: 9, z: 93, color: #C56CFFFF
+  - name: doomsday right hook, effective: 260, strength: 30, x: -4, z: 144, color: #FFE66DFF
+  - name: doomsday breaker line, effective: 260, strength: 31, x: 4, z: 198, color: #FFB347FF
+  - name: doomsday kill box, effective: 260, strength: 32, x: 0, z: 255, color: #5CE1E6FF
+  - name: doomsday reserve, effective: 260, strength: 33, x: -9, z: 321, color: #FF5C8AFF
+  - name: doomsday last wall, effective: 260, strength: 34, x: 9, z: 390, color: #A8FF60FF
+  - name: doomsday death guard, effective: 260, strength: 35, x: 0, z: 465, color: #C56CFFFF
 
 bosses:
-  - name: Doomsday Circuit Vanguard, power: 118500, x: -4, z: 504, color: #C56CFFFF
-  - name: Doomsday Circuit Engine, power: 262500, x: 4, z: 542, model: assets/bigbot.obj, color: #FFB347FF
-  - name: Doomsday Clock, power: 918000, x: 0, z: 580, model: assets/clown-head.obj, color: #FF5C8AFF
+  - name: Doomsday Circuit Vanguard, power: 900000, x: -4, z: 504, color: #C56CFFFF
+  - name: Doomsday Circuit Engine, power: 900000, x: 4, z: 542, model: assets/bigbot.obj, color: #FFB347FF
+  - name: Doomsday Clock, power: 900000, x: 0, z: 580, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra
+  - name: Lieutenant, power: 106929, x: 4, z: 168, rank: mini, unit: battleship
+  - name: Lieutenant, power: 106929, x: 4, z: 336, rank: mini, unit: battleship
 
+emplacements:
+  - kind: tower, x: -10, z: 84, health: 1, power: 28
+  - kind: tower, x: 10, z: 173, health: 1, power: 28
+  - kind: air_defence, x: -10, z: 262, health: 1, power: 32
+  - kind: tower, x: 10, z: 350, health: 1, power: 28
+  - kind: redoubt, x: -10, z: 439, health: 2, power: 35

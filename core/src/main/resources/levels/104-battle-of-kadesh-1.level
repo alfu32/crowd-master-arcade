@@ -2,29 +2,60 @@ name: Battle of Kadesh: Vanguard
 age: ancient
 season: summer
 campaign: Battle of Kadesh
-road_length: 246
+scenery: forest
+time: noon
+marksman_name: Slinger
+gunner_name: Archer
+champion_name: Charioteer
+road_length: 380
 road_width: 16
-starting_soldiers: 14
+starting_soldiers: 16
 fire_rate: 3.1
-max_fire_rate: 40
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 45
+projectile_length: 34
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: marksman
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: explosive
-  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 52, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 52, width: 8
+  - op: plus, param: bulletpower, val: 3, x: -5, z: 86, width: 5.5
+  - op: times, param: manpower, val: 2, x: 0, z: 86, width: 5.5
+  - op: plus, param: unit, val: 2, x: 5, z: 86, width: 5.5, unit: champion
+  - op: plus, param: manpower, val: 30, x: -4, z: 120, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 120, width: 8
+  - op: plus, param: manpower, val: 20, x: -5, z: 154, width: 5.5
+  - op: times, param: manpower, val: 2, x: 0, z: 154, width: 5.5
+  - op: plus, param: bulletpower, val: 4, x: 5, z: 154, width: 5.5
+  - op: times, param: manpower, val: 2, x: -4, z: 188, width: 8
+  - op: plus, param: manpower, val: 18, x: 4, z: 188, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -5, z: 222, width: 5.5
+  - op: div, param: manpower, val: 2, x: 0, z: 222, width: 5.5
+  - op: plus, param: weapon, val: 1, x: 5, z: 222, width: 5.5, weapon: shield
+  - op: plus, param: manpower, val: 25, x: -5, z: 256, width: 5.5
+  - op: plus, param: manpower, val: 30, x: 0, z: 256, width: 5.5
+  - op: plus, param: bulletpower, val: 3, x: 5, z: 256, width: 5.5
 
 enemy_brigades:
-  - name: hittite scouts, effective: 29, strength: 12, x: 2, z: 36, color: #C0392BFF
-  - name: hittite line, effective: 49, strength: 12, x: 0, z: 76, color: #D35400FF
-  - name: hittite phalanx, effective: 69, strength: 12, x: -4, z: 116, color: #8E44ADFF
+  - name: hittite line, effective: 32, strength: 11, x: -2, z: 31, unit: spearman, color: #A93226FF
+  - name: hittite wedge, effective: 42, strength: 11, x: 4, z: 65, unit: slinger, color: #7D3C98FF, shape: wedge
+  - name: hittite van, effective: 32, strength: 11, x: -4, z: 99, unit: slinger, color: #C0392BFF
+  - name: hittite rear, effective: 32, strength: 11, x: 4, z: 110, unit: spearman, color: #D35400FF
+  - name: hittite left column, effective: 36, strength: 11, x: -5, z: 133, unit: spearman, color: #A93226FF, shape: column
+  - name: hittite right column, effective: 36, strength: 11, x: 5, z: 135, unit: spearman, color: #D35400FF, shape: column
+  - name: hittite skirmishers, effective: 55, strength: 11, x: 0, z: 167, unit: slinger, color: #B03A5BFF, shape: loose
+  - name: hittite skirmishers, effective: 63, strength: 11, x: 0, z: 201, unit: slinger, color: #8E44ADFF, shape: loose
+  - name: hittite line, effective: 89, strength: 11, x: -4, z: 235, unit: spearman, color: #C0392BFF
+  - name: hittite wedge, effective: 99, strength: 11, x: 2, z: 269, unit: slinger, color: #A93226FF, shape: wedge
+  - name: hittite household guard, effective: 101, strength: 11, x: 0, z: 296, unit: slinger, color: #D35400FF
 
 bosses:
-  - name: The Great King, power: 2959, x: 0, z: 176
+  - name: Hittite Lieutenant, power: 1048, x: 4, z: 146, rank: mini, unit: scout
+  - name: The Great King, power: 4289, x: 0, z: 314, rank: ultra, unit: scout
+
+emplacements:
+  - kind: tower, x: -10, z: 208, health: 1, power: 15

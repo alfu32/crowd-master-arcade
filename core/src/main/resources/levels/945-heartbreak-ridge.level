@@ -29,6 +29,14 @@ decorations:
   - name: Heartbreak Ridge final marker, power: 999999, x: 0, z: 338, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 49
+  - op: plus, param: strike, val: 1, x: -5, z: 100
+  - op: plus, param: strike, val: 1, x: -5, z: 157
+  - op: plus, param: strike, val: 1, x: -5, z: 224
+  - op: plus, param: strike, val: 2, x: 5, z: 274
+  - op: plus, param: medic, val: 1, x: 5, z: 74
+  - op: plus, param: priest, val: 1, x: -5, z: 163
+  - op: plus, param: supply, val: 1, x: 0, z: 250
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 110, weapon: explosive
   - op: plus, param: manpower, val: 82, x: -5, z: 18
@@ -47,17 +55,25 @@ cards:
   - op: times, param: firepower, val: 2, x: -5, z: 218
 
 enemy_brigades:
-  - name: heartbreak scouts, effective: 690, strength: 28, x: -5, z: 36, color: #FF5C8AFF
-  - name: heartbreak left hook, effective: 745, strength: 29, x: 5, z: 65, color: #A8FF60FF
-  - name: heartbreak right hook, effective: 800, strength: 30, x: -2, z: 100, color: #C56CFFFF
-  - name: heartbreak breaker line, effective: 800, strength: 31, x: 2, z: 138, color: #FFE66DFF
-  - name: heartbreak kill box, effective: 800, strength: 32, x: 0, z: 178, color: #FFB347FF
-  - name: heartbreak reserve, effective: 800, strength: 33, x: -5, z: 224, color: #5CE1E6FF
-  - name: heartbreak last wall, effective: 800, strength: 34, x: 5, z: 272, color: #FF5C8AFF
-  - name: heartbreak death guard, effective: 800, strength: 35, x: 0, z: 324, color: #A8FF60FF
+  - name: heartbreak scouts, effective: 260, strength: 28, x: -5, z: 36, color: #FF5C8AFF
+  - name: heartbreak left hook, effective: 260, strength: 29, x: 5, z: 65, color: #A8FF60FF
+  - name: heartbreak right hook, effective: 260, strength: 30, x: -2, z: 100, color: #C56CFFFF
+  - name: heartbreak breaker line, effective: 260, strength: 31, x: 2, z: 138, color: #FFE66DFF
+  - name: heartbreak kill box, effective: 260, strength: 32, x: 0, z: 178, color: #FFB347FF
+  - name: heartbreak reserve, effective: 260, strength: 33, x: -5, z: 224, color: #5CE1E6FF
+  - name: heartbreak last wall, effective: 260, strength: 34, x: 5, z: 272, color: #FF5C8AFF
+  - name: heartbreak death guard, effective: 260, strength: 35, x: 0, z: 324, color: #A8FF60FF
 
 bosses:
-  - name: Heartbreak Ridge Vanguard, power: 115000, x: -2, z: 354, color: #A8FF60FF
-  - name: Heartbreak Ridge Engine, power: 255000, x: 2, z: 392, model: assets/bigbot.obj, color: #FFE66DFF
-  - name: The Last Beat, power: 900000, x: 0, z: 430, model: assets/clown-head.obj, color: #5CE1E6FF
+  - name: Heartbreak Ridge Vanguard, power: 900000, x: -2, z: 354, color: #A8FF60FF
+  - name: Heartbreak Ridge Engine, power: 900000, x: 2, z: 392, model: assets/bigbot.obj, color: #FFE66DFF
+  - name: The Last Beat, power: 900000, x: 0, z: 430, model: assets/clown-head.obj, color: #5CE1E6FF, rank: ultra
+  - name: Lieutenant, power: 103324, x: 4, z: 118, rank: mini, unit: space_cruiser
+  - name: Lieutenant, power: 103324, x: 4, z: 236, rank: mini, unit: space_cruiser
 
+emplacements:
+  - kind: tower, x: -10, z: 69, health: 1, power: 27
+  - kind: tower, x: 10, z: 128, health: 1, power: 27
+  - kind: air_defence, x: -10, z: 187, health: 1, power: 31
+  - kind: tower, x: 10, z: 245, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 304, health: 2, power: 34

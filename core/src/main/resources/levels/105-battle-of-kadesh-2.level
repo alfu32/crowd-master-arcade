@@ -2,32 +2,70 @@ name: Battle of Kadesh: Clash
 age: ancient
 season: summer
 campaign: Battle of Kadesh
-road_length: 286
+scenery: plains
+time: noon
+marksman_name: Slinger
+gunner_name: Archer
+champion_name: Charioteer
+road_length: 448
 road_width: 16
-starting_soldiers: 17
+starting_soldiers: 18
 fire_rate: 3.1
-max_fire_rate: 40
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 45
+projectile_length: 34
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 3, x: -4, z: 56, unit: siege
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: multishot
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 136
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: minus, param: manpower, val: 20, x: -4, z: 52, width: 8
+  - op: plus, param: manpower, val: 18, x: 4, z: 52, width: 8
+  - op: plus, param: medic, val: 1, x: -4, z: 86, width: 8
+  - op: plus, param: manpower, val: 20, x: 4, z: 86, width: 8
+  - op: plus, param: medic, val: 1, x: -5, z: 120, width: 5.5
+  - op: plus, param: medic, val: 1, x: 0, z: 120, width: 5.5
+  - op: div, param: firepower, val: 2, x: 5, z: 120, width: 5.5
+  - op: plus, param: strike, val: 1, x: -4, z: 154, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 154, width: 8, unit: marksman
+  - op: plus, param: unit, val: 2, x: -4, z: 188, width: 8, unit: marksman
+  - op: minus, param: soldierlife, val: 3, x: 4, z: 188, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 222, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 222, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 256, width: 8
+  - op: plus, param: manpower, val: 40, x: 4, z: 256, width: 8
+  - op: plus, param: medic, val: 1, x: -4, z: 290, width: 8
+  - op: plus, param: supply, val: 1, x: 4, z: 290, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 324, width: 8
+  - op: minus, param: manpower, val: 14, x: 4, z: 324, width: 8
 
 enemy_brigades:
-  - name: hittite scouts, effective: 40, strength: 12, x: -2, z: 36, color: #C0392BFF
-  - name: hittite line, effective: 60, strength: 12, x: -2, z: 76, color: #D35400FF
-  - name: hittite phalanx, effective: 80, strength: 12, x: -4, z: 116, color: #8E44ADFF
-  - name: hittite guard, effective: 100, strength: 12, x: 2, z: 156, color: #B03A5BFF
+  - name: hittite line, effective: 33, strength: 11, x: 2, z: 31, unit: slinger, color: #8E44ADFF
+  - name: hittite chargers, effective: 21, strength: 11, x: -2, z: 71, unit: scout, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: hittite line, effective: 48, strength: 11, x: 0, z: 99, unit: spearman, color: #8E44ADFF
+  - name: hittite van, effective: 37, strength: 11, x: -2, z: 133, unit: slinger, color: #C0392BFF
+  - name: hittite rear, effective: 37, strength: 11, x: 2, z: 144, unit: slinger, color: #7D3C98FF
+  - name: hittite left column, effective: 39, strength: 11, x: -5, z: 167, unit: slinger, color: #B03A5BFF, shape: column
+  - name: hittite right column, effective: 39, strength: 11, x: 5, z: 169, unit: slinger, color: #7D3C98FF, shape: column
+  - name: hittite line, effective: 72, strength: 11, x: 4, z: 201, unit: spearman, color: #A93226FF
+  - name: hittite left column, effective: 33, strength: 11, x: -5, z: 212, unit: spearman, color: #A93226FF, shape: column
+  - name: hittite right column, effective: 33, strength: 11, x: 5, z: 214, unit: spearman, color: #7D3C98FF, shape: column
+  - name: hittite wedge, effective: 79, strength: 11, x: -2, z: 235, unit: slinger, color: #A93226FF, shape: wedge
+  - name: hittite chargers, effective: 46, strength: 11, x: 0, z: 275, unit: scout, color: #A93226FF, shape: wedge, charge: 2
+  - name: hittite left column, effective: 56, strength: 11, x: -5, z: 303, unit: slinger, color: #A93226FF, shape: column
+  - name: hittite right column, effective: 56, strength: 11, x: 5, z: 305, unit: slinger, color: #D35400FF, shape: column
+  - name: hittite left column, effective: 62, strength: 11, x: -5, z: 337, unit: slinger, color: #B03A5BFF, shape: column
+  - name: hittite right column, effective: 62, strength: 11, x: 5, z: 339, unit: slinger, color: #B03A5BFF, shape: column
+  - name: hittite household guard, effective: 105, strength: 11, x: 0, z: 364, unit: spearman, color: #B03A5BFF
 
 bosses:
-  - name: The Great King, power: 4818, x: 0, z: 216
+  - name: Hittite Lieutenant, power: 1097, x: 4, z: 146, rank: mini, unit: scout
+  - name: Hittite Champion, power: 2854, x: 3, z: 218, rank: big, unit: spearman
+  - name: Hittite Lieutenant, power: 1536, x: 4, z: 282, rank: mini, unit: scout
+  - name: The Great King, power: 5931, x: 0, z: 382, rank: ultra, unit: scout
+
+emplacements:
+  - kind: tower, x: 10, z: 174, health: 1, power: 15
+  - kind: tower, x: -10, z: 208, health: 1, power: 15

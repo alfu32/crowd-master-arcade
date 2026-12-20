@@ -2,35 +2,92 @@ name: The Foundry Uprising: Clash
 age: automation
 season: summer
 campaign: The Foundry Uprising
-road_length: 326
+scenery: rocks
+time: noon
+road_length: 618
 road_width: 16
-starting_soldiers: 25
-fire_rate: 4.8
-max_fire_rate: 40
+starting_soldiers: 26
+fire_rate: 4.2
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 56
+projectile_length: 39
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 3, x: 4, z: 56, unit: champion
-  - op: minus, param: manpower, val: 8, x: -4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: shield
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: -4, z: 136
-  - op: plus, param: soldierlife, val: 8, x: 4, z: 136
-  - op: plus, param: unit, val: 2, x: 4, z: 176, unit: marksman
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 176
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 52, width: 8
+  - op: plus, param: soldierlife, val: 6, x: 4, z: 52, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 86, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 86, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 120, width: 8, unit: air
+  - op: times, param: manpower, val: 2, x: 4, z: 120, width: 8
+  - op: minus, param: manpower, val: 8, x: -4, z: 154, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 154, width: 8
+  - op: minus, param: manpower, val: 14, x: -5, z: 188, width: 5.5
+  - op: plus, param: bulletpower, val: 4, x: 0, z: 188, width: 5.5
+  - op: plus, param: unit, val: 2, x: 5, z: 188, width: 5.5, unit: gunner
+  - op: plus, param: unit, val: 3, x: -4, z: 222, width: 8, unit: gunner
+  - op: plus, param: strike, val: 2, x: 4, z: 222, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 256, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 256, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 290, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 324, width: 8
+  - op: plus, param: manpower, val: 10, x: 4, z: 324, width: 8
+  - op: plus, param: unit, val: 2, x: -4, z: 358, width: 8, unit: air
+  - op: plus, param: unit, val: 2, x: 4, z: 358, width: 8, unit: gunner
+  - op: plus, param: strike, val: 2, x: -4, z: 392, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 392, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 426, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 426, width: 8
+  - op: plus, param: manpower, val: 14, x: -4, z: 460, width: 8
+  - op: minus, param: manpower, val: 20, x: 4, z: 460, width: 8
+  - op: minus, param: manpower, val: 20, x: -4, z: 494, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 494, width: 8
 
 enemy_brigades:
-  - name: foundry scouts, effective: 64, strength: 18, x: 2, z: 36, color: #C0392BFF
-  - name: foundry line, effective: 84, strength: 18, x: 2, z: 76, color: #D35400FF
-  - name: foundry phalanx, effective: 104, strength: 18, x: -4, z: 116, color: #8E44ADFF
-  - name: foundry guard, effective: 124, strength: 18, x: -2, z: 156, color: #B03A5BFF
-  - name: foundry host, effective: 144, strength: 18, x: -2, z: 196, color: #A93226FF
+  - name: foundry line, effective: 33, strength: 19, x: 4, z: 31, unit: combat_robot, color: #D35400FF
+  - name: foundry skirmishers, effective: 29, strength: 19, x: 0, z: 65, unit: combat_robot, color: #B03A5BFF, shape: loose
+  - name: foundry wedge, effective: 38, strength: 19, x: -4, z: 99, unit: combat_robot, color: #D35400FF, shape: wedge
+  - name: foundry line, effective: 40, strength: 19, x: 0, z: 133, unit: combat_robot, color: #7D3C98FF
+  - name: foundry skirmishers, effective: 34, strength: 19, x: 0, z: 167, unit: combat_robot, color: #D35400FF, shape: loose
+  - name: foundry chargers, effective: 22, strength: 19, x: 4, z: 184, unit: drone_fighter, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: foundry skirmishers, effective: 36, strength: 19, x: 0, z: 201, unit: combat_robot, color: #D35400FF, shape: loose
+  - name: foundry skirmishers, effective: 38, strength: 19, x: 0, z: 235, unit: combat_robot, color: #C0392BFF, shape: loose
+  - name: foundry wedge, effective: 42, strength: 19, x: 2, z: 246, unit: combat_robot, color: #8E44ADFF, shape: wedge
+  - name: foundry left column, effective: 31, strength: 19, x: -5, z: 269, unit: combat_robot, color: #C0392BFF, shape: column
+  - name: foundry right column, effective: 31, strength: 19, x: 5, z: 271, unit: combat_robot, color: #C0392BFF, shape: column
+  - name: foundry wedge, effective: 43, strength: 19, x: -4, z: 280, unit: combat_robot, color: #A93226FF, shape: wedge
+  - name: foundry chargers, effective: 30, strength: 19, x: 2, z: 309, unit: drone_fighter, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: foundry line, effective: 56, strength: 19, x: -2, z: 337, unit: combat_robot, color: #8E44ADFF
+  - name: foundry skirmishers, effective: 37, strength: 19, x: 0, z: 348, unit: combat_robot, color: #A93226FF, shape: loose
+  - name: foundry wedge, effective: 59, strength: 19, x: 0, z: 371, unit: combat_robot, color: #C0392BFF, shape: wedge
+  - name: foundry line, effective: 48, strength: 19, x: 2, z: 382, unit: combat_robot, color: #8E44ADFF
+  - name: foundry left column, effective: 36, strength: 19, x: -5, z: 405, unit: combat_robot, color: #B03A5BFF, shape: column
+  - name: foundry right column, effective: 36, strength: 19, x: 5, z: 407, unit: combat_robot, color: #A93226FF, shape: column
+  - name: foundry skirmishers, effective: 51, strength: 19, x: 0, z: 439, unit: combat_robot, color: #8E44ADFF, shape: loose
+  - name: foundry left column, effective: 40, strength: 19, x: -5, z: 473, unit: combat_robot, color: #B03A5BFF, shape: column
+  - name: foundry right column, effective: 40, strength: 19, x: 5, z: 475, unit: combat_robot, color: #D35400FF, shape: column
+  - name: foundry line, effective: 70, strength: 19, x: -2, z: 507, unit: combat_robot, color: #8E44ADFF
+  - name: foundry household guard, effective: 101, strength: 19, x: 0, z: 534, unit: combat_robot, color: #7D3C98FF
 
 bosses:
-  - name: The Overseer, power: 21896, x: 0, z: 256
+  - name: Foundry Lieutenant, power: 2664, x: 4, z: 146, rank: mini, unit: robot_tank
+  - name: Foundry Lieutenant, power: 3454, x: 4, z: 282, rank: mini, unit: robot_tank
+  - name: Foundry Champion, power: 7699, x: -3, z: 286, rank: big, unit: robot_tank
+  - name: Foundry Lieutenant, power: 4244, x: 0, z: 418, rank: mini, unit: robot_tank
+  - name: The Overseer, power: 15989, x: 0, z: 552, rank: ultra, unit: robot_tank
+
+emplacements:
+  - kind: tower, x: 10, z: 174, health: 1, power: 16
+  - kind: air_defence, x: -10, z: 208, health: 1, power: 19
+  - kind: tower, x: -10, z: 276, health: 1, power: 16
+  - kind: tower, x: 10, z: 310, health: 1, power: 16
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 21
+  - kind: tower, x: 10, z: 378, health: 1, power: 16
+  - kind: tower, x: -10, z: 412, health: 1, power: 16
+  - kind: tower, x: -10, z: 480, health: 1, power: 16
+  - kind: redoubt, x: 10, z: 487, health: 2, power: 21

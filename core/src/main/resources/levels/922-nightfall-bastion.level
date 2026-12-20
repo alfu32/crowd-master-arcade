@@ -29,6 +29,11 @@ decorations:
   - name: Nightfall Bastion second banner, power: 999999, x: 0, z: 368,  model: assets/bannner.obj,  color: #5F6A6DFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 73
+  - op: plus, param: strike, val: 1, x: -5, z: 179
+  - op: plus, param: strike, val: 2, x: 5, z: 282
+  - op: plus, param: medic, val: 1, x: 0, z: 79
+  - op: plus, param: priest, val: 1, x: 0, z: 162
   - op: plus, param: unit, val: 2, x: -6, z: 39, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 122, weapon: pierce
   - op: plus,  param: manpower, val: 36, x: -4, z: 22
@@ -48,19 +53,25 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 156
 
 enemy_brigades:
-  - name: night scouts, effective: 286, strength: 15, x: -7, z: 40,  color: #2B362BFF
-  - name: shadow flank, effective: 360, strength: 16, x: -4, z: 71,  color: #FFAE89FF
-  - name: bastion wall, effective: 464, strength: 17, x: 0, z: 90,  color: #5886DAFF
-  - name: night line, effective: 600, strength: 18, x: 4, z: 107,  color: #D468E9FF
-  - name: shadow line, effective: 600, strength: 19, x: 7, z: 134,  color: #AD6736FF
-  - name: bastion core, effective: 600, strength: 20, x: -1, z: 190,  color: #2B2B36FF
-  - name: night crown, effective: 600, strength: 21, x: 1, z: 210,  color: #89FFAEFF
-  - name: shadow crown, effective: 600, strength: 22, x: -7, z: 230,  color: #DA5886FF
-  - name: bastion tomb, effective: 600, strength: 23, x: -4, z: 286,  color: #E9D468FF
-  - name: final bastion, effective: 600, strength: 24, x: 0, z: 313,  color: #36AD67FF
+  - name: night scouts, effective: 260, strength: 15, x: -7, z: 40,  color: #2B362BFF
+  - name: shadow flank, effective: 260, strength: 16, x: -4, z: 71,  color: #FFAE89FF
+  - name: bastion wall, effective: 260, strength: 17, x: 0, z: 90,  color: #5886DAFF
+  - name: night line, effective: 260, strength: 18, x: 4, z: 107,  color: #D468E9FF
+  - name: shadow line, effective: 260, strength: 19, x: 7, z: 134,  color: #AD6736FF
+  - name: bastion core, effective: 260, strength: 20, x: -1, z: 190,  color: #2B2B36FF
+  - name: night crown, effective: 260, strength: 21, x: 1, z: 210,  color: #89FFAEFF
+  - name: shadow crown, effective: 260, strength: 22, x: -7, z: 230,  color: #DA5886FF
+  - name: bastion tomb, effective: 260, strength: 23, x: -4, z: 286,  color: #E9D468FF
+  - name: final bastion, effective: 260, strength: 24, x: 0, z: 313,  color: #36AD67FF
 
 bosses:
-  - name: Night Warden, power: 31000, x: 0, z: 387,  color: #AE89FFFF
-  - name: Shadow Wall, power: 73000, x: 0, z: 435,  color: #86DA58FF
-  - name: Bastion Heart, power: 103000, x: 0, z: 483,  color: #68E9D4FF
-  - name: Dusk Emperor, power: 502000, x: 0, z: 531,  model: assets/clown-head.obj,  color: #6736ADFF
+  - name: Night Warden, power: 237118, x: 0, z: 387,  color: #AE89FFFF
+  - name: Shadow Wall, power: 558375, x: 0, z: 435,  color: #86DA58FF
+  - name: Bastion Heart, power: 787845, x: 0, z: 483,  color: #68E9D4FF
+  - name: Dusk Emperor, power: 900000, x: 0, z: 531,  model: assets/clown-head.obj,  color: #6736ADFF, rank: ultra
+  - name: Lieutenant, power: 36876, x: 4, z: 193, rank: mini, unit: scout_car@modern
+
+emplacements:
+  - kind: tower, x: -10, z: 94, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 203, health: 1, power: 25
+  - kind: redoubt, x: -10, z: 312, health: 2, power: 28

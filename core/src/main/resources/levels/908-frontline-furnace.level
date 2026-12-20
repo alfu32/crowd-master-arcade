@@ -29,6 +29,8 @@ decorations:
   - name: Frontline Furnace second banner, power: 999999, x: 0, z: 260,  model: assets/bannner.obj,  color: #7A6A57FF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 167
+  - op: plus, param: medic, val: 1, x: -5, z: 70
   - op: plus, param: unit, val: 2, x: -6, z: 36, unit: champion
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: shield
   - op: plus,  param: manpower, val: 18, x: -2, z: 20
@@ -45,15 +47,19 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 122
 
 enemy_brigades:
-  - name: furnace pickets, effective: 151, strength: 15, x: -3, z: 36,  color: #252166FF
-  - name: ember flank, effective: 198, strength: 16, x: 3, z: 52,  color: #55F4A9FF
-  - name: heat wall, effective: 266, strength: 17, x: -5, z: 69,  color: #984836FF
-  - name: smoke line, effective: 355, strength: 18, x: 5, z: 98,  color: #D266FFFF
-  - name: burn reserve, effective: 444, strength: 19, x: 0, z: 135,  color: #33DE68FF
-  - name: pressure ridge, effective: 596, strength: 20, x: -2, z: 153,  color: #662521FF
-  - name: final spark, effective: 600, strength: 21, x: 2, z: 180,  color: #A955F4FF
-  - name: furnace gate, effective: 600, strength: 22, x: -3, z: 207,  color: #369848FF
+  - name: furnace pickets, effective: 260, strength: 15, x: -3, z: 36,  color: #252166FF
+  - name: ember flank, effective: 260, strength: 16, x: 3, z: 52,  color: #55F4A9FF
+  - name: heat wall, effective: 260, strength: 17, x: -5, z: 69,  color: #984836FF
+  - name: smoke line, effective: 260, strength: 18, x: 5, z: 98,  color: #D266FFFF
+  - name: burn reserve, effective: 260, strength: 19, x: 0, z: 135,  color: #33DE68FF
+  - name: pressure ridge, effective: 260, strength: 20, x: -2, z: 153,  color: #662521FF
+  - name: final spark, effective: 260, strength: 21, x: 2, z: 180,  color: #A955F4FF
+  - name: furnace gate, effective: 260, strength: 22, x: -3, z: 207,  color: #369848FF
 
 bosses:
-  - name: Captain Cinder, power: 96000, x: 0, z: 375,  color: #F4A955FF
-  - name: Furnace Warden, power: 383000, x: 0, z: 375,  model: assets/clown-head.obj,  color: #483698FF
+  - name: Captain Cinder, power: 526770, x: 0, z: 375,  color: #F4A955FF, rank: ultra
+  - name: Furnace Warden, power: 900000, x: 0, z: 375,  model: assets/clown-head.obj,  color: #483698FF
+  - name: Lieutenant, power: 11743, x: -4, z: 187, rank: mini, unit: knight
+
+emplacements:
+  - kind: tower, x: -10, z: 197, health: 1, power: 17

@@ -9,6 +9,11 @@ object LevelTextWriter {
         level.season?.let { appendLine("season: ${it.name.lowercase()}") }
         level.campaign?.let { appendLine("campaign: $it") }
         if (level.unlocked) appendLine("unlocked: true")
+        level.scenery?.let { appendLine("scenery: $it") }
+        level.time?.let { appendLine("time: $it") }
+        level.unitNames.forEach { (unit, title) -> appendLine("${unit.name.lowercase()}_name: $title") }
+        level.unitModels.forEach { (unit, key) -> appendLine("${unit.name.lowercase()}_model_key: $key") }
+        if (!level.aircraft) appendLine("aircraft: none")
         appendLine("road_length: ${number(level.roadLength)}")
         appendLine("road_width: ${number(level.roadWidth)}")
         appendLine("starting_soldiers: ${level.startingSoldiers}")
@@ -38,6 +43,7 @@ object LevelTextWriter {
                 CardTarget.WEAPON -> append(", weapon: ${card.variant ?: "explosive"}")
                 else -> Unit
             }
+            if (card.halfWidth > 0f) append(", width: ${number(card.halfWidth * 2f)}")
             card.modelPath?.takeIf { it.isNotBlank() }?.let { append(", model: $it") }
             appendLine()
         }
@@ -66,6 +72,9 @@ object LevelTextWriter {
             enemy.name?.takeIf { it.isNotBlank() }?.let { append("  - name: $it, ") } ?: append("  - ")
             append("effective: ${enemy.effective}, strength: ${number(enemy.unitStrength)}, ")
             append("x: ${number(enemy.x)}, z: ${number(enemy.z)}")
+            enemy.unit?.let { append(", unit: $it") }
+            if (enemy.charge != 0f) append(", charge: ${number(enemy.charge)}")
+            enemy.shape?.let { append(", shape: $it") }
             enemy.modelPath?.takeIf { it.isNotBlank() }?.let { append(", model: $it") }
             enemy.color?.let { append(", color: ${color(it)}") }
             appendLine()
@@ -76,9 +85,20 @@ object LevelTextWriter {
         level.bosses.forEach { boss ->
             boss.name?.takeIf { it.isNotBlank() }?.let { append("  - name: $it, ") } ?: append("  - ")
             append("power: ${number(boss.power)}, x: ${number(boss.x)}, z: ${number(boss.z)}")
+            if (boss.rank != BossRank.BIG) append(", rank: ${boss.rank.name.lowercase()}")
+            boss.unit?.let { append(", unit: $it") }
             boss.modelPath?.takeIf { it.isNotBlank() }?.let { append(", model: $it") }
             boss.color?.let { append(", color: ${color(it)}") }
             appendLine()
+        }
+
+        if (level.emplacements.isNotEmpty()) {
+            appendLine()
+            appendLine("emplacements:")
+            level.emplacements.forEach {
+                append("  - kind: ${it.kind.name.lowercase()}, x: ${number(it.x)}, z: ${number(it.z)}, ")
+                appendLine("health: ${number(it.health)}, power: ${number(it.power)}")
+            }
         }
     }
 
@@ -108,5 +128,9 @@ object LevelTextWriter {
             CardTarget.BULLET_RANGE -> "bulletrange"
             CardTarget.UNIT -> "unit"
             CardTarget.WEAPON -> "weapon"
+            CardTarget.STRIKE -> "strike"
+            CardTarget.MEDIC -> "medic"
+            CardTarget.PRIEST -> "priest"
+            CardTarget.SUPPLY -> "supply"
         }
 }

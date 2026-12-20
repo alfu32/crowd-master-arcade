@@ -13,10 +13,13 @@ import com.crowdmasterarcade.model.CardOperation
 import com.crowdmasterarcade.model.CardTarget
 import com.crowdmasterarcade.model.PlayerBrigade
 import com.crowdmasterarcade.model.Road
+import com.crowdmasterarcade.model.Support
 
 object CardEffectSystem {
     private const val MAX_PER_SPECIAL_CLASS = 12
     private const val MAX_PERK_LEVEL = 3
+    const val MAX_ARMY = 260
+    private const val MAX_PER_SUPPORT = 4
 
     fun applyCard(appModel: AppModel, card: Card) {
         applyCard(appModel.player, card, appModel.runtimeConfig.maxFireRate, appModel.road.width, appModel)
@@ -42,6 +45,13 @@ object CardEffectSystem {
             CardTarget.BULLET_RANGE -> appModel?.let { applyBulletRange(it, card) }
             CardTarget.UNIT -> applyUnit(player, card)
             CardTarget.WEAPON -> applyWeapon(player, card)
+            CardTarget.STRIKE -> appModel?.let {
+                val change = card.value.toInt() * if (isGood(card)) 1 else -1
+                it.strikeCharges = (it.strikeCharges + change).coerceIn(0, WarfareSystem.MAX_STRIKES)
+            }
+            CardTarget.MEDIC -> appModel?.let { applySupport(it, card, Support.MEDIC) }
+            CardTarget.PRIEST -> appModel?.let { applySupport(it, card, Support.PRIEST) }
+            CardTarget.SUPPLY -> appModel?.let { applySupport(it, card, Support.SUPPLY) }
         }
         appModel?.let { announce(it, card) }
         if (appModel != null && player.soldiers.size < before) {
@@ -140,6 +150,15 @@ object CardEffectSystem {
         }
     }
 
+    private fun applySupport(appModel: AppModel, card: Card, support: Support) {
+        val change = card.value.toInt() * if (isGood(card)) 1 else -1
+        appModel.supports[support] = (appModel.support(support) + change).coerceIn(0, MAX_PER_SUPPORT)
+        // Fresh ammunition shows at once.
+        if (support == Support.SUPPLY && change > 0) {
+            appModel.player.fireRate = (appModel.player.fireRate * 1.1f).coerceAtMost(appModel.runtimeConfig.maxFireRate)
+        }
+    }
+
     private fun applyWeapon(player: PlayerBrigade, card: Card) {
         val perk = perkOf(card)
         val level = player.perk(perk)
@@ -159,7 +178,7 @@ object CardEffectSystem {
         WeaponPerk.entries.firstOrNull { it.name.equals(card.variant, ignoreCase = true) } ?: WeaponPerk.EXPLOSIVE
 
     /** The figure and caption written on a gate. */
-    fun gateText(card: Card, age: Age): Pair<String, String> {
+    fun gateText(card: Card, age: Age, names: Map<UnitClass, String> = emptyMap()): Pair<String, String> {
         val value = card.value.toInt()
         val label = when (card.operation) {
             CardOperation.PLUS -> "+$value"
@@ -173,7 +192,11 @@ object CardEffectSystem {
             CardTarget.BULLET_POWER -> "Damage"
             CardTarget.SOLDIER_LIFE -> "Armour"
             CardTarget.BULLET_RANGE -> "Range"
-            CardTarget.UNIT -> age.unit(unitClassOf(card)).title
+            CardTarget.UNIT -> unitClassOf(card).let { names[it] ?: age.unit(it).title }
+            CardTarget.STRIKE -> age.strikeName
+            CardTarget.MEDIC -> age.supportName(Support.MEDIC)
+            CardTarget.PRIEST -> age.supportName(Support.PRIEST)
+            CardTarget.SUPPLY -> age.supportName(Support.SUPPLY)
             CardTarget.WEAPON -> perkOf(card).title
         }
         return label to title
@@ -183,13 +206,14 @@ object CardEffectSystem {
         card.operation == CardOperation.PLUS || card.operation == CardOperation.TIMES
 
     private fun announce(appModel: AppModel, card: Card) {
-        val (label, title) = gateText(card, appModel.age)
+        val (label, title) = gateText(card, appModel.age, appModel.levelData.unitNames)
         appModel.emit(GameEvent.Gate(card.position.cpy(), label, title, isGood(card)))
     }
 
     fun addSoldiers(player: PlayerBrigade, count: Int) {
-        if (count <= 0) return
-        player.soldiers.addAll(AppModelFactory.createSoldiers(count, player.soldierHealth))
+        val room = minOf(count, MAX_ARMY - player.soldiers.size)
+        if (room <= 0) return
+        player.soldiers.addAll(AppModelFactory.createSoldiers(room, player.soldierHealth))
     }
 
     fun removeSoldiers(player: PlayerBrigade, count: Int) {

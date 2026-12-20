@@ -3,15 +3,17 @@ package com.crowdmasterarcade.model
 import com.badlogic.gdx.math.Vector3
 import com.crowdmasterarcade.config.GameConfig
 import com.crowdmasterarcade.controller.FormationSystem
+import java.util.concurrent.atomic.AtomicLong
 
 object AppModelFactory {
-    private var nextId = 1L
+    // Ids only need to be unique, and levels may be simulated on several threads.
+    private val ids = AtomicLong(1L)
+    private val nextId: Long get() = ids.getAndIncrement()
 
     fun initAppModel(
         levelDefinition: LevelDefinition = DefaultLevels.ravenBend(),
         campaignContext: CampaignLevelContext = CampaignLevelContext.singleLevel(levelDefinition)
     ): AppModel {
-        nextId = 1L
         val road = Road(
             width = levelDefinition.roadWidth,
             length = levelDefinition.roadLength,
@@ -55,6 +57,9 @@ object AppModelFactory {
 
         return AppModel(
             age = age,
+            emplacements = levelDefinition.emplacements.mapTo(mutableListOf()) {
+                Emplacement(it.kind, Vector3(it.x, 0f, it.z + GameConfig.LEVEL_INTRO_DISTANCE), it.health, it.power)
+            },
             gameState = GameState.RUNNING,
             player = player,
             enemyBrigades = enemies,
@@ -72,7 +77,12 @@ object AppModelFactory {
                 levelNumber = campaignContext.levelNumber,
                 totalLevels = campaignContext.totalLevels,
                 season = levelDefinition.season,
-                campaign = levelDefinition.campaign
+                campaign = levelDefinition.campaign,
+                scenery = levelDefinition.scenery,
+                time = levelDefinition.time,
+                unitNames = levelDefinition.unitNames,
+                unitModels = levelDefinition.unitModels,
+                aircraft = levelDefinition.aircraft
             ),
             runtimeConfig = RuntimeConfig(
                 maxFireRate = levelDefinition.maxFireRate,
@@ -93,7 +103,7 @@ object AppModelFactory {
     fun createSoldiers(count: Int, health: Float = GameConfig.SOLDIER_HEALTH): MutableList<RegularSoldier> =
         MutableList(count.coerceAtLeast(0)) {
             RegularSoldier(
-                id = nextId++,
+                id = nextId,
                 localOffset = Vector3(),
                 worldPosition = Vector3(),
                 health = health,
@@ -103,7 +113,7 @@ object AppModelFactory {
 
     private fun card(definition: CardDefinition, levelModels: LevelModelPaths, zOffset: Float): Card =
         Card(
-            id = nextId++,
+            id = nextId,
             operation = definition.operation,
             target = definition.target,
             value = definition.value,
@@ -115,11 +125,13 @@ object AppModelFactory {
                 CardTarget.BULLET_RANGE -> levelModels.bulletRangeCard
                 CardTarget.UNIT -> levelModels.manpowerCard
                 CardTarget.WEAPON -> levelModels.firepowerCard
+                CardTarget.STRIKE, CardTarget.MEDIC, CardTarget.PRIEST, CardTarget.SUPPLY -> levelModels.manpowerCard
             },
             position = Vector3(definition.x, 0.7f, definition.z + zOffset),
             speed = GameConfig.CARD_SPEED,
             active = true,
-            variant = definition.variant
+            variant = definition.variant,
+            halfWidth = definition.halfWidth
         )
 
     private fun enemy(
@@ -134,7 +146,7 @@ object AppModelFactory {
         soldiers.forEach { it.health = definition.unitStrength }
         val modelPath = definition.modelPath ?: levelModels.soldier
         val brigade = EnemyBrigade(
-            id = nextId++,
+            id = nextId,
             name = definition.name ?: "brigade $index",
             position = Vector3(definition.x, GameConfig.PLAYER_Y, definition.z + zOffset),
             speed = GameConfig.ENEMY_SPEED,
@@ -143,7 +155,10 @@ object AppModelFactory {
             color = definition.color ?: levelColors.enemy,
             soldiers = soldiers,
             alive = true,
-            formationSpacing = formationSpacing(modelPath)
+            formationSpacing = formationSpacing(modelPath),
+            unit = definition.unit,
+            charge = definition.charge,
+            shape = definition.shape
         )
         FormationSystem.recalculateEnemyFormation(brigade, road)
         FormationSystem.updateEnemyFormation(brigade, 1f)
@@ -152,7 +167,7 @@ object AppModelFactory {
 
     private fun decoration(definition: DecorationDefinition, levelColors: LevelColors, zOffset: Float): Decoration =
         Decoration(
-            id = nextId++,
+            id = nextId,
             name = definition.name,
             position = Vector3(definition.x, 0.7f, definition.z + zOffset),
             health = definition.power,
@@ -168,7 +183,7 @@ object AppModelFactory {
         zOffset: Float
     ): Decoration =
         Decoration(
-            id = nextId++,
+            id = nextId,
             name = definition.name,
             position = Vector3(definition.x, 0.7f, definition.z + zOffset),
             health = definition.power,
@@ -187,6 +202,11 @@ object AppModelFactory {
     ): Boss =
         (definition.modelPath ?: levelModels.boss).let { modelPath ->
             val footprint = ModelFootprintCatalog.footprint(modelPath)
+            val size = when (definition.rank) {
+                BossRank.MINI -> 0.75f
+                BossRank.BIG -> 1f
+                BossRank.ULTRA -> 1.6f
+            }
             Boss(
                 name = definition.name ?: "General $index",
                 position = Vector3(definition.x, 1.2f, definition.z + zOffset),
@@ -194,16 +214,18 @@ object AppModelFactory {
                 maxHealth = definition.power,
                 modelPath = modelPath,
                 color = definition.color ?: levelColors.boss,
-                hitHalfWidth = footprint.halfWidth,
-                hitHalfDepth = footprint.halfDepth,
+                hitHalfWidth = footprint.halfWidth * size,
+                hitHalfDepth = footprint.halfDepth * size,
                 speed = GameConfig.BOSS_SPEED,
                 active = true,
-                alive = true
+                alive = true,
+                rank = definition.rank,
+                unit = definition.unit
             )
         }
 
     private fun projectile(active: Boolean): Projectile =
-        Projectile(nextId++, Vector3(), Vector3(), GameConfig.PROJECTILE_DAMAGE, remainingLife = 0f, active)
+        Projectile(nextId, Vector3(), Vector3(), GameConfig.PROJECTILE_DAMAGE, remainingLife = 0f, active)
 
     private fun formationSpacing(modelPath: String): Float {
         val footprint = ModelFootprintCatalog.footprint(modelPath, GameConfig.SOLDIER_SPACING * 0.5f)

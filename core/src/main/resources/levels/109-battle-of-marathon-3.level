@@ -2,36 +2,77 @@ name: Battle of Marathon: Last Stand
 age: classical
 season: summer
 campaign: Battle of Marathon
-road_length: 326
+scenery: rocks
+time: night
+marksman_name: Archer
+gunner_name: Javelin thrower
+road_length: 482
 road_width: 16
 starting_soldiers: 21
-fire_rate: 3.3
-max_fire_rate: 40
+fire_rate: 3.2
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 46
+projectile_length: 34
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 20, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: champion
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: shield
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: minus, param: manpower, val: 12, x: -4, z: 136
-  - op: plus, param: bulletpower, val: 6, x: 4, z: 176
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 176
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 25, x: -5, z: 52, width: 5.5
+  - op: div, param: firepower, val: 2, x: 0, z: 52, width: 5.5
+  - op: plus, param: bulletpower, val: 4, x: 5, z: 52, width: 5.5
+  - op: plus, param: unit, val: 3, x: -4, z: 86, width: 8, unit: gunner
+  - op: plus, param: strike, val: 1, x: 4, z: 86, width: 8
+  - op: plus, param: manpower, val: 20, x: -4, z: 120, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 120, width: 8, unit: marksman
+  - op: div, param: manpower, val: 2, x: -5, z: 154, width: 5.5
+  - op: plus, param: manpower, val: 30, x: 0, z: 154, width: 5.5
+  - op: plus, param: soldierlife, val: 4, x: 5, z: 154, width: 5.5
+  - op: plus, param: manpower, val: 25, x: -4, z: 188, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 188, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 222, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 222, width: 8, weapon: pierce
+  - op: times, param: manpower, val: 2, x: -4, z: 256, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 256, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 290, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 290, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 324, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 324, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 358, width: 8, weapon: shield
+  - op: minus, param: soldierlife, val: 3, x: 4, z: 358, width: 8
 
 enemy_brigades:
-  - name: persian scouts, effective: 52, strength: 13, x: 4, z: 36, color: #C0392BFF
-  - name: persian line, effective: 72, strength: 13, x: 0, z: 76, color: #D35400FF
-  - name: persian phalanx, effective: 92, strength: 13, x: 2, z: 116, color: #8E44ADFF
-  - name: persian guard, effective: 112, strength: 13, x: -2, z: 156, color: #B03A5BFF
-  - name: persian host, effective: 132, strength: 13, x: 0, z: 196, color: #A93226FF
+  - name: persian line, effective: 52, strength: 12, x: 2, z: 31, unit: hoplite, color: #7D3C98FF
+  - name: persian skirmishers, effective: 52, strength: 12, x: 0, z: 65, unit: archer, color: #8E44ADFF, shape: loose
+  - name: persian left column, effective: 44, strength: 12, x: -5, z: 99, unit: hoplite, color: #D35400FF, shape: column
+  - name: persian right column, effective: 44, strength: 12, x: 5, z: 101, unit: hoplite, color: #C0392BFF, shape: column
+  - name: persian left column, effective: 50, strength: 12, x: -5, z: 133, unit: hoplite, color: #7D3C98FF, shape: column
+  - name: persian right column, effective: 50, strength: 12, x: 5, z: 135, unit: hoplite, color: #D35400FF, shape: column
+  - name: persian line, effective: 98, strength: 12, x: -2, z: 167, unit: hoplite, color: #B03A5BFF
+  - name: persian wedge, effective: 109, strength: 12, x: 2, z: 201, unit: archer, color: #A93226FF, shape: wedge
+  - name: persian van, effective: 57, strength: 12, x: -4, z: 212, unit: hoplite, color: #C0392BFF
+  - name: persian rear, effective: 57, strength: 12, x: 4, z: 223, unit: hoplite, color: #C0392BFF
+  - name: persian wedge, effective: 118, strength: 12, x: 0, z: 235, unit: hoplite, color: #A93226FF, shape: wedge
+  - name: persian left column, effective: 77, strength: 12, x: -5, z: 269, unit: archer, color: #C0392BFF, shape: column
+  - name: persian right column, effective: 77, strength: 12, x: 5, z: 271, unit: archer, color: #7D3C98FF, shape: column
+  - name: persian wedge, effective: 139, strength: 12, x: 4, z: 303, unit: hoplite, color: #C0392BFF, shape: wedge
+  - name: persian wedge, effective: 106, strength: 12, x: 4, z: 314, unit: hoplite, color: #D35400FF, shape: wedge
+  - name: persian wedge, effective: 150, strength: 12, x: -2, z: 337, unit: hoplite, color: #7D3C98FF, shape: wedge
+  - name: persian chargers, effective: 62, strength: 12, x: 4, z: 354, unit: horseman, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: persian van, effective: 103, strength: 12, x: 2, z: 371, unit: hoplite, color: #D35400FF
+  - name: persian rear, effective: 103, strength: 12, x: -2, z: 382, unit: hoplite, color: #B03A5BFF
+  - name: persian household guard, effective: 171, strength: 12, x: 0, z: 398, unit: hoplite, color: #B03A5BFF
 
 bosses:
-  - name: Persian Champion, power: 2956, x: -3, z: 246
-  - name: The Satrap, power: 8448, x: 2, z: 280
+  - name: Persian Lieutenant, power: 2246, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Persian Lieutenant, power: 2664, x: 4, z: 214, rank: mini, unit: cataphract
+  - name: Persian Champion, power: 6004, x: -3, z: 218, rank: big, unit: cataphract
+  - name: Persian Lieutenant, power: 3086, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: Persian Lieutenant, power: 3504, x: -4, z: 350, rank: mini, unit: cataphract
+  - name: The Satrap, power: 14780, x: 0, z: 416, rank: ultra, unit: cataphract
+
+emplacements:
+  - kind: tower, x: -10, z: 140, health: 1, power: 24
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 34

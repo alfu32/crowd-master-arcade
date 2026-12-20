@@ -29,6 +29,10 @@ decorations:
   - name: Dead Causeway second banner, power: 999999, x: 0, z: 219,  model: assets/bannner.obj,  color: #6A645BFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 135
+  - op: plus, param: strike, val: 2, x: 5, z: 304
+  - op: plus, param: medic, val: 1, x: 5, z: 70
+  - op: plus, param: priest, val: 1, x: -5, z: 160
   - op: plus, param: unit, val: 2, x: -6, z: 48, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 113, weapon: pierce
   - op: plus,  param: manpower, val: 30, x: 0, z: 16
@@ -47,18 +51,23 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 103
 
 enemy_brigades:
-  - name: dead causeway front, effective: 228, strength: 15, x: 0, z: 24,  color: #333C27FF
-  - name: causeway right, effective: 273, strength: 16, x: -7, z: 40,  color: #DD95C2FF
-  - name: causeway left, effective: 333, strength: 17, x: 7, z: 70,  color: #DFCC72FF
-  - name: bridge brace, effective: 451, strength: 18, x: -4, z: 105,  color: #7B8A7AFF
-  - name: bridge lock, effective: 584, strength: 19, x: 4, z: 128,  color: #985880FF
-  - name: bridge core, effective: 600, strength: 20, x: -7, z: 155,  color: #27333CFF
-  - name: bridge final, effective: 600, strength: 21, x: 7, z: 211,  color: #C2DD95FF
-  - name: dead causeway crown, effective: 600, strength: 22, x: 0, z: 267,  color: #72DFCCFF
-  - name: causeway tomb, effective: 600, strength: 23, x: -7, z: 286,  color: #7A7B8AFF
-  - name: final blockade, effective: 600, strength: 24, x: 7, z: 342,  color: #809858FF
+  - name: dead causeway front, effective: 260, strength: 15, x: 0, z: 24,  color: #333C27FF
+  - name: causeway right, effective: 260, strength: 16, x: -7, z: 40,  color: #DD95C2FF
+  - name: causeway left, effective: 260, strength: 17, x: 7, z: 70,  color: #DFCC72FF
+  - name: bridge brace, effective: 260, strength: 18, x: -4, z: 105,  color: #7B8A7AFF
+  - name: bridge lock, effective: 260, strength: 19, x: 4, z: 128,  color: #985880FF
+  - name: bridge core, effective: 260, strength: 20, x: -7, z: 155,  color: #27333CFF
+  - name: bridge final, effective: 260, strength: 21, x: 7, z: 211,  color: #C2DD95FF
+  - name: dead causeway crown, effective: 260, strength: 22, x: 0, z: 267,  color: #72DFCCFF
+  - name: causeway tomb, effective: 260, strength: 23, x: -7, z: 286,  color: #7A7B8AFF
+  - name: final blockade, effective: 260, strength: 24, x: 7, z: 342,  color: #809858FF
 
 bosses:
-  - name: Ravager Spire, power: 35000, x: 0, z: 453,  color: #95C2DDFF
-  - name: Iron Wake, power: 82000, x: 0, z: 501,  color: #CC72DFFF
-  - name: Causeway Tyrant, power: 467000, x: 0, z: 549,  model: assets/bigbot.obj,  color: #8A7A7BFF
+  - name: Ravager Spire, power: 246096, x: 0, z: 453,  color: #95C2DDFF
+  - name: Iron Wake, power: 576569, x: 0, z: 501,  color: #CC72DFFF
+  - name: Causeway Tyrant, power: 900000, x: 0, z: 549,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
+  - name: Lieutenant, power: 28512, x: -4, z: 226, rank: mini, unit: lancer
+
+emplacements:
+  - kind: tower, x: -10, z: 138, health: 1, power: 20
+  - kind: redoubt, x: 10, z: 334, health: 2, power: 27

@@ -29,6 +29,8 @@ decorations:
   - name: Badlands Zombie March second banner, power: 999999, x: 0, z: 293,  model: assets/bannner.obj,  color: #9A805FFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 224
+  - op: plus, param: medic, val: 1, x: 5, z: 74
   - op: plus, param: unit, val: 2, x: 6, z: 46, unit: siege
   - op: plus, param: weapon, val: 1, x: 6, z: 112, weapon: multishot
   - op: plus,  param: manpower, val: 25, x: -7, z: 20
@@ -52,21 +54,25 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 172
 
 enemy_brigades:
-  - name: badlands shamblers, effective: 172, strength: 14, x: -7, z: 38,  color: #2B1F65FF
-  - name: dust zombies, effective: 230, strength: 15, x: 7, z: 60,  color: #48D699FF
-  - name: canyon biters, effective: 287, strength: 16, x: -2, z: 87,  color: #987757FF
-  - name: sunken dead, effective: 344, strength: 17, x: 2, z: 103,  color: #5757ECFF
-  - name: ash walkers, effective: 401, strength: 18, x: -7, z: 119,  color: #33C465FF
-  - name: badlands horde, effective: 512, strength: 18, x: 7, z: 159,  color: #652B1FFF
-  - name: grave dust swarm, effective: 432, strength: 19, x: 0, z: 208,  color: #9948D6FF
-  - name: ridge zombies, effective: 500, strength: 19, x: -7, z: 224,  color: #579877FF
-  - name: bone field, effective: 600, strength: 20, x: 7, z: 272,  color: #EC5757FF
-  - name: dead river crossing, effective: 600, strength: 21, x: -2, z: 328,  color: #6533C4FF
-  - name: badlands zombie wall, effective: 600, strength: 22, x: 2, z: 350,  color: #1F652BFF
-  - name: last infected legion, effective: 600, strength: 23, x: -7, z: 372,  color: #D69948FF
+  - name: badlands shamblers, effective: 260, strength: 14, x: -7, z: 38,  color: #2B1F65FF
+  - name: dust zombies, effective: 260, strength: 15, x: 7, z: 60,  color: #48D699FF
+  - name: canyon biters, effective: 260, strength: 16, x: -2, z: 87,  color: #987757FF
+  - name: sunken dead, effective: 260, strength: 17, x: 2, z: 103,  color: #5757ECFF
+  - name: ash walkers, effective: 260, strength: 18, x: -7, z: 119,  color: #33C465FF
+  - name: badlands horde, effective: 260, strength: 18, x: 7, z: 159,  color: #652B1FFF
+  - name: grave dust swarm, effective: 260, strength: 19, x: 0, z: 208,  color: #9948D6FF
+  - name: ridge zombies, effective: 260, strength: 19, x: -7, z: 224,  color: #579877FF
+  - name: bone field, effective: 260, strength: 20, x: 7, z: 272,  color: #EC5757FF
+  - name: dead river crossing, effective: 260, strength: 21, x: -2, z: 328,  color: #6533C4FF
+  - name: badlands zombie wall, effective: 260, strength: 22, x: 2, z: 350,  color: #1F652BFF
+  - name: last infected legion, effective: 260, strength: 23, x: -7, z: 372,  color: #D69948FF
 
 bosses:
-  - name: Sheriff Rotjaw, power: 57000, x: 0, z: 483,  color: #D69948FF
-  - name: Mother Badlands, power: 95000, x: 0, z: 531,  color: #775798FF
-  - name: The Zombie Baron, power: 163000, x: 0, z: 579,  color: #57EC57FF
-  - name: Dead Mesa Colossus, power: 345000, x: 0, z: 627,  model: assets/clown-head.obj,  color: #C46533FF
+  - name: Sheriff Rotjaw, power: 268762, x: 0, z: 483,  color: #D69948FF
+  - name: Mother Badlands, power: 447937, x: 0, z: 531,  color: #775798FF
+  - name: The Zombie Baron, power: 768565, x: 0, z: 579,  color: #57EC57FF
+  - name: Dead Mesa Colossus, power: 900000, x: 0, z: 627,  model: assets/clown-head.obj,  color: #C46533FF, rank: ultra
+  - name: Lieutenant, power: 5573, x: 0, z: 241, rank: mini, unit: scout
+
+emplacements:
+  - kind: tower, x: -10, z: 251, health: 1, power: 15

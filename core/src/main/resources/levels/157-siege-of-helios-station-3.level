@@ -2,39 +2,95 @@ name: Siege of Helios Station: Last Stand
 age: fusion
 season: summer
 campaign: Siege of Helios Station
-road_length: 366
+scenery: rocks
+time: dusk
+road_length: 686
 road_width: 16
 starting_soldiers: 29
-fire_rate: 5.0
-max_fire_rate: 40
+fire_rate: 4.3
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 58
+projectile_length: 40
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 20, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: champion
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: shield
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: -4, z: 136
-  - op: plus, param: soldierlife, val: 8, x: 4, z: 136
-  - op: plus, param: bulletpower, val: 6, x: 4, z: 176
-  - op: plus, param: soldierlife, val: 8, x: -4, z: 176
-  - op: plus, param: weapon, val: 1, x: -4, z: 216, weapon: explosive
-  - op: plus, param: bulletrange, val: 15, x: 4, z: 216
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 52, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 52, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 86, width: 8, weapon: explosive
+  - op: minus, param: manpower, val: 14, x: 4, z: 86, width: 8
+  - op: minus, param: manpower, val: 8, x: -4, z: 120, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 120, width: 8
+  - op: plus, param: bulletpower, val: 4, x: -4, z: 154, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 154, width: 8, weapon: explosive
+  - op: minus, param: manpower, val: 8, x: -4, z: 188, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 188, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 222, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 222, width: 8
+  - op: plus, param: soldierlife, val: 4, x: -4, z: 256, width: 8
+  - op: plus, param: unit, val: 2, x: 4, z: 256, width: 8, unit: marksman
+  - op: plus, param: unit, val: 3, x: -4, z: 290, width: 8, unit: siege
+  - op: plus, param: strike, val: 2, x: 4, z: 290, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 324, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 324, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 358, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 358, width: 8
+  - op: minus, param: manpower, val: 14, x: -4, z: 392, width: 8
+  - op: minus, param: manpower, val: 14, x: 4, z: 392, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 426, width: 8, weapon: explosive
+  - op: plus, param: supply, val: 1, x: 4, z: 426, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 460, width: 8
+  - op: minus, param: soldierlife, val: 3, x: 4, z: 460, width: 8
+  - op: div, param: firepower, val: 2, x: -4, z: 494, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 494, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 528, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 528, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 562, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 562, width: 8
 
 enemy_brigades:
-  - name: helios scouts, effective: 78, strength: 19, x: 2, z: 36, color: #C0392BFF
-  - name: helios line, effective: 98, strength: 19, x: 0, z: 76, color: #D35400FF
-  - name: helios phalanx, effective: 118, strength: 19, x: 4, z: 116, color: #8E44ADFF
-  - name: helios guard, effective: 138, strength: 19, x: -4, z: 156, color: #B03A5BFF
-  - name: helios host, effective: 158, strength: 19, x: 2, z: 196, color: #A93226FF
-  - name: helios reserve, effective: 178, strength: 19, x: 2, z: 236, color: #7D3C98FF
+  - name: helios line, effective: 47, strength: 21, x: 2, z: 31, unit: exo_trooper, color: #8E44ADFF
+  - name: helios van, effective: 30, strength: 21, x: -2, z: 65, unit: railgun_team, color: #D35400FF
+  - name: helios rear, effective: 30, strength: 21, x: 2, z: 76, unit: exo_trooper, color: #C0392BFF
+  - name: helios wedge, effective: 50, strength: 21, x: 0, z: 99, unit: railgun_team, color: #A93226FF, shape: wedge
+  - name: helios wedge, effective: 53, strength: 21, x: -4, z: 133, unit: railgun_team, color: #A93226FF, shape: wedge
+  - name: helios van, effective: 37, strength: 21, x: 0, z: 167, unit: railgun_team, color: #8E44ADFF
+  - name: helios rear, effective: 37, strength: 21, x: 0, z: 178, unit: exo_trooper, color: #A93226FF
+  - name: helios chargers, effective: 30, strength: 21, x: 2, z: 184, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: helios chargers, effective: 33, strength: 21, x: 0, z: 207, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: helios chargers, effective: 30, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
+  - name: helios line, effective: 63, strength: 21, x: -2, z: 235, unit: exo_trooper, color: #D35400FF
+  - name: helios wedge, effective: 67, strength: 21, x: 4, z: 269, unit: railgun_team, color: #7D3C98FF, shape: wedge
+  - name: helios chargers, effective: 37, strength: 21, x: 2, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: helios skirmishers, effective: 57, strength: 21, x: 0, z: 337, unit: exo_trooper, color: #A93226FF, shape: loose
+  - name: helios chargers, effective: 40, strength: 21, x: 4, z: 377, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 77, strength: 21, x: -4, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: helios left column, effective: 47, strength: 21, x: -5, z: 439, unit: railgun_team, color: #A93226FF, shape: column
+  - name: helios right column, effective: 47, strength: 21, x: 5, z: 441, unit: railgun_team, color: #A93226FF, shape: column
+  - name: helios chargers, effective: 37, strength: 21, x: 0, z: 456, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: helios chargers, effective: 47, strength: 21, x: -4, z: 479, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 67, strength: 21, x: 4, z: 484, unit: exo_trooper, color: #B03A5BFF, shape: wedge
+  - name: helios wedge, effective: 87, strength: 21, x: 2, z: 507, unit: exo_trooper, color: #D35400FF, shape: wedge
+  - name: helios chargers, effective: 50, strength: 21, x: 4, z: 547, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 73, strength: 21, x: 0, z: 552, unit: railgun_team, color: #D35400FF, shape: wedge
+  - name: helios wedge, effective: 93, strength: 21, x: -4, z: 575, unit: exo_trooper, color: #8E44ADFF, shape: wedge
+  - name: helios household guard, effective: 140, strength: 21, x: 0, z: 602, unit: railgun_team, color: #C0392BFF
 
 bosses:
-  - name: Helios Champion, power: 11457, x: -3, z: 286
-  - name: The Sun Warden, power: 32737, x: 2, z: 320
+  - name: Helios Lieutenant, power: 3748, x: 0, z: 146, rank: mini, unit: fusion_tank
+  - name: Helios Lieutenant, power: 4755, x: -4, z: 282, rank: mini, unit: fusion_tank
+  - name: Helios Champion, power: 11117, x: 3, z: 320, rank: big, unit: fusion_tank
+  - name: Helios Lieutenant, power: 5762, x: -4, z: 418, rank: mini, unit: fusion_tank
+  - name: Helios Lieutenant, power: 6769, x: 0, z: 554, rank: mini, unit: fusion_tank
+  - name: The Sun Warden, power: 27373, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
+
+emplacements:
+  - kind: air_defence, x: -10, z: 140, health: 1, power: 21
+  - kind: air_defence, x: -10, z: 208, health: 1, power: 21
+  - kind: tower, x: 10, z: 310, health: 1, power: 18
+  - kind: tower, x: 10, z: 378, health: 1, power: 18
+  - kind: tower, x: -10, z: 385, health: 1, power: 18
+  - kind: redoubt, x: -10, z: 548, health: 2, power: 24

@@ -2,6 +2,7 @@ package com.crowdmasterarcade.controller
 
 import com.crowdmasterarcade.config.GameConfig
 import com.crowdmasterarcade.model.AppModel
+import com.crowdmasterarcade.model.EmplacementKind
 import com.crowdmasterarcade.model.EnemyBrigade
 import com.crowdmasterarcade.model.GameEvent
 import com.crowdmasterarcade.model.Projectile
@@ -13,6 +14,7 @@ import kotlin.math.max
 
 object ShootingSystem {
     private const val SIEGE_GRAVITY = 16f
+    const val AIR_HEIGHT = 2.6f
 
     fun update(appModel: AppModel, deltaTime: Float) {
         val player = appModel.player
@@ -84,6 +86,17 @@ object ShootingSystem {
         val explosiveRound = unitClass == UnitClass.TROOPER && explosive > 0 && soldier.id % 4L == player.volley % 4L
         projectile.splashRadius = max(unitClass.splashRadius, if (explosiveRound) 0.8f + 0.3f * explosive else 0f)
         projectile.gravity = 0f
+        if (unitClass == UnitClass.AIR) {
+            projectile.position.y += AIR_HEIGHT
+            // Dive on a strongpoint if one is within reach, air defences first.
+            val post = appModel.emplacements
+                .filter { it.alive && it.position.z > 3f && it.position.z < speed * life }
+                .minByOrNull { (if (it.kind == EmplacementKind.AIR_DEFENCE) 0f else 100f) + it.position.z }
+            val aimZ = post?.position?.z ?: nearestTargetZ(appModel).coerceIn(6f, 30f)
+            val aimX = post?.position?.x ?: projectile.position.x
+            projectile.velocity.set(aimX - projectile.position.x, 0.6f - projectile.position.y, aimZ - projectile.position.z)
+                .nor().scl(speed)
+        }
         if (unitClass == UnitClass.SIEGE) {
             // Lob the shell so that it lands on the nearest foe ahead.
             val distance = (nearestTargetZ(appModel) - projectile.position.z).coerceIn(4f, speed * life)
@@ -133,6 +146,9 @@ object ShootingSystem {
         }
         appModel.bosses.filter { it.active && it.alive }.forEach { boss ->
             if (boss.position.z > GameConfig.PLAYER_Z) return true
+        }
+        if (appModel.player.soldiers.any { it.unitClass == UnitClass.AIR }) {
+            return appModel.emplacements.any { it.alive && it.position.z > 3f && it.position.z < 30f }
         }
         return false
     }

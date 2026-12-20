@@ -5,7 +5,7 @@ import com.crowdmasterarcade.config.GameConfig
 import kotlin.math.max
 
 object ModelFootprintCatalog {
-    private val cache = mutableMapOf<String, ModelFootprint>()
+    private val cache = java.util.concurrent.ConcurrentHashMap<String, ModelFootprint>()
 
     fun footprint(path: String, fallbackHalfWidth: Float = GameConfig.BOSS_COLLISION_RADIUS): ModelFootprint =
         cache.getOrPut(path) {

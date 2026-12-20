@@ -2,29 +2,82 @@ name: Battle of Stalingrad: Vanguard
 age: modern
 season: winter
 campaign: Battle of Stalingrad
-road_length: 246
+scenery: village
+time: noon
+road_length: 550
 road_width: 16
-starting_soldiers: 20
-fire_rate: 4.3
-max_fire_rate: 40
+starting_soldiers: 22
+fire_rate: 3.9
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 53
+projectile_length: 38
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: gunner
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: pierce
-  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 52, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 52, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 86, width: 8
+  - op: plus, param: bulletpower, val: 3, x: 4, z: 86, width: 8
+  - op: plus, param: bulletpower, val: 4, x: -4, z: 120, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 120, width: 8
+  - op: plus, param: medic, val: 1, x: -4, z: 154, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 154, width: 8, weapon: shield
+  - op: plus, param: supply, val: 1, x: -4, z: 188, width: 8
+  - op: plus, param: bulletpower, val: 3, x: 4, z: 188, width: 8
+  - op: plus, param: priest, val: 1, x: -4, z: 222, width: 8
+  - op: minus, param: manpower, val: 20, x: 4, z: 222, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 256, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 256, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 290, width: 8, unit: gunner
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 324, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 324, width: 8, weapon: multishot
+  - op: times, param: manpower, val: 2, x: -4, z: 358, width: 8
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 358, width: 8
+  - op: plus, param: supply, val: 1, x: -4, z: 392, width: 8
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 392, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 426, width: 8
+  - op: plus, param: bulletpower, val: 4, x: 4, z: 426, width: 8
 
 enemy_brigades:
-  - name: frozen front scouts, effective: 47, strength: 16, x: 0, z: 36, color: #C0392BFF
-  - name: frozen front line, effective: 67, strength: 16, x: -2, z: 76, color: #D35400FF
-  - name: frozen front phalanx, effective: 87, strength: 16, x: -2, z: 116, color: #8E44ADFF
+  - name: frozen front line, effective: 79, strength: 17, x: 2, z: 31, unit: infantry, color: #7D3C98FF
+  - name: frozen front van, effective: 54, strength: 17, x: -2, z: 65, unit: infantry, color: #B03A5BFF
+  - name: frozen front rear, effective: 54, strength: 17, x: 2, z: 76, unit: infantry, color: #C0392BFF
+  - name: frozen front van, effective: 60, strength: 17, x: -4, z: 99, unit: infantry, color: #A93226FF
+  - name: frozen front rear, effective: 60, strength: 17, x: 4, z: 110, unit: infantry, color: #D35400FF
+  - name: frozen front chargers, effective: 57, strength: 17, x: -2, z: 139, unit: scout_car@modern, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: frozen front wedge, effective: 92, strength: 17, x: -2, z: 144, unit: bazooka_team, color: #8E44ADFF, shape: wedge
+  - name: frozen front chargers, effective: 60, strength: 17, x: -4, z: 173, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: frozen front left column, effective: 57, strength: 17, x: -5, z: 178, unit: bazooka_team, color: #7D3C98FF, shape: column
+  - name: frozen front right column, effective: 57, strength: 17, x: 5, z: 180, unit: bazooka_team, color: #A93226FF, shape: column
+  - name: frozen front wedge, effective: 119, strength: 17, x: 0, z: 201, unit: bazooka_team, color: #8E44ADFF, shape: wedge
+  - name: frozen front wedge, effective: 127, strength: 17, x: 0, z: 235, unit: infantry, color: #B03A5BFF, shape: wedge
+  - name: frozen front line, effective: 135, strength: 17, x: -2, z: 269, unit: infantry, color: #8E44ADFF
+  - name: frozen front wedge, effective: 144, strength: 17, x: -2, z: 303, unit: infantry, color: #C0392BFF, shape: wedge
+  - name: frozen front skirmishers, effective: 122, strength: 17, x: 0, z: 337, unit: bazooka_team, color: #D35400FF, shape: loose
+  - name: frozen front left column, effective: 73, strength: 17, x: -5, z: 348, unit: bazooka_team, color: #7D3C98FF, shape: column
+  - name: frozen front right column, effective: 73, strength: 17, x: 5, z: 350, unit: bazooka_team, color: #B03A5BFF, shape: column
+  - name: frozen front skirmishers, effective: 127, strength: 17, x: 0, z: 371, unit: infantry, color: #7D3C98FF, shape: loose
+  - name: frozen front wedge, effective: 168, strength: 17, x: -2, z: 405, unit: infantry, color: #D35400FF, shape: wedge
+  - name: frozen front wedge, effective: 133, strength: 17, x: -2, z: 416, unit: bazooka_team, color: #B03A5BFF, shape: wedge
+  - name: frozen front wedge, effective: 176, strength: 17, x: 2, z: 439, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: frozen front skirmishers, effective: 108, strength: 17, x: 0, z: 450, unit: infantry, color: #D35400FF, shape: loose
+  - name: frozen front household guard, effective: 241, strength: 17, x: 0, z: 466, unit: bazooka_team, color: #A93226FF
 
 bosses:
-  - name: The Steel Column, power: 11308, x: 0, z: 176
+  - name: Frozen Front Lieutenant, power: 5800, x: 0, z: 146, rank: mini, unit: scout_car@modern
+  - name: Frozen Front Champion, power: 16203, x: -3, z: 252, rank: big, unit: tank
+  - name: Frozen Front Lieutenant, power: 7717, x: 4, z: 282, rank: mini, unit: scout_car@modern
+  - name: Frozen Front Lieutenant, power: 9634, x: 4, z: 418, rank: mini, unit: scout_car@modern
+  - name: The Steel Column, power: 27421, x: 0, z: 484, rank: ultra, unit: tank
+
+emplacements:
+  - kind: tower, x: 10, z: 106, health: 1, power: 21
+  - kind: tower, x: 10, z: 310, health: 1, power: 21
+  - kind: tower, x: -10, z: 344, health: 1, power: 21
+  - kind: tower, x: 10, z: 351, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 378, health: 1, power: 25

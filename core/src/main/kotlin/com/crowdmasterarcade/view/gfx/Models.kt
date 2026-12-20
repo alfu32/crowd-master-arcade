@@ -2,7 +2,6 @@ package com.crowdmasterarcade.view.gfx
 
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.utils.Disposable
-import com.crowdmasterarcade.model.Flora
 import com.crowdmasterarcade.model.ResourceHome
 import java.io.File
 
@@ -34,34 +33,8 @@ class Models : Disposable {
 
     private fun fallback() = MeshBuilder().box(0f, 0f, 0f, 0.6f, 1.2f, 0.6f, Paint.TEAM).build()
 
-    fun tree(flora: Flora): InstancedMesh = prop("tree-$flora") {
-        val trunk = Paint.hex(0x6B4A2F)
-        when (flora) {
-            Flora.BROADLEAF -> {
-                cone(0f, 0f, 0f, 0.16f, 0.12f, 0.9f, 6, trunk)
-                cone(0f, 0.7f, 0f, 0.55f, 0.95f, 0.5f, 7, Paint.TEAM)
-                cone(0f, 1.2f, 0f, 0.95f, 0.65f, 0.6f, 7, Paint.TEAM)
-                cone(0f, 1.8f, 0f, 0.65f, 0f, 0.55f, 7, Paint.TEAM)
-            }
-            Flora.CYPRESS -> {
-                cone(0f, 0f, 0f, 0.1f, 0.1f, 0.4f, 5, trunk)
-                cone(0f, 0.3f, 0f, 0.28f, 0.45f, 0.8f, 7, Paint.TEAM)
-                cone(0f, 1.1f, 0f, 0.45f, 0f, 1.9f, 7, Paint.TEAM)
-            }
-            Flora.PINE -> {
-                cone(0f, 0f, 0f, 0.14f, 0.12f, 0.6f, 5, trunk)
-                cone(0f, 0.45f, 0f, 0.95f, 0f, 1.1f, 7, Paint.TEAM)
-                cone(0f, 1.1f, 0f, 0.75f, 0f, 1.0f, 7, Paint.TEAM)
-                cone(0f, 1.75f, 0f, 0.5f, 0f, 0.85f, 7, Paint.TEAM)
-            }
-            Flora.CRYSTAL -> {
-                cone(0f, 0f, 0f, 0.3f, 0.45f, 0.8f, 5, Paint.TEAM)
-                cone(0f, 0.8f, 0f, 0.45f, 0f, 1.3f, 5, Paint.TEAM)
-                cone(0.6f, 0f, 0.2f, 0.2f, 0f, 1.1f, 5, Paint.TEAM)
-                cone(-0.5f, 0f, -0.3f, 0.18f, 0f, 0.8f, 5, Paint.TEAM)
-            }
-        }
-    }
+    fun tree(species: Trees.Species, variant: Int): InstancedMesh =
+        meshes.getOrPut("tree:$species:$variant") { InstancedMesh(Trees.build(species, variant)) }
 
     fun rock() = prop("rock") {
         cone(0f, 0f, 0f, 0.7f, 0.45f, 0.35f, 6, Paint.TEAM)

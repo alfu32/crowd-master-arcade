@@ -21,7 +21,24 @@ data class LevelDefinition(
     /** Name of the campaign the level belongs to; the menu groups by it. */
     val campaign: String? = null,
     /** Playable without winning the level before it (the first battle of a side campaign). */
-    val unlocked: Boolean = false
+    val unlocked: Boolean = false,
+    val emplacements: List<EmplacementDefinition> = emptyList(),
+    /** forest, village, plains or rocks. */
+    val scenery: String? = null,
+    /** dawn, noon, dusk or night. */
+    val time: String? = null,
+    val unitNames: Map<UnitClass, String> = emptyMap(),
+    val unitModels: Map<UnitClass, String> = emptyMap(),
+    /** False for a battle fought before anyone there could fly. */
+    val aircraft: Boolean = true
+)
+
+data class EmplacementDefinition(
+    val kind: EmplacementKind,
+    val x: Float,
+    val z: Float,
+    val health: Float,
+    val power: Float
 )
 
 data class LevelModelPaths(
@@ -63,7 +80,8 @@ data class CardDefinition(
     val z: Float,
     val modelPath: String?,
     /** The unit class of a unit gate or the perk of a weapon gate. */
-    val variant: String? = null
+    val variant: String? = null,
+    val halfWidth: Float = 0f
 )
 
 data class EnemyBrigadeDefinition(
@@ -73,7 +91,11 @@ data class EnemyBrigadeDefinition(
     val x: Float,
     val z: Float,
     val modelPath: String?,
-    val color: LevelColor?
+    val color: LevelColor?,
+    val unit: String? = null,
+    val charge: Float = 0f,
+    /** line (default), column, wedge or loose. */
+    val shape: String? = null
 )
 
 data class DecorationDefinition(
@@ -100,5 +122,7 @@ data class BossDefinition(
     val x: Float,
     val z: Float,
     val modelPath: String?,
-    val color: LevelColor?
+    val color: LevelColor?,
+    val rank: BossRank = BossRank.BIG,
+    val unit: String? = null
 )

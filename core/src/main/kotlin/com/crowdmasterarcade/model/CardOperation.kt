@@ -14,5 +14,10 @@ enum class CardTarget {
     SOLDIER_LIFE,
     BULLET_RANGE,
     UNIT,
-    WEAPON
+    WEAPON,
+    /** A charge of air or artillery support, spent when the player calls it. */
+    STRIKE,
+    MEDIC,
+    PRIEST,
+    SUPPLY
 }

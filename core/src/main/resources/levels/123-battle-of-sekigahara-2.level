@@ -2,32 +2,79 @@ name: Battle of Sekigahara: Clash
 age: gunpowder
 season: autumn
 campaign: Battle of Sekigahara
-road_length: 286
+scenery: forest
+time: dawn
+marksman_name: Ashigaru gunner
+champion_name: Mounted samurai
+road_length: 516
 road_width: 16
-starting_soldiers: 20
-fire_rate: 3.8
-max_fire_rate: 40
+starting_soldiers: 21
+fire_rate: 3.5
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 50
+projectile_length: 36
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 3, x: 4, z: 56, unit: marksman
-  - op: minus, param: manpower, val: 8, x: -4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: explosive
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 136
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 52, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 52, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 86, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 86, width: 8
+  - op: plus, param: medic, val: 1, x: -4, z: 120, width: 8
+  - op: plus, param: manpower, val: 25, x: 4, z: 120, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 154, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 154, width: 8
+  - op: plus, param: priest, val: 1, x: -4, z: 188, width: 8
+  - op: plus, param: manpower, val: 20, x: 4, z: 188, width: 8
+  - op: plus, param: manpower, val: 25, x: -4, z: 222, width: 8
+  - op: plus, param: bulletpower, val: 3, x: 4, z: 222, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 256, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 256, width: 8, unit: marksman
+  - op: plus, param: strike, val: 1, x: -4, z: 290, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 290, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 324, width: 8, unit: champion
+  - op: plus, param: strike, val: 1, x: 4, z: 324, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 358, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 358, width: 8
+  - op: plus, param: manpower, val: 18, x: -5, z: 392, width: 5.5
+  - op: times, param: manpower, val: 2, x: 0, z: 392, width: 5.5
+  - op: plus, param: bulletpower, val: 6, x: 5, z: 392, width: 5.5
 
 enemy_brigades:
-  - name: western scouts, effective: 49, strength: 14, x: 4, z: 36, color: #C0392BFF
-  - name: western line, effective: 69, strength: 14, x: 4, z: 76, color: #D35400FF
-  - name: western phalanx, effective: 89, strength: 14, x: 0, z: 116, color: #8E44ADFF
-  - name: western guard, effective: 109, strength: 14, x: 0, z: 156, color: #B03A5BFF
+  - name: western line, effective: 21, strength: 14, x: -2, z: 31, unit: arquebusier, color: #B03A5BFF
+  - name: western skirmishers, effective: 19, strength: 14, x: 0, z: 65, unit: arquebusier, color: #8E44ADFF, shape: loose
+  - name: western line, effective: 28, strength: 14, x: 2, z: 99, unit: arquebusier, color: #A93226FF
+  - name: western van, effective: 20, strength: 14, x: 4, z: 133, unit: arquebusier, color: #8E44ADFF
+  - name: western rear, effective: 20, strength: 14, x: -4, z: 144, unit: arquebusier, color: #A93226FF
+  - name: western van, effective: 22, strength: 14, x: -4, z: 167, unit: arquebusier, color: #A93226FF
+  - name: western rear, effective: 22, strength: 14, x: 4, z: 178, unit: arquebusier, color: #7D3C98FF
+  - name: western skirmishers, effective: 30, strength: 14, x: 0, z: 201, unit: arquebusier, color: #A93226FF, shape: loose
+  - name: western van, effective: 26, strength: 14, x: -4, z: 235, unit: arquebusier, color: #B03A5BFF
+  - name: western rear, effective: 26, strength: 14, x: 4, z: 246, unit: arquebusier, color: #8E44ADFF
+  - name: western van, effective: 21, strength: 14, x: -2, z: 246, unit: arquebusier, color: #C0392BFF
+  - name: western rear, effective: 21, strength: 14, x: 2, z: 257, unit: arquebusier, color: #D35400FF
+  - name: western van, effective: 28, strength: 14, x: 2, z: 269, unit: arquebusier, color: #8E44ADFF
+  - name: western rear, effective: 28, strength: 14, x: -2, z: 280, unit: arquebusier, color: #8E44ADFF
+  - name: western skirmishers, effective: 37, strength: 14, x: 0, z: 303, unit: arquebusier, color: #C0392BFF, shape: loose
+  - name: western line, effective: 36, strength: 14, x: -2, z: 314, unit: arquebusier, color: #D35400FF
+  - name: western van, effective: 32, strength: 14, x: -2, z: 337, unit: arquebusier, color: #D35400FF
+  - name: western rear, effective: 32, strength: 14, x: 2, z: 348, unit: arquebusier, color: #7D3C98FF
+  - name: western chargers, effective: 29, strength: 14, x: 2, z: 377, unit: hussar, color: #C0392BFF, shape: wedge, charge: 3
+  - name: western skirmishers, effective: 32, strength: 14, x: 0, z: 382, unit: arquebusier, color: #C0392BFF, shape: loose
+  - name: western line, effective: 56, strength: 14, x: -4, z: 405, unit: arquebusier, color: #A93226FF
+  - name: western household guard, effective: 68, strength: 14, x: 0, z: 432, unit: arquebusier, color: #B03A5BFF
 
 bosses:
-  - name: The Daimyo, power: 11649, x: 0, z: 216
+  - name: Western Lieutenant, power: 1357, x: 4, z: 146, rank: mini, unit: cuirassier
+  - name: Western Champion, power: 3716, x: 3, z: 252, rank: big, unit: bombard
+  - name: Western Lieutenant, power: 1834, x: 4, z: 282, rank: mini, unit: cuirassier
+  - name: The Daimyo, power: 7718, x: 0, z: 450, rank: ultra, unit: bombard
+
+emplacements:
+  - kind: tower, x: -10, z: 140, health: 1, power: 12
+  - kind: tower, x: -10, z: 344, health: 1, power: 12
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 17

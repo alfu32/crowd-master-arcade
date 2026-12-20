@@ -37,14 +37,17 @@ crowd runner; arcade; army; strategy; history; battle; level editor
 
 ## What's new in this version
 
-New 3D models for units, buildings and scenery. Progression through fourteen ages with battle and season campaigns. Special unit and weapon upgrade gates. New gate design, explosions, effects, interface and icon. Requires OpenGL 3.
+Longer and more varied battles with waves in new formations, lieutenants, champions and a final commander. Forced-choice gate walls. Enemy towers, redoubts and air defences, with artillery and air support to break them. Healers, priests, supply wagons and aircraft. Procedural trees and new landscapes. A new launch screen.
 
 ## Screenshot captions
 
-1. March a phalanx through classical Greece
-2. Every gate is a choice
-3. Autumn at Sekigahara
-4. Recruit field guns in a winter battle
-5. Tanks and shield walls
-6. Energy weapons at the Last Horizon
-7. It starts with spears
+1. Choose your battle
+2. March a phalanx through classical Greece
+3. Every gate is a choice
+4. Bring down the commander
+5. Autumn at Sekigahara
+6. Call an artillery barrage at Verdun
+7. Air support over the snow
+8. Energy weapons at the Last Horizon
+
+Upload order: 08, 01, 02, 07, 03, 04, 05, 06. Trailers: `store/videos/`.

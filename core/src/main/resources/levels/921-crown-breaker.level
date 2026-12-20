@@ -29,6 +29,11 @@ decorations:
   - name: Crown Breaker second banner, power: 999999, x: 0, z: 318,  model: assets/bannner.obj,  color: #6C665DFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 94
+  - op: plus, param: strike, val: 1, x: -5, z: 212
+  - op: plus, param: strike, val: 2, x: 5, z: 342
+  - op: plus, param: medic, val: 1, x: 5, z: 100
+  - op: plus, param: priest, val: 1, x: -5, z: 176
   - op: plus, param: unit, val: 2, x: 6, z: 46, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 118, weapon: explosive
   - op: plus,  param: manpower, val: 34, x: -6, z: 18
@@ -48,19 +53,25 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 140
 
 enemy_brigades:
-  - name: crown scouts, effective: 271, strength: 15, x: -7, z: 34,  color: #333C27FF
-  - name: breaker flank, effective: 346, strength: 16, x: 7, z: 64,  color: #DD95C2FF
-  - name: crown wall, effective: 434, strength: 17, x: 0, z: 100,  color: #DFCC72FF
-  - name: breaker line, effective: 567, strength: 18, x: 7, z: 116,  color: #7B8A7AFF
-  - name: iron court, effective: 600, strength: 19, x: -7, z: 169,  color: #985880FF
-  - name: crown core, effective: 600, strength: 20, x: 3, z: 225,  color: #27333CFF
-  - name: breaker guard, effective: 600, strength: 21, x: -3, z: 249,  color: #C2DD95FF
-  - name: final court, effective: 600, strength: 22, x: -7, z: 273,  color: #72DFCCFF
-  - name: crown tomb, effective: 600, strength: 23, x: 7, z: 329,  color: #7A7B8AFF
-  - name: last breaker, effective: 600, strength: 24, x: 0, z: 385,  color: #809858FF
+  - name: crown scouts, effective: 260, strength: 15, x: -7, z: 34,  color: #333C27FF
+  - name: breaker flank, effective: 260, strength: 16, x: 7, z: 64,  color: #DD95C2FF
+  - name: crown wall, effective: 260, strength: 17, x: 0, z: 100,  color: #DFCC72FF
+  - name: breaker line, effective: 260, strength: 18, x: 7, z: 116,  color: #7B8A7AFF
+  - name: iron court, effective: 260, strength: 19, x: -7, z: 169,  color: #985880FF
+  - name: crown core, effective: 260, strength: 20, x: 3, z: 225,  color: #27333CFF
+  - name: breaker guard, effective: 260, strength: 21, x: -3, z: 249,  color: #C2DD95FF
+  - name: final court, effective: 260, strength: 22, x: -7, z: 273,  color: #72DFCCFF
+  - name: crown tomb, effective: 260, strength: 23, x: 7, z: 329,  color: #7A7B8AFF
+  - name: last breaker, effective: 260, strength: 24, x: 0, z: 385,  color: #809858FF
 
 bosses:
-  - name: Crown Guard, power: 29000, x: 0, z: 459,  color: #95C2DDFF
-  - name: Break King, power: 70000, x: 0, z: 507,  color: #CC72DFFF
-  - name: Iron Regent, power: 103000, x: 0, z: 555,  color: #8A7A7BFF
-  - name: Broken Crown, power: 493000, x: 0, z: 603,  model: assets/clown-head.obj,  color: #588098FF
+  - name: Crown Guard, power: 217342, x: 0, z: 459,  color: #95C2DDFF
+  - name: Break King, power: 524620, x: 0, z: 507,  color: #CC72DFFF
+  - name: Iron Regent, power: 771940, x: 0, z: 555,  color: #8A7A7BFF
+  - name: Broken Crown, power: 900000, x: 0, z: 603,  model: assets/clown-head.obj,  color: #588098FF, rank: ultra
+  - name: Lieutenant, power: 34692, x: 0, z: 229, rank: mini, unit: field_gun
+
+emplacements:
+  - kind: tower, x: -10, z: 106, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 239, health: 1, power: 25
+  - kind: redoubt, x: -10, z: 372, health: 2, power: 28

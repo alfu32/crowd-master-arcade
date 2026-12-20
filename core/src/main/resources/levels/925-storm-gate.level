@@ -29,6 +29,11 @@ decorations:
   - name: Storm Gate final marker, power: 999999, x: 0, z: 323, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 55
+  - op: plus, param: strike, val: 1, x: -5, z: 157
+  - op: plus, param: strike, val: 2, x: -5, z: 238
+  - op: plus, param: medic, val: 1, x: 5, z: 74
+  - op: plus, param: priest, val: 1, x: 0, z: 163
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 110, weapon: explosive
   - op: plus, param: manpower, val: 42, x: -5, z: 18
@@ -47,17 +52,23 @@ cards:
   - op: times, param: firepower, val: 2, x: -5, z: 218
 
 enemy_brigades:
-  - name: storm scouts, effective: 330, strength: 18, x: -5, z: 33, color: #FFB347FF
-  - name: storm left hook, effective: 385, strength: 19, x: 5, z: 61, color: #5CE1E6FF
-  - name: storm right hook, effective: 440, strength: 20, x: -2, z: 95, color: #FF5C8AFF
-  - name: storm breaker line, effective: 495, strength: 21, x: 2, z: 130, color: #A8FF60FF
-  - name: storm kill box, effective: 550, strength: 22, x: 0, z: 167, color: #C56CFFFF
-  - name: storm reserve, effective: 605, strength: 23, x: -5, z: 211, color: #FFE66DFF
-  - name: storm last wall, effective: 660, strength: 24, x: 5, z: 256, color: #FFB347FF
-  - name: storm death guard, effective: 715, strength: 25, x: 0, z: 305, color: #5CE1E6FF
+  - name: storm scouts, effective: 260, strength: 18, x: -5, z: 33, color: #FFB347FF
+  - name: storm left hook, effective: 260, strength: 19, x: 5, z: 61, color: #5CE1E6FF
+  - name: storm right hook, effective: 260, strength: 20, x: -2, z: 95, color: #FF5C8AFF
+  - name: storm breaker line, effective: 260, strength: 21, x: 2, z: 130, color: #A8FF60FF
+  - name: storm kill box, effective: 260, strength: 22, x: 0, z: 167, color: #C56CFFFF
+  - name: storm reserve, effective: 260, strength: 23, x: -5, z: 211, color: #FFE66DFF
+  - name: storm last wall, effective: 260, strength: 24, x: 5, z: 256, color: #FFB347FF
+  - name: storm death guard, effective: 260, strength: 25, x: 0, z: 305, color: #5CE1E6FF
 
 bosses:
-  - name: Storm Gate Vanguard, power: 45000, x: -2, z: 334, color: #5CE1E6FF
-  - name: Storm Gate Engine, power: 105000, x: 2, z: 372, model: assets/bigbot.obj, color: #A8FF60FF
-  - name: Eye of the Storm, power: 540000, x: 0, z: 410, model: assets/clown-head.obj, color: #FFE66DFF
+  - name: Storm Gate Vanguard, power: 365050, x: -2, z: 334, color: #5CE1E6FF
+  - name: Storm Gate Engine, power: 851783, x: 2, z: 372, model: assets/bigbot.obj, color: #A8FF60FF
+  - name: Eye of the Storm, power: 900000, x: 0, z: 410, model: assets/clown-head.obj, color: #FFE66DFF, rank: ultra
+  - name: Lieutenant, power: 43765, x: 0, z: 111, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 43765, x: -4, z: 222, rank: mini, unit: main_battle_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 85, health: 1, power: 22
+  - kind: air_defence, x: 10, z: 177, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 268, health: 2, power: 29

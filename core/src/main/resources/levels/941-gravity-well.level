@@ -29,6 +29,14 @@ decorations:
   - name: Gravity Well final marker, power: 999999, x: 0, z: 458, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 55
+  - op: plus, param: strike, val: 1, x: -5, z: 157
+  - op: plus, param: strike, val: 1, x: 5, z: 237
+  - op: plus, param: strike, val: 1, x: -5, z: 327
+  - op: plus, param: strike, val: 2, x: 5, z: 418
+  - op: plus, param: medic, val: 1, x: -5, z: 74
+  - op: plus, param: priest, val: 1, x: 0, z: 163
+  - op: plus, param: supply, val: 1, x: -5, z: 250
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 110, weapon: explosive
   - op: plus, param: manpower, val: 74, x: -10, z: 18
@@ -47,17 +55,25 @@ cards:
   - op: times, param: firepower, val: 2, x: -10, z: 218
 
 enemy_brigades:
-  - name: gravity scouts, effective: 618, strength: 26, x: -10, z: 52, color: #C56CFFFF
-  - name: gravity left hook, effective: 673, strength: 27, x: 10, z: 95, color: #FFE66DFF
-  - name: gravity right hook, effective: 728, strength: 28, x: -5, z: 147, color: #FFB347FF
-  - name: gravity breaker line, effective: 783, strength: 29, x: 5, z: 202, color: #5CE1E6FF
-  - name: gravity kill box, effective: 800, strength: 30, x: 0, z: 260, color: #FF5C8AFF
-  - name: gravity reserve, effective: 800, strength: 31, x: -10, z: 327, color: #A8FF60FF
-  - name: gravity last wall, effective: 800, strength: 32, x: 10, z: 398, color: #C56CFFFF
-  - name: gravity death guard, effective: 800, strength: 33, x: 0, z: 474, color: #FFE66DFF
+  - name: gravity scouts, effective: 260, strength: 26, x: -10, z: 52, color: #C56CFFFF
+  - name: gravity left hook, effective: 260, strength: 27, x: 10, z: 95, color: #FFE66DFF
+  - name: gravity right hook, effective: 260, strength: 28, x: -5, z: 147, color: #FFB347FF
+  - name: gravity breaker line, effective: 260, strength: 29, x: 5, z: 202, color: #5CE1E6FF
+  - name: gravity kill box, effective: 260, strength: 30, x: 0, z: 260, color: #FF5C8AFF
+  - name: gravity reserve, effective: 260, strength: 31, x: -10, z: 327, color: #A8FF60FF
+  - name: gravity last wall, effective: 260, strength: 32, x: 10, z: 398, color: #C56CFFFF
+  - name: gravity death guard, effective: 260, strength: 33, x: 0, z: 474, color: #FFE66DFF
 
 bosses:
-  - name: Gravity Well Vanguard, power: 101000, x: -5, z: 514, color: #FFE66DFF
-  - name: Gravity Well Engine, power: 225000, x: 5, z: 552, model: assets/bigbot.obj, color: #5CE1E6FF
-  - name: The Event Horizon, power: 828000, x: 0, z: 590, model: assets/clown-head.obj, color: #A8FF60FF
+  - name: Gravity Well Vanguard, power: 900000, x: -5, z: 514, color: #FFE66DFF
+  - name: Gravity Well Engine, power: 900000, x: 5, z: 552, model: assets/bigbot.obj, color: #5CE1E6FF
+  - name: The Event Horizon, power: 900000, x: 0, z: 590, model: assets/clown-head.obj, color: #A8FF60FF, rank: ultra
+  - name: Lieutenant, power: 89520, x: 0, z: 171, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 89520, x: 4, z: 342, rank: mini, unit: grav_skimmer
 
+emplacements:
+  - kind: tower, x: -10, z: 85, health: 1, power: 27
+  - kind: tower, x: 10, z: 176, health: 1, power: 27
+  - kind: air_defence, x: -10, z: 267, health: 1, power: 31
+  - kind: tower, x: 10, z: 357, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 448, health: 2, power: 34

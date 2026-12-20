@@ -29,6 +29,13 @@ decorations:
   - name: Viper's Nest final marker, power: 999999, x: 0, z: 375, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 53
+  - op: plus, param: strike, val: 1, x: -5, z: 139
+  - op: plus, param: strike, val: 1, x: 5, z: 225
+  - op: plus, param: strike, val: 2, x: 5, z: 311
+  - op: plus, param: medic, val: 1, x: -5, z: 74
+  - op: plus, param: priest, val: 1, x: -5, z: 160
+  - op: plus, param: supply, val: 1, x: 0, z: 250
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: champion
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: shield
   - op: plus, param: manpower, val: 64, x: -7, z: 18
@@ -47,17 +54,24 @@ cards:
   - op: times, param: firepower, val: 2, x: -7, z: 218
 
 enemy_brigades:
-  - name: viper scouts, effective: 528, strength: 23, x: -7, z: 41, color: #FFE66DFF
-  - name: viper left hook, effective: 583, strength: 24, x: 7, z: 74, color: #FFB347FF
-  - name: viper right hook, effective: 638, strength: 25, x: -3, z: 115, color: #5CE1E6FF
-  - name: viper breaker line, effective: 693, strength: 26, x: 3, z: 158, color: #FF5C8AFF
-  - name: viper kill box, effective: 748, strength: 27, x: 0, z: 203, color: #A8FF60FF
-  - name: viper reserve, effective: 800, strength: 28, x: -7, z: 256, color: #C56CFFFF
-  - name: viper last wall, effective: 800, strength: 29, x: 7, z: 311, color: #FFE66DFF
-  - name: viper death guard, effective: 800, strength: 30, x: 0, z: 371, color: #FFB347FF
+  - name: viper scouts, effective: 260, strength: 23, x: -7, z: 41, color: #FFE66DFF
+  - name: viper left hook, effective: 260, strength: 24, x: 7, z: 74, color: #FFB347FF
+  - name: viper right hook, effective: 260, strength: 25, x: -3, z: 115, color: #5CE1E6FF
+  - name: viper breaker line, effective: 260, strength: 26, x: 3, z: 158, color: #FF5C8AFF
+  - name: viper kill box, effective: 260, strength: 27, x: 0, z: 203, color: #A8FF60FF
+  - name: viper reserve, effective: 260, strength: 28, x: -7, z: 256, color: #C56CFFFF
+  - name: viper last wall, effective: 260, strength: 29, x: 7, z: 311, color: #FFE66DFF
+  - name: viper death guard, effective: 260, strength: 30, x: 0, z: 371, color: #FFB347FF
 
 bosses:
-  - name: Viper's Nest Vanguard, power: 83500, x: -3, z: 404, color: #FFB347FF
-  - name: Viper's Nest Engine, power: 187500, x: 3, z: 442, model: assets/bigbot.obj, color: #FF5C8AFF
-  - name: The Death Adder, power: 738000, x: 0, z: 480, model: assets/clown-head.obj, color: #C56CFFFF
+  - name: Viper's Nest Vanguard, power: 819199, x: -3, z: 404, color: #FFB347FF
+  - name: Viper's Nest Engine, power: 900000, x: 3, z: 442, model: assets/bigbot.obj, color: #FF5C8AFF
+  - name: The Death Adder, power: 900000, x: 0, z: 480, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
+  - name: Lieutenant, power: 73600, x: 4, z: 134, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 73600, x: 0, z: 269, rank: mini, unit: grav_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 83, health: 1, power: 25
+  - kind: tower, x: 10, z: 169, health: 1, power: 25
+  - kind: air_defence, x: -10, z: 255, health: 1, power: 29
+  - kind: redoubt, x: 10, z: 341, health: 2, power: 32

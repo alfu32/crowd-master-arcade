@@ -29,6 +29,14 @@ decorations:
   - name: Wolf's Mouth final marker, power: 999999, x: 0, z: 356, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 49
+  - op: plus, param: strike, val: 1, x: -5, z: 125
+  - op: plus, param: strike, val: 1, x: -5, z: 169
+  - op: plus, param: strike, val: 1, x: -5, z: 233
+  - op: plus, param: strike, val: 2, x: -5, z: 297
+  - op: plus, param: medic, val: 1, x: -5, z: 74
+  - op: plus, param: priest, val: 1, x: 0, z: 160
+  - op: plus, param: supply, val: 1, x: -5, z: 250
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: siege
   - op: plus, param: weapon, val: 1, x: 6, z: 110, weapon: multishot
   - op: plus, param: manpower, val: 70, x: -7, z: 18
@@ -47,17 +55,25 @@ cards:
   - op: times, param: firepower, val: 2, x: -7, z: 218
 
 enemy_brigades:
-  - name: wolf scouts, effective: 582, strength: 25, x: -7, z: 38, color: #FF5C8AFF
-  - name: wolf left hook, effective: 637, strength: 26, x: 7, z: 70, color: #A8FF60FF
-  - name: wolf right hook, effective: 692, strength: 27, x: -3, z: 108, color: #C56CFFFF
-  - name: wolf breaker line, effective: 747, strength: 28, x: 3, z: 148, color: #FFE66DFF
-  - name: wolf kill box, effective: 800, strength: 29, x: 0, z: 191, color: #FFB347FF
-  - name: wolf reserve, effective: 800, strength: 30, x: -7, z: 240, color: #5CE1E6FF
-  - name: wolf last wall, effective: 800, strength: 31, x: 7, z: 292, color: #FF5C8AFF
-  - name: wolf death guard, effective: 800, strength: 32, x: 0, z: 348, color: #A8FF60FF
+  - name: wolf scouts, effective: 260, strength: 25, x: -7, z: 38, color: #FF5C8AFF
+  - name: wolf left hook, effective: 260, strength: 26, x: 7, z: 70, color: #A8FF60FF
+  - name: wolf right hook, effective: 260, strength: 27, x: -3, z: 108, color: #C56CFFFF
+  - name: wolf breaker line, effective: 260, strength: 28, x: 3, z: 148, color: #FFE66DFF
+  - name: wolf kill box, effective: 260, strength: 29, x: 0, z: 191, color: #FFB347FF
+  - name: wolf reserve, effective: 260, strength: 30, x: -7, z: 240, color: #5CE1E6FF
+  - name: wolf last wall, effective: 260, strength: 31, x: 7, z: 292, color: #FF5C8AFF
+  - name: wolf death guard, effective: 260, strength: 32, x: 0, z: 348, color: #A8FF60FF
 
 bosses:
-  - name: Wolf's Mouth Vanguard, power: 94000, x: -3, z: 379, color: #A8FF60FF
-  - name: Wolf's Mouth Engine, power: 210000, x: 3, z: 417, model: assets/bigbot.obj, color: #FFE66DFF
-  - name: Fenrir Unbound, power: 792000, x: 0, z: 455, model: assets/clown-head.obj, color: #5CE1E6FF
+  - name: Wolf's Mouth Vanguard, power: 900000, x: -3, z: 379, color: #A8FF60FF
+  - name: Wolf's Mouth Engine, power: 900000, x: 3, z: 417, model: assets/bigbot.obj, color: #FFE66DFF
+  - name: Fenrir Unbound, power: 900000, x: 0, z: 455, model: assets/clown-head.obj, color: #5CE1E6FF, rank: ultra
+  - name: Lieutenant, power: 82973, x: 4, z: 126, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 82973, x: -4, z: 252, rank: mini, unit: grav_skimmer
 
+emplacements:
+  - kind: tower, x: -10, z: 71, health: 1, power: 25
+  - kind: tower, x: 10, z: 135, health: 1, power: 25
+  - kind: air_defence, x: -10, z: 199, health: 1, power: 29
+  - kind: tower, x: 10, z: 263, health: 1, power: 25
+  - kind: redoubt, x: -10, z: 327, health: 2, power: 32

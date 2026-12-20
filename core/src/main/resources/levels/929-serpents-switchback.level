@@ -29,6 +29,11 @@ decorations:
   - name: Serpent's Switchback final marker, power: 999999, x: 0, z: 341, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 59
+  - op: plus, param: strike, val: 1, x: 5, z: 159
+  - op: plus, param: strike, val: 2, x: -5, z: 259
+  - op: plus, param: medic, val: 1, x: 5, z: 74
+  - op: plus, param: priest, val: 1, x: 5, z: 165
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 110, weapon: explosive
   - op: plus, param: manpower, val: 50, x: -6, z: 18
@@ -47,17 +52,23 @@ cards:
   - op: times, param: firepower, val: 2, x: -6, z: 218
 
 enemy_brigades:
-  - name: serpent scouts, effective: 402, strength: 20, x: -6, z: 36, color: #C56CFFFF
-  - name: serpent left hook, effective: 457, strength: 21, x: 6, z: 66, color: #FFE66DFF
-  - name: serpent right hook, effective: 512, strength: 22, x: -3, z: 102, color: #FFB347FF
-  - name: serpent breaker line, effective: 567, strength: 23, x: 3, z: 140, color: #5CE1E6FF
-  - name: serpent kill box, effective: 622, strength: 24, x: 0, z: 180, color: #FF5C8AFF
-  - name: serpent reserve, effective: 677, strength: 25, x: -6, z: 227, color: #A8FF60FF
-  - name: serpent last wall, effective: 732, strength: 26, x: 6, z: 276, color: #C56CFFFF
-  - name: serpent death guard, effective: 787, strength: 27, x: 0, z: 329, color: #FFE66DFF
+  - name: serpent scouts, effective: 260, strength: 20, x: -6, z: 36, color: #C56CFFFF
+  - name: serpent left hook, effective: 260, strength: 21, x: 6, z: 66, color: #FFE66DFF
+  - name: serpent right hook, effective: 260, strength: 22, x: -3, z: 102, color: #FFB347FF
+  - name: serpent breaker line, effective: 260, strength: 23, x: 3, z: 140, color: #5CE1E6FF
+  - name: serpent kill box, effective: 260, strength: 24, x: 0, z: 180, color: #FF5C8AFF
+  - name: serpent reserve, effective: 260, strength: 25, x: -6, z: 227, color: #A8FF60FF
+  - name: serpent last wall, effective: 260, strength: 26, x: 6, z: 276, color: #C56CFFFF
+  - name: serpent death guard, effective: 260, strength: 27, x: 0, z: 329, color: #FFE66DFF
 
 bosses:
-  - name: Serpent's Switchback Vanguard, power: 59000, x: -3, z: 359, color: #FFE66DFF
-  - name: Serpent's Switchback Engine, power: 135000, x: 3, z: 397, model: assets/bigbot.obj, color: #5CE1E6FF
-  - name: World Serpent, power: 612000, x: 0, z: 435, model: assets/clown-head.obj, color: #A8FF60FF
+  - name: Serpent's Switchback Vanguard, power: 515062, x: -3, z: 359, color: #FFE66DFF
+  - name: Serpent's Switchback Engine, power: 900000, x: 3, z: 397, model: assets/bigbot.obj, color: #5CE1E6FF
+  - name: World Serpent, power: 900000, x: 0, z: 435, model: assets/clown-head.obj, color: #A8FF60FF, rank: ultra
+  - name: Lieutenant, power: 53785, x: 4, z: 119, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 53785, x: 4, z: 239, rank: mini, unit: robot_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 89, health: 1, power: 22
+  - kind: air_defence, x: 10, z: 189, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 289, health: 2, power: 29

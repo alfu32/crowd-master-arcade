@@ -2,32 +2,82 @@ name: Battle of Waterloo: Clash
 age: enlightenment
 season: summer
 campaign: Battle of Waterloo
-road_length: 286
+scenery: plains
+time: dusk
+road_length: 550
 road_width: 16
-starting_soldiers: 21
-fire_rate: 4.0
-max_fire_rate: 40
+starting_soldiers: 22
+fire_rate: 3.7
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 51
+projectile_length: 37
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 3, x: -4, z: 56, unit: siege
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: multishot
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: -4, z: 136
-  - op: minus, param: manpower, val: 12, x: 4, z: 136
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: plus, param: soldierlife, val: 4, x: -5, z: 52, width: 5.5
+  - op: div, param: firepower, val: 2, x: 0, z: 52, width: 5.5
+  - op: minus, param: manpower, val: 20, x: 5, z: 52, width: 5.5
+  - op: plus, param: bulletpower, val: 4, x: -4, z: 86, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 86, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 120, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 120, width: 8
+  - op: plus, param: bulletpower, val: 3, x: -4, z: 154, width: 8
+  - op: plus, param: supply, val: 1, x: 4, z: 154, width: 8
+  - op: plus, param: soldierlife, val: 6, x: -4, z: 188, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 188, width: 8
+  - op: plus, param: medic, val: 1, x: -4, z: 222, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 222, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 256, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 256, width: 8
+  - op: div, param: firepower, val: 2, x: -5, z: 290, width: 5.5
+  - op: times, param: manpower, val: 2, x: 0, z: 290, width: 5.5
+  - op: div, param: firepower, val: 2, x: 5, z: 290, width: 5.5
+  - op: minus, param: manpower, val: 20, x: -4, z: 324, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 324, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 358, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 358, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 392, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 392, width: 8
+  - op: plus, param: supply, val: 1, x: -5, z: 426, width: 5.5
+  - op: plus, param: medic, val: 1, x: 0, z: 426, width: 5.5
+  - op: times, param: manpower, val: 2, x: 5, z: 426, width: 5.5
 
 enemy_brigades:
-  - name: imperial scouts, effective: 53, strength: 15, x: 4, z: 36, color: #C0392BFF
-  - name: imperial line, effective: 73, strength: 15, x: -2, z: 76, color: #D35400FF
-  - name: imperial phalanx, effective: 93, strength: 15, x: -2, z: 116, color: #8E44ADFF
-  - name: imperial guard, effective: 113, strength: 15, x: 0, z: 156, color: #B03A5BFF
+  - name: imperial line, effective: 43, strength: 15, x: 2, z: 31, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: imperial wedge, effective: 49, strength: 15, x: -2, z: 65, unit: light_infantry@enlightenment, color: #A93226FF, shape: wedge
+  - name: imperial chargers, effective: 28, strength: 15, x: -4, z: 105, unit: lancer, color: #A93226FF, shape: wedge, charge: 3
+  - name: imperial chargers, effective: 32, strength: 15, x: 0, z: 139, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2
+  - name: imperial left column, effective: 30, strength: 15, x: -5, z: 144, unit: fusilier, color: #8E44ADFF, shape: column
+  - name: imperial right column, effective: 30, strength: 15, x: 5, z: 146, unit: fusilier, color: #8E44ADFF, shape: column
+  - name: imperial van, effective: 41, strength: 15, x: 4, z: 167, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: imperial rear, effective: 41, strength: 15, x: -4, z: 178, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: imperial left column, effective: 41, strength: 15, x: -5, z: 201, unit: fusilier, color: #C0392BFF, shape: column
+  - name: imperial right column, effective: 41, strength: 15, x: 5, z: 203, unit: fusilier, color: #A93226FF, shape: column
+  - name: imperial line, effective: 74, strength: 15, x: 0, z: 235, unit: light_infantry@enlightenment, color: #A93226FF
+  - name: imperial wedge, effective: 62, strength: 15, x: 2, z: 246, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
+  - name: imperial chargers, effective: 43, strength: 15, x: 4, z: 275, unit: dragoon@enlightenment, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: imperial wedge, effective: 65, strength: 15, x: 0, z: 280, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
+  - name: imperial chargers, effective: 45, strength: 15, x: 4, z: 309, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: imperial wedge, effective: 67, strength: 15, x: -2, z: 314, unit: fusilier, color: #8E44ADFF, shape: wedge
+  - name: imperial left column, effective: 54, strength: 15, x: -5, z: 337, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
+  - name: imperial right column, effective: 54, strength: 15, x: 5, z: 339, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: column
+  - name: imperial wedge, effective: 94, strength: 15, x: -2, z: 371, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
+  - name: imperial wedge, effective: 99, strength: 15, x: 4, z: 405, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
+  - name: imperial chargers, effective: 57, strength: 15, x: 2, z: 445, unit: dragoon@enlightenment, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: imperial household guard, effective: 134, strength: 15, x: 0, z: 466, unit: light_infantry@enlightenment, color: #8E44ADFF
 
 bosses:
-  - name: The Old Guard, power: 13926, x: 0, z: 216
+  - name: Imperial Lieutenant, power: 2919, x: 0, z: 146, rank: mini, unit: lancer
+  - name: Imperial Champion, power: 8154, x: 3, z: 252, rank: big, unit: cannon
+  - name: Imperial Lieutenant, power: 3884, x: 4, z: 282, rank: mini, unit: lancer
+  - name: Imperial Lieutenant, power: 4850, x: 0, z: 418, rank: mini, unit: lancer
+  - name: The Old Guard, power: 16939, x: 0, z: 484, rank: ultra, unit: cannon
+
+emplacements:
+  - kind: tower, x: -10, z: 208, health: 1, power: 18
+  - kind: tower, x: -10, z: 412, health: 1, power: 18
+  - kind: redoubt, x: 10, z: 419, health: 2, power: 24

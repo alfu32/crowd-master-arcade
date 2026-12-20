@@ -14,8 +14,17 @@ enum class UnitClass(
     MARKSMAN(2f, 4f, 1f, 3, 0f, 1.4f),
     GUNNER(3f, 1.5f, 3f, 0, 0f, 1f),
     SIEGE(5f, 8f, 0.35f, 0, 2.2f, 1.2f),
-    CHAMPION(14f, 4f, 0.8f, 1, 0f, 1f)
+    CHAMPION(14f, 4f, 0.8f, 1, 0f, 1f),
+    /** Flies over the column and hunts towers; only air defences can hurt it. */
+    AIR(8f, 6f, 0.7f, 1, 1.4f, 1.3f)
 }
+
+/** Helpers that march with the column without fighting. */
+enum class Support { MEDIC, PRIEST, SUPPLY }
+
+enum class EmplacementKind { TOWER, REDOUBT, AIR_DEFENCE }
+
+enum class BossRank { MINI, BIG, ULTRA }
 
 /** Permanent upgrades offered by weapon gates. */
 enum class WeaponPerk(val title: String) {
@@ -97,8 +106,8 @@ enum class Age(
     ),
     INDUSTRIAL(
         "Industrial Age", AgeTheme(rgb(0x6F7B89), rgb(0xD8C3A5), rgb(0x6E6E4A), rgb(0x7E6A50), rgb(0x55504C), RoadStyle.COBBLE, Flora.BROADLEAF, rgb(0xFFDFB0)),
-        ProjectileStyle.TRACER, "rifleman", "rifleman", "rifleman", "machine_gunner", "field_gun", "light_tank",
-        listOf("light_tank", "field_gun"), listOf("factory", "city", "barracks", "market", "bastion", "library")
+        ProjectileStyle.TRACER, "rifleman", "rifleman", "anti_tank_rifleman", "machine_gunner", "field_gun", "cuirassier@gunpowder",
+        listOf("cuirassier@gunpowder", "field_gun"), listOf("factory", "city", "barracks", "market", "bastion", "library")
     ),
     MODERN(
         "Modern Age", AgeTheme(rgb(0x3E86D4), rgb(0xC4DCEC), rgb(0x66894A), rgb(0x8C8A5A), rgb(0x3D4045), RoadStyle.ASPHALT, Flora.PINE, rgb(0xFFF6E8)),
@@ -145,8 +154,8 @@ enum class Age(
     fun buildingKey(building: String): String =
         if ('@' in building) "bld.$building" else "bld.$building@${name.lowercase()}"
 
-    /** Model key of a unit, as the baked files are named. */
-    fun modelKey(unit: String): String = "unit.$unit@${unitAge(unit)}"
+    /** Model key of a unit, as the baked files are named; `name@age` names the file outright. */
+    fun modelKey(unit: String): String = if ('@' in unit) "unit.$unit" else "unit.$unit@${unitAge(unit)}"
 
     fun unit(unitClass: UnitClass): UnitKind {
         val unit = when (unitClass) {
@@ -155,17 +164,106 @@ enum class Age(
             UnitClass.GUNNER -> gunner
             UnitClass.SIEGE -> siege
             UnitClass.CHAMPION -> champion
+            UnitClass.AIR -> aircraft ?: champion
         }
         return UnitKind(modelKey(unit), title(unit))
+    }
+
+    /** The age's flying unit; none before powered flight. */
+    val aircraft: String?
+        get() = when (this) {
+            INDUSTRIAL -> "biplane"
+            MODERN -> "fighter"
+            INFORMATION -> "jet_fighter"
+            AUTOMATION -> "drone_bomber"
+            FUSION -> "interceptor"
+            EXPANSION -> "space_frigate"
+            STARFARING -> "orbital_fighter"
+            ABUNDANCE, GALACTIC -> "space_cruiser"
+            else -> null
+        }
+
+    /** What a strike charge calls in, as the age could have done it. */
+    val strikeName: String
+        get() = when (this) {
+            ANCIENT -> "Arrow storm"
+            CLASSICAL -> "Catapult volley"
+            MEDIEVAL -> "Trebuchet volley"
+            GUNPOWDER -> "Bombard salvo"
+            ENLIGHTENMENT -> "Grand battery"
+            INDUSTRIAL -> "Artillery barrage"
+            MODERN, INFORMATION -> "Air strike"
+            AUTOMATION -> "Drone strike"
+            else -> "Orbital strike"
+        }
+
+    fun supportName(support: Support): String = when (support) {
+        Support.MEDIC -> when {
+            this <= MEDIEVAL -> "Healer"
+            this <= AUTOMATION -> "Medic"
+            else -> "Nanomedic"
+        }
+        Support.PRIEST -> if (this <= ENLIGHTENMENT) "Priest" else if (this <= MODERN) "Chaplain" else "Standard bearer"
+        Support.SUPPLY -> when {
+            this <= ENLIGHTENMENT -> "Supply wagon"
+            this <= MODERN -> "Supply truck"
+            else -> "Supply drone"
+        }
+    }
+
+    fun supportKey(support: Support): String = when (support) {
+        Support.MEDIC -> if (this < INDUSTRIAL) "unit.scholar@classical" else "unit.medic@industrial"
+        Support.PRIEST -> if (this <= ENLIGHTENMENT) "unit.priest@classical" else "unit.citizen@any"
+        Support.SUPPLY -> when (this) {
+            ANCIENT -> "unit.merchant@ancient"
+            CLASSICAL -> "unit.caravan@classical"
+            MEDIEVAL, GUNPOWDER -> "unit.supply_wagon@medieval"
+            ENLIGHTENMENT -> "unit.freight_wagon@enlightenment"
+            INDUSTRIAL -> "unit.supply_truck@industrial"
+            MODERN, INFORMATION -> "unit.lorry@modern"
+            AUTOMATION, FUSION -> "unit.cargo_drone@automation"
+            else -> "unit.space_freighter@starfaring"
+        }
+    }
+
+    /** The model of an enemy strongpoint of this age. */
+    fun emplacementKey(kind: EmplacementKind): String = when (kind) {
+        EmplacementKind.TOWER -> when {
+            this <= GUNPOWDER -> "bld.tower@${name.lowercase()}"
+            this == ENLIGHTENMENT -> "bld.tower@gunpowder"
+            this == INDUSTRIAL || this == MODERN -> "bld.tower@${name.lowercase()}"
+            this <= AUTOMATION -> "bld.defence_turret@automation"
+            else -> "unit.laser_battery@fusion"
+        }
+        EmplacementKind.REDOUBT -> when (this) {
+            ANCIENT -> "bld.barracks@ancient"
+            CLASSICAL -> "bld.barracks@classical"
+            MEDIEVAL -> "bld.fort@medieval"
+            GUNPOWDER -> "bld.fort@gunpowder"
+            ENLIGHTENMENT -> "bld.star_fort@enlightenment"
+            INDUSTRIAL -> "bld.bastion@industrial"
+            MODERN -> "bld.bunker@modern"
+            INFORMATION -> "bld.bunker@modern"
+            AUTOMATION -> "bld.fortress@automation"
+            FUSION, EXPANSION -> "bld.citadel@fusion"
+            else -> "bld.ground_battery@starfaring"
+        }
+        EmplacementKind.AIR_DEFENCE -> when {
+            this <= INDUSTRIAL -> "unit.field_gun@industrial"
+            this == MODERN -> "unit.flak_gun@modern"
+            this == INFORMATION -> "unit.missile_launcher@information"
+            this == AUTOMATION -> "bld.defence_turret@automation"
+            else -> "unit.laser_battery@fusion"
+        }
     }
 
     val enemyKey: String get() = modelKey(enemy)
 
     /** The last age has ships of its own and keeps the foot soldiers of the one before. */
     private fun unitAge(unit: String): String =
-        if (unit == "shock_marine") ABUNDANCE.name.lowercase() else name.lowercase()
+        if (unit == "shock_marine" || unit == "space_cruiser") ABUNDANCE.name.lowercase() else name.lowercase()
 
-    private fun title(unit: String): String = unit.replace('_', ' ').replaceFirstChar { it.uppercase() }
+    private fun title(unit: String): String = unit.substringBefore('@').replace('_', ' ').replaceFirstChar { it.uppercase() }
 
     companion object {
         /** The age of a level that does not name one: the campaign spread evenly over the ages. */

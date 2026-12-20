@@ -156,5 +156,55 @@ class MeshBuilder {
         return this
     }
 
+    /** A tapered branch from one point to another. */
+    fun limb(from: Vector3, to: Vector3, bottom: Float, top: Float, sides: Int, paint: Paint): MeshBuilder {
+        val axis = Vector3(to).sub(from).nor()
+        val u = Vector3(axis).crs(if (kotlin.math.abs(axis.x) < 0.9f) Vector3.X else Vector3.Z).nor()
+        val v = Vector3(axis).crs(u).nor()
+        fun at(i: Int, centre: Vector3, radius: Float): Vector3 {
+            val angle = i * 2f * PI.toFloat() / sides
+            return Vector3(centre).mulAdd(u, cos(angle) * radius).mulAdd(v, sin(angle) * radius)
+        }
+        for (i in 0 until sides) {
+            quad(at(i, from, bottom), at(i + 1, from, bottom), at(i + 1, to, top), at(i, to, top), paint)
+        }
+        return this
+    }
+
+    /** A rough ball: an icosahedron with its corners pushed in and out. */
+    fun blob(centre: Vector3, rx: Float, ry: Float, rz: Float, paint: Paint, random: kotlin.random.Random, rough: Float): MeshBuilder {
+        val points = ICOSAHEDRON.map { p ->
+            val grow = 1f + (random.nextFloat() - 0.5f) * 2f * rough
+            Vector3(centre.x + p.x * rx * grow, centre.y + p.y * ry * grow, centre.z + p.z * rz * grow)
+        }
+        for (face in FACES.indices step 3) triangle(points[FACES[face]], points[FACES[face + 1]], points[FACES[face + 2]], paint)
+        return this
+    }
+
+    /** A ragged tier of conifer branches, open underneath. */
+    fun skirt(centre: Vector3, radius: Float, height: Float, points: Int, paint: Paint, turn: Float): MeshBuilder {
+        val apex = Vector3(centre.x, centre.y + height, centre.z)
+        fun rim(i: Int): Vector3 {
+            val angle = turn + i * PI.toFloat() / points
+            val reach = if (i % 2 == 0) radius else radius * 0.65f
+            return Vector3(centre.x + cos(angle) * reach, centre.y - if (i % 2 == 0) 0.08f else -0.06f, centre.z + sin(angle) * reach)
+        }
+        for (i in 0 until points * 2) triangle(rim(i), apex, rim(i + 1), paint)
+        return this
+    }
+
     fun build() = MeshData(data.copyOf(size))
+
+    private companion object {
+        private const val T = 1.618034f
+        val ICOSAHEDRON = listOf(
+            Vector3(-1f, T, 0f), Vector3(1f, T, 0f), Vector3(-1f, -T, 0f), Vector3(1f, -T, 0f),
+            Vector3(0f, -1f, T), Vector3(0f, 1f, T), Vector3(0f, -1f, -T), Vector3(0f, 1f, -T),
+            Vector3(T, 0f, -1f), Vector3(T, 0f, 1f), Vector3(-T, 0f, -1f), Vector3(-T, 0f, 1f)
+        ).map { it.nor() }
+        val FACES = intArrayOf(
+            0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
+            3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1
+        )
+    }
 }

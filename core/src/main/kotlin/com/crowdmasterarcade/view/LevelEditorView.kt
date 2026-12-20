@@ -139,6 +139,10 @@ class LevelEditorView(
         prototypeButton(table, "Bullet range card", EditorPrototype.Card(CardTarget.BULLET_RANGE))
         prototypeButton(table, "Special unit gate", EditorPrototype.Card(CardTarget.UNIT))
         prototypeButton(table, "Weapon upgrade gate", EditorPrototype.Card(CardTarget.WEAPON))
+        prototypeButton(table, "Strike support gate", EditorPrototype.Card(CardTarget.STRIKE))
+        prototypeButton(table, "Healer gate", EditorPrototype.Card(CardTarget.MEDIC))
+        prototypeButton(table, "Priest gate", EditorPrototype.Card(CardTarget.PRIEST))
+        prototypeButton(table, "Supply gate", EditorPrototype.Card(CardTarget.SUPPLY))
         prototypeButton(table, "Decoration", EditorPrototype.Decoration)
         prototypeButton(table, "Background decoration", EditorPrototype.BackgroundDecoration)
         prototypeButton(table, "Boss", EditorPrototype.Boss)
@@ -450,7 +454,7 @@ class LevelEditorView(
                     prototype.target,
                     when (prototype.target) {
                         CardTarget.UNIT -> 2f
-                        CardTarget.WEAPON -> 1f
+                        CardTarget.WEAPON, CardTarget.STRIKE, CardTarget.MEDIC, CardTarget.PRIEST, CardTarget.SUPPLY -> 1f
                         else -> 10f
                     },
                     x, z, null,
@@ -758,10 +762,12 @@ class LevelEditorView(
         var age: Age?,
         var season: Season?,
         var campaign: String?,
-        var unlocked: Boolean
+        var unlocked: Boolean,
+        /** What was read, so that fields the editor has no control for survive a save. */
+        val source: LevelDefinition
     ) {
         fun toDefinition(): LevelDefinition =
-            LevelDefinition(
+            source.copy(
                 name = name,
                 roadLength = roadLength,
                 roadWidth = roadWidth,
@@ -776,11 +782,11 @@ class LevelEditorView(
                 season = season,
                 campaign = campaign,
                 unlocked = unlocked,
-                cards = cards.map { CardDefinition(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant) },
+                cards = cards.map { CardDefinition(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant, it.halfWidth) },
                 decorations = decorations.map { DecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
                 backgroundDecorations = backgroundDecorations.map { BackgroundDecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
-                enemyBrigades = enemies.map { EnemyBrigadeDefinition(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color) },
-                bosses = bosses.map { BossDefinition(it.power, it.name, it.x, it.z, it.modelPath, it.color) }
+                enemyBrigades = enemies.map { EnemyBrigadeDefinition(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color, it.unit, it.charge, it.shape) },
+                bosses = bosses.map { BossDefinition(it.power, it.name, it.x, it.z, it.modelPath, it.color, it.rank, it.unit) }
             )
 
         companion object {
@@ -809,19 +815,26 @@ class LevelEditorView(
                     season = level.season,
                     campaign = level.campaign,
                     unlocked = level.unlocked,
-                    cards = level.cards.map { EditableCard(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant) }.toMutableList(),
+                    cards = level.cards.map { EditableCard(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant, it.halfWidth) }.toMutableList(),
                     decorations = level.decorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
                     backgroundDecorations = level.backgroundDecorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
-                    enemies = level.enemyBrigades.map { EditableEnemy(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
-                    bosses = level.bosses.map { EditableBoss(it.power, it.name, it.x, it.z, it.modelPath, it.color) }.toMutableList()
+                    enemies = level.enemyBrigades.map { EditableEnemy(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color, it.unit, it.charge, it.shape) }.toMutableList(),
+                    bosses = level.bosses.map { EditableBoss(it.power, it.name, it.x, it.z, it.modelPath, it.color, it.rank, it.unit) }.toMutableList(),
+                    source = level
                 )
         }
     }
 
-    private data class EditableCard(var operation: CardOperation, var target: CardTarget, var value: Float, var x: Float, var z: Float, var modelPath: String?, var variant: String?)
-    private data class EditableEnemy(var effective: Int, var unitStrength: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?)
+    private data class EditableCard(var operation: CardOperation, var target: CardTarget, var value: Float, var x: Float, var z: Float, var modelPath: String?, var variant: String?, var halfWidth: Float = 0f)
+    private data class EditableEnemy(
+        var effective: Int, var unitStrength: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?,
+        var unit: String? = null, var charge: Float = 0f, var shape: String? = null
+    )
     private data class EditableDecoration(var name: String, var power: Float, var x: Float, var z: Float, var modelPath: String, var color: LevelColor?)
-    private data class EditableBoss(var power: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?)
+    private data class EditableBoss(
+        var power: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?,
+        var rank: com.crowdmasterarcade.model.BossRank = com.crowdmasterarcade.model.BossRank.BIG, var unit: String? = null
+    )
 
     private sealed interface EditorSelection {
         data object Scene : EditorSelection

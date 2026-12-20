@@ -2,36 +2,74 @@ name: Battle of Gaugamela: Last Stand
 age: classical
 season: autumn
 campaign: Battle of Gaugamela
-road_length: 326
+scenery: plains
+time: dusk
+champion_name: Companion cavalry
+gunner_name: Javelin thrower
+road_length: 482
 road_width: 16
 starting_soldiers: 21
-fire_rate: 3.4
-max_fire_rate: 40
+fire_rate: 3.3
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 47
+projectile_length: 35
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 20, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 4, x: 4, z: 56, unit: siege
-  - op: minus, param: manpower, val: 8, x: -4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: multishot
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: minus, param: manpower, val: 12, x: -4, z: 136
-  - op: plus, param: bulletpower, val: 6, x: 4, z: 176
-  - op: minus, param: manpower, val: 12, x: -4, z: 176
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 20, x: -4, z: 52, width: 8
+  - op: minus, param: manpower, val: 20, x: 4, z: 52, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 86, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 86, width: 8, unit: marksman
+  - op: plus, param: weapon, val: 1, x: -4, z: 120, width: 8, weapon: multishot
+  - op: plus, param: unit, val: 3, x: 4, z: 120, width: 8, unit: marksman
+  - op: div, param: firepower, val: 2, x: -4, z: 154, width: 8
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 154, width: 8
+  - op: minus, param: manpower, val: 8, x: -4, z: 188, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 188, width: 8
+  - op: plus, param: strike, val: 1, x: -4, z: 222, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 222, width: 8, unit: gunner
+  - op: plus, param: unit, val: 3, x: -4, z: 256, width: 8, unit: marksman
+  - op: plus, param: strike, val: 1, x: 4, z: 256, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 290, width: 8
+  - op: plus, param: bulletpower, val: 6, x: -4, z: 324, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 324, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 358, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 358, width: 8
 
 enemy_brigades:
-  - name: immortal scouts, effective: 53, strength: 13, x: 2, z: 36, color: #C0392BFF
-  - name: immortal line, effective: 73, strength: 13, x: 2, z: 76, color: #D35400FF
-  - name: immortal phalanx, effective: 93, strength: 13, x: 0, z: 116, color: #8E44ADFF
-  - name: immortal guard, effective: 113, strength: 13, x: 0, z: 156, color: #B03A5BFF
-  - name: immortal host, effective: 133, strength: 13, x: -2, z: 196, color: #A93226FF
+  - name: immortal line, effective: 42, strength: 12, x: 0, z: 31, unit: archer, color: #B03A5BFF
+  - name: immortal chargers, effective: 26, strength: 12, x: 4, z: 71, unit: horseman, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: immortal line, effective: 59, strength: 12, x: 0, z: 99, unit: hoplite, color: #7D3C98FF
+  - name: immortal line, effective: 66, strength: 12, x: 0, z: 133, unit: hoplite, color: #A93226FF
+  - name: immortal skirmishers, effective: 46, strength: 12, x: 0, z: 144, unit: hoplite, color: #D35400FF, shape: loose
+  - name: immortal van, effective: 48, strength: 12, x: -2, z: 167, unit: archer, color: #A93226FF
+  - name: immortal rear, effective: 48, strength: 12, x: 2, z: 178, unit: hoplite, color: #8E44ADFF
+  - name: immortal wedge, effective: 83, strength: 12, x: 4, z: 201, unit: archer, color: #A93226FF, shape: wedge
+  - name: immortal wedge, effective: 90, strength: 12, x: 0, z: 235, unit: hoplite, color: #8E44ADFF, shape: wedge
+  - name: immortal chargers, effective: 39, strength: 12, x: -2, z: 252, unit: horseman, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: immortal wedge, effective: 98, strength: 12, x: 2, z: 269, unit: archer, color: #A93226FF, shape: wedge
+  - name: immortal van, effective: 48, strength: 12, x: 4, z: 280, unit: hoplite, color: #C0392BFF
+  - name: immortal rear, effective: 48, strength: 12, x: -4, z: 291, unit: archer, color: #8E44ADFF
+  - name: immortal left column, effective: 63, strength: 12, x: -5, z: 303, unit: archer, color: #8E44ADFF, shape: column
+  - name: immortal right column, effective: 63, strength: 12, x: 5, z: 305, unit: archer, color: #D35400FF, shape: column
+  - name: immortal wedge, effective: 81, strength: 12, x: 0, z: 314, unit: archer, color: #A93226FF, shape: wedge
+  - name: immortal left column, effective: 68, strength: 12, x: -5, z: 337, unit: archer, color: #A93226FF, shape: column
+  - name: immortal right column, effective: 68, strength: 12, x: 5, z: 339, unit: archer, color: #B03A5BFF, shape: column
+  - name: immortal van, effective: 79, strength: 12, x: 2, z: 371, unit: hoplite, color: #B03A5BFF
+  - name: immortal rear, effective: 79, strength: 12, x: -2, z: 382, unit: hoplite, color: #C0392BFF
+  - name: immortal household guard, effective: 133, strength: 12, x: 0, z: 398, unit: hoplite, color: #C0392BFF
 
 bosses:
-  - name: Immortal Champion, power: 3488, x: -3, z: 246
-  - name: The King of Kings, power: 9966, x: 2, z: 280
+  - name: Immortal Lieutenant, power: 2012, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Immortal Champion, power: 5380, x: 3, z: 218, rank: big, unit: cataphract
+  - name: Immortal Lieutenant, power: 2764, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: The King of Kings, power: 13243, x: 0, z: 416, rank: ultra, unit: cataphract
+
+emplacements:
+  - kind: tower, x: 10, z: 310, health: 1, power: 17
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 24

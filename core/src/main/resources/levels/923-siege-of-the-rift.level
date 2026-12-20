@@ -30,6 +30,11 @@ decorations:
   - name: Siege of the Rift second banner, power: 999999, x: 0, z: 323,  model: assets/bannner.obj,  color: #64605CFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 86
+  - op: plus, param: strike, val: 1, x: 5, z: 203
+  - op: plus, param: strike, val: 2, x: 5, z: 329
+  - op: plus, param: medic, val: 1, x: -5, z: 92
+  - op: plus, param: priest, val: 1, x: -5, z: 177
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: siege
   - op: plus, param: weapon, val: 1, x: 6, z: 117, weapon: multishot
   - op: plus,  param: manpower, val: 38, x: 0, z: 15
@@ -49,19 +54,25 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 141
 
 enemy_brigades:
-  - name: rift scouts, effective: 300, strength: 15, x: 0, z: 28,  color: #38582DFF
-  - name: rift flank, effective: 374, strength: 16, x: -7, z: 44,  color: #FFB578FF
-  - name: rift wall, effective: 478, strength: 17, x: -2, z: 82,  color: #5492E5FF
-  - name: rift brace, effective: 600, strength: 18, x: 7, z: 101,  color: #B969DAFF
-  - name: rift lock, effective: 600, strength: 19, x: 2, z: 157,  color: #B57646FF
-  - name: rift core, effective: 600, strength: 20, x: -7, z: 179,  color: #2D3858FF
-  - name: rift crown, effective: 600, strength: 21, x: 7, z: 235,  color: #78FFB5FF
-  - name: rift tomb, effective: 600, strength: 22, x: 0, z: 291,  color: #E55492FF
-  - name: rift final, effective: 600, strength: 23, x: -7, z: 310,  color: #DAB969FF
-  - name: final breach, effective: 600, strength: 24, x: -2, z: 366,  color: #46B576FF
+  - name: rift scouts, effective: 260, strength: 15, x: 0, z: 28,  color: #38582DFF
+  - name: rift flank, effective: 260, strength: 16, x: -7, z: 44,  color: #FFB578FF
+  - name: rift wall, effective: 260, strength: 17, x: -2, z: 82,  color: #5492E5FF
+  - name: rift brace, effective: 260, strength: 18, x: 7, z: 101,  color: #B969DAFF
+  - name: rift lock, effective: 260, strength: 19, x: 2, z: 157,  color: #B57646FF
+  - name: rift core, effective: 260, strength: 20, x: -7, z: 179,  color: #2D3858FF
+  - name: rift crown, effective: 260, strength: 21, x: 7, z: 235,  color: #78FFB5FF
+  - name: rift tomb, effective: 260, strength: 22, x: 0, z: 291,  color: #E55492FF
+  - name: rift final, effective: 260, strength: 23, x: -7, z: 310,  color: #DAB969FF
+  - name: final breach, effective: 260, strength: 24, x: -2, z: 366,  color: #46B576FF
 
 bosses:
-  - name: Rift Sapper, power: 32000, x: 0, z: 443,  color: #B578FFFF
-  - name: Rift King, power: 76000, x: 0, z: 491,  color: #92E554FF
-  - name: Rift Machine, power: 107000, x: 0, z: 539,  color: #69DAB9FF
-  - name: Deep Breach, power: 511000, x: 0, z: 587,  model: assets/clown-head.obj,  color: #7646B5FF
+  - name: Rift Sapper, power: 249709, x: 0, z: 443,  color: #B578FFFF
+  - name: Rift King, power: 593058, x: 0, z: 491,  color: #92E554FF
+  - name: Rift Machine, power: 834963, x: 0, z: 539,  color: #69DAB9FF
+  - name: Deep Breach, power: 900000, x: 0, z: 587,  model: assets/clown-head.obj,  color: #7646B5FF, rank: ultra
+  - name: Lieutenant, power: 39111, x: 0, z: 221, rank: mini, unit: tank
+
+emplacements:
+  - kind: tower, x: -10, z: 103, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 231, health: 1, power: 25
+  - kind: redoubt, x: -10, z: 359, health: 2, power: 28

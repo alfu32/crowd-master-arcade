@@ -2,32 +2,99 @@ name: The Long Night of Luna: Vanguard
 age: fusion
 season: winter
 campaign: The Long Night of Luna
-road_length: 286
+scenery: plains
+time: night
+road_length: 652
 road_width: 16
-starting_soldiers: 23
-fire_rate: 5.1
-max_fire_rate: 40
+starting_soldiers: 25
+fire_rate: 4.4
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 58
+projectile_length: 40
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: siege
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: multishot
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: plus, param: soldierlife, val: 8, x: -4, z: 136
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: -4, z: 52, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 52, width: 8
+  - op: plus, param: unit, val: 2, x: -4, z: 86, width: 8, unit: air
+  - op: plus, param: weapon, val: 1, x: 4, z: 86, width: 8, weapon: multishot
+  - op: div, param: firepower, val: 2, x: -5, z: 120, width: 5.5
+  - op: minus, param: manpower, val: 8, x: 0, z: 120, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: 5, z: 120, width: 5.5
+  - op: plus, param: strike, val: 2, x: -4, z: 154, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 154, width: 8, unit: siege
+  - op: div, param: firepower, val: 2, x: -5, z: 188, width: 5.5
+  - op: div, param: firepower, val: 2, x: 0, z: 188, width: 5.5
+  - op: plus, param: manpower, val: 14, x: 5, z: 188, width: 5.5
+  - op: plus, param: unit, val: 3, x: -4, z: 222, width: 8, unit: air
+  - op: plus, param: soldierlife, val: 6, x: 4, z: 222, width: 8
+  - op: div, param: firepower, val: 2, x: -4, z: 256, width: 8
+  - op: minus, param: manpower, val: 14, x: 4, z: 256, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 290, width: 8, unit: air
+  - op: plus, param: medic, val: 1, x: -4, z: 324, width: 8
+  - op: plus, param: bulletpower, val: 4, x: 4, z: 324, width: 8
+  - op: plus, param: soldierlife, val: 6, x: -4, z: 358, width: 8
+  - op: plus, param: unit, val: 2, x: 4, z: 358, width: 8, unit: marksman
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 392, width: 8
+  - op: plus, param: medic, val: 1, x: 4, z: 392, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 426, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 426, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 460, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 460, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 494, width: 8, unit: marksman
+  - op: plus, param: strike, val: 2, x: 4, z: 494, width: 8
+  - op: plus, param: firepower, val: 1, x: -4, z: 528, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 528, width: 8, weapon: pierce
 
 enemy_brigades:
-  - name: lunar scouts, effective: 58, strength: 19, x: -4, z: 36, color: #C0392BFF
-  - name: lunar line, effective: 78, strength: 19, x: -4, z: 76, color: #D35400FF
-  - name: lunar phalanx, effective: 98, strength: 19, x: 4, z: 116, color: #8E44ADFF
-  - name: lunar guard, effective: 118, strength: 19, x: 0, z: 156, color: #B03A5BFF
+  - name: lunar line, effective: 26, strength: 21, x: 0, z: 31, unit: railgun_team, color: #C0392BFF
+  - name: lunar chargers, effective: 15, strength: 21, x: -4, z: 71, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: lunar skirmishers, effective: 24, strength: 21, x: 0, z: 99, unit: railgun_team, color: #D35400FF, shape: loose
+  - name: lunar skirmishers, effective: 25, strength: 21, x: 0, z: 133, unit: exo_trooper, color: #8E44ADFF, shape: loose
+  - name: lunar left column, effective: 17, strength: 21, x: -5, z: 144, unit: railgun_team, color: #C0392BFF, shape: column
+  - name: lunar right column, effective: 17, strength: 21, x: 5, z: 146, unit: railgun_team, color: #C0392BFF, shape: column
+  - name: lunar van, effective: 22, strength: 21, x: 2, z: 167, unit: exo_trooper, color: #8E44ADFF
+  - name: lunar rear, effective: 22, strength: 21, x: -2, z: 178, unit: exo_trooper, color: #A93226FF
+  - name: lunar line, effective: 36, strength: 21, x: 4, z: 201, unit: railgun_team, color: #A93226FF
+  - name: lunar line, effective: 37, strength: 21, x: 0, z: 235, unit: railgun_team, color: #B03A5BFF
+  - name: lunar line, effective: 39, strength: 21, x: 2, z: 269, unit: railgun_team, color: #B03A5BFF
+  - name: lunar van, effective: 22, strength: 21, x: -2, z: 280, unit: railgun_team, color: #8E44ADFF
+  - name: lunar rear, effective: 22, strength: 21, x: 2, z: 291, unit: railgun_team, color: #A93226FF
+  - name: lunar chargers, effective: 22, strength: 21, x: -4, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: lunar line, effective: 35, strength: 21, x: -4, z: 314, unit: railgun_team, color: #C0392BFF
+  - name: lunar van, effective: 28, strength: 21, x: 2, z: 337, unit: exo_trooper, color: #B03A5BFF
+  - name: lunar rear, effective: 28, strength: 21, x: -2, z: 348, unit: railgun_team, color: #D35400FF
+  - name: lunar line, effective: 44, strength: 21, x: -4, z: 371, unit: exo_trooper, color: #7D3C98FF
+  - name: lunar wedge, effective: 46, strength: 21, x: -2, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: lunar van, effective: 31, strength: 21, x: 0, z: 439, unit: exo_trooper, color: #A93226FF
+  - name: lunar rear, effective: 31, strength: 21, x: 0, z: 450, unit: railgun_team, color: #C0392BFF
+  - name: lunar line, effective: 39, strength: 21, x: 4, z: 450, unit: exo_trooper, color: #B03A5BFF
+  - name: lunar van, effective: 32, strength: 21, x: 2, z: 473, unit: exo_trooper, color: #A93226FF
+  - name: lunar rear, effective: 32, strength: 21, x: -2, z: 484, unit: railgun_team, color: #8E44ADFF
+  - name: lunar wedge, effective: 51, strength: 21, x: -4, z: 507, unit: railgun_team, color: #7D3C98FF, shape: wedge
+  - name: lunar line, effective: 54, strength: 21, x: 4, z: 541, unit: railgun_team, color: #D35400FF
+  - name: lunar household guard, effective: 80, strength: 21, x: 0, z: 568, unit: railgun_team, color: #C0392BFF
 
 bosses:
-  - name: The Night Marshal, power: 16621, x: 0, z: 216
+  - name: Lunar Lieutenant, power: 2213, x: -4, z: 146, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 2525, x: -4, z: 214, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 2837, x: -4, z: 282, rank: mini, unit: fusion_tank
+  - name: Lunar Champion, power: 6484, x: 3, z: 320, rank: big, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 3148, x: 4, z: 350, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 3460, x: -4, z: 418, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 3772, x: 0, z: 486, rank: mini, unit: fusion_tank
+  - name: The Night Marshal, power: 10973, x: 0, z: 586, rank: ultra, unit: hover_frigate@fusion
+
+emplacements:
+  - kind: air_defence, x: 10, z: 242, health: 1, power: 15
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 17
+  - kind: tower, x: -10, z: 480, health: 1, power: 13
+  - kind: tower, x: 10, z: 514, health: 1, power: 13
+  - kind: tower, x: -10, z: 521, health: 1, power: 13
+  - kind: redoubt, x: 10, z: 528, health: 2, power: 17
+  - kind: air_defence, x: -10, z: 535, health: 1, power: 15

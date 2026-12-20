@@ -29,6 +29,9 @@ decorations:
   - name: Long Road to Ruin second banner, power: 999999, x: 0, z: 234,  model: assets/bannner.obj,  color: #6D665CFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: -5, z: 118
+  - op: plus, param: strike, val: 1, x: -5, z: 281
+  - op: plus, param: medic, val: 1, x: 5, z: 80
   - op: plus, param: unit, val: 2, x: 6, z: 46, unit: siege
   - op: plus, param: weapon, val: 1, x: 6, z: 112, weapon: multishot
   - op: plus,  param: manpower, val: 24, x: -6, z: 20
@@ -47,17 +50,22 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 132
 
 enemy_brigades:
-  - name: first ruin line, effective: 213, strength: 16, x: -6, z: 38,  color: #3B432EFF
-  - name: split flank, effective: 261, strength: 17, x: 6, z: 64,  color: #EAAAD1FF
-  - name: ruin wall, effective: 329, strength: 18, x: -1, z: 93,  color: #DDC778FF
-  - name: hard pack, effective: 439, strength: 19, x: 1, z: 109,  color: #8C9687FF
-  - name: grind line, effective: 549, strength: 20, x: -6, z: 127,  color: #9B6488FF
-  - name: push wedge, effective: 600, strength: 21, x: 6, z: 179,  color: #2E3B43FF
-  - name: deep ruin, effective: 600, strength: 22, x: 0, z: 235,  color: #D1EAAAFF
-  - name: end ridge, effective: 600, strength: 23, x: -6, z: 255,  color: #78DDC7FF
-  - name: ruin gate, effective: 600, strength: 24, x: 6, z: 311,  color: #878C96FF
+  - name: first ruin line, effective: 260, strength: 16, x: -6, z: 38,  color: #3B432EFF
+  - name: split flank, effective: 260, strength: 17, x: 6, z: 64,  color: #EAAAD1FF
+  - name: ruin wall, effective: 260, strength: 18, x: -1, z: 93,  color: #DDC778FF
+  - name: hard pack, effective: 260, strength: 19, x: 1, z: 109,  color: #8C9687FF
+  - name: grind line, effective: 260, strength: 20, x: -6, z: 127,  color: #9B6488FF
+  - name: push wedge, effective: 260, strength: 21, x: 6, z: 179,  color: #2E3B43FF
+  - name: deep ruin, effective: 260, strength: 22, x: 0, z: 235,  color: #D1EAAAFF
+  - name: end ridge, effective: 260, strength: 23, x: -6, z: 255,  color: #78DDC7FF
+  - name: ruin gate, effective: 260, strength: 24, x: 6, z: 311,  color: #878C96FF
 
 bosses:
-  - name: Ruin Marshal, power: 75000, x: 0, z: 422,  color: #AAD1EAFF
-  - name: The Long Scar, power: 151000, x: 0, z: 470,  color: #C778DDFF
-  - name: Breakline Titan, power: 407000, x: 0, z: 518,  model: assets/bigbot.obj,  color: #96878CFF
+  - name: Ruin Marshal, power: 446282, x: 0, z: 422,  color: #AAD1EAFF
+  - name: The Long Scar, power: 898515, x: 0, z: 470,  color: #C778DDFF
+  - name: Breakline Titan, power: 900000, x: 0, z: 518,  model: assets/bigbot.obj,  color: #96878CFF, rank: ultra
+  - name: Lieutenant, power: 16149, x: 4, z: 211, rank: mini, unit: knight
+
+emplacements:
+  - kind: tower, x: -10, z: 130, health: 1, power: 18
+  - kind: tower, x: 10, z: 311, health: 1, power: 18

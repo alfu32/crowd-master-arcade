@@ -2,39 +2,101 @@ name: The Silent Grid: Last Stand
 age: information
 season: spring
 campaign: The Silent Grid
-road_length: 366
+scenery: plains
+time: noon
+road_length: 652
 road_width: 16
 starting_soldiers: 27
-fire_rate: 4.7
-max_fire_rate: 40
+fire_rate: 4.1
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 56
+projectile_length: 39
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 20, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 4, x: -4, z: 56, unit: siege
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: multishot
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: plus, param: soldierlife, val: 8, x: -4, z: 136
-  - op: plus, param: bulletpower, val: 6, x: 4, z: 176
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 176
-  - op: plus, param: weapon, val: 1, x: 4, z: 216, weapon: explosive
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 216
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 52, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 52, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 86, width: 8, unit: air
+  - op: div, param: firepower, val: 2, x: 4, z: 86, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 120, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 120, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 154, width: 8, unit: siege
+  - op: plus, param: strike, val: 2, x: 4, z: 154, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 188, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 188, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 222, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 222, width: 8
+  - op: plus, param: manpower, val: 20, x: -4, z: 256, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 256, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 290, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 324, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 324, width: 8
+  - op: plus, param: manpower, val: 40, x: -4, z: 358, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 358, width: 8
+  - op: minus, param: manpower, val: 8, x: -4, z: 392, width: 8
+  - op: plus, param: soldierlife, val: 4, x: 4, z: 392, width: 8
+  - op: plus, param: unit, val: 2, x: -4, z: 426, width: 8, unit: champion
+  - op: times, param: manpower, val: 2, x: 4, z: 426, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 460, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 460, width: 8
+  - op: plus, param: soldierlife, val: 4, x: -4, z: 494, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 494, width: 8
+  - op: plus, param: bulletpower, val: 6, x: -4, z: 528, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 528, width: 8
 
 enemy_brigades:
-  - name: network scouts, effective: 73, strength: 18, x: 0, z: 36, color: #C0392BFF
-  - name: network line, effective: 93, strength: 18, x: -4, z: 76, color: #D35400FF
-  - name: network phalanx, effective: 113, strength: 18, x: 0, z: 116, color: #8E44ADFF
-  - name: network guard, effective: 133, strength: 18, x: -4, z: 156, color: #B03A5BFF
-  - name: network host, effective: 153, strength: 18, x: 0, z: 196, color: #A93226FF
-  - name: network reserve, effective: 173, strength: 18, x: 4, z: 236, color: #7D3C98FF
+  - name: network line, effective: 45, strength: 19, x: -4, z: 31, unit: assault_infantry, color: #B03A5BFF
+  - name: network van, effective: 33, strength: 19, x: 4, z: 65, unit: assault_infantry, color: #8E44ADFF
+  - name: network rear, effective: 33, strength: 19, x: -4, z: 76, unit: assault_infantry, color: #7D3C98FF
+  - name: network van, effective: 34, strength: 19, x: 4, z: 99, unit: missile_team, color: #7D3C98FF
+  - name: network rear, effective: 34, strength: 19, x: -4, z: 110, unit: missile_team, color: #8E44ADFF
+  - name: network wedge, effective: 57, strength: 19, x: 0, z: 133, unit: assault_infantry, color: #B03A5BFF, shape: wedge
+  - name: network van, effective: 38, strength: 19, x: -2, z: 167, unit: missile_team, color: #D35400FF
+  - name: network rear, effective: 38, strength: 19, x: 2, z: 178, unit: missile_team, color: #C0392BFF
+  - name: network line, effective: 64, strength: 19, x: -2, z: 201, unit: missile_team, color: #C0392BFF
+  - name: network line, effective: 67, strength: 19, x: 0, z: 235, unit: missile_team, color: #7D3C98FF
+  - name: network wedge, effective: 71, strength: 19, x: 0, z: 269, unit: missile_team, color: #7D3C98FF, shape: wedge
+  - name: network van, effective: 40, strength: 19, x: 2, z: 280, unit: missile_team, color: #7D3C98FF
+  - name: network rear, effective: 40, strength: 19, x: -2, z: 291, unit: assault_infantry, color: #A93226FF
+  - name: network line, effective: 74, strength: 19, x: -4, z: 303, unit: assault_infantry, color: #8E44ADFF
+  - name: network chargers, effective: 34, strength: 19, x: 2, z: 320, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: network wedge, effective: 78, strength: 19, x: 2, z: 337, unit: missile_team, color: #8E44ADFF, shape: wedge
+  - name: network van, effective: 52, strength: 19, x: 2, z: 371, unit: missile_team, color: #D35400FF
+  - name: network rear, effective: 52, strength: 19, x: -2, z: 382, unit: assault_infantry, color: #D35400FF
+  - name: network left column, effective: 40, strength: 19, x: -5, z: 382, unit: missile_team, color: #8E44ADFF, shape: column
+  - name: network right column, effective: 40, strength: 19, x: 5, z: 384, unit: missile_team, color: #B03A5BFF, shape: column
+  - name: network van, effective: 55, strength: 19, x: 4, z: 405, unit: missile_team, color: #8E44ADFF
+  - name: network rear, effective: 55, strength: 19, x: -4, z: 416, unit: assault_infantry, color: #A93226FF
+  - name: network wedge, effective: 88, strength: 19, x: 2, z: 439, unit: assault_infantry, color: #7D3C98FF, shape: wedge
+  - name: network left column, effective: 42, strength: 19, x: -5, z: 450, unit: assault_infantry, color: #7D3C98FF, shape: column
+  - name: network right column, effective: 42, strength: 19, x: 5, z: 452, unit: assault_infantry, color: #D35400FF, shape: column
+  - name: network left column, effective: 55, strength: 19, x: -5, z: 473, unit: missile_team, color: #A93226FF, shape: column
+  - name: network right column, effective: 55, strength: 19, x: 5, z: 475, unit: missile_team, color: #C0392BFF, shape: column
+  - name: network van, effective: 62, strength: 19, x: 2, z: 507, unit: missile_team, color: #D35400FF
+  - name: network rear, effective: 62, strength: 19, x: -2, z: 518, unit: assault_infantry, color: #C0392BFF
+  - name: network left column, effective: 45, strength: 19, x: -5, z: 518, unit: missile_team, color: #7D3C98FF, shape: column
+  - name: network right column, effective: 45, strength: 19, x: 5, z: 520, unit: missile_team, color: #D35400FF, shape: column
+  - name: network wedge, effective: 99, strength: 19, x: -4, z: 541, unit: assault_infantry, color: #A93226FF, shape: wedge
+  - name: network household guard, effective: 142, strength: 19, x: 0, z: 568, unit: assault_infantry, color: #B03A5BFF
 
 bosses:
-  - name: Network Champion, power: 9864, x: -3, z: 286
-  - name: The Jammer, power: 28183, x: 2, z: 320
+  - name: Network Lieutenant, power: 3644, x: 0, z: 146, rank: mini, unit: main_battle_tank
+  - name: Network Lieutenant, power: 4669, x: -4, z: 282, rank: mini, unit: main_battle_tank
+  - name: Network Champion, power: 10674, x: 3, z: 320, rank: big, unit: main_battle_tank
+  - name: Network Lieutenant, power: 5696, x: -4, z: 418, rank: mini, unit: main_battle_tank
+  - name: The Jammer, power: 26275, x: 0, z: 586, rank: ultra, unit: main_battle_tank
+
+emplacements:
+  - kind: tower, x: 10, z: 106, health: 1, power: 22
+  - kind: tower, x: -10, z: 208, health: 1, power: 22
+  - kind: air_defence, x: 10, z: 242, health: 1, power: 27
+  - kind: tower, x: 10, z: 310, health: 1, power: 22
+  - kind: tower, x: -10, z: 344, health: 1, power: 22
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 29
+  - kind: tower, x: 10, z: 514, health: 1, power: 22
+  - kind: redoubt, x: -10, z: 521, health: 2, power: 29

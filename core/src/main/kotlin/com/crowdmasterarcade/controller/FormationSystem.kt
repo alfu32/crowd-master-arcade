@@ -58,6 +58,19 @@ object FormationSystem {
     }
 
     fun recalculateEnemyFormation(enemy: EnemyBrigade, road: Road) {
+        val spacing = enemy.formationSpacing.coerceAtLeast(GameConfig.SOLDIER_SPACING)
+        when (enemy.shape) {
+            "column" -> return recalculateFormation(enemy.soldiers, spacing * 5.5f, 1f, spacing)
+            "wedge" -> return enemy.soldiers.forEachIndexed { index, soldier ->
+                // Rows of one, three, five: the point leads.
+                val row = kotlin.math.sqrt(index.toFloat()).toInt()
+                soldier.localOffset.set((index - row * row - row) * spacing, 0f, row * spacing)
+            }
+            "loose" -> {
+                recalculateFormation(enemy.soldiers, maxFormationWidthAt(enemy.position.x, road, spacing), 1f, spacing * 1.9f)
+                return
+            }
+        }
         recalculateFormation(
             enemy.soldiers,
             maxFormationWidthAt(enemy.position.x, road, enemy.formationSpacing),
@@ -102,10 +115,13 @@ object FormationSystem {
     private fun updateFormation(soldiers: MutableList<RegularSoldier>, center: Vector3, alpha: Float) {
         soldiers.forEach { soldier ->
             if (soldier.alive) {
-                soldier.worldPosition.lerp(TEMP.set(center).add(soldier.localOffset), alpha.coerceIn(0f, 1f))
+                val t = alpha.coerceIn(0f, 1f)
+                val at = soldier.worldPosition
+                val to = soldier.localOffset
+                at.x += (center.x + to.x - at.x) * t
+                at.y += (center.y + to.y - at.y) * t
+                at.z += (center.z + to.z - at.z) * t
             }
         }
     }
-
-    private val TEMP = Vector3()
 }

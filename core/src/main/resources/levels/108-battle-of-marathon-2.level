@@ -2,32 +2,66 @@ name: Battle of Marathon: Clash
 age: classical
 season: summer
 campaign: Battle of Marathon
-road_length: 286
+scenery: village
+time: dawn
+marksman_name: Archer
+gunner_name: Javelin thrower
+road_length: 448
 road_width: 16
-starting_soldiers: 18
-fire_rate: 3.3
-max_fire_rate: 40
+starting_soldiers: 19
+fire_rate: 3.2
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 46
+projectile_length: 34
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 3, x: -4, z: 56, unit: gunner
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: pierce
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: 4, z: 136
-  - op: plus, param: bulletrange, val: 15, x: -4, z: 136
+  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 52, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 52, width: 8
+  - op: div, param: firepower, val: 2, x: -4, z: 86, width: 8
+  - op: plus, param: medic, val: 1, x: 4, z: 86, width: 8
+  - op: plus, param: priest, val: 1, x: -5, z: 120, width: 5.5
+  - op: plus, param: supply, val: 1, x: 0, z: 120, width: 5.5
+  - op: plus, param: firepower, val: 1, x: 5, z: 120, width: 5.5
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 154, width: 8
+  - op: plus, param: bulletpower, val: 3, x: 4, z: 154, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 188, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 188, width: 8, weapon: pierce
+  - op: div, param: firepower, val: 2, x: -4, z: 222, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 222, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 256, width: 8, weapon: shield
+  - op: plus, param: supply, val: 1, x: 4, z: 256, width: 8
+  - op: div, param: firepower, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: manpower, val: 10, x: 4, z: 290, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 324, width: 8
+  - op: plus, param: priest, val: 1, x: 4, z: 324, width: 8
 
 enemy_brigades:
-  - name: persian scouts, effective: 41, strength: 12, x: -2, z: 36, color: #C0392BFF
-  - name: persian line, effective: 61, strength: 12, x: -2, z: 76, color: #D35400FF
-  - name: persian phalanx, effective: 81, strength: 12, x: -2, z: 116, color: #8E44ADFF
-  - name: persian guard, effective: 101, strength: 12, x: 0, z: 156, color: #B03A5BFF
+  - name: persian line, effective: 37, strength: 11, x: 4, z: 31, unit: hoplite, color: #8E44ADFF
+  - name: persian van, effective: 29, strength: 11, x: 2, z: 65, unit: archer, color: #A93226FF
+  - name: persian rear, effective: 29, strength: 11, x: -2, z: 76, unit: hoplite, color: #A93226FF
+  - name: persian wedge, effective: 53, strength: 11, x: 4, z: 99, unit: hoplite, color: #7D3C98FF, shape: wedge
+  - name: persian van, effective: 39, strength: 11, x: -4, z: 133, unit: hoplite, color: #7D3C98FF
+  - name: persian rear, effective: 39, strength: 11, x: 4, z: 144, unit: hoplite, color: #A93226FF
+  - name: persian line, effective: 70, strength: 11, x: 2, z: 167, unit: hoplite, color: #B03A5BFF
+  - name: persian van, effective: 51, strength: 11, x: 2, z: 201, unit: hoplite, color: #B03A5BFF
+  - name: persian rear, effective: 51, strength: 11, x: -2, z: 212, unit: archer, color: #8E44ADFF
+  - name: persian chargers, effective: 33, strength: 11, x: -2, z: 218, unit: cataphract, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: persian chargers, effective: 47, strength: 11, x: 0, z: 241, unit: horseman, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: persian skirmishers, effective: 76, strength: 11, x: 0, z: 269, unit: archer, color: #D35400FF, shape: loose
+  - name: persian line, effective: 102, strength: 11, x: -4, z: 303, unit: hoplite, color: #8E44ADFF
+  - name: persian line, effective: 110, strength: 11, x: 2, z: 337, unit: archer, color: #A93226FF
+  - name: persian household guard, effective: 117, strength: 11, x: 0, z: 364, unit: hoplite, color: #8E44ADFF
 
 bosses:
-  - name: The Satrap, power: 5956, x: 0, z: 216
+  - name: Persian Lieutenant, power: 1490, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Persian Champion, power: 3876, x: -3, z: 218, rank: big, unit: cataphract
+  - name: Persian Lieutenant, power: 2087, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: The Satrap, power: 8053, x: 0, z: 382, rank: ultra, unit: cataphract
+
+emplacements:
+  - kind: tower, x: -10, z: 140, health: 1, power: 17

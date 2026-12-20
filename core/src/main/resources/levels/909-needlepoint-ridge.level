@@ -29,6 +29,8 @@ decorations:
   - name: Needlepoint Ridge second banner, power: 999999, x: 0, z: 199,  model: assets/bannner.obj,  color: #7C7367FF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 187
+  - op: plus, param: medic, val: 1, x: 0, z: 75
   - op: plus, param: unit, val: 2, x: 6, z: 33, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 113, weapon: explosive
   - op: plus,  param: manpower, val: 20, x: -4, z: 18
@@ -45,15 +47,19 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 100
 
 enemy_brigades:
-  - name: front needle, effective: 172, strength: 15, x: -6, z: 32,  color: #333C27FF
-  - name: right spike, effective: 230, strength: 16, x: 6, z: 60,  color: #DD95C2FF
-  - name: center spike, effective: 287, strength: 17, x: -3, z: 94,  color: #DFCC72FF
-  - name: left spike, effective: 355, strength: 18, x: 4, z: 112,  color: #7B8A7AFF
-  - name: ridge guards, effective: 444, strength: 19, x: -6, z: 137,  color: #985880FF
-  - name: split wall, effective: 554, strength: 20, x: 6, z: 194,  color: #27333CFF
-  - name: pressure pin, effective: 600, strength: 21, x: 0, z: 264,  color: #C2DD95FF
-  - name: ridge seal, effective: 600, strength: 22, x: -6, z: 285,  color: #72DFCCFF
+  - name: front needle, effective: 260, strength: 15, x: -6, z: 32,  color: #333C27FF
+  - name: right spike, effective: 260, strength: 16, x: 6, z: 60,  color: #DD95C2FF
+  - name: center spike, effective: 260, strength: 17, x: -3, z: 94,  color: #DFCC72FF
+  - name: left spike, effective: 260, strength: 18, x: 4, z: 112,  color: #7B8A7AFF
+  - name: ridge guards, effective: 260, strength: 19, x: -6, z: 137,  color: #985880FF
+  - name: split wall, effective: 260, strength: 20, x: 6, z: 194,  color: #27333CFF
+  - name: pressure pin, effective: 260, strength: 21, x: 0, z: 264,  color: #C2DD95FF
+  - name: ridge seal, effective: 260, strength: 22, x: -6, z: 285,  color: #72DFCCFF
 
 bosses:
-  - name: Needle Baron, power: 98000, x: 0, z: 414,  color: #95C2DDFF
-  - name: Ridge Suture, power: 392000, x: 0, z: 462,  model: assets/clown-head.obj,  color: #CC72DFFF
+  - name: Needle Baron, power: 552877, x: 0, z: 414,  color: #95C2DDFF
+  - name: Ridge Suture, power: 900000, x: 0, z: 462,  model: assets/clown-head.obj,  color: #CC72DFFF, rank: ultra
+  - name: Lieutenant, power: 13151, x: 0, z: 207, rank: mini, unit: knight
+
+emplacements:
+  - kind: tower, x: -10, z: 217, health: 1, power: 18

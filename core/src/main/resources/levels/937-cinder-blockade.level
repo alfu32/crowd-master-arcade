@@ -29,6 +29,13 @@ decorations:
   - name: Cinder Blockade final marker, power: 999999, x: 0, z: 345, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 49
+  - op: plus, param: strike, val: 1, x: -5, z: 125
+  - op: plus, param: strike, val: 1, x: 5, z: 200
+  - op: plus, param: strike, val: 2, x: 5, z: 276
+  - op: plus, param: medic, val: 1, x: 0, z: 74
+  - op: plus, param: priest, val: 1, x: -5, z: 160
+  - op: plus, param: supply, val: 1, x: 0, z: 250
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 110, weapon: explosive
   - op: plus, param: manpower, val: 66, x: -6, z: 18
@@ -47,17 +54,24 @@ cards:
   - op: times, param: firepower, val: 2, x: -6, z: 218
 
 enemy_brigades:
-  - name: cinder scouts, effective: 546, strength: 24, x: -6, z: 37, color: #FFB347FF
-  - name: cinder left hook, effective: 601, strength: 25, x: 6, z: 67, color: #5CE1E6FF
-  - name: cinder right hook, effective: 656, strength: 26, x: -3, z: 103, color: #FF5C8AFF
-  - name: cinder breaker line, effective: 711, strength: 27, x: 3, z: 142, color: #A8FF60FF
-  - name: cinder kill box, effective: 766, strength: 28, x: 0, z: 183, color: #C56CFFFF
-  - name: cinder reserve, effective: 800, strength: 29, x: -6, z: 230, color: #FFE66DFF
-  - name: cinder last wall, effective: 800, strength: 30, x: 6, z: 280, color: #FFB347FF
-  - name: cinder death guard, effective: 800, strength: 31, x: 0, z: 333, color: #5CE1E6FF
+  - name: cinder scouts, effective: 260, strength: 24, x: -6, z: 37, color: #FFB347FF
+  - name: cinder left hook, effective: 260, strength: 25, x: 6, z: 67, color: #5CE1E6FF
+  - name: cinder right hook, effective: 260, strength: 26, x: -3, z: 103, color: #FF5C8AFF
+  - name: cinder breaker line, effective: 260, strength: 27, x: 3, z: 142, color: #A8FF60FF
+  - name: cinder kill box, effective: 260, strength: 28, x: 0, z: 183, color: #C56CFFFF
+  - name: cinder reserve, effective: 260, strength: 29, x: -6, z: 230, color: #FFE66DFF
+  - name: cinder last wall, effective: 260, strength: 30, x: 6, z: 280, color: #FFB347FF
+  - name: cinder death guard, effective: 260, strength: 31, x: 0, z: 333, color: #5CE1E6FF
 
 bosses:
-  - name: Cinder Blockade Vanguard, power: 87000, x: -3, z: 364, color: #5CE1E6FF
-  - name: Cinder Blockade Engine, power: 195000, x: 3, z: 402, model: assets/bigbot.obj, color: #A8FF60FF
-  - name: Cinder Titan, power: 756000, x: 0, z: 440, model: assets/clown-head.obj, color: #FFE66DFF
+  - name: Cinder Blockade Vanguard, power: 866971, x: -3, z: 364, color: #5CE1E6FF
+  - name: Cinder Blockade Engine, power: 900000, x: 3, z: 402, model: assets/bigbot.obj, color: #A8FF60FF
+  - name: Cinder Titan, power: 900000, x: 0, z: 440, model: assets/clown-head.obj, color: #FFE66DFF, rank: ultra
+  - name: Lieutenant, power: 76662, x: 4, z: 121, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 76662, x: 4, z: 242, rank: mini, unit: grav_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 78, health: 1, power: 25
+  - kind: tower, x: 10, z: 154, health: 1, power: 25
+  - kind: air_defence, x: -10, z: 230, health: 1, power: 29
+  - kind: redoubt, x: 10, z: 306, health: 2, power: 32

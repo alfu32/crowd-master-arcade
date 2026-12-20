@@ -17,10 +17,11 @@ class GameController {
         val step = inputStep * appModel.runtimeConfig.gameSpeed
         MovementSystem.update(appModel, inputState, step)
         FormationSystem.updatePlayerFormation(appModel.player, appModel.road, 0.28f)
+        WarfareSystem.update(appModel, inputState, step)
         ShootingSystem.update(appModel, step)
         ShootingSystem.updateProjectiles(appModel, step)
         CollisionSystem.update(appModel)
-        LevelSystem.updateGameState(appModel)
+        LevelSystem.updateGameState(appModel, inputStep)
 
         inputState.dragDeltaX = 0f
         inputState.dragDeltaY = 0f

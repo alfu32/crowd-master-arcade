@@ -29,6 +29,12 @@ decorations:
   - name: Powder Keg Run final marker, power: 999999, x: 0, z: 315, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 49
+  - op: plus, param: strike, val: 1, x: 5, z: 125
+  - op: plus, param: strike, val: 1, x: 5, z: 175
+  - op: plus, param: strike, val: 2, x: 5, z: 241
+  - op: plus, param: medic, val: 1, x: 5, z: 74
+  - op: plus, param: priest, val: 1, x: 5, z: 160
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: pierce
   - op: plus, param: manpower, val: 52, x: -8, z: 18
@@ -47,17 +53,24 @@ cards:
   - op: times, param: firepower, val: 2, x: -8, z: 218
 
 enemy_brigades:
-  - name: powder scouts, effective: 420, strength: 20, x: -8, z: 32, color: #FFE66DFF
-  - name: powder left hook, effective: 475, strength: 21, x: 8, z: 59, color: #FFB347FF
-  - name: powder right hook, effective: 530, strength: 22, x: -4, z: 92, color: #5CE1E6FF
-  - name: powder breaker line, effective: 585, strength: 23, x: 4, z: 126, color: #FF5C8AFF
-  - name: powder kill box, effective: 640, strength: 24, x: 0, z: 162, color: #A8FF60FF
-  - name: powder reserve, effective: 695, strength: 25, x: -8, z: 204, color: #C56CFFFF
-  - name: powder last wall, effective: 750, strength: 26, x: 8, z: 248, color: #FFE66DFF
-  - name: powder death guard, effective: 800, strength: 27, x: 0, z: 296, color: #FFB347FF
+  - name: powder scouts, effective: 260, strength: 20, x: -8, z: 32, color: #FFE66DFF
+  - name: powder left hook, effective: 260, strength: 21, x: 8, z: 59, color: #FFB347FF
+  - name: powder right hook, effective: 260, strength: 22, x: -4, z: 92, color: #5CE1E6FF
+  - name: powder breaker line, effective: 260, strength: 23, x: 4, z: 126, color: #FF5C8AFF
+  - name: powder kill box, effective: 260, strength: 24, x: 0, z: 162, color: #A8FF60FF
+  - name: powder reserve, effective: 260, strength: 25, x: -8, z: 204, color: #C56CFFFF
+  - name: powder last wall, effective: 260, strength: 26, x: 8, z: 248, color: #FFE66DFF
+  - name: powder death guard, effective: 260, strength: 27, x: 0, z: 296, color: #FFB347FF
 
 bosses:
-  - name: Powder Keg Run Vanguard, power: 62500, x: -4, z: 324, color: #FFB347FF
-  - name: Powder Keg Run Engine, power: 142500, x: 4, z: 362, model: assets/bigbot.obj, color: #FF5C8AFF
-  - name: Powder Sun, power: 630000, x: 0, z: 400, model: assets/clown-head.obj, color: #C56CFFFF
+  - name: Powder Keg Run Vanguard, power: 555268, x: -4, z: 324, color: #FFB347FF
+  - name: Powder Keg Run Engine, power: 900000, x: 4, z: 362, model: assets/bigbot.obj, color: #FF5C8AFF
+  - name: Powder Sun, power: 900000, x: 0, z: 400, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
+  - name: Lieutenant, power: 56442, x: 0, z: 108, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 56442, x: 0, z: 216, rank: mini, unit: robot_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 73, health: 1, power: 24
+  - kind: tower, x: 10, z: 139, health: 1, power: 24
+  - kind: air_defence, x: -10, z: 205, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 271, health: 2, power: 31

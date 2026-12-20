@@ -2,32 +2,94 @@ name: The Drone Harvest: Vanguard
 age: automation
 season: autumn
 campaign: The Drone Harvest
-road_length: 286
+scenery: forest
+time: noon
+road_length: 618
 road_width: 16
-starting_soldiers: 22
-fire_rate: 4.8
-max_fire_rate: 40
+starting_soldiers: 24
+fire_rate: 4.2
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 57
+projectile_length: 40
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: 4, z: 16
-  - op: plus, param: firepower, val: 1, x: -4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: marksman
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: explosive
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: -4, z: 136
-  - op: minus, param: manpower, val: 12, x: 4, z: 136
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 52, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 52, width: 8
+  - op: plus, param: priest, val: 1, x: -4, z: 86, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 86, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 120, width: 8, unit: gunner
+  - op: plus, param: strike, val: 2, x: 4, z: 120, width: 8
+  - op: plus, param: manpower, val: 10, x: -4, z: 154, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 154, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 188, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 188, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 222, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 222, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 256, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 256, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 290, width: 8
+  - op: div, param: firepower, val: 2, x: -4, z: 324, width: 8
+  - op: plus, param: manpower, val: 10, x: 4, z: 324, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 358, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 358, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 392, width: 8, unit: siege
+  - op: plus, param: strike, val: 2, x: 4, z: 392, width: 8
+  - op: plus, param: priest, val: 1, x: -4, z: 426, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 426, width: 8
+  - op: times, param: manpower, val: 2, x: -4, z: 460, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 460, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 494, width: 8
+  - op: div, param: manpower, val: 2, x: 4, z: 494, width: 8
 
 enemy_brigades:
-  - name: swarm scouts, effective: 55, strength: 18, x: -4, z: 36, color: #C0392BFF
-  - name: swarm line, effective: 75, strength: 18, x: -4, z: 76, color: #D35400FF
-  - name: swarm phalanx, effective: 95, strength: 18, x: 0, z: 116, color: #8E44ADFF
-  - name: swarm guard, effective: 115, strength: 18, x: 2, z: 156, color: #B03A5BFF
+  - name: swarm line, effective: 23, strength: 20, x: 0, z: 31, unit: combat_robot, color: #7D3C98FF
+  - name: swarm wedge, effective: 26, strength: 20, x: 2, z: 65, unit: combat_robot, color: #8E44ADFF, shape: wedge
+  - name: swarm skirmishers, effective: 21, strength: 20, x: 0, z: 99, unit: combat_robot, color: #C0392BFF, shape: loose
+  - name: swarm van, effective: 18, strength: 20, x: -2, z: 133, unit: combat_robot, color: #7D3C98FF
+  - name: swarm rear, effective: 18, strength: 20, x: 2, z: 144, unit: combat_robot, color: #8E44ADFF
+  - name: swarm line, effective: 31, strength: 20, x: 4, z: 167, unit: combat_robot, color: #B03A5BFF
+  - name: swarm skirmishers, effective: 22, strength: 20, x: 0, z: 178, unit: combat_robot, color: #8E44ADFF, shape: loose
+  - name: swarm line, effective: 32, strength: 20, x: 4, z: 201, unit: combat_robot, color: #A93226FF
+  - name: swarm line, effective: 34, strength: 20, x: 4, z: 235, unit: combat_robot, color: #A93226FF
+  - name: swarm wedge, effective: 36, strength: 20, x: 0, z: 269, unit: combat_robot, color: #D35400FF, shape: wedge
+  - name: swarm chargers, effective: 17, strength: 20, x: -4, z: 286, unit: drone_fighter, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: swarm skirmishers, effective: 30, strength: 20, x: 0, z: 303, unit: combat_robot, color: #A93226FF, shape: loose
+  - name: swarm line, effective: 40, strength: 20, x: -2, z: 337, unit: combat_robot, color: #8E44ADFF
+  - name: swarm van, effective: 21, strength: 20, x: 0, z: 348, unit: combat_robot, color: #B03A5BFF
+  - name: swarm rear, effective: 21, strength: 20, x: 0, z: 359, unit: combat_robot, color: #C0392BFF
+  - name: swarm skirmishers, effective: 32, strength: 20, x: 0, z: 371, unit: combat_robot, color: #D35400FF, shape: loose
+  - name: swarm skirmishers, effective: 27, strength: 20, x: 0, z: 382, unit: combat_robot, color: #8E44ADFF, shape: loose
+  - name: swarm wedge, effective: 43, strength: 20, x: 0, z: 405, unit: combat_robot, color: #B03A5BFF, shape: wedge
+  - name: swarm line, effective: 36, strength: 20, x: -2, z: 416, unit: combat_robot, color: #B03A5BFF
+  - name: swarm chargers, effective: 25, strength: 20, x: 4, z: 445, unit: drone_fighter, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: swarm left column, effective: 29, strength: 20, x: -5, z: 473, unit: combat_robot, color: #8E44ADFF, shape: column
+  - name: swarm right column, effective: 29, strength: 20, x: 5, z: 475, unit: combat_robot, color: #7D3C98FF, shape: column
+  - name: swarm line, effective: 38, strength: 20, x: 2, z: 484, unit: combat_robot, color: #7D3C98FF
+  - name: swarm chargers, effective: 27, strength: 20, x: -2, z: 513, unit: drone_fighter, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: swarm wedge, effective: 39, strength: 20, x: -2, z: 518, unit: combat_robot, color: #8E44ADFF, shape: wedge
+  - name: swarm household guard, effective: 73, strength: 20, x: 0, z: 534, unit: combat_robot, color: #D35400FF
 
 bosses:
-  - name: The Hive Mind, power: 15103, x: 0, z: 216
+  - name: Swarm Lieutenant, power: 1927, x: 4, z: 146, rank: mini, unit: robot_tank
+  - name: Swarm Lieutenant, power: 2499, x: 0, z: 282, rank: mini, unit: robot_tank
+  - name: Swarm Champion, power: 5570, x: -3, z: 286, rank: big, unit: robot_tank
+  - name: Swarm Lieutenant, power: 3069, x: 0, z: 418, rank: mini, unit: robot_tank
+  - name: The Hive Mind, power: 9425, x: 0, z: 552, rank: ultra, unit: robot_tank
+
+emplacements:
+  - kind: tower, x: -10, z: 140, health: 1, power: 17
+  - kind: air_defence, x: 10, z: 215, health: 1, power: 19
+  - kind: tower, x: -10, z: 344, health: 1, power: 17
+  - kind: redoubt, x: 10, z: 351, health: 2, power: 22
+  - kind: tower, x: 10, z: 378, health: 1, power: 17
+  - kind: tower, x: 10, z: 446, health: 1, power: 17
+  - kind: tower, x: -10, z: 453, health: 1, power: 17
+  - kind: tower, x: -10, z: 480, health: 1, power: 17
+  - kind: redoubt, x: 10, z: 487, health: 2, power: 22
+  - kind: air_defence, x: -10, z: 494, health: 1, power: 19

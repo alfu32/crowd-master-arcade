@@ -29,6 +29,8 @@ decorations:
   - name: Ambush second banner, power: 999999, x: 0, z: 266,  model: assets/bannner.obj,  color: #50585BFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 188
+  - op: plus, param: medic, val: 1, x: 0, z: 82
   - op: plus, param: unit, val: 2, x: 6, z: 46, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 118, weapon: explosive
   - op: plus,  param: manpower, val: 18, x: -6, z: 18
@@ -50,18 +52,22 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 176
 
 enemy_brigades:
-  - name: hidden left, effective: 213, strength: 15, x: -7, z: 34,  color: #43311BFF
-  - name: hidden right, effective: 218, strength: 15, x: 7, z: 60,  color: #5499D4FF
-  - name: center bait, effective: 266, strength: 16, x: 0, z: 86,  color: #DAC666FF
-  - name: knife wing, effective: 376, strength: 17, x: 7, z: 102,  color: #553076FF
-  - name: trap wing, effective: 423, strength: 17, x: -7, z: 140,  color: #53378BFF
-  - name: closing net, effective: 554, strength: 19, x: 3, z: 182,  color: #1B4331FF
-  - name: rear left surge, effective: 600, strength: 20, x: -3, z: 205,  color: #D45499FF
-  - name: rear right surge, effective: 600, strength: 20, x: -7, z: 229,  color: #66DAC6FF
-  - name: ambush core, effective: 600, strength: 22, x: 7, z: 285,  color: #765530FF
-  - name: no escape line, effective: 600, strength: 24, x: 0, z: 341,  color: #8B5337FF
+  - name: hidden left, effective: 260, strength: 15, x: -7, z: 34,  color: #43311BFF
+  - name: hidden right, effective: 260, strength: 15, x: 7, z: 60,  color: #5499D4FF
+  - name: center bait, effective: 260, strength: 16, x: 0, z: 86,  color: #DAC666FF
+  - name: knife wing, effective: 260, strength: 17, x: 7, z: 102,  color: #553076FF
+  - name: trap wing, effective: 260, strength: 17, x: -7, z: 140,  color: #53378BFF
+  - name: closing net, effective: 260, strength: 19, x: 3, z: 182,  color: #1B4331FF
+  - name: rear left surge, effective: 260, strength: 20, x: -3, z: 205,  color: #D45499FF
+  - name: rear right surge, effective: 260, strength: 20, x: -7, z: 229,  color: #66DAC6FF
+  - name: ambush core, effective: 260, strength: 22, x: 7, z: 285,  color: #765530FF
+  - name: no escape line, effective: 260, strength: 24, x: 0, z: 341,  color: #8B5337FF
 
 bosses:
-  - name: Lady Snare, power: 76000, x: 0, z: 415,  color: #99D454FF
-  - name: Baron Crossfire, power: 108000, x: 0, z: 463,  color: #C666DAFF
-  - name: The Netmaker, power: 360000, x: 0, z: 511,  model: assets/bigbot.obj,  color: #307655FF
+  - name: Lady Snare, power: 381820, x: 0, z: 415,  color: #99D454FF
+  - name: Baron Crossfire, power: 542587, x: 0, z: 463,  color: #C666DAFF
+  - name: The Netmaker, power: 900000, x: 0, z: 511,  model: assets/bigbot.obj,  color: #307655FF, rank: ultra
+  - name: Lieutenant, power: 7862, x: 0, z: 207, rank: mini, unit: cataphract
+
+emplacements:
+  - kind: tower, x: -10, z: 217, health: 1, power: 17

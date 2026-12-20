@@ -10,6 +10,8 @@ default-firepower-card.obj
 default-manpower-card.obj
 default-soldier.obj
 default-soldierlife-card.obj
+support/bmc-button.png
+support/bmc-qr.png
 thorn.obj
 triumphal-arch.obj
 tunnel_section.obj

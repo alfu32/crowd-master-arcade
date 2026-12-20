@@ -29,6 +29,11 @@ decorations:
   - name: The Hollow Charge final marker, power: 999999, x: 0, z: 353, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 62
+  - op: plus, param: strike, val: 1, x: 5, z: 167
+  - op: plus, param: strike, val: 2, x: -5, z: 271
+  - op: plus, param: medic, val: 1, x: 5, z: 74
+  - op: plus, param: priest, val: 1, x: 5, z: 160
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: champion
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: shield
   - op: plus, param: manpower, val: 48, x: -7, z: 18
@@ -47,17 +52,23 @@ cards:
   - op: times, param: firepower, val: 2, x: -7, z: 218
 
 enemy_brigades:
-  - name: hollow scouts, effective: 384, strength: 19, x: -7, z: 38, color: #A8FF60FF
-  - name: hollow left hook, effective: 439, strength: 20, x: 7, z: 69, color: #C56CFFFF
-  - name: hollow right hook, effective: 494, strength: 21, x: -3, z: 106, color: #FFE66DFF
-  - name: hollow breaker line, effective: 549, strength: 22, x: 3, z: 146, color: #FFB347FF
-  - name: hollow kill box, effective: 604, strength: 23, x: 0, z: 188, color: #5CE1E6FF
-  - name: hollow reserve, effective: 659, strength: 24, x: -7, z: 237, color: #FF5C8AFF
-  - name: hollow last wall, effective: 714, strength: 25, x: 7, z: 288, color: #A8FF60FF
-  - name: hollow death guard, effective: 769, strength: 26, x: 0, z: 343, color: #C56CFFFF
+  - name: hollow scouts, effective: 260, strength: 19, x: -7, z: 38, color: #A8FF60FF
+  - name: hollow left hook, effective: 260, strength: 20, x: 7, z: 69, color: #C56CFFFF
+  - name: hollow right hook, effective: 260, strength: 21, x: -3, z: 106, color: #FFE66DFF
+  - name: hollow breaker line, effective: 260, strength: 22, x: 3, z: 146, color: #FFB347FF
+  - name: hollow kill box, effective: 260, strength: 23, x: 0, z: 188, color: #5CE1E6FF
+  - name: hollow reserve, effective: 260, strength: 24, x: -7, z: 237, color: #FF5C8AFF
+  - name: hollow last wall, effective: 260, strength: 25, x: 7, z: 288, color: #A8FF60FF
+  - name: hollow death guard, effective: 260, strength: 26, x: 0, z: 343, color: #C56CFFFF
 
 bosses:
-  - name: The Hollow Charge Vanguard, power: 55500, x: -3, z: 374, color: #C56CFFFF
-  - name: The Hollow Charge Engine, power: 127500, x: 3, z: 412, model: assets/bigbot.obj, color: #FFB347FF
-  - name: The Empty Crown, power: 594000, x: 0, z: 450, model: assets/clown-head.obj, color: #FF5C8AFF
+  - name: The Hollow Charge Vanguard, power: 475938, x: -3, z: 374, color: #C56CFFFF
+  - name: The Hollow Charge Engine, power: 900000, x: 3, z: 412, model: assets/bigbot.obj, color: #FFB347FF
+  - name: The Empty Crown, power: 900000, x: 0, z: 450, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra
+  - name: Lieutenant, power: 51195, x: -4, z: 124, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 51195, x: -4, z: 249, rank: mini, unit: main_battle_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 92, health: 1, power: 22
+  - kind: air_defence, x: 10, z: 197, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 301, health: 2, power: 29

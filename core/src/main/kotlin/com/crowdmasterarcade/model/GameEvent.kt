@@ -15,7 +15,14 @@ sealed class GameEvent {
         val impulse: Vector3
     ) : GameEvent()
     data class Gate(val position: Vector3, val label: String, val title: String, val good: Boolean) : GameEvent()
-    data class BossDown(val position: Vector3, val size: Float) : GameEvent()
+    data class BossDown(val position: Vector3, val size: Float, val rank: BossRank) : GameEvent()
+    data class EnemyFire(val from: Vector3) : GameEvent()
+    data class StrikeCalled(val name: String) : GameEvent()
+    /** An aircraft or a flight of missiles passing over to deliver a strike. */
+    data class FlyOver(val centerX: Float) : GameEvent()
+    data class Fallen(val position: Vector3, val kind: EmplacementKind) : GameEvent()
+    data class Healed(val position: Vector3) : GameEvent()
+    data class Notice(val position: Vector3, val text: String) : GameEvent()
 }
 
 private const val MAX_PENDING_EVENTS = 1500

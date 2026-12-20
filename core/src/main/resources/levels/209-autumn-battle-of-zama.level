@@ -3,29 +3,65 @@ age: classical
 season: autumn
 campaign: Autumn Campaign
 unlocked: true
-road_length: 246
+scenery: village
+time: noon
+champion_name: Cavalry
+gunner_name: Javelin thrower
+road_length: 414
 road_width: 16
-starting_soldiers: 15
-fire_rate: 3.3
-max_fire_rate: 40
+starting_soldiers: 17
+fire_rate: 3.2
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 47
+projectile_length: 34
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: gunner
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: pierce
-  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: bulletpower, val: 3, x: -5, z: 52, width: 5.5
+  - op: plus, param: firepower, val: 1, x: 0, z: 52, width: 5.5
+  - op: plus, param: weapon, val: 1, x: 5, z: 52, width: 5.5, weapon: multishot
+  - op: times, param: manpower, val: 2, x: -5, z: 86, width: 5.5
+  - op: plus, param: bulletpower, val: 3, x: 0, z: 86, width: 5.5
+  - op: minus, param: manpower, val: 8, x: 5, z: 86, width: 5.5
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 120, width: 8
+  - op: plus, param: manpower, val: 40, x: 4, z: 120, width: 8
+  - op: plus, param: supply, val: 1, x: -4, z: 154, width: 8
+  - op: plus, param: weapon, val: 1, x: 4, z: 154, width: 8, weapon: shield
+  - op: times, param: manpower, val: 2, x: -4, z: 188, width: 8
+  - op: plus, param: strike, val: 1, x: 4, z: 188, width: 8
+  - op: div, param: manpower, val: 2, x: -5, z: 222, width: 5.5
+  - op: minus, param: manpower, val: 8, x: 0, z: 222, width: 5.5
+  - op: plus, param: soldierlife, val: 6, x: 5, z: 222, width: 5.5
+  - op: plus, param: bulletpower, val: 6, x: -4, z: 256, width: 8
+  - op: plus, param: soldierlife, val: 4, x: 4, z: 256, width: 8
+  - op: plus, param: unit, val: 2, x: -4, z: 290, width: 8, unit: gunner
+  - op: plus, param: weapon, val: 1, x: 4, z: 290, width: 8, weapon: pierce
 
 enemy_brigades:
-  - name: elephant line scouts, effective: 32, strength: 13, x: -4, z: 36, color: #C0392BFF
-  - name: elephant line line, effective: 52, strength: 13, x: -2, z: 76, color: #D35400FF
-  - name: elephant line phalanx, effective: 72, strength: 13, x: -4, z: 116, color: #8E44ADFF
+  - name: elephant line line, effective: 37, strength: 11, x: -2, z: 31, unit: hoplite, color: #C0392BFF
+  - name: elephant line line, effective: 45, strength: 11, x: -4, z: 65, unit: archer, color: #C0392BFF
+  - name: elephant line line, effective: 54, strength: 11, x: -2, z: 99, unit: archer, color: #A93226FF
+  - name: elephant line van, effective: 41, strength: 11, x: 2, z: 133, unit: archer, color: #8E44ADFF
+  - name: elephant line rear, effective: 41, strength: 11, x: -2, z: 144, unit: hoplite, color: #A93226FF
+  - name: elephant line line, effective: 73, strength: 11, x: 2, z: 167, unit: archer, color: #8E44ADFF
+  - name: elephant line chargers, effective: 45, strength: 11, x: -4, z: 207, unit: horseman, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: elephant line left column, effective: 54, strength: 11, x: -5, z: 235, unit: archer, color: #C0392BFF, shape: column
+  - name: elephant line right column, effective: 54, strength: 11, x: 5, z: 237, unit: archer, color: #A93226FF, shape: column
+  - name: elephant line van, effective: 45, strength: 11, x: 0, z: 246, unit: archer, color: #7D3C98FF
+  - name: elephant line rear, effective: 45, strength: 11, x: 0, z: 257, unit: archer, color: #A93226FF
+  - name: elephant line skirmishers, effective: 80, strength: 11, x: 0, z: 269, unit: archer, color: #7D3C98FF, shape: loose
+  - name: elephant line wedge, effective: 75, strength: 11, x: 0, z: 280, unit: archer, color: #C0392BFF, shape: wedge
+  - name: elephant line chargers, effective: 59, strength: 11, x: 2, z: 309, unit: horseman, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: elephant line household guard, effective: 115, strength: 11, x: 0, z: 330, unit: hoplite, color: #7D3C98FF
 
 bosses:
-  - name: The Shofet, power: 4300, x: 0, z: 176
+  - name: Elephant Line Lieutenant, power: 1486, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Elephant Line Lieutenant, power: 2128, x: 0, z: 282, rank: mini, unit: cataphract
+  - name: The Shofet, power: 6337, x: 0, z: 348, rank: ultra, unit: cataphract
+
+emplacements:
+  - kind: tower, x: -10, z: 276, health: 1, power: 16

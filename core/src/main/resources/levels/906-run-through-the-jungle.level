@@ -30,6 +30,8 @@ decorations:
   - name: Run Through the Jungle second banner, power: 999999, x: 0, z: 324,  model: assets/bannner.obj,  color: #27664AFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 179
+  - op: plus, param: medic, val: 1, x: 0, z: 73
   - op: plus, param: unit, val: 2, x: -6, z: 39, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 122, weapon: pierce
   - op: plus,  param: manpower, val: 22, x: -5, z: 22
@@ -53,19 +55,23 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 5, z: 205
 
 enemy_brigades:
-  - name: green scouts, effective: 193, strength: 15, x: -8, z: 40,  color: #43311BFF
-  - name: river flank, effective: 261, strength: 16, x: -4, z: 64,  color: #5499D4FF
-  - name: canopy rush, effective: 329, strength: 16, x: 0, z: 80,  color: #DAC666FF
-  - name: thorn column, effective: 418, strength: 18, x: 4, z: 96,  color: #553076FF
-  - name: fern wall, effective: 507, strength: 18, x: 8, z: 115,  color: #53378BFF
-  - name: deep green horde, effective: 600, strength: 19, x: -1, z: 164,  color: #1B4331FF
-  - name: river teeth, effective: 600, strength: 20, x: 1, z: 183,  color: #D45499FF
-  - name: jungle drums, effective: 600, strength: 21, x: -8, z: 202,  color: #66DAC6FF
-  - name: canopy guard, effective: 600, strength: 22, x: -4, z: 258,  color: #765530FF
-  - name: root blockade, effective: 600, strength: 23, x: 0, z: 282,  color: #8B5337FF
-  - name: last jungle tide, effective: 600, strength: 25, x: 4, z: 300,  color: #311B43FF
+  - name: green scouts, effective: 260, strength: 15, x: -8, z: 40,  color: #43311BFF
+  - name: river flank, effective: 260, strength: 16, x: -4, z: 64,  color: #5499D4FF
+  - name: canopy rush, effective: 260, strength: 16, x: 0, z: 80,  color: #DAC666FF
+  - name: thorn column, effective: 260, strength: 18, x: 4, z: 96,  color: #553076FF
+  - name: fern wall, effective: 260, strength: 18, x: 8, z: 115,  color: #53378BFF
+  - name: deep green horde, effective: 260, strength: 19, x: -1, z: 164,  color: #1B4331FF
+  - name: river teeth, effective: 260, strength: 20, x: 1, z: 183,  color: #D45499FF
+  - name: jungle drums, effective: 260, strength: 21, x: -8, z: 202,  color: #66DAC6FF
+  - name: canopy guard, effective: 260, strength: 22, x: -4, z: 258,  color: #765530FF
+  - name: root blockade, effective: 260, strength: 23, x: 0, z: 282,  color: #8B5337FF
+  - name: last jungle tide, effective: 260, strength: 25, x: 4, z: 300,  color: #311B43FF
 
 bosses:
-  - name: Colonel Vine, power: 67000, x: 0, z: 379,  color: #99D454FF
-  - name: River Mother, power: 112000, x: 0, z: 427,  color: #C666DAFF
-  - name: The Green Thunder, power: 368000, x: 0, z: 475,  model: assets/bigbot.obj,  color: #307655FF
+  - name: Colonel Vine, power: 346950, x: 0, z: 379,  color: #99D454FF
+  - name: River Mother, power: 579977, x: 0, z: 427,  color: #C666DAFF
+  - name: The Green Thunder, power: 900000, x: 0, z: 475,  model: assets/bigbot.obj,  color: #307655FF, rank: ultra
+  - name: Lieutenant, power: 9098, x: -4, z: 189, rank: mini, unit: cataphract
+
+emplacements:
+  - kind: tower, x: -10, z: 199, health: 1, power: 17

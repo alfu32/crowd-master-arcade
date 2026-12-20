@@ -11,6 +11,10 @@ A Kotlin/libGDX prototype for the crowd defense runner described in `SPEC.md`.
 [![Get it from the Snap Store](https://snapcraft.io/en/dark/install.svg)](https://snapcraft.io/crowd-master-arcade)
 
 
+## Support
+
+If you enjoy the game, you can [buy me a coffee](https://buymeacoffee.com/alfu32). The same button sits in the top right corner of the game.
+
 ## Run
 
 ```bash
@@ -45,6 +49,26 @@ cards:
   - op: plus, param: weapon, val: 1, x: 4, z: 40, weapon: explosive  # explosive, pierce, multishot, shield
 ```
 
+## Strongpoints, support and difficulty
+
+Gates that share a `z` and have a `width` form a wall across the road: you take the side you are on.
+Towers, redoubts and air defences stand beside the road, where small arms cannot reach them. Call in
+the age's artillery or air support with `Space`, `F` or the button, or send aircraft. Air defences
+draw a strike onto themselves. Healers, priests and supply wagons join through gates.
+
+```yaml
+cards:
+  - op: plus, param: strike, val: 1, x: -4, z: 60, width: 8    # also medic, priest, supply
+emplacements:
+  - kind: tower, x: -10, z: 90, health: 1, power: 12           # tower, redoubt, air_defence
+bosses:
+  - name: Lieutenant, power: 900, x: 0, z: 120, rank: mini, unit: knight   # mini, big, ultra
+```
+
+`python3 tools/generate_levels.py` writes the battle and season campaigns, then
+`./gradlew :core:balanceLevels` plays every level headless and scales it so that a competent player
+can win and a careless one usually cannot (`-Plevels=101-,142-` for some of them).
+
 ## Assets and packaging
 
 - `tools/import_models.py <ascension>/app/art/models core/src/main/resources/assets/models` bakes the models.
@@ -63,6 +87,7 @@ Controls:
 - `A` / left arrow: move left
 - `D` / right arrow: move right
 - mouse/touch drag: steer horizontally
+- `Space` / `F`: call in a strike
 - `C`: continue after a victory
 - `R`: restart
 - `Esc`: quit

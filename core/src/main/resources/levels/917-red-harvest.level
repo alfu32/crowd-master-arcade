@@ -28,6 +28,10 @@ decorations:
   - name: Red Harvest second banner, power: 999999, x: 0, z: 253,  model: assets/bannner.obj,  color: #725F56FF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 119
+  - op: plus, param: strike, val: 2, x: -5, z: 287
+  - op: plus, param: medic, val: 1, x: 5, z: 100
+  - op: plus, param: priest, val: 1, x: 0, z: 167
   - op: plus, param: unit, val: 2, x: 6, z: 33, unit: marksman
   - op: plus, param: weapon, val: 1, x: 6, z: 113, weapon: explosive
   - op: plus,  param: manpower, val: 30, x: -5, z: 18
@@ -46,17 +50,22 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 131
 
 enemy_brigades:
-  - name: red stalkers, effective: 213, strength: 14, x: -7, z: 32,  color: #3B1B55FF
-  - name: right reapers, effective: 258, strength: 15, x: 7, z: 58,  color: #55E8C1FF
-  - name: left reapers, effective: 333, strength: 16, x: -4, z: 87,  color: #876741FF
-  - name: harvest line, effective: 451, strength: 17, x: 5, z: 106,  color: #5757ECFF
-  - name: sickle pack, effective: 584, strength: 18, x: -7, z: 133,  color: #33B376FF
-  - name: red core, effective: 600, strength: 19, x: 7, z: 188,  color: #553B1BFF
-  - name: last cut, effective: 600, strength: 20, x: 0, z: 244,  color: #C155E8FF
-  - name: harvest crown, effective: 600, strength: 21, x: -7, z: 263,  color: #418767FF
-  - name: final crop, effective: 600, strength: 22, x: 7, z: 319,  color: #EC5757FF
+  - name: red stalkers, effective: 260, strength: 14, x: -7, z: 32,  color: #3B1B55FF
+  - name: right reapers, effective: 260, strength: 15, x: 7, z: 58,  color: #55E8C1FF
+  - name: left reapers, effective: 260, strength: 16, x: -4, z: 87,  color: #876741FF
+  - name: harvest line, effective: 260, strength: 17, x: 5, z: 106,  color: #5757ECFF
+  - name: sickle pack, effective: 260, strength: 18, x: -7, z: 133,  color: #33B376FF
+  - name: red core, effective: 260, strength: 19, x: 7, z: 188,  color: #553B1BFF
+  - name: last cut, effective: 260, strength: 20, x: 0, z: 244,  color: #C155E8FF
+  - name: harvest crown, effective: 260, strength: 21, x: -7, z: 263,  color: #418767FF
+  - name: final crop, effective: 260, strength: 22, x: 7, z: 319,  color: #EC5757FF
 
 bosses:
-  - name: Reaper Hal, power: 35000, x: 0, z: 430,  color: #E8C155FF
-  - name: Crimson Binder, power: 84000, x: 0, z: 478,  color: #674187FF
-  - name: The Harvest King, power: 458000, x: 0, z: 526,  model: assets/bigbot.obj,  color: #57EC57FF
+  - name: Reaper Hal, power: 240692, x: 0, z: 430,  color: #E8C155FF
+  - name: Crimson Binder, power: 577661, x: 0, z: 478,  color: #674187FF
+  - name: The Harvest King, power: 900000, x: 0, z: 526,  model: assets/bigbot.obj,  color: #57EC57FF, rank: ultra
+  - name: Lieutenant, power: 26566, x: 4, z: 215, rank: mini, unit: lancer
+
+emplacements:
+  - kind: tower, x: -10, z: 132, health: 1, power: 20
+  - kind: redoubt, x: 10, z: 317, health: 2, power: 27

@@ -29,6 +29,12 @@ decorations:
   - name: Widow's Corridor final marker, power: 999999, x: 0, z: 334, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 49
+  - op: plus, param: strike, val: 1, x: 5, z: 125
+  - op: plus, param: strike, val: 1, x: -5, z: 190
+  - op: plus, param: strike, val: 2, x: -5, z: 262
+  - op: plus, param: medic, val: 1, x: 0, z: 74
+  - op: plus, param: priest, val: 1, x: 5, z: 160
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: champion
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: shield
   - op: plus, param: manpower, val: 56, x: -5, z: 18
@@ -47,17 +53,24 @@ cards:
   - op: times, param: firepower, val: 2, x: -5, z: 218
 
 enemy_brigades:
-  - name: widow scouts, effective: 456, strength: 21, x: -5, z: 35, color: #5CE1E6FF
-  - name: widow left hook, effective: 511, strength: 22, x: 5, z: 64, color: #FF5C8AFF
-  - name: widow right hook, effective: 566, strength: 23, x: -2, z: 99, color: #A8FF60FF
-  - name: widow breaker line, effective: 621, strength: 24, x: 2, z: 136, color: #C56CFFFF
-  - name: widow kill box, effective: 676, strength: 25, x: 0, z: 175, color: #FFE66DFF
-  - name: widow reserve, effective: 731, strength: 26, x: -5, z: 220, color: #FFB347FF
-  - name: widow last wall, effective: 786, strength: 27, x: 5, z: 268, color: #5CE1E6FF
-  - name: widow death guard, effective: 800, strength: 28, x: 0, z: 319, color: #FF5C8AFF
+  - name: widow scouts, effective: 260, strength: 21, x: -5, z: 35, color: #5CE1E6FF
+  - name: widow left hook, effective: 260, strength: 22, x: 5, z: 64, color: #FF5C8AFF
+  - name: widow right hook, effective: 260, strength: 23, x: -2, z: 99, color: #A8FF60FF
+  - name: widow breaker line, effective: 260, strength: 24, x: 2, z: 136, color: #C56CFFFF
+  - name: widow kill box, effective: 260, strength: 25, x: 0, z: 175, color: #FFE66DFF
+  - name: widow reserve, effective: 260, strength: 26, x: -5, z: 220, color: #FFB347FF
+  - name: widow last wall, effective: 260, strength: 27, x: 5, z: 268, color: #5CE1E6FF
+  - name: widow death guard, effective: 260, strength: 28, x: 0, z: 319, color: #FF5C8AFF
 
 bosses:
-  - name: Widow's Corridor Vanguard, power: 69500, x: -2, z: 349, color: #FF5C8AFF
-  - name: Widow's Corridor Engine, power: 157500, x: 2, z: 387, model: assets/bigbot.obj, color: #C56CFFFF
-  - name: The Black Widow, power: 666000, x: 0, z: 425, model: assets/clown-head.obj, color: #FFB347FF
+  - name: Widow's Corridor Vanguard, power: 638921, x: -2, z: 349, color: #FF5C8AFF
+  - name: Widow's Corridor Engine, power: 900000, x: 2, z: 387, model: assets/bigbot.obj, color: #C56CFFFF
+  - name: The Black Widow, power: 900000, x: 0, z: 425, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
+  - name: Lieutenant, power: 61925, x: -4, z: 116, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 61925, x: -4, z: 232, rank: mini, unit: fusion_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 76, health: 1, power: 24
+  - kind: tower, x: 10, z: 148, health: 1, power: 24
+  - kind: air_defence, x: -10, z: 220, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 292, health: 2, power: 31

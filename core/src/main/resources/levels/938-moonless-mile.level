@@ -29,6 +29,13 @@ decorations:
   - name: Moonless Mile final marker, power: 999999, x: 0, z: 443, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 74
+  - op: plus, param: strike, val: 1, x: 5, z: 172
+  - op: plus, param: strike, val: 1, x: -5, z: 281
+  - op: plus, param: strike, val: 2, x: 5, z: 389
+  - op: plus, param: medic, val: 1, x: 0, z: 80
+  - op: plus, param: priest, val: 1, x: 5, z: 160
+  - op: plus, param: supply, val: 1, x: 5, z: 250
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: pierce
   - op: plus, param: manpower, val: 68, x: -9, z: 18
@@ -47,17 +54,24 @@ cards:
   - op: times, param: firepower, val: 2, x: -9, z: 218
 
 enemy_brigades:
-  - name: moonless scouts, effective: 564, strength: 24, x: -9, z: 50, color: #5CE1E6FF
-  - name: moonless left hook, effective: 619, strength: 25, x: 9, z: 91, color: #FF5C8AFF
-  - name: moonless right hook, effective: 674, strength: 26, x: -4, z: 141, color: #A8FF60FF
-  - name: moonless breaker line, effective: 729, strength: 27, x: 4, z: 194, color: #C56CFFFF
-  - name: moonless kill box, effective: 784, strength: 28, x: 0, z: 250, color: #FFE66DFF
-  - name: moonless reserve, effective: 800, strength: 29, x: -9, z: 315, color: #FFB347FF
-  - name: moonless last wall, effective: 800, strength: 30, x: 9, z: 382, color: #5CE1E6FF
-  - name: moonless death guard, effective: 800, strength: 31, x: 0, z: 456, color: #FF5C8AFF
+  - name: moonless scouts, effective: 260, strength: 24, x: -9, z: 50, color: #5CE1E6FF
+  - name: moonless left hook, effective: 260, strength: 25, x: 9, z: 91, color: #FF5C8AFF
+  - name: moonless right hook, effective: 260, strength: 26, x: -4, z: 141, color: #A8FF60FF
+  - name: moonless breaker line, effective: 260, strength: 27, x: 4, z: 194, color: #C56CFFFF
+  - name: moonless kill box, effective: 260, strength: 28, x: 0, z: 250, color: #FFE66DFF
+  - name: moonless reserve, effective: 260, strength: 29, x: -9, z: 315, color: #FFB347FF
+  - name: moonless last wall, effective: 260, strength: 30, x: 9, z: 382, color: #5CE1E6FF
+  - name: moonless death guard, effective: 260, strength: 31, x: 0, z: 456, color: #FF5C8AFF
 
 bosses:
-  - name: Moonless Mile Vanguard, power: 90500, x: -4, z: 494, color: #FF5C8AFF
-  - name: Moonless Mile Engine, power: 202500, x: 4, z: 532, model: assets/bigbot.obj, color: #C56CFFFF
-  - name: Endless Night, power: 774000, x: 0, z: 570, model: assets/clown-head.obj, color: #FFB347FF
+  - name: Moonless Mile Vanguard, power: 900000, x: -4, z: 494, color: #FF5C8AFF
+  - name: Moonless Mile Engine, power: 900000, x: 4, z: 532, model: assets/bigbot.obj, color: #C56CFFFF
+  - name: Endless Night, power: 900000, x: 0, z: 570, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
+  - name: Lieutenant, power: 79793, x: -4, z: 164, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 79793, x: -4, z: 329, rank: mini, unit: grav_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 94, health: 1, power: 25
+  - kind: tower, x: 10, z: 202, health: 1, power: 25
+  - kind: air_defence, x: -10, z: 311, health: 1, power: 29
+  - kind: redoubt, x: 10, z: 419, health: 2, power: 32

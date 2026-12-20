@@ -3,6 +3,8 @@ package com.crowdmasterarcade
 import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Input
+import com.badlogic.gdx.InputMultiplexer
+import com.badlogic.gdx.InputProcessor
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.PixmapIO
@@ -20,6 +22,7 @@ import com.crowdmasterarcade.model.LevelDefinition
 import com.crowdmasterarcade.model.ResourceHome
 import com.crowdmasterarcade.view.CampaignMenuView
 import com.crowdmasterarcade.view.GameView
+import com.crowdmasterarcade.view.SupportOverlay
 import com.crowdmasterarcade.view.LevelEditorView
 
 class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapter() {
@@ -32,6 +35,11 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
     private var view: GameView? = null
     private var editorView: LevelEditorView? = null
     private lateinit var menuView: CampaignMenuView
+    private lateinit var support: SupportOverlay
+    /** A battle that plays itself behind the menu: the selected level. */
+    private var demo: AppModel? = null
+    private var demoIndex = -1
+    private val demoInput = InputState()
     private lateinit var campaignStats: CampaignStats
     private var levelIndex = 0
     private var screen = AppScreen.MENU
@@ -47,8 +55,13 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         inputController = InputController()
         inputState = InputState()
         menuView = createMenuView()
-        Gdx.input.inputProcessor = menuView.stage
+        support = SupportOverlay { pauseGame() }
+        listenTo(menuView.stage)
         capture?.level?.let { wanted ->
+            if (wanted == "support") {
+                support.open()
+                return@let
+            }
             // "edit:<name>" opens the level editor instead of playing.
             val name = wanted.removePrefix("edit:")
             val index = levels.indexOfFirst { it.name.contains(name) }.coerceAtLeast(0)
@@ -78,23 +91,66 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
             AppScreen.GAME -> renderGame()
             AppScreen.EDITOR -> renderEditor()
         }
+        // The pause button holds the corner during a game.
+        support.render(
+            when (screen) {
+                AppScreen.GAME -> 92f
+                // The editor's prototype column runs down the right side.
+                AppScreen.EDITOR -> 270f
+                AppScreen.MENU -> 18f
+            }
+        )
+    }
+
+    /** The coffee button hears the pointer before whatever screen lies under it. */
+    private fun listenTo(processor: InputProcessor?) {
+        Gdx.input.inputProcessor = InputMultiplexer().apply {
+            addProcessor(support.stage)
+            processor?.let(::addProcessor)
+        }
     }
 
     override fun dispose() {
         editorView?.dispose()
         view?.dispose()
         menuView.dispose()
+        support.dispose()
     }
 
     private fun renderMenu() {
-        Gdx.gl.glViewport(0, 0, Gdx.graphics.width, Gdx.graphics.height)
-        Gdx.gl.glClearColor(0.08f, 0.1f, 0.11f, 1f)
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT or GL20.GL_DEPTH_BUFFER_BIT)
-        if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) menuView.moveSelection(-1)
-        if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) menuView.moveSelection(1)
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) menuView.activatePlay()
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) Gdx.app.exit()
+        if (support.isOpen) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) support.close()
+        } else {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) menuView.moveSelection(-1)
+            if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) menuView.moveSelection(1)
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) menuView.activatePlay()
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) Gdx.app.exit()
+        }
+        // Play may just have left the menu.
+        if (screen != AppScreen.MENU) return
+        renderDemo()
         menuView.render()
+    }
+
+    private fun renderDemo() {
+        val index = menuView.selectedIndex
+        val battle = demo?.takeIf { demoIndex == index && it.gameState == GameState.RUNNING }
+            ?: AppModelFactory.initAppModel(
+                levels[index],
+                CampaignLevelContext(index + 1, levels.size, CampaignLevelContext.possiblePoints(levels[index]), 0f, 0f)
+            ).also {
+                demo = it
+                demoIndex = index
+                // Marched ahead a little, so that the first thing seen is already a fight.
+                repeat(360) { _ ->
+                    Autopilot.steer(it, demoInput)
+                    controller.changeAppModelState(it, demoInput, 1f / 60f)
+                    it.events.clear()
+                }
+            }
+        Autopilot.steer(battle, demoInput)
+        controller.changeAppModelState(battle, demoInput, Gdx.graphics.deltaTime)
+        gameView().presentBackdrop(battle)
     }
 
     private fun renderEditor() {
@@ -123,18 +179,20 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
             controller.changeAppModelState(appModel, inputState, Gdx.graphics.deltaTime)
         } else {
             // Footage plays itself at a steady step, however slowly frames are drawn.
+            // Stretches that no shot needs are simulated without being drawn.
+            while (capture.frames.none { it - frame in 0..45 } && capture.frames.any { it > frame }) {
+                Autopilot.steer(appModel, inputState)
+                controller.changeAppModelState(appModel, inputState, 1f / 60f)
+                appModel.events.clear()
+                frame += 1
+            }
             Autopilot.steer(appModel, inputState)
             controller.changeAppModelState(appModel, inputState, 1f / 60f)
         }
         if (previousState == GameState.RUNNING && appModel.gameState in setOf(GameState.WON, GameState.LOST)) {
             recordCompletionIfNeeded()
         }
-        // Footage only draws the run-up to each shot: particles need it, the rest is waste.
-        if (capture == null || capture.frames.any { it - frame in 0..45 }) {
-            view?.presentAppModel(appModel)
-        } else {
-            appModel.events.clear()
-        }
+        view?.presentAppModel(appModel)
     }
 
     private fun loadLevel(index: Int): AppModel {
@@ -191,7 +249,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
             onExit = { closeEditor() },
             onSaved = { reloadLevels(index) }
         )
-        Gdx.input.inputProcessor = editorView?.inputProcessor
+        listenTo(editorView?.inputProcessor)
         screen = AppScreen.EDITOR
     }
 
@@ -224,11 +282,12 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         editorView?.dispose()
         editorView = null
         reloadLevels(levelIndex)
-        Gdx.input.inputProcessor = menuView.stage
+        listenTo(menuView.stage)
         screen = AppScreen.MENU
     }
 
     private fun reloadLevels(preferredIndex: Int) {
+        demo = null
         levels = LevelCatalog.load()
         campaignStats.reindex(levels.map { it.name })
         levelIndex = preferredIndex.coerceIn(0, (levels.size - 1).coerceAtLeast(0))
@@ -240,18 +299,19 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         levelIndex = index.coerceIn(0, levels.lastIndex)
         campaignMode = campaign
         appModel = loadLevel(levelIndex)
-        if (view == null) {
-            view = GameView(
-                onPause = { pauseGame() },
-                onContinue = { resumeGame() },
-                onRetry = { restartLevel() },
-                onMenu = { returnToMenuFromGame() },
-                onNextLevel = { continueAfterWin() }
-            )
-        }
-        Gdx.input.inputProcessor = view?.uiStage
+        gameView()
+        listenTo(view?.uiStage)
         screen = AppScreen.GAME
     }
+
+    private fun gameView(): GameView = view ?: GameView(
+        onPause = { pauseGame() },
+        onContinue = { resumeGame() },
+        onRetry = { restartLevel() },
+        onMenu = { returnToMenuFromGame() },
+        onNextLevel = { continueAfterWin() },
+        onStrike = { inputState.strike = true }
+    ).also { view = it }
 
     private fun pauseGame() {
         if (::appModel.isInitialized && appModel.gameState == GameState.RUNNING) {
@@ -300,7 +360,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         campaignStats.recordSelectedLevel(levelIndex + 1)
         campaignStats = CampaignStats()
         menuView.refresh(levels, campaignStats)
-        Gdx.input.inputProcessor = menuView.stage
+        listenTo(menuView.stage)
         screen = AppScreen.MENU
     }
 

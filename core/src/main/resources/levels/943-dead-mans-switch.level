@@ -29,6 +29,14 @@ decorations:
   - name: Dead Man's Switch final marker, power: 999999, x: 0, z: 386, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 49
+  - op: plus, param: strike, val: 1, x: 5, z: 125
+  - op: plus, param: strike, val: 1, x: 5, z: 190
+  - op: plus, param: strike, val: 1, x: 5, z: 261
+  - op: plus, param: strike, val: 2, x: -5, z: 333
+  - op: plus, param: medic, val: 1, x: 5, z: 74
+  - op: plus, param: priest, val: 1, x: 5, z: 160
+  - op: plus, param: supply, val: 1, x: 5, z: 250
   - op: plus, param: unit, val: 2, x: 6, z: 30, unit: siege
   - op: plus, param: weapon, val: 1, x: 6, z: 110, weapon: multishot
   - op: plus, param: manpower, val: 78, x: -8, z: 18
@@ -47,17 +55,25 @@ cards:
   - op: times, param: firepower, val: 2, x: -8, z: 218
 
 enemy_brigades:
-  - name: switch scouts, effective: 654, strength: 27, x: -8, z: 42, color: #FFB347FF
-  - name: switch left hook, effective: 709, strength: 28, x: 8, z: 77, color: #5CE1E6FF
-  - name: switch right hook, effective: 764, strength: 29, x: -4, z: 119, color: #FF5C8AFF
-  - name: switch breaker line, effective: 800, strength: 30, x: 4, z: 164, color: #A8FF60FF
-  - name: switch kill box, effective: 800, strength: 31, x: 0, z: 211, color: #C56CFFFF
-  - name: switch reserve, effective: 800, strength: 32, x: -8, z: 266, color: #FFE66DFF
-  - name: switch last wall, effective: 800, strength: 33, x: 8, z: 323, color: #FFB347FF
-  - name: switch death guard, effective: 800, strength: 34, x: 0, z: 385, color: #5CE1E6FF
+  - name: switch scouts, effective: 260, strength: 27, x: -8, z: 42, color: #FFB347FF
+  - name: switch left hook, effective: 260, strength: 28, x: 8, z: 77, color: #5CE1E6FF
+  - name: switch right hook, effective: 260, strength: 29, x: -4, z: 119, color: #FF5C8AFF
+  - name: switch breaker line, effective: 260, strength: 30, x: 4, z: 164, color: #A8FF60FF
+  - name: switch kill box, effective: 260, strength: 31, x: 0, z: 211, color: #C56CFFFF
+  - name: switch reserve, effective: 260, strength: 32, x: -8, z: 266, color: #FFE66DFF
+  - name: switch last wall, effective: 260, strength: 33, x: 8, z: 323, color: #FFB347FF
+  - name: switch death guard, effective: 260, strength: 34, x: 0, z: 385, color: #5CE1E6FF
 
 bosses:
-  - name: Dead Man's Switch Vanguard, power: 108000, x: -4, z: 419, color: #5CE1E6FF
-  - name: Dead Man's Switch Engine, power: 240000, x: 4, z: 457, model: assets/bigbot.obj, color: #A8FF60FF
-  - name: The Final Switch, power: 864000, x: 0, z: 495, model: assets/clown-head.obj, color: #FFE66DFF
+  - name: Dead Man's Switch Vanguard, power: 900000, x: -4, z: 419, color: #5CE1E6FF
+  - name: Dead Man's Switch Engine, power: 900000, x: 4, z: 457, model: assets/bigbot.obj, color: #A8FF60FF
+  - name: The Final Switch, power: 900000, x: 0, z: 495, model: assets/clown-head.obj, color: #FFE66DFF, rank: ultra
+  - name: Lieutenant, power: 96304, x: -4, z: 139, rank: mini, unit: space_cruiser
+  - name: Lieutenant, power: 96304, x: 0, z: 279, rank: mini, unit: space_cruiser
 
+emplacements:
+  - kind: tower, x: -10, z: 75, health: 1, power: 27
+  - kind: tower, x: 10, z: 147, health: 1, power: 27
+  - kind: air_defence, x: -10, z: 219, health: 1, power: 31
+  - kind: tower, x: 10, z: 291, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 363, health: 2, power: 34

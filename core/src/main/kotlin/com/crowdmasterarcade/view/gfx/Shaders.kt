@@ -22,6 +22,7 @@ attribute vec4 i_motion;
 attribute vec4 i_color;
 attribute vec4 i_tilt;
 uniform mat4 u_projView;
+uniform float u_wind;
 varying vec3 v_world;
 varying vec3 v_normal;
 varying vec3 v_color;
@@ -38,13 +39,19 @@ void main() {
     vec3 n = a_normal;
     float part = floor(a_anim.y * 255.0 + 0.5);
     float pivot = a_anim.z * 255.0 / 64.0;
-    float swing = i_motion.z;
+    float swing = max(i_motion.z, 0.0);
+    // A negative swing marks a plant: the wind bends it more the higher it goes.
+    float bend = max(-i_motion.z, 0.0);
     if (part > 0.5 && part < 2.5) {
         float angle = sin(i_motion.y + (part > 1.5 ? 3.14159 : 0.0)) * swing;
         p = rotX(p - vec3(0.0, pivot, 0.0), angle) + vec3(0.0, pivot, 0.0);
         n = rotX(n, angle);
     }
     p *= i_motion.x;
+    if (bend > 0.0) {
+        float gust = sin(u_wind * 1.6 + i_motion.y) + 0.35 * sin(u_wind * 4.3 + i_motion.y * 2.0 + p.y * 3.0);
+        p.xz += vec2(gust, gust * 0.4) * bend * p.y * p.y;
+    }
     p.z *= i_tilt.w;
     p = rotY(rotZ(rotX(p, i_tilt.x), i_tilt.y), i_place.w);
     n = rotY(rotZ(rotX(n, i_tilt.x), i_tilt.y), i_place.w);

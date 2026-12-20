@@ -4,6 +4,9 @@ import com.badlogic.gdx.math.Vector3
 import com.crowdmasterarcade.config.GameConfig
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.Boss
+import com.crowdmasterarcade.model.BossRank
+import com.crowdmasterarcade.model.Support
+import com.crowdmasterarcade.model.UnitClass
 import com.crowdmasterarcade.model.EnemyBrigade
 import com.crowdmasterarcade.model.GameEvent
 import com.crowdmasterarcade.model.Projectile
@@ -30,15 +33,28 @@ object CollisionSystem {
     }
 
     private fun handleCards(appModel: AppModel) {
-        appModel.cards.filter { it.active }.forEach { card ->
+        passWalls(appModel)
+        appModel.cards.filter { it.active && it.halfWidth <= 0f }.forEach { card ->
             if (playerFormationOverlapsCard(appModel, card.position)) {
                 CardEffectSystem.applyCard(appModel, card)
             }
         }
     }
 
+    /** A wall of gates spans the road: the side the column is on is taken and the rest vanish. */
+    private fun passWalls(appModel: AppModel) {
+        val walls = appModel.cards.filter { it.active && it.halfWidth > 0f && it.position.z <= 1f }
+        if (walls.isEmpty()) return
+        val x = appModel.player.position.x
+        val first = walls.minOf { it.position.z }
+        val row = appModel.cards.filter { it.active && it.halfWidth > 0f && it.position.z - first < 0.5f }
+        val chosen = row.minByOrNull { kotlin.math.abs(it.position.x - x) } ?: return
+        CardEffectSystem.applyCard(appModel, chosen)
+        row.forEach { it.active = false }
+    }
+
     private fun playerFormationOverlapsCard(appModel: AppModel, cardPosition: Vector3): Boolean {
-        val aliveSoldiers = appModel.player.soldiers.asSequence().filter { it.alive }
+        val aliveSoldiers = appModel.player.soldiers.asSequence().filter { it.alive && it.unitClass != UnitClass.AIR }
         return aliveSoldiers.any { soldier ->
             overlaps(soldier.worldPosition, cardPosition, GameConfig.CARD_COLLISION_RADIUS)
         }
@@ -48,6 +64,8 @@ object CollisionSystem {
     private class Target(val brigade: EnemyBrigade, val soldier: RegularSoldier)
 
     private const val CELL = 1.5f
+    /** Nothing the column fires reaches further than this. */
+    private const val HIT_DEPTH = 140f
 
     private fun cellKey(x: Int, z: Int): Long = (x.toLong() shl 32) xor (z.toLong() and 0xFFFFFFFFL)
 
@@ -56,7 +74,7 @@ object CollisionSystem {
         appModel.enemyBrigades.forEach { enemy ->
             if (!enemy.alive) return@forEach
             enemy.soldiers.forEach { soldier ->
-                if (soldier.alive) {
+                if (soldier.alive && soldier.worldPosition.z < HIT_DEPTH) {
                     val key = cellKey(floor(soldier.worldPosition.x / CELL).toInt(), floor(soldier.worldPosition.z / CELL).toInt())
                     grid.getOrPut(key) { mutableListOf() } += Target(enemy, soldier)
                 }
@@ -80,6 +98,18 @@ object CollisionSystem {
             var hit: Target? = null
             var best = Float.MAX_VALUE
             val position = projectile.position
+            // Aircraft strafe strongpoints; the ground troops' fire cannot reach them.
+            if (projectile.unitClass == UnitClass.AIR) {
+                val post = appModel.emplacements.firstOrNull {
+                    it.alive && kotlin.math.abs(position.x - it.position.x) < 1.4f && kotlin.math.abs(position.z - it.position.z) < 1.4f
+                }
+                if (post != null) {
+                    WarfareSystem.damage(appModel, post, 0.12f)
+                    appModel.emit(GameEvent.Explosion(position.cpy(), 0.8f))
+                    projectile.active = false
+                    return@forEach
+                }
+            }
             forNear(grid, position.x, position.z, GameConfig.PROJECTILE_COLLISION_RADIUS) { target ->
                 val soldier = target.soldier
                 if (soldier.alive && soldier.id !in projectile.hitIds) {
@@ -153,7 +183,7 @@ object CollisionSystem {
             appModel.emit(
                 GameEvent.Death(
                     soldier.worldPosition.cpy(),
-                    target.brigade.modelPath,
+                    target.brigade.unit?.let(appModel.age::modelKey) ?: target.brigade.modelPath,
                     target.brigade.color,
                     false,
                     Vector3(pushX, 3.5f, pushZ)
@@ -162,34 +192,57 @@ object CollisionSystem {
         }
     }
 
-    private fun damageBoss(appModel: AppModel, boss: Boss, damage: Float) {
+    fun damageBoss(appModel: AppModel, boss: Boss, damage: Float) {
         appModel.scoreData.levelPoints += minOf(damage, boss.health.coerceAtLeast(0f))
         boss.health -= damage
         boss.hitFlash = HIT_FLASH_SECONDS
         val wasAlive = boss.alive
         boss.alive = boss.health > 0f
         if (wasAlive && !boss.alive) {
-            appModel.emit(GameEvent.BossDown(boss.position.cpy(), boss.hitHalfWidth))
+            appModel.emit(GameEvent.BossDown(boss.position.cpy(), boss.hitHalfWidth, boss.rank))
+            if (boss.rank == BossRank.ULTRA && appModel.bosses.none { it.alive }) rout(appModel)
         }
+    }
+
+    /** With the last commander gone the whole host is blown away. */
+    private fun rout(appModel: AppModel) {
+        appModel.enemyBrigades.filter { it.alive }.forEach { brigade ->
+            brigade.soldiers.forEach { soldier ->
+                if (soldier.alive && soldier.worldPosition.z < 60f) {
+                    val away = soldier.worldPosition.x * 0.8f
+                    appModel.emit(
+                        GameEvent.Death(
+                            soldier.worldPosition.cpy(), brigade.unit?.let(appModel.age::modelKey) ?: brigade.modelPath,
+                            brigade.color, false, Vector3(away, 4f + soldier.id % 5, 3f)
+                        )
+                    )
+                }
+                soldier.alive = false
+            }
+        }
+        appModel.emplacements.forEach { WarfareSystem.damage(appModel, it, it.health) }
+        appModel.incoming.clear()
     }
 
     private fun handleEnemyContact(appModel: AppModel) {
         var playerDeaths = false
         // A shield wall softens every blow received.
-        val guard = 1f + 0.5f * appModel.player.perk(WeaponPerk.SHIELD)
+        val guard = WarfareSystem.guard(appModel)
+        val morale = 1f + 0.12f * appModel.support(Support.PRIEST)
         appModel.enemyBrigades.filter { it.alive }.forEach { enemy ->
-            val contactPairs = contactPairs(appModel.player.soldiers, enemy.soldiers)
+            val contactPairs = contactPairs(appModel.player.soldiers.filter { it.unitClass != UnitClass.AIR }, enemy.soldiers)
             if (contactPairs.isNotEmpty()) {
                 contactPairs.forEach { (playerSoldier, enemySoldier) ->
                     playerSoldier.health -= enemy.unitStrength / guard
-                    enemySoldier.health -= appModel.player.soldierHealth * playerSoldier.unitClass.damageFactor
+                    enemySoldier.health -= appModel.player.soldierHealth * playerSoldier.unitClass.damageFactor * morale
                     if (playerSoldier.health <= 0f && playerSoldier.alive) {
                         playerSoldier.alive = false
                         playerDeaths = true
+                        if (playerSoldier.unitClass == UnitClass.TROOPER) appModel.fallen += 1
                         appModel.emit(
                             GameEvent.Death(
                                 playerSoldier.worldPosition.cpy(),
-                                appModel.age.unit(playerSoldier.unitClass).key,
+                                appModel.unitKey(playerSoldier.unitClass),
                                 appModel.player.color,
                                 true,
                                 Vector3(0f, 3f, -2.5f)
@@ -199,7 +252,10 @@ object CollisionSystem {
                     if (enemySoldier.health <= 0f) {
                         enemySoldier.alive = false
                         appModel.emit(
-                            GameEvent.Death(enemySoldier.worldPosition.cpy(), enemy.modelPath, enemy.color, false, Vector3(0f, 3f, 2.5f))
+                            GameEvent.Death(
+                                enemySoldier.worldPosition.cpy(), enemy.unit?.let(appModel.age::modelKey) ?: enemy.modelPath,
+                                enemy.color, false, Vector3(0f, 3f, 2.5f)
+                            )
                         )
                     }
                 }
@@ -215,7 +271,16 @@ object CollisionSystem {
 
     private fun handleBossContact(appModel: AppModel) {
         appModel.bosses.filter { it.active && it.alive }.forEach { boss ->
-            if (overlapsBossFootprint(appModel.player.position, boss, GameConfig.PLAYER_COLLISION_RADIUS)) {
+            if (!overlapsBossFootprint(appModel.player.position, boss, GameConfig.PLAYER_COLLISION_RADIUS)) return@forEach
+            if (boss.rank == BossRank.MINI) {
+                // A lieutenant that breaks through takes a third of the column with it.
+                val lost = maxOf(8, appModel.player.soldiers.size * 3 / 10)
+                appModel.fallen += minOf(lost, appModel.player.soldiers.size)
+                CardEffectSystem.removeSoldiers(appModel.player, lost)
+                FormationSystem.recalculatePlayerFormation(appModel.player, appModel.road)
+                damageBoss(appModel, boss, boss.health)
+                appModel.emit(GameEvent.Explosion(appModel.player.position.cpy(), 2.5f))
+            } else {
                 appModel.player.soldiers.clear()
                 appModel.player.alive = false
                 appModel.gameState = GameState.LOST

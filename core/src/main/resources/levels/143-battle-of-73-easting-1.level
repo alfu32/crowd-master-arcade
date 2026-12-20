@@ -2,32 +2,89 @@ name: Battle of 73 Easting: Vanguard
 age: information
 season: winter
 campaign: Battle of 73 Easting
-road_length: 286
+scenery: rocks
+time: night
+road_length: 584
 road_width: 16
-starting_soldiers: 21
-fire_rate: 4.5
-max_fire_rate: 40
+starting_soldiers: 23
+fire_rate: 4.0
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 55
+projectile_length: 39
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: champion
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: shield
-  - op: div, param: firepower, val: 2, x: 4, z: 96
-  - op: times, param: manpower, val: 2, x: -4, z: 136
-  - op: minus, param: manpower, val: 12, x: 4, z: 136
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 18, x: -4, z: 52, width: 8
+  - op: plus, param: soldierlife, val: 6, x: 4, z: 52, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 86, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 86, width: 8, unit: gunner
+  - op: plus, param: supply, val: 1, x: -4, z: 120, width: 8
+  - op: plus, param: medic, val: 1, x: 4, z: 120, width: 8
+  - op: plus, param: soldierlife, val: 6, x: -5, z: 154, width: 5.5
+  - op: plus, param: manpower, val: 40, x: 0, z: 154, width: 5.5
+  - op: plus, param: unit, val: 3, x: 5, z: 154, width: 5.5, unit: champion
+  - op: plus, param: manpower, val: 40, x: -4, z: 188, width: 8
+  - op: plus, param: manpower, val: 20, x: 4, z: 188, width: 8
+  - op: minus, param: manpower, val: 8, x: -4, z: 222, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 222, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 256, width: 8
+  - op: plus, param: manpower, val: 20, x: 4, z: 256, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 290, width: 8
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 290, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 324, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 324, width: 8, unit: gunner
+  - op: plus, param: strike, val: 2, x: -4, z: 358, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 358, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 392, width: 8
+  - op: minus, param: manpower, val: 14, x: 4, z: 392, width: 8
+  - op: div, param: firepower, val: 2, x: -4, z: 426, width: 8
+  - op: plus, param: soldierlife, val: 6, x: 4, z: 426, width: 8
+  - op: plus, param: soldierlife, val: 6, x: -4, z: 460, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 460, width: 8
 
 enemy_brigades:
-  - name: desert armour scouts, effective: 50, strength: 17, x: 2, z: 36, color: #C0392BFF
-  - name: desert armour line, effective: 70, strength: 17, x: 2, z: 76, color: #D35400FF
-  - name: desert armour phalanx, effective: 90, strength: 17, x: -2, z: 116, color: #8E44ADFF
-  - name: desert armour guard, effective: 110, strength: 17, x: 4, z: 156, color: #B03A5BFF
+  - name: desert armour line, effective: 90, strength: 18, x: 4, z: 31, unit: assault_infantry, color: #C0392BFF
+  - name: desert armour wedge, effective: 98, strength: 18, x: -4, z: 65, unit: assault_infantry, color: #8E44ADFF, shape: wedge
+  - name: desert armour wedge, effective: 104, strength: 18, x: 4, z: 99, unit: missile_team, color: #D35400FF, shape: wedge
+  - name: desert armour left column, effective: 67, strength: 18, x: -5, z: 133, unit: missile_team, color: #A93226FF, shape: column
+  - name: desert armour right column, effective: 67, strength: 18, x: 5, z: 135, unit: missile_team, color: #C0392BFF, shape: column
+  - name: desert armour van, effective: 67, strength: 18, x: 4, z: 144, unit: missile_team, color: #7D3C98FF
+  - name: desert armour rear, effective: 67, strength: 18, x: -4, z: 155, unit: assault_infantry, color: #A93226FF
+  - name: desert armour van, effective: 78, strength: 18, x: 0, z: 167, unit: assault_infantry, color: #7D3C98FF
+  - name: desert armour rear, effective: 78, strength: 18, x: 0, z: 178, unit: missile_team, color: #D35400FF
+  - name: desert armour skirmishers, effective: 104, strength: 18, x: 0, z: 201, unit: missile_team, color: #A93226FF, shape: loose
+  - name: desert armour van, effective: 90, strength: 18, x: -2, z: 235, unit: assault_infantry, color: #8E44ADFF
+  - name: desert armour rear, effective: 90, strength: 18, x: 2, z: 246, unit: assault_infantry, color: #A93226FF
+  - name: desert armour skirmishers, effective: 116, strength: 18, x: 0, z: 269, unit: assault_infantry, color: #A93226FF, shape: loose
+  - name: desert armour line, effective: 156, strength: 18, x: 4, z: 303, unit: missile_team, color: #D35400FF
+  - name: desert armour van, effective: 104, strength: 18, x: 0, z: 337, unit: assault_infantry, color: #B03A5BFF
+  - name: desert armour rear, effective: 104, strength: 18, x: 0, z: 348, unit: missile_team, color: #C0392BFF
+  - name: desert armour chargers, effective: 72, strength: 18, x: 2, z: 354, unit: gun_drone, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: desert armour line, effective: 171, strength: 18, x: 4, z: 371, unit: assault_infantry, color: #D35400FF
+  - name: desert armour left column, effective: 107, strength: 18, x: -5, z: 405, unit: assault_infantry, color: #B03A5BFF, shape: column
+  - name: desert armour right column, effective: 107, strength: 18, x: 5, z: 407, unit: assault_infantry, color: #B03A5BFF, shape: column
+  - name: desert armour line, effective: 188, strength: 18, x: 4, z: 439, unit: missile_team, color: #A93226FF
+  - name: desert armour chargers, effective: 107, strength: 18, x: -2, z: 479, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: desert armour van, effective: 98, strength: 18, x: 4, z: 484, unit: missile_team, color: #8E44ADFF
+  - name: desert armour rear, effective: 98, strength: 18, x: -4, z: 495, unit: assault_infantry, color: #8E44ADFF
+  - name: desert armour household guard, effective: 260, strength: 18, x: 0, z: 500, unit: assault_infantry, color: #7D3C98FF
 
 bosses:
-  - name: The Armoured Spearhead, power: 12826, x: 0, z: 216
+  - name: Desert Armour Lieutenant, power: 6953, x: 4, z: 146, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 8042, x: 4, z: 214, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 9127, x: 4, z: 282, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Champion, power: 19778, x: -3, z: 286, rank: big, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 10213, x: -4, z: 350, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 11302, x: 4, z: 418, rank: mini, unit: main_battle_tank
+  - name: The Armoured Spearhead, power: 33472, x: 0, z: 518, rank: ultra, unit: main_battle_tank
+
+emplacements:
+  - kind: tower, x: -10, z: 140, health: 1, power: 22
+  - kind: air_defence, x: 10, z: 310, health: 1, power: 27
+  - kind: tower, x: 10, z: 378, health: 1, power: 22
+  - kind: tower, x: -10, z: 385, health: 1, power: 22
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 29

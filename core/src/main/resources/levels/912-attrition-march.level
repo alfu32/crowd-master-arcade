@@ -30,6 +30,9 @@ decorations:
   - name: Attrition March second banner, power: 999999, x: 0, z: 309,  model: assets/bannner.obj,  color: #6E6255FF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 98
+  - op: plus, param: strike, val: 1, x: 5, z: 210
+  - op: plus, param: medic, val: 1, x: 0, z: 70
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: champion
   - op: plus, param: weapon, val: 1, x: -6, z: 120, weapon: shield
   - op: plus,  param: manpower, val: 24, x: -1, z: 24
@@ -47,17 +50,22 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 154
 
 enemy_brigades:
-  - name: opening fire, effective: 213, strength: 16, x: -2, z: 46,  color: #333C27FF
-  - name: left wear, effective: 282, strength: 17, x: 2, z: 62,  color: #DD95C2FF
-  - name: right wear, effective: 350, strength: 18, x: -4, z: 78,  color: #DFCC72FF
-  - name: grind lock, effective: 460, strength: 19, x: 4, z: 99,  color: #7B8A7AFF
-  - name: attrition line, effective: 591, strength: 20, x: 0, z: 123,  color: #985880FF
-  - name: thinning wall, effective: 600, strength: 21, x: -5, z: 142,  color: #27333CFF
-  - name: last reserve, effective: 600, strength: 22, x: 5, z: 178,  color: #C2DD95FF
-  - name: broken spine, effective: 600, strength: 23, x: -2, z: 214,  color: #72DFCCFF
-  - name: attrition crest, effective: 600, strength: 24, x: 2, z: 237,  color: #7A7B8AFF
+  - name: opening fire, effective: 260, strength: 16, x: -2, z: 46,  color: #333C27FF
+  - name: left wear, effective: 260, strength: 17, x: 2, z: 62,  color: #DD95C2FF
+  - name: right wear, effective: 260, strength: 18, x: -4, z: 78,  color: #DFCC72FF
+  - name: grind lock, effective: 260, strength: 19, x: 4, z: 99,  color: #7B8A7AFF
+  - name: attrition line, effective: 260, strength: 20, x: 0, z: 123,  color: #985880FF
+  - name: thinning wall, effective: 260, strength: 21, x: -5, z: 142,  color: #27333CFF
+  - name: last reserve, effective: 260, strength: 22, x: 5, z: 178,  color: #C2DD95FF
+  - name: broken spine, effective: 260, strength: 23, x: -2, z: 214,  color: #72DFCCFF
+  - name: attrition crest, effective: 260, strength: 24, x: 2, z: 237,  color: #7A7B8AFF
 
 bosses:
-  - name: Colonel Wear, power: 77000, x: 0, z: 315,  color: #95C2DDFF
-  - name: General Fray, power: 154000, x: 0, z: 363,  color: #CC72DFFF
-  - name: The Dry End, power: 416000, x: 0, z: 411,  model: assets/bigbot.obj,  color: #8A7A7BFF
+  - name: Colonel Wear, power: 159478, x: 0, z: 315,  color: #95C2DDFF
+  - name: General Fray, power: 318955, x: 0, z: 363,  color: #CC72DFFF
+  - name: The Dry End, power: 861593, x: 0, z: 411,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
+  - name: Lieutenant, power: 6019, x: 4, z: 157, rank: mini, unit: cuirassier
+
+emplacements:
+  - kind: tower, x: -10, z: 103, health: 1, power: 18
+  - kind: tower, x: 10, z: 231, health: 1, power: 18

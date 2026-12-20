@@ -2,29 +2,63 @@ name: Battle of Hastings: Vanguard
 age: medieval
 season: autumn
 campaign: Battle of Hastings
-road_length: 246
+scenery: village
+time: night
+marksman_name: Archer
+road_length: 448
 road_width: 16
-starting_soldiers: 16
-fire_rate: 3.4
-max_fire_rate: 40
+starting_soldiers: 18
+fire_rate: 3.3
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 47
+projectile_length: 35
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: 4, z: 56, unit: gunner
-  - op: minus, param: manpower, val: 8, x: -4, z: 56
-  - op: plus, param: weapon, val: 1, x: -4, z: 96, weapon: pierce
-  - op: div, param: firepower, val: 2, x: 4, z: 96
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 52, width: 8, unit: marksman
+  - op: times, param: manpower, val: 2, x: 4, z: 52, width: 8
+  - op: plus, param: supply, val: 1, x: -4, z: 86, width: 8
+  - op: minus, param: soldierlife, val: 3, x: 4, z: 86, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 120, width: 8
+  - op: div, param: firepower, val: 2, x: 4, z: 120, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 154, width: 8, unit: champion
+  - op: plus, param: strike, val: 1, x: 4, z: 154, width: 8
+  - op: plus, param: soldierlife, val: 4, x: -4, z: 188, width: 8
+  - op: plus, param: bulletpower, val: 6, x: 4, z: 188, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 222, width: 8, weapon: explosive
+  - op: plus, param: firepower, val: 1, x: 4, z: 222, width: 8
+  - op: plus, param: priest, val: 1, x: -4, z: 256, width: 8
+  - op: minus, param: soldierlife, val: 3, x: 4, z: 256, width: 8
+  - op: div, param: manpower, val: 2, x: -4, z: 290, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 290, width: 8, unit: marksman
+  - op: plus, param: medic, val: 1, x: -4, z: 324, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 324, width: 8
 
 enemy_brigades:
-  - name: shieldwall scouts, effective: 34, strength: 13, x: 2, z: 36, color: #C0392BFF
-  - name: shieldwall line, effective: 54, strength: 13, x: 4, z: 76, color: #D35400FF
-  - name: shieldwall phalanx, effective: 74, strength: 13, x: 0, z: 116, color: #8E44ADFF
+  - name: shieldwall line, effective: 30, strength: 12, x: 2, z: 31, unit: crossbowman, color: #7D3C98FF
+  - name: shieldwall van, effective: 23, strength: 12, x: -2, z: 65, unit: crossbowman, color: #B03A5BFF
+  - name: shieldwall rear, effective: 23, strength: 12, x: 2, z: 76, unit: pikeman, color: #7D3C98FF
+  - name: shieldwall line, effective: 42, strength: 12, x: 4, z: 99, unit: pikeman, color: #7D3C98FF
+  - name: shieldwall chargers, effective: 26, strength: 12, x: 0, z: 139, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: shieldwall skirmishers, effective: 44, strength: 12, x: 0, z: 167, unit: crossbowman, color: #7D3C98FF, shape: loose
+  - name: shieldwall line, effective: 61, strength: 12, x: 0, z: 201, unit: crossbowman, color: #B03A5BFF
+  - name: shieldwall line, effective: 67, strength: 12, x: 4, z: 235, unit: pikeman, color: #C0392BFF
+  - name: shieldwall line, effective: 51, strength: 12, x: 2, z: 246, unit: crossbowman, color: #8E44ADFF
+  - name: shieldwall left column, effective: 44, strength: 12, x: -5, z: 269, unit: pikeman, color: #A93226FF, shape: column
+  - name: shieldwall right column, effective: 44, strength: 12, x: 5, z: 271, unit: pikeman, color: #7D3C98FF, shape: column
+  - name: shieldwall wedge, effective: 79, strength: 12, x: 2, z: 303, unit: pikeman, color: #7D3C98FF, shape: wedge
+  - name: shieldwall skirmishers, effective: 68, strength: 12, x: 0, z: 337, unit: pikeman, color: #7D3C98FF, shape: loose
+  - name: shieldwall household guard, effective: 95, strength: 12, x: 0, z: 364, unit: pikeman, color: #7D3C98FF
 
 bosses:
-  - name: The Last Earl, power: 5236, x: 0, z: 176
+  - name: Shieldwall Lieutenant, power: 1514, x: 4, z: 146, rank: mini, unit: knight
+  - name: Shieldwall Lieutenant, power: 1817, x: -4, z: 214, rank: mini, unit: knight
+  - name: Shieldwall Lieutenant, power: 2120, x: 4, z: 282, rank: mini, unit: knight
+  - name: The Last Earl, power: 6665, x: 0, z: 382, rank: ultra, unit: knight
+
+emplacements:
+  - kind: tower, x: 10, z: 174, health: 1, power: 17

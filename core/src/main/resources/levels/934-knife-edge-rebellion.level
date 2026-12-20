@@ -29,6 +29,13 @@ decorations:
   - name: Knife-Edge Rebellion final marker, power: 999999, x: 0, z: 308, model: assets/bannner.obj
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 49
+  - op: plus, param: strike, val: 1, x: -5, z: 125
+  - op: plus, param: strike, val: 1, x: 5, z: 168
+  - op: plus, param: strike, val: 2, x: 5, z: 232
+  - op: plus, param: medic, val: 1, x: -5, z: 74
+  - op: plus, param: priest, val: 1, x: 5, z: 160
+  - op: plus, param: supply, val: 1, x: 0, z: 250
   - op: plus, param: unit, val: 2, x: -6, z: 30, unit: gunner
   - op: plus, param: weapon, val: 1, x: -6, z: 110, weapon: pierce
   - op: plus, param: manpower, val: 60, x: -5, z: 18
@@ -47,17 +54,24 @@ cards:
   - op: times, param: firepower, val: 2, x: -5, z: 218
 
 enemy_brigades:
-  - name: rebel scouts, effective: 492, strength: 22, x: -5, z: 31, color: #A8FF60FF
-  - name: rebel left hook, effective: 547, strength: 23, x: 5, z: 57, color: #C56CFFFF
-  - name: rebel right hook, effective: 602, strength: 24, x: -2, z: 89, color: #FFE66DFF
-  - name: rebel breaker line, effective: 657, strength: 25, x: 2, z: 122, color: #FFB347FF
-  - name: rebel kill box, effective: 712, strength: 26, x: 0, z: 157, color: #5CE1E6FF
-  - name: rebel reserve, effective: 767, strength: 27, x: -5, z: 198, color: #FF5C8AFF
-  - name: rebel last wall, effective: 800, strength: 28, x: 5, z: 240, color: #A8FF60FF
-  - name: rebel death guard, effective: 800, strength: 29, x: 0, z: 287, color: #C56CFFFF
+  - name: rebel scouts, effective: 260, strength: 22, x: -5, z: 31, color: #A8FF60FF
+  - name: rebel left hook, effective: 260, strength: 23, x: 5, z: 57, color: #C56CFFFF
+  - name: rebel right hook, effective: 260, strength: 24, x: -2, z: 89, color: #FFE66DFF
+  - name: rebel breaker line, effective: 260, strength: 25, x: 2, z: 122, color: #FFB347FF
+  - name: rebel kill box, effective: 260, strength: 26, x: 0, z: 157, color: #5CE1E6FF
+  - name: rebel reserve, effective: 260, strength: 27, x: -5, z: 198, color: #FF5C8AFF
+  - name: rebel last wall, effective: 260, strength: 28, x: 5, z: 240, color: #A8FF60FF
+  - name: rebel death guard, effective: 260, strength: 29, x: 0, z: 287, color: #C56CFFFF
 
 bosses:
-  - name: Knife-Edge Rebellion Vanguard, power: 76500, x: -2, z: 314, color: #C56CFFFF
-  - name: Knife-Edge Rebellion Engine, power: 172500, x: 2, z: 352, model: assets/bigbot.obj, color: #FFB347FF
-  - name: The Usurper, power: 702000, x: 0, z: 390, model: assets/clown-head.obj, color: #FF5C8AFF
+  - name: Knife-Edge Rebellion Vanguard, power: 726898, x: -2, z: 314, color: #C56CFFFF
+  - name: Knife-Edge Rebellion Engine, power: 900000, x: 2, z: 352, model: assets/bigbot.obj, color: #FFB347FF
+  - name: The Usurper, power: 900000, x: 0, z: 390, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra
+  - name: Lieutenant, power: 67644, x: 4, z: 104, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 67644, x: 0, z: 209, rank: mini, unit: fusion_tank
 
+emplacements:
+  - kind: tower, x: -10, z: 71, health: 1, power: 24
+  - kind: tower, x: 10, z: 135, health: 1, power: 24
+  - kind: air_defence, x: -10, z: 198, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 262, health: 2, power: 31

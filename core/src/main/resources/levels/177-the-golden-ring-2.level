@@ -2,35 +2,122 @@ name: The Golden Ring: Clash
 age: abundance
 season: autumn
 campaign: The Golden Ring
-road_length: 326
+scenery: plains
+time: noon
+road_length: 754
 road_width: 16
-starting_soldiers: 29
-fire_rate: 5.7
-max_fire_rate: 40
+starting_soldiers: 30
+fire_rate: 4.8
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 63
+projectile_length: 43
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 16, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 3, x: 4, z: 56, unit: siege
-  - op: minus, param: manpower, val: 8, x: -4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: multishot
-  - op: div, param: firepower, val: 2, x: -4, z: 96
-  - op: times, param: manpower, val: 2, x: -4, z: 136
-  - op: minus, param: manpower, val: 12, x: 4, z: 136
-  - op: times, param: manpower, val: 2, x: 4, z: 176
-  - op: plus, param: soldierlife, val: 8, x: -4, z: 176
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: manpower, val: 30, x: -4, z: 52, width: 8
+  - op: plus, param: strike, val: 2, x: 4, z: 52, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -5, z: 86, width: 5.5
+  - op: plus, param: soldierlife, val: 6, x: 0, z: 86, width: 5.5
+  - op: plus, param: unit, val: 3, x: 5, z: 86, width: 5.5, unit: air
+  - op: plus, param: supply, val: 1, x: -5, z: 120, width: 5.5
+  - op: plus, param: firepower, val: 1, x: 0, z: 120, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: 5, z: 120, width: 5.5
+  - op: minus, param: manpower, val: 20, x: -5, z: 154, width: 5.5
+  - op: minus, param: manpower, val: 8, x: 0, z: 154, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: 5, z: 154, width: 5.5
+  - op: minus, param: soldierlife, val: 3, x: -5, z: 188, width: 5.5
+  - op: plus, param: medic, val: 1, x: 0, z: 188, width: 5.5
+  - op: plus, param: manpower, val: 10, x: 5, z: 188, width: 5.5
+  - op: plus, param: weapon, val: 1, x: -5, z: 222, width: 5.5, weapon: explosive
+  - op: div, param: manpower, val: 2, x: 0, z: 222, width: 5.5
+  - op: div, param: firepower, val: 2, x: 5, z: 222, width: 5.5
+  - op: plus, param: strike, val: 2, x: -4, z: 256, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 256, width: 8
+  - op: plus, param: bulletpower, val: 3, x: -5, z: 290, width: 5.5
+  - op: minus, param: manpower, val: 8, x: 0, z: 290, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: 5, z: 290, width: 5.5
+  - op: plus, param: supply, val: 1, x: -5, z: 324, width: 5.5
+  - op: minus, param: manpower, val: 8, x: 0, z: 324, width: 5.5
+  - op: minus, param: manpower, val: 14, x: 5, z: 324, width: 5.5
+  - op: times, param: manpower, val: 2, x: -4, z: 358, width: 8
+  - op: plus, param: supply, val: 1, x: 4, z: 358, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 392, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 392, width: 8, unit: siege
+  - op: plus, param: medic, val: 1, x: -4, z: 426, width: 8
+  - op: plus, param: unit, val: 3, x: 4, z: 426, width: 8, unit: air
+  - op: plus, param: strike, val: 2, x: -4, z: 460, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 460, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -5, z: 494, width: 5.5
+  - op: minus, param: manpower, val: 20, x: 0, z: 494, width: 5.5
+  - op: plus, param: manpower, val: 10, x: 5, z: 494, width: 5.5
+  - op: plus, param: strike, val: 2, x: -4, z: 528, width: 8
+  - op: times, param: manpower, val: 2, x: 4, z: 528, width: 8
+  - op: minus, param: bulletpower, val: 3, x: -4, z: 562, width: 8
+  - op: plus, param: medic, val: 1, x: 4, z: 562, width: 8
+  - op: plus, param: medic, val: 1, x: -5, z: 596, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: 0, z: 596, width: 5.5
+  - op: minus, param: manpower, val: 8, x: 5, z: 596, width: 5.5
+  - op: plus, param: firepower, val: 1, x: -5, z: 630, width: 5.5
+  - op: minus, param: bulletpower, val: 3, x: 0, z: 630, width: 5.5
+  - op: plus, param: priest, val: 1, x: 5, z: 630, width: 5.5
 
 enemy_brigades:
-  - name: gilded scouts, effective: 79, strength: 22, x: 4, z: 36, color: #C0392BFF
-  - name: gilded line, effective: 99, strength: 22, x: 0, z: 76, color: #D35400FF
-  - name: gilded phalanx, effective: 119, strength: 22, x: 2, z: 116, color: #8E44ADFF
-  - name: gilded guard, effective: 139, strength: 22, x: 0, z: 156, color: #B03A5BFF
-  - name: gilded host, effective: 159, strength: 22, x: 4, z: 196, color: #A93226FF
+  - name: gilded line, effective: 112, strength: 25, x: 4, z: 31, unit: shock_marine, color: #B03A5BFF
+  - name: gilded chargers, effective: 65, strength: 25, x: 2, z: 71, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: gilded van, effective: 79, strength: 25, x: 0, z: 99, unit: shock_marine, color: #B03A5BFF
+  - name: gilded rear, effective: 79, strength: 25, x: 0, z: 110, unit: shock_marine, color: #B03A5BFF
+  - name: gilded van, effective: 83, strength: 25, x: 2, z: 133, unit: shock_marine, color: #8E44ADFF
+  - name: gilded rear, effective: 83, strength: 25, x: -2, z: 144, unit: shock_marine, color: #D35400FF
+  - name: gilded line, effective: 134, strength: 25, x: -4, z: 167, unit: shock_marine, color: #7D3C98FF
+  - name: gilded van, effective: 81, strength: 25, x: -4, z: 178, unit: shock_marine, color: #D35400FF
+  - name: gilded rear, effective: 81, strength: 25, x: 4, z: 189, unit: shock_marine, color: #D35400FF
+  - name: gilded line, effective: 139, strength: 25, x: 0, z: 201, unit: shock_marine, color: #C0392BFF
+  - name: gilded left column, effective: 76, strength: 25, x: -5, z: 212, unit: shock_marine, color: #A93226FF, shape: column
+  - name: gilded right column, effective: 76, strength: 25, x: 5, z: 214, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: gilded chargers, effective: 79, strength: 25, x: -2, z: 241, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 3
+  - name: gilded wedge, effective: 134, strength: 25, x: 2, z: 246, unit: shock_marine, color: #7D3C98FF, shape: wedge
+  - name: gilded line, effective: 152, strength: 25, x: -2, z: 269, unit: shock_marine, color: #B03A5BFF
+  - name: gilded wedge, effective: 136, strength: 25, x: -2, z: 280, unit: shock_marine, color: #7D3C98FF, shape: wedge
+  - name: gilded skirmishers, effective: 126, strength: 25, x: 0, z: 303, unit: shock_marine, color: #D35400FF, shape: loose
+  - name: gilded chargers, effective: 89, strength: 25, x: 4, z: 343, unit: shock_marine, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: gilded chargers, effective: 79, strength: 25, x: -4, z: 354, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 2
+  - name: gilded skirmishers, effective: 134, strength: 25, x: 0, z: 371, unit: shock_marine, color: #A93226FF, shape: loose
+  - name: gilded left column, effective: 102, strength: 25, x: -5, z: 405, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: gilded right column, effective: 102, strength: 25, x: 5, z: 407, unit: shock_marine, color: #D35400FF, shape: column
+  - name: gilded wedge, effective: 149, strength: 25, x: 0, z: 416, unit: shock_marine, color: #C0392BFF, shape: wedge
+  - name: gilded left column, effective: 108, strength: 25, x: -5, z: 439, unit: shock_marine, color: #D35400FF, shape: column
+  - name: gilded right column, effective: 108, strength: 25, x: 5, z: 441, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: gilded left column, effective: 91, strength: 25, x: -5, z: 450, unit: shock_marine, color: #8E44ADFF, shape: column
+  - name: gilded right column, effective: 91, strength: 25, x: 5, z: 452, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: gilded wedge, effective: 183, strength: 25, x: 4, z: 473, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: gilded skirmishers, effective: 152, strength: 25, x: 0, z: 507, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: gilded left column, effective: 117, strength: 25, x: -5, z: 541, unit: shock_marine, color: #A93226FF, shape: column
+  - name: gilded right column, effective: 117, strength: 25, x: 5, z: 543, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: gilded van, effective: 131, strength: 25, x: -4, z: 575, unit: shock_marine, color: #7D3C98FF
+  - name: gilded rear, effective: 131, strength: 25, x: 4, z: 586, unit: shock_marine, color: #D35400FF
+  - name: gilded chargers, effective: 91, strength: 25, x: 4, z: 592, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: gilded line, effective: 207, strength: 25, x: 0, z: 609, unit: shock_marine, color: #D35400FF
+  - name: gilded wedge, effective: 212, strength: 25, x: 4, z: 643, unit: shock_marine, color: #7D3C98FF, shape: wedge
+  - name: gilded household guard, effective: 252, strength: 25, x: 0, z: 670, unit: shock_marine, color: #8E44ADFF
 
 bosses:
-  - name: The Ringmaster, power: 32143, x: 0, z: 256
+  - name: Gilded Lieutenant, power: 10035, x: -4, z: 146, rank: mini, unit: space_cruiser
+  - name: Gilded Lieutenant, power: 12498, x: -4, z: 282, rank: mini, unit: space_cruiser
+  - name: Gilded Champion, power: 30414, x: -3, z: 354, rank: big, unit: space_cruiser
+  - name: Gilded Lieutenant, power: 14960, x: -4, z: 418, rank: mini, unit: space_cruiser
+  - name: Gilded Lieutenant, power: 17422, x: -4, z: 554, rank: mini, unit: space_cruiser
+  - name: The Ringmaster, power: 63168, x: 0, z: 688, rank: ultra, unit: space_cruiser
+
+emplacements:
+  - kind: tower, x: 10, z: 106, health: 1, power: 26
+  - kind: tower, x: 10, z: 174, health: 1, power: 26
+  - kind: tower, x: -10, z: 344, health: 1, power: 26
+  - kind: air_defence, x: 10, z: 351, health: 1, power: 30
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 33
+  - kind: air_defence, x: -10, z: 548, health: 1, power: 30
+  - kind: tower, x: -10, z: 616, health: 1, power: 26
+  - kind: redoubt, x: 10, z: 623, health: 2, power: 33

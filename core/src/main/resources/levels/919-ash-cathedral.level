@@ -29,6 +29,10 @@ decorations:
   - name: Ash Cathedral second banner, power: 999999, x: 0, z: 285,  model: assets/bannner.obj,  color: #71685DFF
 
 cards:
+  - op: plus, param: strike, val: 1, x: 5, z: 118
+  - op: plus, param: strike, val: 2, x: 5, z: 305
+  - op: plus, param: medic, val: 1, x: 5, z: 80
+  - op: plus, param: priest, val: 1, x: 5, z: 160
   - op: plus, param: unit, val: 2, x: 6, z: 46, unit: siege
   - op: plus, param: weapon, val: 1, x: 6, z: 112, weapon: multishot
   - op: plus,  param: manpower, val: 32, x: -7, z: 20
@@ -47,19 +51,24 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 132
 
 enemy_brigades:
-  - name: ash sentries, effective: 242, strength: 15, x: -7, z: 38,  color: #2D1C77FF
-  - name: ash choir left, effective: 288, strength: 16, x: 7, z: 66,  color: #46F39CFF
-  - name: ash choir right, effective: 362, strength: 17, x: -2, z: 98,  color: #A93D2EFF
-  - name: ash nave, effective: 480, strength: 18, x: 2, z: 115,  color: #D266FFFF
-  - name: ash transept, effective: 600, strength: 19, x: -7, z: 134,  color: #2DE265FF
-  - name: ash altar, effective: 600, strength: 20, x: 7, z: 190,  color: #772D1CFF
-  - name: ash reliquary, effective: 600, strength: 21, x: 0, z: 246,  color: #9C46F3FF
-  - name: ash tower, effective: 600, strength: 22, x: -7, z: 265,  color: #2EA93DFF
-  - name: ash crypt, effective: 600, strength: 23, x: 7, z: 321,  color: #FFD266FF
-  - name: final choir, effective: 600, strength: 24, x: -2, z: 377,  color: #652DE2FF
+  - name: ash sentries, effective: 260, strength: 15, x: -7, z: 38,  color: #2D1C77FF
+  - name: ash choir left, effective: 260, strength: 16, x: 7, z: 66,  color: #46F39CFF
+  - name: ash choir right, effective: 260, strength: 17, x: -2, z: 98,  color: #A93D2EFF
+  - name: ash nave, effective: 260, strength: 18, x: 2, z: 115,  color: #D266FFFF
+  - name: ash transept, effective: 260, strength: 19, x: -7, z: 134,  color: #2DE265FF
+  - name: ash altar, effective: 260, strength: 20, x: 7, z: 190,  color: #772D1CFF
+  - name: ash reliquary, effective: 260, strength: 21, x: 0, z: 246,  color: #9C46F3FF
+  - name: ash tower, effective: 260, strength: 22, x: -7, z: 265,  color: #2EA93DFF
+  - name: ash crypt, effective: 260, strength: 23, x: 7, z: 321,  color: #FFD266FF
+  - name: final choir, effective: 260, strength: 24, x: -2, z: 377,  color: #652DE2FF
 
 bosses:
-  - name: Ash Deacon, power: 29000, x: 0, z: 454,  color: #F39C46FF
-  - name: Choir Engine, power: 67000, x: 0, z: 502,  color: #3D2EA9FF
-  - name: Cathedral Heart, power: 102000, x: 0, z: 550,  color: #66FFD2FF
-  - name: Fallen Bell, power: 475000, x: 0, z: 598,  model: assets/clown-head.obj,  color: #E2652DFF
+  - name: Ash Deacon, power: 208386, x: 0, z: 454,  color: #F39C46FF
+  - name: Choir Engine, power: 481444, x: 0, z: 502,  color: #3D2EA9FF
+  - name: Cathedral Heart, power: 732945, x: 0, z: 550,  color: #66FFD2FF
+  - name: Fallen Bell, power: 900000, x: 0, z: 598,  model: assets/clown-head.obj,  color: #E2652DFF, rank: ultra
+  - name: Lieutenant, power: 30511, x: 0, z: 227, rank: mini, unit: field_gun
+
+emplacements:
+  - kind: tower, x: -10, z: 138, health: 1, power: 20
+  - kind: redoubt, x: 10, z: 335, health: 2, power: 27

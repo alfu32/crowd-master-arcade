@@ -44,3 +44,11 @@ tasks.named<ProcessResources>("processResources") {
 tasks.test {
     useJUnitPlatform()
 }
+
+tasks.register<JavaExec>("balanceLevels") {
+    description = "Plays every bundled level headless and scales its hosts to the intended difficulty."
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("com.crowdmasterarcade.LevelBalancerKt")
+    workingDir = projectDir
+    args((findProperty("levels") as String?)?.split(",") ?: emptyList<String>())
+}

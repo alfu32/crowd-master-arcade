@@ -11,6 +11,8 @@
       <li>Battle campaigns for fourteen ages, inspired by famous engagements</li>
       <li>Spring, summer, autumn and winter campaigns</li>
       <li>Gates for troops, firepower, special units and weapon upgrades</li>
+      <li>Enemy strongpoints to break with artillery and air support</li>
+      <li>Lieutenants, champions and spectacular final commanders</li>
       <li>Built-in level editor</li>
     </ul>
   </description>
@@ -20,6 +22,7 @@
   </developer>
   <url type="homepage">https://github.com/alfu32/crowd-master-arcade</url>
   <url type="bugtracker">https://github.com/alfu32/crowd-master-arcade/issues</url>
+  <url type="donation">https://buymeacoffee.com/alfu32</url>
   <screenshots>
     <screenshot type="default">
       <image>https://raw.githubusercontent.com/alfu32/crowd-master-arcade/work/store/screenshots/01-marathon.png</image>

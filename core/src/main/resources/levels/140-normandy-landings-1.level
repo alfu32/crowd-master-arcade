@@ -2,29 +2,82 @@ name: Normandy Landings: Vanguard
 age: modern
 season: summer
 campaign: Normandy Landings
-road_length: 246
+scenery: forest
+time: dawn
+road_length: 550
 road_width: 16
-starting_soldiers: 20
-fire_rate: 4.4
-max_fire_rate: 40
+starting_soldiers: 22
+fire_rate: 3.9
+max_fire_rate: 14
 projectile_pool: 3000
-projectile_length: 54
+projectile_length: 38
 player_color: #1F8FEBFF
 enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 12, x: -4, z: 16
-  - op: plus, param: firepower, val: 1, x: 4, z: 16
-  - op: plus, param: unit, val: 2, x: -4, z: 56, unit: marksman
-  - op: minus, param: manpower, val: 8, x: 4, z: 56
-  - op: plus, param: weapon, val: 1, x: 4, z: 96, weapon: explosive
-  - op: div, param: firepower, val: 2, x: -4, z: 96
+  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
+  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 52, width: 8, unit: siege
+  - op: plus, param: strike, val: 2, x: 4, z: 52, width: 8
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 86, width: 8
+  - op: plus, param: firepower, val: 1, x: 4, z: 86, width: 8
+  - op: plus, param: medic, val: 1, x: -4, z: 120, width: 8
+  - op: plus, param: supply, val: 1, x: 4, z: 120, width: 8
+  - op: div, param: firepower, val: 2, x: -5, z: 154, width: 5.5
+  - op: plus, param: manpower, val: 30, x: 0, z: 154, width: 5.5
+  - op: plus, param: bulletpower, val: 4, x: 5, z: 154, width: 5.5
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 188, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 188, width: 8
+  - op: plus, param: strike, val: 2, x: -4, z: 222, width: 8
+  - op: plus, param: manpower, val: 30, x: 4, z: 222, width: 8
+  - op: plus, param: bulletpower, val: 3, x: -4, z: 256, width: 8
+  - op: minus, param: bulletpower, val: 3, x: 4, z: 256, width: 8
+  - op: plus, param: manpower, val: 40, x: -5, z: 290, width: 5.5
+  - op: plus, param: bulletpower, val: 6, x: 0, z: 290, width: 5.5
+  - op: plus, param: firepower, val: 1, x: 5, z: 290, width: 5.5
+  - op: div, param: manpower, val: 2, x: -4, z: 324, width: 8
+  - op: minus, param: soldierlife, val: 3, x: 4, z: 324, width: 8
+  - op: plus, param: unit, val: 3, x: -4, z: 358, width: 8, unit: champion
+  - op: plus, param: manpower, val: 30, x: 4, z: 358, width: 8
+  - op: plus, param: weapon, val: 1, x: -4, z: 392, width: 8, weapon: explosive
+  - op: plus, param: unit, val: 2, x: 4, z: 392, width: 8, unit: siege
+  - op: minus, param: soldierlife, val: 3, x: -4, z: 426, width: 8
+  - op: plus, param: bulletpower, val: 4, x: 4, z: 426, width: 8
 
 enemy_brigades:
-  - name: bunker scouts, effective: 49, strength: 17, x: -4, z: 36, color: #C0392BFF
-  - name: bunker line, effective: 69, strength: 17, x: 4, z: 76, color: #D35400FF
-  - name: bunker phalanx, effective: 89, strength: 17, x: -4, z: 116, color: #8E44ADFF
+  - name: bunker line, effective: 44, strength: 18, x: 0, z: 31, unit: bazooka_team, color: #D35400FF
+  - name: bunker skirmishers, effective: 38, strength: 18, x: 0, z: 65, unit: bazooka_team, color: #8E44ADFF, shape: loose
+  - name: bunker van, effective: 34, strength: 18, x: 0, z: 99, unit: bazooka_team, color: #D35400FF
+  - name: bunker rear, effective: 34, strength: 18, x: 0, z: 110, unit: bazooka_team, color: #7D3C98FF
+  - name: bunker wedge, effective: 58, strength: 18, x: 2, z: 133, unit: bazooka_team, color: #8E44ADFF, shape: wedge
+  - name: bunker line, effective: 52, strength: 18, x: 4, z: 144, unit: bazooka_team, color: #8E44ADFF
+  - name: bunker skirmishers, effective: 49, strength: 18, x: 0, z: 167, unit: bazooka_team, color: #A93226FF, shape: loose
+  - name: bunker line, effective: 66, strength: 18, x: 4, z: 201, unit: bazooka_team, color: #A93226FF
+  - name: bunker skirmishers, effective: 46, strength: 18, x: 0, z: 212, unit: infantry, color: #7D3C98FF, shape: loose
+  - name: bunker skirmishers, effective: 56, strength: 18, x: 0, z: 235, unit: infantry, color: #D35400FF, shape: loose
+  - name: bunker line, effective: 61, strength: 18, x: 4, z: 246, unit: bazooka_team, color: #7D3C98FF
+  - name: bunker skirmishers, effective: 61, strength: 18, x: 0, z: 269, unit: bazooka_team, color: #7D3C98FF, shape: loose
+  - name: bunker van, effective: 52, strength: 18, x: 0, z: 303, unit: bazooka_team, color: #7D3C98FF
+  - name: bunker rear, effective: 52, strength: 18, x: 0, z: 314, unit: infantry, color: #A93226FF
+  - name: bunker line, effective: 65, strength: 18, x: 0, z: 314, unit: bazooka_team, color: #B03A5BFF
+  - name: bunker van, effective: 55, strength: 18, x: 4, z: 337, unit: bazooka_team, color: #7D3C98FF
+  - name: bunker rear, effective: 55, strength: 18, x: -4, z: 348, unit: bazooka_team, color: #C0392BFF
+  - name: bunker line, effective: 89, strength: 18, x: 4, z: 371, unit: infantry, color: #7D3C98FF
+  - name: bunker van, effective: 46, strength: 18, x: 2, z: 382, unit: bazooka_team, color: #7D3C98FF
+  - name: bunker rear, effective: 46, strength: 18, x: -2, z: 393, unit: bazooka_team, color: #A93226FF
+  - name: bunker skirmishers, effective: 75, strength: 18, x: 0, z: 405, unit: infantry, color: #7D3C98FF, shape: loose
+  - name: bunker chargers, effective: 53, strength: 18, x: -2, z: 445, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: bunker household guard, effective: 136, strength: 18, x: 0, z: 466, unit: infantry, color: #7D3C98FF
 
 bosses:
-  - name: The Atlantic Battery, power: 12067, x: 0, z: 176
+  - name: Bunker Lieutenant, power: 3388, x: 4, z: 146, rank: mini, unit: scout_car@modern
+  - name: Bunker Champion, power: 9468, x: -3, z: 252, rank: big, unit: tank
+  - name: Bunker Lieutenant, power: 4510, x: 4, z: 282, rank: mini, unit: tank
+  - name: Bunker Lieutenant, power: 5630, x: 4, z: 418, rank: mini, unit: tank
+  - name: The Atlantic Battery, power: 16023, x: 0, z: 484, rank: ultra, unit: tank
+
+emplacements:
+  - kind: tower, x: -10, z: 140, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 174, health: 1, power: 25
+  - kind: tower, x: 10, z: 310, health: 1, power: 21

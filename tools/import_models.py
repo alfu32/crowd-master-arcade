@@ -30,7 +30,15 @@ AGES = {
     "galactic": ["battleship"],
 }
 BUILDINGS = ["barracks", "city", "tower", "temple", "market", "farm", "fort", "bunker", "factory",
-             "library", "citadel", "fusion_plant", "spaceport", "ground_battery", "bastion", "star_fort"]
+             "library", "citadel", "fusion_plant", "spaceport", "ground_battery", "bastion", "star_fort", "defence_turret", "fortress"]
+# Support, aircraft, defences and period troops, borrowed across ages.
+EXTRA = """medic@industrial priest@classical scholar@classical merchant@ancient caravan@classical
+supply_wagon@medieval freight_wagon@enlightenment supply_truck@industrial lorry@modern cargo_drone@automation
+space_freighter@starfaring citizen@any biplane@industrial fighter@modern bomber@modern jet_fighter@information
+drone_bomber@automation interceptor@fusion anti_tank_rifleman@industrial armoured_car@industrial
+flak_gun@modern missile_launcher@information laser_battery@fusion horseman@classical light_cavalry@medieval
+dragoon@enlightenment light_infantry@enlightenment scout_car@modern howitzer@modern hover_frigate@fusion
+carrier@starfaring rocket_artillery@information drone_cruiser@automation""".split()
 
 
 def add(a, b):
@@ -153,6 +161,7 @@ def main():
     source, out = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     keys = [(f"unit.{u}@{age}", True) for age, units in AGES.items() for u in units]
+    keys += [(f"unit.{u}", True) for u in EXTRA if (f"unit.{u}", True) not in keys]
     for age in AGES:
         keys += [(f"bld.{b}@{age}", False) for b in BUILDINGS if (source / f"bld.{b}@{age}.octd").exists()]
     total = 0
