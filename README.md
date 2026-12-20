@@ -52,9 +52,8 @@ cards:
 ## Sound
 
 Each age has its own theme and interlude, with weapons, artillery and explosions to match. Soldiers
-grunt with effort; only bosses cry out when they fall. A victory ends on a short grunt and a
-commander's saying, spoken by a synthetic voice (`audio/quotes.txt`, made by
-`tools/make_quotes.py`).
+grunt with effort; only bosses cry out when they fall. A victory ends on a commander's saying,
+spoken by a synthetic voice (`audio/quotes.txt`, made by `tools/make_quotes.py`).
 `M` or the menu button switches the music, `N` the sound effects. `python3 tools/make_audio.py`
 rebuilds the recordings from the sibling projects and `tools/voices` (sources and licences in
 `tools/voices/SOURCES.md`).

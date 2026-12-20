@@ -72,20 +72,15 @@ class AudioDirector : Disposable {
         }
     }
 
-    /** A short grunt, then the commander's words, over music turned down and after the fanfare has sounded. */
+    /** The commander's words, over music turned down and after the fanfare has sounded. */
     private fun speak(quote: Quote) {
         if (!soundOn) return
         hush(true)
         Timer.schedule(object : Timer.Task() {
             override fun run() {
-                if (stillWon()) play("heave", 0.9f)
-            }
-        }, 1.2f)
-        Timer.schedule(object : Timer.Task() {
-            override fun run() {
                 if (stillWon()) quotes[quote.id]?.play(1f)
             }
-        }, 1.8f)
+        }, 1.2f)
     }
 
     private fun stillWon() = state == GameState.WON && battle != null && soundOn
