@@ -67,11 +67,13 @@ bosses:
   - name: Moonless Mile Vanguard, power: 900000, x: -4, z: 494, color: #FF5C8AFF
   - name: Moonless Mile Engine, power: 900000, x: 4, z: 532, model: assets/bigbot.obj, color: #C56CFFFF
   - name: Endless Night, power: 900000, x: 0, z: 570, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
-  - name: Lieutenant, power: 807473, x: -4, z: 164, rank: mini, unit: grav_tank
-  - name: Lieutenant, power: 807473, x: -4, z: 329, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 900000, x: -4, z: 164, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 900000, x: -4, z: 329, rank: mini, unit: grav_tank
+  - name: Fort, power: 900000, x: 3, z: 192, rank: big, structure: fort
+  - name: Turret, power: 900000, x: 0, z: 414, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 94, health: 1, power: 35
-  - kind: tower, x: 10, z: 202, health: 1, power: 35
-  - kind: air_defence, x: -10, z: 311, health: 1, power: 41
-  - kind: redoubt, x: 10, z: 419, health: 2, power: 45
+  - kind: tower, x: -10, z: 94, health: 1, power: 49
+  - kind: tower, x: 10, z: 202, health: 1, power: 49
+  - kind: air_defence, x: -10, z: 311, health: 1, power: 57
+  - kind: redoubt, x: 10, z: 419, health: 2, power: 60

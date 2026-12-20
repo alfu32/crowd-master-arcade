@@ -41,27 +41,28 @@ cards:
   - op: plus, param: priest, val: 1, x: 6, z: 324
 
 enemy_brigades:
-  - name: persian line, effective: 76, strength: 11, x: 4, z: 31, unit: hoplite, color: #8E44ADFF
-  - name: persian van, effective: 59, strength: 11, x: 2, z: 65, unit: archer, color: #A93226FF
-  - name: persian rear, effective: 59, strength: 11, x: -2, z: 76, unit: hoplite, color: #A93226FF
-  - name: persian wedge, effective: 108, strength: 11, x: 4, z: 99, unit: hoplite, color: #7D3C98FF, shape: wedge
-  - name: persian van, effective: 80, strength: 11, x: -4, z: 133, unit: hoplite, color: #7D3C98FF
-  - name: persian rear, effective: 80, strength: 11, x: 4, z: 144, unit: hoplite, color: #A93226FF
-  - name: persian line, effective: 143, strength: 11, x: 2, z: 167, unit: hoplite, color: #B03A5BFF
-  - name: persian van, effective: 104, strength: 11, x: 2, z: 201, unit: hoplite, color: #B03A5BFF
-  - name: persian rear, effective: 104, strength: 11, x: -2, z: 212, unit: archer, color: #8E44ADFF
-  - name: persian chargers, effective: 67, strength: 11, x: -2, z: 218, unit: cataphract, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: persian chargers, effective: 96, strength: 11, x: 0, z: 241, unit: horseman, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: persian skirmishers, effective: 155, strength: 11, x: 0, z: 269, unit: archer, color: #D35400FF, shape: loose
-  - name: persian line, effective: 209, strength: 11, x: -4, z: 303, unit: hoplite, color: #8E44ADFF
-  - name: persian line, effective: 225, strength: 11, x: 2, z: 337, unit: archer, color: #A93226FF
-  - name: persian household guard, effective: 239, strength: 11, x: 0, z: 364, unit: hoplite, color: #8E44ADFF
+  - name: persian line, effective: 93, strength: 11, x: 4, z: 31, unit: hoplite, color: #8E44ADFF
+  - name: persian van, effective: 72, strength: 11, x: 2, z: 65, unit: archer, color: #A93226FF
+  - name: persian rear, effective: 72, strength: 11, x: -2, z: 76, unit: hoplite, color: #A93226FF
+  - name: persian wedge, effective: 132, strength: 11, x: 4, z: 99, unit: hoplite, color: #7D3C98FF, shape: wedge
+  - name: persian van, effective: 98, strength: 11, x: -4, z: 133, unit: hoplite, color: #7D3C98FF
+  - name: persian rear, effective: 98, strength: 11, x: 4, z: 144, unit: hoplite, color: #A93226FF
+  - name: persian line, effective: 175, strength: 11, x: 2, z: 167, unit: hoplite, color: #B03A5BFF
+  - name: persian van, effective: 127, strength: 11, x: 2, z: 201, unit: hoplite, color: #B03A5BFF
+  - name: persian rear, effective: 127, strength: 11, x: -2, z: 212, unit: archer, color: #8E44ADFF
+  - name: persian chargers, effective: 82, strength: 11, x: -2, z: 218, unit: cataphract, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: persian chargers, effective: 118, strength: 11, x: 0, z: 241, unit: horseman, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: persian skirmishers, effective: 190, strength: 11, x: 0, z: 269, unit: archer, color: #D35400FF, shape: loose
+  - name: persian line, effective: 256, strength: 11, x: -4, z: 303, unit: hoplite, color: #8E44ADFF
+  - name: persian line, effective: 260, strength: 11, x: 2, z: 337, unit: archer, color: #A93226FF
+  - name: persian household guard, effective: 260, strength: 11, x: 0, z: 364, unit: hoplite, color: #8E44ADFF
 
 bosses:
-  - name: Persian Lieutenant, power: 3046, x: 0, z: 146, rank: mini, unit: cataphract
-  - name: Persian Champion, power: 7924, x: -3, z: 218, rank: big, unit: cataphract
-  - name: Persian Lieutenant, power: 4267, x: 4, z: 282, rank: mini, unit: cataphract
-  - name: The Satrap, power: 16463, x: 0, z: 382, rank: ultra, unit: cataphract
+  - name: Persian Lieutenant, power: 3733, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Persian Champion, power: 9710, x: -3, z: 218, rank: big, unit: cataphract
+  - name: Persian Lieutenant, power: 5229, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: The Satrap, power: 20174, x: 0, z: 382, rank: ultra, unit: cataphract
+  - name: Tower, power: 3631, x: -4, z: 235, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 24
+  - kind: tower, x: -10, z: 140, health: 1, power: 29

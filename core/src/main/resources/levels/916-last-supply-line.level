@@ -62,9 +62,10 @@ enemy_brigades:
 bosses:
   - name: Quartermaster Voss, power: 900000, x: 0, z: 313,  color: #AE89FFFF
   - name: Supply Tyrant, power: 900000, x: 0, z: 361,  color: #86DA58FF
-  - name: The Last Wagon, power: 900000, x: 0, z: 409,  model: assets/bigbot.obj,  color: #68E9D4FF, rank: ultra
-  - name: Lieutenant, power: 165945, x: 0, z: 156, rank: mini, unit: lancer
+  - name: Citadel of The Last Wagon, power: 900000, x: 0, z: 409,  model: assets/bigbot.obj,  color: #68E9D4FF, rank: ultra, structure: citadel
+  - name: Lieutenant, power: 277905, x: 0, z: 156, rank: mini, unit: lancer
+  - name: Turret, power: 271298, x: -4, z: 266, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 103, health: 1, power: 28
-  - kind: redoubt, x: 10, z: 229, health: 2, power: 38
+  - kind: tower, x: -10, z: 103, health: 1, power: 39
+  - kind: redoubt, x: 10, z: 229, health: 2, power: 53

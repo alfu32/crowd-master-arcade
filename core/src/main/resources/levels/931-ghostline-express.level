@@ -66,11 +66,13 @@ bosses:
   - name: Ghostline Express Vanguard, power: 900000, x: -5, z: 464, color: #5CE1E6FF
   - name: Ghostline Express Engine, power: 900000, x: 5, z: 502, model: assets/bigbot.obj, color: #A8FF60FF
   - name: Last Train, power: 900000, x: 0, z: 540, model: assets/clown-head.obj, color: #FFE66DFF, rank: ultra
-  - name: Lieutenant, power: 534630, x: -4, z: 154, rank: mini, unit: robot_tank
-  - name: Lieutenant, power: 534630, x: -4, z: 309, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 818266, x: -4, z: 154, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 818266, x: -4, z: 309, rank: mini, unit: robot_tank
+  - name: Bunker, power: 550990, x: 3, z: 176, rank: big, structure: bunker
+  - name: Fort, power: 550990, x: 3, z: 372, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 90, health: 1, power: 34
-  - kind: tower, x: 10, z: 191, health: 1, power: 34
-  - kind: air_defence, x: -10, z: 292, health: 1, power: 39
-  - kind: redoubt, x: 10, z: 393, health: 2, power: 43
+  - kind: tower, x: -10, z: 90, health: 1, power: 48
+  - kind: tower, x: 10, z: 191, health: 1, power: 48
+  - kind: air_defence, x: -10, z: 292, health: 1, power: 55
+  - kind: redoubt, x: 10, z: 393, health: 2, power: 60

@@ -43,33 +43,34 @@ cards:
   - op: minus, param: manpower, val: 8, x: 6, z: 392
 
 enemy_brigades:
-  - name: tercio line, effective: 173, strength: 14, x: 4, z: 31, unit: arquebusier, color: #D35400FF
-  - name: tercio chargers, effective: 104, strength: 14, x: -2, z: 71, unit: hussar, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: tercio chargers, effective: 121, strength: 14, x: 0, z: 105, unit: hussar, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: tercio line, effective: 247, strength: 14, x: 4, z: 133, unit: arquebusier, color: #B03A5BFF
-  - name: tercio left column, effective: 164, strength: 14, x: -5, z: 167, unit: arquebusier, color: #C0392BFF, shape: column
-  - name: tercio right column, effective: 164, strength: 14, x: 5, z: 169, unit: arquebusier, color: #C0392BFF, shape: column
-  - name: tercio line, effective: 260, strength: 14, x: 2, z: 201, unit: arquebusier, color: #7D3C98FF
-  - name: tercio skirmishers, effective: 260, strength: 14, x: 0, z: 235, unit: arquebusier, color: #B03A5BFF, shape: loose
-  - name: tercio left column, effective: 211, strength: 14, x: -5, z: 269, unit: arquebusier, color: #7D3C98FF, shape: column
-  - name: tercio right column, effective: 211, strength: 14, x: 5, z: 271, unit: arquebusier, color: #D35400FF, shape: column
-  - name: tercio chargers, effective: 151, strength: 14, x: 2, z: 286, unit: hussar, color: #D35400FF, shape: wedge, charge: 2
-  - name: tercio van, effective: 241, strength: 14, x: 4, z: 303, unit: arquebusier, color: #A93226FF
-  - name: tercio rear, effective: 241, strength: 14, x: -4, z: 314, unit: arquebusier, color: #A93226FF
-  - name: tercio line, effective: 260, strength: 14, x: 4, z: 337, unit: arquebusier, color: #B03A5BFF
-  - name: tercio line, effective: 260, strength: 14, x: -2, z: 371, unit: arquebusier, color: #B03A5BFF
-  - name: tercio chargers, effective: 247, strength: 14, x: -4, z: 411, unit: hussar, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: tercio household guard, effective: 260, strength: 14, x: 0, z: 432, unit: arquebusier, color: #C0392BFF
+  - name: tercio line, effective: 170, strength: 14, x: 4, z: 31, unit: arquebusier, color: #D35400FF
+  - name: tercio chargers, effective: 102, strength: 14, x: -2, z: 71, unit: hussar, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: tercio chargers, effective: 119, strength: 14, x: 0, z: 105, unit: hussar, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: tercio line, effective: 243, strength: 14, x: 4, z: 133, unit: arquebusier, color: #B03A5BFF
+  - name: tercio left column, effective: 162, strength: 14, x: -5, z: 167, unit: arquebusier, color: #C0392BFF, shape: column
+  - name: tercio right column, effective: 162, strength: 14, x: 5, z: 169, unit: arquebusier, color: #C0392BFF, shape: column
+  - name: tercio line, effective: 256, strength: 14, x: 2, z: 201, unit: arquebusier, color: #7D3C98FF
+  - name: tercio skirmishers, effective: 256, strength: 14, x: 0, z: 235, unit: arquebusier, color: #B03A5BFF, shape: loose
+  - name: tercio left column, effective: 208, strength: 14, x: -5, z: 269, unit: arquebusier, color: #7D3C98FF, shape: column
+  - name: tercio right column, effective: 208, strength: 14, x: 5, z: 271, unit: arquebusier, color: #D35400FF, shape: column
+  - name: tercio chargers, effective: 149, strength: 14, x: 2, z: 286, unit: hussar, color: #D35400FF, shape: wedge, charge: 2
+  - name: tercio van, effective: 237, strength: 14, x: 4, z: 303, unit: arquebusier, color: #A93226FF
+  - name: tercio rear, effective: 237, strength: 14, x: -4, z: 314, unit: arquebusier, color: #A93226FF
+  - name: tercio line, effective: 256, strength: 14, x: 4, z: 337, unit: arquebusier, color: #B03A5BFF
+  - name: tercio line, effective: 256, strength: 14, x: -2, z: 371, unit: arquebusier, color: #B03A5BFF
+  - name: tercio chargers, effective: 243, strength: 14, x: -4, z: 411, unit: hussar, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: tercio household guard, effective: 256, strength: 14, x: 0, z: 432, unit: arquebusier, color: #C0392BFF
 
 bosses:
-  - name: Tercio Lieutenant, power: 10849, x: 4, z: 146, rank: mini, unit: cuirassier
-  - name: Tercio Champion, power: 29694, x: 3, z: 252, rank: big, unit: cuirassier
-  - name: Tercio Lieutenant, power: 14651, x: -4, z: 282, rank: mini, unit: cuirassier
-  - name: The Old Count, power: 61671, x: 0, z: 450, rank: ultra, unit: bombard
+  - name: Tercio Lieutenant, power: 10685, x: 4, z: 146, rank: mini, unit: cuirassier
+  - name: Tercio Champion, power: 29245, x: 3, z: 252, rank: big, unit: cuirassier
+  - name: Tercio Lieutenant, power: 14429, x: -4, z: 282, rank: mini, unit: cuirassier
+  - name: The Old Count, power: 60738, x: 0, z: 450, rank: ultra, unit: bombard
+  - name: Tower, power: 10932, x: 0, z: 163, rank: mini, structure: tower
 
 emplacements:
   - kind: tower, x: 10, z: 174, health: 1, power: 25
   - kind: tower, x: -10, z: 181, health: 1, power: 25
   - kind: tower, x: 10, z: 242, health: 1, power: 25
-  - kind: redoubt, x: -10, z: 249, health: 2, power: 35
-  - kind: redoubt, x: 10, z: 378, health: 2, power: 35
+  - kind: redoubt, x: -10, z: 249, health: 2, power: 34
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 34

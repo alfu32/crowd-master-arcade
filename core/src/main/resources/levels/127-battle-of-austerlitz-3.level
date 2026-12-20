@@ -47,33 +47,34 @@ cards:
   - op: minus, param: soldierlife, val: 3, x: 6, z: 426
 
 enemy_brigades:
-  - name: coalition line, effective: 76, strength: 15, x: 0, z: 31, unit: fusilier, color: #A93226FF
-  - name: coalition wedge, effective: 84, strength: 15, x: 2, z: 65, unit: fusilier, color: #C0392BFF, shape: wedge
-  - name: coalition wedge, effective: 93, strength: 15, x: 2, z: 99, unit: fusilier, color: #8E44ADFF, shape: wedge
-  - name: coalition wedge, effective: 103, strength: 15, x: 4, z: 133, unit: fusilier, color: #A93226FF, shape: wedge
-  - name: coalition chargers, effective: 60, strength: 15, x: -4, z: 173, unit: dragoon@enlightenment, color: #B03A5BFF, shape: wedge, charge: 3
-  - name: coalition chargers, effective: 67, strength: 15, x: -4, z: 207, unit: dragoon@enlightenment, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: coalition wedge, effective: 130, strength: 15, x: -4, z: 235, unit: fusilier, color: #C0392BFF, shape: wedge
-  - name: coalition chargers, effective: 76, strength: 15, x: -2, z: 275, unit: lancer, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: coalition wedge, effective: 151, strength: 15, x: -4, z: 303, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
-  - name: coalition wedge, effective: 160, strength: 15, x: 2, z: 337, unit: fusilier, color: #C0392BFF, shape: wedge
-  - name: coalition line, effective: 127, strength: 15, x: 2, z: 348, unit: light_infantry@enlightenment, color: #7D3C98FF
-  - name: coalition chargers, effective: 91, strength: 15, x: 0, z: 377, unit: lancer, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: coalition van, effective: 84, strength: 15, x: -4, z: 382, unit: fusilier, color: #D35400FF
-  - name: coalition rear, effective: 84, strength: 15, x: 4, z: 393, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: coalition chargers, effective: 97, strength: 15, x: 2, z: 411, unit: lancer, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: coalition chargers, effective: 76, strength: 15, x: 2, z: 422, unit: dragoon@enlightenment, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: coalition chargers, effective: 103, strength: 15, x: -2, z: 445, unit: dragoon@enlightenment, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: coalition household guard, effective: 236, strength: 15, x: 0, z: 466, unit: fusilier, color: #8E44ADFF
+  - name: coalition line, effective: 84, strength: 15, x: 0, z: 31, unit: fusilier, color: #A93226FF
+  - name: coalition wedge, effective: 93, strength: 15, x: 2, z: 65, unit: fusilier, color: #C0392BFF, shape: wedge
+  - name: coalition wedge, effective: 103, strength: 15, x: 2, z: 99, unit: fusilier, color: #8E44ADFF, shape: wedge
+  - name: coalition wedge, effective: 114, strength: 15, x: 4, z: 133, unit: fusilier, color: #A93226FF, shape: wedge
+  - name: coalition chargers, effective: 67, strength: 15, x: -4, z: 173, unit: dragoon@enlightenment, color: #B03A5BFF, shape: wedge, charge: 3
+  - name: coalition chargers, effective: 74, strength: 15, x: -4, z: 207, unit: dragoon@enlightenment, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: coalition wedge, effective: 144, strength: 15, x: -4, z: 235, unit: fusilier, color: #C0392BFF, shape: wedge
+  - name: coalition chargers, effective: 84, strength: 15, x: -2, z: 275, unit: lancer, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: coalition wedge, effective: 168, strength: 15, x: -4, z: 303, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
+  - name: coalition wedge, effective: 178, strength: 15, x: 2, z: 337, unit: fusilier, color: #C0392BFF, shape: wedge
+  - name: coalition line, effective: 141, strength: 15, x: 2, z: 348, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: coalition chargers, effective: 101, strength: 15, x: 0, z: 377, unit: lancer, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: coalition van, effective: 93, strength: 15, x: -4, z: 382, unit: fusilier, color: #D35400FF
+  - name: coalition rear, effective: 93, strength: 15, x: 4, z: 393, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: coalition chargers, effective: 108, strength: 15, x: 2, z: 411, unit: lancer, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: coalition chargers, effective: 84, strength: 15, x: 2, z: 422, unit: dragoon@enlightenment, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: coalition chargers, effective: 114, strength: 15, x: -2, z: 445, unit: dragoon@enlightenment, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: coalition household guard, effective: 260, strength: 15, x: 0, z: 466, unit: fusilier, color: #8E44ADFF
 
 bosses:
-  - name: Coalition Lieutenant, power: 4949, x: -4, z: 146, rank: mini, unit: lancer
-  - name: Coalition Champion, power: 13833, x: -3, z: 252, rank: big, unit: cannon
-  - name: Coalition Lieutenant, power: 6588, x: 4, z: 282, rank: mini, unit: lancer
-  - name: Coalition Lieutenant, power: 8224, x: -4, z: 418, rank: mini, unit: lancer
-  - name: The Field Marshal, power: 34048, x: 0, z: 484, rank: ultra, unit: cannon
+  - name: Coalition Lieutenant, power: 5499, x: -4, z: 146, rank: mini, unit: lancer
+  - name: Coalition Champion, power: 15371, x: -3, z: 252, rank: big, unit: cannon
+  - name: Coalition Lieutenant, power: 7320, x: 4, z: 282, rank: mini, unit: lancer
+  - name: Coalition Lieutenant, power: 9138, x: -4, z: 418, rank: mini, unit: lancer
+  - name: Citadel of The Field Marshal, power: 37833, x: 0, z: 484, rank: ultra, unit: cannon, structure: citadel
+  - name: Turret, power: 6809, x: 0, z: 304, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: 10, z: 106, health: 1, power: 22
-  - kind: tower, x: -10, z: 276, health: 1, power: 22
-  - kind: redoubt, x: -10, z: 412, health: 2, power: 30
+  - kind: tower, x: 10, z: 106, health: 1, power: 24
+  - kind: tower, x: -10, z: 276, health: 1, power: 24
+  - kind: redoubt, x: -10, z: 412, health: 2, power: 33

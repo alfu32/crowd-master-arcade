@@ -487,6 +487,14 @@ class WorldRenderer {
         boss.unit ?: appModel.age.bosses[index % appModel.age.bosses.size]
 
     private fun bossMesh(appModel: AppModel, boss: Boss, index: Int): Pair<InstancedMesh, Float> {
+        boss.structure?.let { structure ->
+            val mesh = models.baked(appModel.age.structureKey(structure))
+            val scale = min(
+                boss.hitHalfWidth * 2f / max(mesh.data.width, mesh.data.depth).coerceAtLeast(0.3f),
+                boss.hitHalfWidth * 2.4f / mesh.data.height.coerceAtLeast(0.3f)
+            )
+            return mesh to scale
+        }
         if (boss.unit == null && boss.modelPath != PLACEHOLDER_BOSS) return models.obj(boss.modelPath) to 1f
         val mesh = models.baked(appModel.age.modelKey(bossUnit(appModel, boss, index)))
         val tall = when (boss.rank) {
@@ -501,6 +509,10 @@ class WorldRenderer {
     private fun addBoss(appModel: AppModel, boss: Boss, index: Int) {
         val (mesh, scale) = bossMesh(appModel, boss, index)
         val color = boss.color
+        if (boss.structure != null) {
+            addStructure(boss, mesh, scale)
+            return
+        }
         val custom = boss.unit == null && boss.modelPath != PLACEHOLDER_BOSS
         val flying = !custom && FLYERS.any { it in bossUnit(appModel, boss, index) }
         // A dying giant shudders, flashes and sinks into its own fire.
@@ -515,6 +527,21 @@ class WorldRenderer {
             flash = if (boss.hitFlash > 0f || dying > 0f && sin(time * 26f) > 0.3f) 0.45f else 0f,
             roll = dying * 0.09f
         )
+    }
+
+    private fun addStructure(boss: Boss, mesh: InstancedMesh, scale: Float) {
+        val dying = if (boss.alive) 0f else effects.finale
+        val x = boss.position.x + if (dying > 0f) sin(time * 70f) * 0.15f else 0f
+        val z = boss.position.z
+        // A falling citadel crumbles into the ground.
+        mesh.add(
+            x, -dying * 1.5f, z, PI_F, scale, boss.color.red, boss.color.green, boss.color.blue, 0.45f,
+            flash = if (boss.hitFlash > 0f || dying > 0f && sin(time * 26f) > 0.3f) 0.45f else 0f,
+            roll = dying * 0.05f
+        )
+        if (boss.alive) {
+            fx.quad(x, 0.02f, z, sideX, alongZ, boss.hitHalfWidth * 1.3f, boss.hitHalfDepth * 1.3f, 0.9f, 0.15f, 0.1f, 0.35f, 1)
+        }
     }
 
     private fun addEmplacements(appModel: AppModel, fromZ: Float, toZ: Float) {

@@ -81,15 +81,17 @@ enemy_brigades:
   - name: ice shelf wedge, effective: 144, strength: 22, x: -2, z: 575, unit: beam_trooper, color: #B03A5BFF, shape: wedge
   - name: ice shelf van, effective: 76, strength: 22, x: 4, z: 586, unit: beam_trooper, color: #D35400FF
   - name: ice shelf rear, effective: 76, strength: 22, x: -4, z: 597, unit: beam_trooper, color: #C0392BFF
-  - name: ice shelf household guard, effective: 225, strength: 22, x: 0, z: 602, unit: beam_trooper, color: #D35400FF
+  - name: ice shelf household guard, effective: 224, strength: 22, x: 0, z: 602, unit: beam_trooper, color: #D35400FF
 
 bosses:
-  - name: Ice Shelf Lieutenant, power: 6314, x: 4, z: 146, rank: mini, unit: grav_tank
-  - name: Ice Shelf Lieutenant, power: 8008, x: 4, z: 282, rank: mini, unit: grav_tank
-  - name: Ice Shelf Champion, power: 18730, x: -3, z: 320, rank: big, unit: space_frigate
-  - name: Ice Shelf Lieutenant, power: 9703, x: 4, z: 418, rank: mini, unit: grav_tank
-  - name: Ice Shelf Lieutenant, power: 11399, x: -4, z: 554, rank: mini, unit: grav_tank
-  - name: The Glacier King, power: 38903, x: 0, z: 620, rank: ultra, unit: space_frigate
+  - name: Ice Shelf Lieutenant, power: 6297, x: 4, z: 146, rank: mini, unit: grav_tank
+  - name: Ice Shelf Lieutenant, power: 7987, x: 4, z: 282, rank: mini, unit: grav_tank
+  - name: Ice Shelf Champion, power: 18681, x: -3, z: 320, rank: big, unit: space_frigate
+  - name: Ice Shelf Lieutenant, power: 9677, x: 4, z: 418, rank: mini, unit: grav_tank
+  - name: Ice Shelf Lieutenant, power: 11369, x: -4, z: 554, rank: mini, unit: grav_tank
+  - name: The Glacier King, power: 38800, x: 0, z: 620, rank: ultra, unit: space_frigate
+  - name: Turret, power: 6984, x: 4, z: 245, rank: mini, structure: turret
+  - name: Bunker, power: 15520, x: 3, z: 507, rank: big, structure: bunker
 
 emplacements:
   - kind: tower, x: 10, z: 106, health: 1, power: 25

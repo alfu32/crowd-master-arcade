@@ -68,12 +68,15 @@ bosses:
   - name: Wolf's Mouth Vanguard, power: 900000, x: -3, z: 379, color: #A8FF60FF
   - name: Wolf's Mouth Engine, power: 900000, x: 3, z: 417, model: assets/bigbot.obj, color: #FFE66DFF
   - name: Fenrir Unbound, power: 900000, x: 0, z: 455, model: assets/clown-head.obj, color: #5CE1E6FF, rank: ultra
-  - name: Lieutenant, power: 852465, x: 4, z: 126, rank: mini, unit: grav_skimmer
-  - name: Lieutenant, power: 852465, x: -4, z: 252, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 900000, x: 4, z: 126, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 900000, x: -4, z: 252, rank: mini, unit: grav_skimmer
+  - name: Turret, power: 900000, x: 4, z: 86, rank: mini, structure: turret
+  - name: Bunker, power: 900000, x: 3, z: 202, rank: big, structure: bunker
+  - name: Fort, power: 900000, x: -3, z: 337, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 71, health: 1, power: 35
-  - kind: tower, x: 10, z: 135, health: 1, power: 35
-  - kind: air_defence, x: -10, z: 199, health: 1, power: 41
-  - kind: tower, x: 10, z: 263, health: 1, power: 35
-  - kind: redoubt, x: -10, z: 327, health: 2, power: 45
+  - kind: tower, x: -10, z: 71, health: 1, power: 49
+  - kind: tower, x: 10, z: 135, health: 1, power: 49
+  - kind: air_defence, x: -10, z: 199, health: 1, power: 57
+  - kind: tower, x: 10, z: 263, health: 1, power: 49
+  - kind: redoubt, x: -10, z: 327, health: 2, power: 60

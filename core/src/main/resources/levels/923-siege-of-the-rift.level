@@ -70,9 +70,11 @@ bosses:
   - name: Rift King, power: 900000, x: 0, z: 491,  color: #92E554FF
   - name: Rift Machine, power: 900000, x: 0, z: 539,  color: #69DAB9FF
   - name: Deep Breach, power: 900000, x: 0, z: 587,  model: assets/clown-head.obj,  color: #7646B5FF, rank: ultra
-  - name: Lieutenant, power: 305198, x: 0, z: 221, rank: mini, unit: tank
+  - name: Lieutenant, power: 807978, x: 0, z: 221, rank: mini, unit: tank
+  - name: Bunker, power: 900000, x: -3, z: 149, rank: big, structure: bunker
+  - name: Tower, power: 428877, x: 0, z: 420, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 103, health: 1, power: 29
-  - kind: air_defence, x: 10, z: 231, health: 1, power: 35
-  - kind: redoubt, x: -10, z: 359, health: 2, power: 39
+  - kind: tower, x: -10, z: 103, health: 1, power: 41
+  - kind: air_defence, x: 10, z: 231, health: 1, power: 49
+  - kind: redoubt, x: -10, z: 359, health: 2, power: 55

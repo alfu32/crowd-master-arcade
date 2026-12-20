@@ -56,52 +56,54 @@ cards:
   - op: plus, param: unit, val: 3, x: 6, z: 630, unit: siege
 
 enemy_brigades:
-  - name: ice shelf line, effective: 208, strength: 23, x: 0, z: 31, unit: beam_trooper, color: #B03A5BFF
-  - name: ice shelf skirmishers, effective: 175, strength: 23, x: 0, z: 65, unit: beam_trooper, color: #B03A5BFF, shape: loose
-  - name: ice shelf van, effective: 149, strength: 23, x: -4, z: 99, unit: beam_trooper, color: #B03A5BFF
-  - name: ice shelf rear, effective: 149, strength: 23, x: 4, z: 110, unit: beam_trooper, color: #D35400FF
-  - name: ice shelf van, effective: 155, strength: 23, x: 0, z: 133, unit: beam_trooper, color: #7D3C98FF
-  - name: ice shelf rear, effective: 155, strength: 23, x: 0, z: 144, unit: beam_trooper, color: #D35400FF
-  - name: ice shelf skirmishers, effective: 181, strength: 23, x: 0, z: 144, unit: beam_trooper, color: #C0392BFF, shape: loose
-  - name: ice shelf van, effective: 166, strength: 23, x: -4, z: 167, unit: beam_trooper, color: #D35400FF
-  - name: ice shelf rear, effective: 166, strength: 23, x: 4, z: 178, unit: beam_trooper, color: #B03A5BFF
-  - name: ice shelf line, effective: 260, strength: 23, x: 2, z: 201, unit: beam_trooper, color: #A93226FF
-  - name: ice shelf line, effective: 260, strength: 23, x: -4, z: 235, unit: beam_trooper, color: #C0392BFF
-  - name: ice shelf van, effective: 160, strength: 23, x: 2, z: 246, unit: beam_trooper, color: #7D3C98FF
-  - name: ice shelf rear, effective: 160, strength: 23, x: -2, z: 257, unit: beam_trooper, color: #D35400FF
-  - name: ice shelf van, effective: 187, strength: 23, x: -4, z: 269, unit: beam_trooper, color: #C0392BFF
-  - name: ice shelf rear, effective: 187, strength: 23, x: 4, z: 280, unit: beam_trooper, color: #7D3C98FF
-  - name: ice shelf left column, effective: 175, strength: 23, x: -5, z: 303, unit: beam_trooper, color: #C0392BFF, shape: column
-  - name: ice shelf right column, effective: 175, strength: 23, x: 5, z: 305, unit: beam_trooper, color: #B03A5BFF, shape: column
-  - name: ice shelf line, effective: 260, strength: 23, x: -4, z: 337, unit: beam_trooper, color: #C0392BFF
-  - name: ice shelf van, effective: 208, strength: 23, x: -2, z: 371, unit: beam_trooper, color: #8E44ADFF
-  - name: ice shelf rear, effective: 208, strength: 23, x: 2, z: 382, unit: beam_trooper, color: #7D3C98FF
-  - name: ice shelf van, effective: 214, strength: 23, x: -2, z: 405, unit: beam_trooper, color: #B03A5BFF
-  - name: ice shelf rear, effective: 214, strength: 23, x: 2, z: 416, unit: beam_trooper, color: #A93226FF
-  - name: ice shelf line, effective: 260, strength: 23, x: 2, z: 416, unit: beam_trooper, color: #A93226FF
-  - name: ice shelf chargers, effective: 187, strength: 23, x: 2, z: 445, unit: beam_trooper, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: ice shelf skirmishers, effective: 260, strength: 23, x: 0, z: 473, unit: beam_trooper, color: #B03A5BFF, shape: loose
-  - name: ice shelf skirmishers, effective: 235, strength: 23, x: 0, z: 484, unit: beam_trooper, color: #B03A5BFF, shape: loose
-  - name: ice shelf van, effective: 235, strength: 23, x: 0, z: 507, unit: beam_trooper, color: #D35400FF
-  - name: ice shelf rear, effective: 235, strength: 23, x: 0, z: 518, unit: beam_trooper, color: #7D3C98FF
-  - name: ice shelf line, effective: 260, strength: 23, x: -4, z: 518, unit: beam_trooper, color: #7D3C98FF
-  - name: ice shelf left column, effective: 225, strength: 23, x: -5, z: 541, unit: beam_trooper, color: #A93226FF, shape: column
-  - name: ice shelf right column, effective: 225, strength: 23, x: 5, z: 543, unit: beam_trooper, color: #D35400FF, shape: column
-  - name: ice shelf skirmishers, effective: 260, strength: 23, x: 0, z: 575, unit: beam_trooper, color: #8E44ADFF, shape: loose
-  - name: ice shelf van, effective: 202, strength: 23, x: 2, z: 586, unit: beam_trooper, color: #8E44ADFF
-  - name: ice shelf rear, effective: 202, strength: 23, x: -2, z: 597, unit: beam_trooper, color: #D35400FF
-  - name: ice shelf wedge, effective: 260, strength: 23, x: 0, z: 609, unit: beam_trooper, color: #C0392BFF, shape: wedge
-  - name: ice shelf chargers, effective: 225, strength: 23, x: 2, z: 649, unit: beam_trooper, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: ice shelf skirmishers, effective: 260, strength: 23, x: 0, z: 654, unit: beam_trooper, color: #A93226FF, shape: loose
-  - name: ice shelf household guard, effective: 260, strength: 23, x: 0, z: 670, unit: beam_trooper, color: #C0392BFF
+  - name: ice shelf line, effective: 188, strength: 23, x: 0, z: 31, unit: beam_trooper, color: #B03A5BFF
+  - name: ice shelf skirmishers, effective: 158, strength: 23, x: 0, z: 65, unit: beam_trooper, color: #B03A5BFF, shape: loose
+  - name: ice shelf van, effective: 135, strength: 23, x: -4, z: 99, unit: beam_trooper, color: #B03A5BFF
+  - name: ice shelf rear, effective: 135, strength: 23, x: 4, z: 110, unit: beam_trooper, color: #D35400FF
+  - name: ice shelf van, effective: 140, strength: 23, x: 0, z: 133, unit: beam_trooper, color: #7D3C98FF
+  - name: ice shelf rear, effective: 140, strength: 23, x: 0, z: 144, unit: beam_trooper, color: #D35400FF
+  - name: ice shelf skirmishers, effective: 164, strength: 23, x: 0, z: 144, unit: beam_trooper, color: #C0392BFF, shape: loose
+  - name: ice shelf van, effective: 150, strength: 23, x: -4, z: 167, unit: beam_trooper, color: #D35400FF
+  - name: ice shelf rear, effective: 150, strength: 23, x: 4, z: 178, unit: beam_trooper, color: #B03A5BFF
+  - name: ice shelf line, effective: 234, strength: 23, x: 2, z: 201, unit: beam_trooper, color: #A93226FF
+  - name: ice shelf line, effective: 234, strength: 23, x: -4, z: 235, unit: beam_trooper, color: #C0392BFF
+  - name: ice shelf van, effective: 145, strength: 23, x: 2, z: 246, unit: beam_trooper, color: #7D3C98FF
+  - name: ice shelf rear, effective: 145, strength: 23, x: -2, z: 257, unit: beam_trooper, color: #D35400FF
+  - name: ice shelf van, effective: 169, strength: 23, x: -4, z: 269, unit: beam_trooper, color: #C0392BFF
+  - name: ice shelf rear, effective: 169, strength: 23, x: 4, z: 280, unit: beam_trooper, color: #7D3C98FF
+  - name: ice shelf left column, effective: 158, strength: 23, x: -5, z: 303, unit: beam_trooper, color: #C0392BFF, shape: column
+  - name: ice shelf right column, effective: 158, strength: 23, x: 5, z: 305, unit: beam_trooper, color: #B03A5BFF, shape: column
+  - name: ice shelf line, effective: 234, strength: 23, x: -4, z: 337, unit: beam_trooper, color: #C0392BFF
+  - name: ice shelf van, effective: 188, strength: 23, x: -2, z: 371, unit: beam_trooper, color: #8E44ADFF
+  - name: ice shelf rear, effective: 188, strength: 23, x: 2, z: 382, unit: beam_trooper, color: #7D3C98FF
+  - name: ice shelf van, effective: 194, strength: 23, x: -2, z: 405, unit: beam_trooper, color: #B03A5BFF
+  - name: ice shelf rear, effective: 194, strength: 23, x: 2, z: 416, unit: beam_trooper, color: #A93226FF
+  - name: ice shelf line, effective: 234, strength: 23, x: 2, z: 416, unit: beam_trooper, color: #A93226FF
+  - name: ice shelf chargers, effective: 169, strength: 23, x: 2, z: 445, unit: beam_trooper, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: ice shelf skirmishers, effective: 234, strength: 23, x: 0, z: 473, unit: beam_trooper, color: #B03A5BFF, shape: loose
+  - name: ice shelf skirmishers, effective: 212, strength: 23, x: 0, z: 484, unit: beam_trooper, color: #B03A5BFF, shape: loose
+  - name: ice shelf van, effective: 212, strength: 23, x: 0, z: 507, unit: beam_trooper, color: #D35400FF
+  - name: ice shelf rear, effective: 212, strength: 23, x: 0, z: 518, unit: beam_trooper, color: #7D3C98FF
+  - name: ice shelf line, effective: 234, strength: 23, x: -4, z: 518, unit: beam_trooper, color: #7D3C98FF
+  - name: ice shelf left column, effective: 203, strength: 23, x: -5, z: 541, unit: beam_trooper, color: #A93226FF, shape: column
+  - name: ice shelf right column, effective: 203, strength: 23, x: 5, z: 543, unit: beam_trooper, color: #D35400FF, shape: column
+  - name: ice shelf skirmishers, effective: 234, strength: 23, x: 0, z: 575, unit: beam_trooper, color: #8E44ADFF, shape: loose
+  - name: ice shelf van, effective: 183, strength: 23, x: 2, z: 586, unit: beam_trooper, color: #8E44ADFF
+  - name: ice shelf rear, effective: 183, strength: 23, x: -2, z: 597, unit: beam_trooper, color: #D35400FF
+  - name: ice shelf wedge, effective: 234, strength: 23, x: 0, z: 609, unit: beam_trooper, color: #C0392BFF, shape: wedge
+  - name: ice shelf chargers, effective: 203, strength: 23, x: 2, z: 649, unit: beam_trooper, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: ice shelf skirmishers, effective: 234, strength: 23, x: 0, z: 654, unit: beam_trooper, color: #A93226FF, shape: loose
+  - name: ice shelf household guard, effective: 234, strength: 23, x: 0, z: 670, unit: beam_trooper, color: #C0392BFF
 
 bosses:
-  - name: Ice Shelf Lieutenant, power: 17749, x: 0, z: 146, rank: mini, unit: grav_tank
-  - name: Ice Shelf Lieutenant, power: 22108, x: 4, z: 282, rank: mini, unit: grav_tank
-  - name: Ice Shelf Champion, power: 53796, x: -3, z: 354, rank: big, unit: space_frigate
-  - name: Ice Shelf Lieutenant, power: 26461, x: -4, z: 418, rank: mini, unit: grav_tank
-  - name: Ice Shelf Lieutenant, power: 30818, x: 4, z: 554, rank: mini, unit: grav_tank
-  - name: The Glacier King, power: 132430, x: 0, z: 688, rank: ultra, unit: space_frigate
+  - name: Ice Shelf Lieutenant, power: 16071, x: 0, z: 146, rank: mini, unit: grav_tank
+  - name: Ice Shelf Lieutenant, power: 20018, x: 4, z: 282, rank: mini, unit: grav_tank
+  - name: Ice Shelf Champion, power: 48711, x: -3, z: 354, rank: big, unit: space_frigate
+  - name: Ice Shelf Lieutenant, power: 23960, x: -4, z: 418, rank: mini, unit: grav_tank
+  - name: Ice Shelf Lieutenant, power: 27904, x: 4, z: 554, rank: mini, unit: grav_tank
+  - name: Citadel of The Glacier King, power: 119912, x: 0, z: 688, rank: ultra, unit: space_frigate, structure: citadel
+  - name: Bunker, power: 47965, x: 3, z: 300, rank: big, structure: bunker
+  - name: Fort, power: 47965, x: 3, z: 484, rank: big, structure: fort
 
 emplacements:
   - kind: tower, x: 10, z: 174, health: 1, power: 35

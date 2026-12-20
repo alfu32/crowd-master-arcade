@@ -86,6 +86,7 @@ object LevelTextWriter {
             append("power: ${number(boss.power)}, x: ${number(boss.x)}, z: ${number(boss.z)}")
             if (boss.rank != BossRank.BIG) append(", rank: ${boss.rank.name.lowercase()}")
             boss.unit?.let { append(", unit: $it") }
+            boss.structure?.let { append(", structure: ${it.name.lowercase()}") }
             boss.modelPath?.takeIf { it.isNotBlank() }?.let { append(", model: $it") }
             boss.color?.let { append(", color: ${color(it)}") }
             appendLine()

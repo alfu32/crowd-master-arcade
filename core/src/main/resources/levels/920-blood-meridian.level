@@ -53,25 +53,27 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 174
 
 enemy_brigades:
-  - name: blood scouts, effective: 260, strength: 15, x: -2, z: 46,  color: #2D1C77FF
-  - name: red flank, effective: 260, strength: 16, x: 2, z: 62,  color: #46F39CFF
-  - name: meridian line, effective: 260, strength: 17, x: -4, z: 78,  color: #A93D2EFF
-  - name: blood gate, effective: 260, strength: 18, x: 4, z: 99,  color: #D266FFFF
-  - name: red line, effective: 260, strength: 19, x: 0, z: 123,  color: #2DE265FF
-  - name: meridian core, effective: 260, strength: 20, x: -6, z: 142,  color: #772D1CFF
-  - name: blood crown, effective: 260, strength: 21, x: 6, z: 183,  color: #9C46F3FF
-  - name: red crown, effective: 260, strength: 22, x: -2, z: 224,  color: #2EA93DFF
-  - name: meridian tomb, effective: 260, strength: 23, x: 2, z: 246,  color: #FFD266FF
-  - name: final red tide, effective: 260, strength: 24, x: -4, z: 268,  color: #652DE2FF
+  - name: blood scouts, effective: 174, strength: 15, x: -2, z: 46,  color: #2D1C77FF
+  - name: red flank, effective: 174, strength: 16, x: 2, z: 62,  color: #46F39CFF
+  - name: meridian line, effective: 174, strength: 17, x: -4, z: 78,  color: #A93D2EFF
+  - name: blood gate, effective: 174, strength: 18, x: 4, z: 99,  color: #D266FFFF
+  - name: red line, effective: 174, strength: 19, x: 0, z: 123,  color: #2DE265FF
+  - name: meridian core, effective: 174, strength: 20, x: -6, z: 142,  color: #772D1CFF
+  - name: blood crown, effective: 174, strength: 21, x: 6, z: 183,  color: #9C46F3FF
+  - name: red crown, effective: 174, strength: 22, x: -2, z: 224,  color: #2EA93DFF
+  - name: meridian tomb, effective: 174, strength: 23, x: 2, z: 246,  color: #FFD266FF
+  - name: final red tide, effective: 174, strength: 24, x: -4, z: 268,  color: #652DE2FF
 
 bosses:
-  - name: Blood Marshal, power: 779847, x: 0, z: 350,  color: #F39C46FF
-  - name: Red Oracle, power: 900000, x: 0, z: 398,  color: #3D2EA9FF
-  - name: Meridian Titan, power: 900000, x: 0, z: 446,  color: #66FFD2FF
-  - name: Crimson Sun, power: 900000, x: 0, z: 494,  model: assets/clown-head.obj,  color: #E2652DFF, rank: ultra
-  - name: Lieutenant, power: 119344, x: -4, z: 175, rank: mini, unit: field_gun
+  - name: Blood Marshal, power: 522617, x: 0, z: 350,  color: #F39C46FF
+  - name: Red Oracle, power: 603138, x: 0, z: 398,  color: #3D2EA9FF
+  - name: Meridian Titan, power: 603138, x: 0, z: 446,  color: #66FFD2FF
+  - name: Citadel of Crimson Sun, power: 603138, x: 0, z: 494,  model: assets/clown-head.obj,  color: #E2652DFF, rank: ultra, structure: citadel
+  - name: Lieutenant, power: 79979, x: -4, z: 175, rank: mini, unit: field_gun
+  - name: Bunker, power: 241255, x: 3, z: 212, rank: big, structure: bunker
+  - name: Tower, power: 108565, x: -4, z: 305, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 88, health: 1, power: 29
-  - kind: air_defence, x: 10, z: 185, health: 1, power: 35
-  - kind: redoubt, x: -10, z: 281, health: 2, power: 39
+  - kind: tower, x: -10, z: 88, health: 1, power: 22
+  - kind: air_defence, x: 10, z: 185, health: 1, power: 26
+  - kind: redoubt, x: -10, z: 281, health: 2, power: 29

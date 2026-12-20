@@ -62,11 +62,12 @@ enemy_brigades:
   - name: delta crown, effective: 260, strength: 24, x: -7, z: 304,  color: #7A7B8AFF
 
 bosses:
-  - name: Delta Commander, power: 434475, x: 0, z: 415,  color: #95C2DDFF
-  - name: Crossfire Lord, power: 879677, x: 0, z: 463,  color: #CC72DFFF
+  - name: Delta Commander, power: 447307, x: 0, z: 415,  color: #95C2DDFF
+  - name: Crossfire Lord, power: 900000, x: 0, z: 463,  color: #CC72DFFF
   - name: The Delta Engine, power: 900000, x: 0, z: 511,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 18666, x: 0, z: 207, rank: mini, unit: lancer
+  - name: Lieutenant, power: 19217, x: 0, z: 207, rank: mini, unit: lancer
+  - name: Tower, power: 166785, x: 4, z: 371, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 128, health: 1, power: 21
-  - kind: tower, x: 10, z: 306, health: 1, power: 21
+  - kind: tower, x: -10, z: 128, health: 1, power: 22
+  - kind: tower, x: 10, z: 306, health: 1, power: 22

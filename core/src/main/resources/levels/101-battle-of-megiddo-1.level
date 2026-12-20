@@ -39,17 +39,18 @@ cards:
   - op: plus, param: bulletpower, val: 3, x: 6, z: 256
 
 enemy_brigades:
-  - name: canaanite line, effective: 24, strength: 10, x: -4, z: 31, unit: spearman, color: #8E44ADFF
-  - name: canaanite chargers, effective: 16, strength: 10, x: 4, z: 71, unit: scout, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: canaanite wedge, effective: 39, strength: 10, x: -4, z: 99, unit: slinger, color: #8E44ADFF, shape: wedge
-  - name: canaanite left column, effective: 27, strength: 10, x: -5, z: 133, unit: slinger, color: #8E44ADFF, shape: column
-  - name: canaanite right column, effective: 27, strength: 10, x: 5, z: 135, unit: slinger, color: #B03A5BFF, shape: column
-  - name: canaanite chargers, effective: 28, strength: 10, x: -4, z: 173, unit: scout, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: canaanite chargers, effective: 33, strength: 10, x: 2, z: 207, unit: scout, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: canaanite wedge, effective: 69, strength: 10, x: -4, z: 235, unit: spearman, color: #8E44ADFF, shape: wedge
-  - name: canaanite wedge, effective: 76, strength: 10, x: 0, z: 269, unit: slinger, color: #C0392BFF, shape: wedge
-  - name: canaanite household guard, effective: 74, strength: 10, x: 0, z: 296, unit: slinger, color: #7D3C98FF
+  - name: canaanite line, effective: 26, strength: 10, x: -4, z: 31, unit: spearman, color: #8E44ADFF
+  - name: canaanite chargers, effective: 17, strength: 10, x: 4, z: 71, unit: scout, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: canaanite wedge, effective: 42, strength: 10, x: -4, z: 99, unit: slinger, color: #8E44ADFF, shape: wedge
+  - name: canaanite left column, effective: 29, strength: 10, x: -5, z: 133, unit: slinger, color: #8E44ADFF, shape: column
+  - name: canaanite right column, effective: 29, strength: 10, x: 5, z: 135, unit: slinger, color: #B03A5BFF, shape: column
+  - name: canaanite chargers, effective: 30, strength: 10, x: -4, z: 173, unit: scout, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: canaanite chargers, effective: 36, strength: 10, x: 2, z: 207, unit: scout, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: canaanite wedge, effective: 74, strength: 10, x: -4, z: 235, unit: spearman, color: #8E44ADFF, shape: wedge
+  - name: canaanite wedge, effective: 82, strength: 10, x: 0, z: 269, unit: slinger, color: #C0392BFF, shape: wedge
+  - name: canaanite household guard, effective: 80, strength: 10, x: 0, z: 296, unit: slinger, color: #7D3C98FF
 
 bosses:
-  - name: Canaanite Lieutenant, power: 563, x: -4, z: 146, rank: mini, unit: scout
-  - name: The Lord of Kadesh, power: 2303, x: 0, z: 314, rank: ultra, unit: scout
+  - name: Canaanite Lieutenant, power: 606, x: -4, z: 146, rank: mini, unit: scout
+  - name: The Lord of Kadesh, power: 2478, x: 0, z: 314, rank: ultra, unit: scout
+  - name: Tower, power: 445, x: 4, z: 199, rank: mini, structure: tower

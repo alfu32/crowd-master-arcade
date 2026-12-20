@@ -44,32 +44,33 @@ cards:
   - op: minus, param: bulletpower, val: 3, x: 3.5, z: 392
 
 enemy_brigades:
-  - name: armoured line, effective: 98, strength: 13, x: 0, z: 31, unit: crossbowman, color: #B03A5BFF
-  - name: armoured chargers, effective: 62, strength: 13, x: -4, z: 71, unit: knight, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: armoured left column, effective: 77, strength: 13, x: -5, z: 99, unit: crossbowman, color: #7D3C98FF, shape: column
-  - name: armoured right column, effective: 77, strength: 13, x: 5, z: 101, unit: crossbowman, color: #A93226FF, shape: column
-  - name: armoured line, effective: 142, strength: 13, x: 2, z: 133, unit: pikeman, color: #8E44ADFF
-  - name: armoured skirmishers, effective: 125, strength: 13, x: 0, z: 167, unit: pikeman, color: #D35400FF, shape: loose
-  - name: armoured line, effective: 170, strength: 13, x: 0, z: 201, unit: pikeman, color: #8E44ADFF
-  - name: armoured line, effective: 187, strength: 13, x: 0, z: 235, unit: crossbowman, color: #7D3C98FF
-  - name: armoured skirmishers, effective: 161, strength: 13, x: 0, z: 269, unit: pikeman, color: #D35400FF, shape: loose
-  - name: armoured line, effective: 214, strength: 13, x: -4, z: 303, unit: crossbowman, color: #B03A5BFF
-  - name: armoured van, effective: 146, strength: 13, x: 0, z: 337, unit: crossbowman, color: #8E44ADFF
-  - name: armoured rear, effective: 146, strength: 13, x: 0, z: 348, unit: pikeman, color: #A93226FF
-  - name: armoured chargers, effective: 98, strength: 13, x: -2, z: 354, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 3
-  - name: armoured line, effective: 245, strength: 13, x: -2, z: 371, unit: pikeman, color: #A93226FF
-  - name: armoured chargers, effective: 142, strength: 13, x: 2, z: 411, unit: light_cavalry@medieval, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: armoured line, effective: 109, strength: 13, x: 0, z: 31, unit: crossbowman, color: #B03A5BFF
+  - name: armoured chargers, effective: 69, strength: 13, x: -4, z: 71, unit: knight, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: armoured left column, effective: 86, strength: 13, x: -5, z: 99, unit: crossbowman, color: #7D3C98FF, shape: column
+  - name: armoured right column, effective: 86, strength: 13, x: 5, z: 101, unit: crossbowman, color: #A93226FF, shape: column
+  - name: armoured line, effective: 158, strength: 13, x: 2, z: 133, unit: pikeman, color: #8E44ADFF
+  - name: armoured skirmishers, effective: 139, strength: 13, x: 0, z: 167, unit: pikeman, color: #D35400FF, shape: loose
+  - name: armoured line, effective: 189, strength: 13, x: 0, z: 201, unit: pikeman, color: #8E44ADFF
+  - name: armoured line, effective: 208, strength: 13, x: 0, z: 235, unit: crossbowman, color: #7D3C98FF
+  - name: armoured skirmishers, effective: 179, strength: 13, x: 0, z: 269, unit: pikeman, color: #D35400FF, shape: loose
+  - name: armoured line, effective: 238, strength: 13, x: -4, z: 303, unit: crossbowman, color: #B03A5BFF
+  - name: armoured van, effective: 163, strength: 13, x: 0, z: 337, unit: crossbowman, color: #8E44ADFF
+  - name: armoured rear, effective: 163, strength: 13, x: 0, z: 348, unit: pikeman, color: #A93226FF
+  - name: armoured chargers, effective: 109, strength: 13, x: -2, z: 354, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 3
+  - name: armoured line, effective: 260, strength: 13, x: -2, z: 371, unit: pikeman, color: #A93226FF
+  - name: armoured chargers, effective: 158, strength: 13, x: 2, z: 411, unit: light_cavalry@medieval, color: #8E44ADFF, shape: wedge, charge: 2
   - name: armoured household guard, effective: 260, strength: 13, x: 0, z: 432, unit: pikeman, color: #C0392BFF
 
 bosses:
-  - name: Armoured Lieutenant, power: 5389, x: -4, z: 146, rank: mini, unit: knight
-  - name: Armoured Champion, power: 14749, x: -3, z: 252, rank: big, unit: knight
-  - name: Armoured Lieutenant, power: 7276, x: 0, z: 282, rank: mini, unit: knight
-  - name: The Constable, power: 36308, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Armoured Lieutenant, power: 6004, x: -4, z: 146, rank: mini, unit: knight
+  - name: Armoured Champion, power: 16431, x: -3, z: 252, rank: big, unit: knight
+  - name: Armoured Lieutenant, power: 8106, x: 0, z: 282, rank: mini, unit: knight
+  - name: Citadel of The Constable, power: 40449, x: 0, z: 450, rank: ultra, unit: knight, structure: citadel
+  - name: Turret, power: 7280, x: 0, z: 298, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 25
-  - kind: tower, x: 10, z: 174, health: 1, power: 25
-  - kind: redoubt, x: 10, z: 242, health: 2, power: 35
-  - kind: tower, x: 10, z: 310, health: 1, power: 25
-  - kind: redoubt, x: 10, z: 378, health: 2, power: 35
+  - kind: tower, x: -10, z: 140, health: 1, power: 28
+  - kind: tower, x: 10, z: 174, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 242, health: 2, power: 39
+  - kind: tower, x: 10, z: 310, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 39

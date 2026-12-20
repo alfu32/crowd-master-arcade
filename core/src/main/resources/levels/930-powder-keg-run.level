@@ -66,11 +66,13 @@ bosses:
   - name: Powder Keg Run Vanguard, power: 900000, x: -4, z: 324, color: #FFB347FF
   - name: Powder Keg Run Engine, power: 900000, x: 4, z: 362, model: assets/bigbot.obj, color: #FF5C8AFF
   - name: Powder Sun, power: 900000, x: 0, z: 400, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
-  - name: Lieutenant, power: 501447, x: 0, z: 108, rank: mini, unit: robot_tank
-  - name: Lieutenant, power: 501447, x: 0, z: 216, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 900000, x: 0, z: 108, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 900000, x: 0, z: 216, rank: mini, unit: robot_tank
+  - name: Turret, power: 900000, x: 0, z: 143, rank: mini, structure: turret
+  - name: Bunker, power: 900000, x: -3, z: 278, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: -10, z: 73, health: 1, power: 34
-  - kind: tower, x: 10, z: 139, health: 1, power: 34
-  - kind: air_defence, x: -10, z: 205, health: 1, power: 39
-  - kind: redoubt, x: 10, z: 271, health: 2, power: 43
+  - kind: tower, x: -10, z: 73, health: 1, power: 48
+  - kind: tower, x: 10, z: 139, health: 1, power: 48
+  - kind: air_defence, x: -10, z: 205, health: 1, power: 55
+  - kind: redoubt, x: 10, z: 271, health: 2, power: 60

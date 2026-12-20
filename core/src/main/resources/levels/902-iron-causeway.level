@@ -70,7 +70,8 @@ bosses:
   - name: Duchess Vanta, power: 900000, x: 0, z: 465,  color: #CC72DFFF
   - name: The Gate Engine, power: 900000, x: 0, z: 513,  color: #8A7A7BFF
   - name: Iron Crown, power: 900000, x: 0, z: 561,  model: assets/clown-head.obj,  color: #588098FF, rank: ultra
-  - name: Lieutenant, power: 20614, x: 0, z: 208, rank: mini, unit: scout
+  - name: Lieutenant, power: 94014, x: 0, z: 208, rank: mini, unit: scout
+  - name: Tower, power: 738835, x: 0, z: 180, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 218, health: 1, power: 21
+  - kind: tower, x: -10, z: 218, health: 1, power: 29

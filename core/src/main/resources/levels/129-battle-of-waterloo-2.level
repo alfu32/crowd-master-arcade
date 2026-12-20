@@ -47,37 +47,38 @@ cards:
   - op: times, param: manpower, val: 2, x: 6, z: 426
 
 enemy_brigades:
-  - name: imperial line, effective: 43, strength: 15, x: 2, z: 31, unit: light_infantry@enlightenment, color: #C0392BFF
-  - name: imperial wedge, effective: 49, strength: 15, x: -2, z: 65, unit: light_infantry@enlightenment, color: #A93226FF, shape: wedge
-  - name: imperial chargers, effective: 28, strength: 15, x: -4, z: 105, unit: lancer, color: #A93226FF, shape: wedge, charge: 3
-  - name: imperial chargers, effective: 32, strength: 15, x: 0, z: 139, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2
-  - name: imperial left column, effective: 30, strength: 15, x: -5, z: 144, unit: fusilier, color: #8E44ADFF, shape: column
-  - name: imperial right column, effective: 30, strength: 15, x: 5, z: 146, unit: fusilier, color: #8E44ADFF, shape: column
-  - name: imperial van, effective: 41, strength: 15, x: 4, z: 167, unit: light_infantry@enlightenment, color: #7D3C98FF
-  - name: imperial rear, effective: 41, strength: 15, x: -4, z: 178, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: imperial left column, effective: 41, strength: 15, x: -5, z: 201, unit: fusilier, color: #C0392BFF, shape: column
-  - name: imperial right column, effective: 41, strength: 15, x: 5, z: 203, unit: fusilier, color: #A93226FF, shape: column
-  - name: imperial line, effective: 74, strength: 15, x: 0, z: 235, unit: light_infantry@enlightenment, color: #A93226FF
-  - name: imperial wedge, effective: 62, strength: 15, x: 2, z: 246, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
-  - name: imperial chargers, effective: 43, strength: 15, x: 4, z: 275, unit: dragoon@enlightenment, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: imperial wedge, effective: 65, strength: 15, x: 0, z: 280, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
-  - name: imperial chargers, effective: 45, strength: 15, x: 4, z: 309, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: imperial wedge, effective: 67, strength: 15, x: -2, z: 314, unit: fusilier, color: #8E44ADFF, shape: wedge
-  - name: imperial left column, effective: 54, strength: 15, x: -5, z: 337, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
-  - name: imperial right column, effective: 54, strength: 15, x: 5, z: 339, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: column
-  - name: imperial wedge, effective: 94, strength: 15, x: -2, z: 371, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
-  - name: imperial wedge, effective: 99, strength: 15, x: 4, z: 405, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
-  - name: imperial chargers, effective: 57, strength: 15, x: 2, z: 445, unit: dragoon@enlightenment, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: imperial household guard, effective: 134, strength: 15, x: 0, z: 466, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: imperial line, effective: 38, strength: 15, x: 2, z: 31, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: imperial wedge, effective: 43, strength: 15, x: -2, z: 65, unit: light_infantry@enlightenment, color: #A93226FF, shape: wedge
+  - name: imperial chargers, effective: 25, strength: 15, x: -4, z: 105, unit: lancer, color: #A93226FF, shape: wedge, charge: 3
+  - name: imperial chargers, effective: 28, strength: 15, x: 0, z: 139, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2
+  - name: imperial left column, effective: 26, strength: 15, x: -5, z: 144, unit: fusilier, color: #8E44ADFF, shape: column
+  - name: imperial right column, effective: 26, strength: 15, x: 5, z: 146, unit: fusilier, color: #8E44ADFF, shape: column
+  - name: imperial van, effective: 36, strength: 15, x: 4, z: 167, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: imperial rear, effective: 36, strength: 15, x: -4, z: 178, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: imperial left column, effective: 36, strength: 15, x: -5, z: 201, unit: fusilier, color: #C0392BFF, shape: column
+  - name: imperial right column, effective: 36, strength: 15, x: 5, z: 203, unit: fusilier, color: #A93226FF, shape: column
+  - name: imperial line, effective: 65, strength: 15, x: 0, z: 235, unit: light_infantry@enlightenment, color: #A93226FF
+  - name: imperial wedge, effective: 55, strength: 15, x: 2, z: 246, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
+  - name: imperial chargers, effective: 38, strength: 15, x: 4, z: 275, unit: dragoon@enlightenment, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: imperial wedge, effective: 57, strength: 15, x: 0, z: 280, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
+  - name: imperial chargers, effective: 40, strength: 15, x: 4, z: 309, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: imperial wedge, effective: 59, strength: 15, x: -2, z: 314, unit: fusilier, color: #8E44ADFF, shape: wedge
+  - name: imperial left column, effective: 48, strength: 15, x: -5, z: 337, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
+  - name: imperial right column, effective: 48, strength: 15, x: 5, z: 339, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: column
+  - name: imperial wedge, effective: 83, strength: 15, x: -2, z: 371, unit: light_infantry@enlightenment, color: #C0392BFF, shape: wedge
+  - name: imperial wedge, effective: 87, strength: 15, x: 4, z: 405, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
+  - name: imperial chargers, effective: 50, strength: 15, x: 2, z: 445, unit: dragoon@enlightenment, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: imperial household guard, effective: 118, strength: 15, x: 0, z: 466, unit: light_infantry@enlightenment, color: #8E44ADFF
 
 bosses:
-  - name: Imperial Lieutenant, power: 2929, x: 0, z: 146, rank: mini, unit: lancer
-  - name: Imperial Champion, power: 8181, x: 3, z: 252, rank: big, unit: cannon
-  - name: Imperial Lieutenant, power: 3897, x: 4, z: 282, rank: mini, unit: lancer
-  - name: Imperial Lieutenant, power: 4866, x: 0, z: 418, rank: mini, unit: lancer
-  - name: The Old Guard, power: 16995, x: 0, z: 484, rank: ultra, unit: cannon
+  - name: Imperial Lieutenant, power: 2586, x: 0, z: 146, rank: mini, unit: lancer
+  - name: Imperial Champion, power: 7222, x: 3, z: 252, rank: big, unit: cannon
+  - name: Imperial Lieutenant, power: 3440, x: 4, z: 282, rank: mini, unit: lancer
+  - name: Imperial Lieutenant, power: 4296, x: 0, z: 418, rank: mini, unit: lancer
+  - name: The Old Guard, power: 15003, x: 0, z: 484, rank: ultra, unit: cannon
+  - name: Tower, power: 2701, x: 0, z: 210, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 208, health: 1, power: 18
-  - kind: tower, x: -10, z: 412, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 419, health: 2, power: 24
+  - kind: tower, x: -10, z: 208, health: 1, power: 16
+  - kind: tower, x: -10, z: 412, health: 1, power: 16
+  - kind: redoubt, x: 10, z: 419, health: 2, power: 21

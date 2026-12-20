@@ -8,13 +8,7 @@ From https://freesound.org, each released by its author under Creative Commons 0
 | 416838 | tonsil5 | Grunt2 - Death Pain |
 | 416839 | tonsil5 | Grunt1 - Death Pain |
 | 554443 | Blankened | Male Death Sound |
-| 577033 | Blankened | MaleDeathSound12 |
-| 396801 | scorpion67890 | Male Death 4 |
-| 464486 | elynch0901 | Male Grunting In Pain |
-| 413186 | micahlg | male_hurt9 |
-| 547209 | MrFossy | Voice_AdultMale_PainGrunts_09 |
 | 474651 | Nox_Sound | Voice_Male_Attack_Mono |
-| 621352 | WelvynZPorterSamples | Male Yelling out a War Cry 3 |
 
 ## Everything else
 

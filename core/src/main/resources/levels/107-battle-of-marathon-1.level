@@ -40,25 +40,26 @@ cards:
   - op: minus, param: soldierlife, val: 3, x: 3.5, z: 290
 
 enemy_brigades:
-  - name: persian line, effective: 30, strength: 11, x: 0, z: 31, unit: archer, color: #C0392BFF
-  - name: persian wedge, effective: 36, strength: 11, x: -4, z: 65, unit: hoplite, color: #C0392BFF, shape: wedge
-  - name: persian van, effective: 28, strength: 11, x: 2, z: 99, unit: hoplite, color: #7D3C98FF
-  - name: persian rear, effective: 28, strength: 11, x: -2, z: 110, unit: archer, color: #8E44ADFF
-  - name: persian chargers, effective: 28, strength: 11, x: -2, z: 139, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: persian skirmishers, effective: 46, strength: 11, x: 0, z: 167, unit: hoplite, color: #C0392BFF, shape: loose
-  - name: persian van, effective: 43, strength: 11, x: 0, z: 201, unit: hoplite, color: #C0392BFF
-  - name: persian rear, effective: 43, strength: 11, x: 0, z: 212, unit: archer, color: #A93226FF
-  - name: persian wedge, effective: 51, strength: 11, x: -2, z: 212, unit: archer, color: #C0392BFF, shape: wedge
-  - name: persian skirmishers, effective: 57, strength: 11, x: 0, z: 235, unit: archer, color: #8E44ADFF, shape: loose
-  - name: persian wedge, effective: 80, strength: 11, x: 0, z: 269, unit: archer, color: #8E44ADFF, shape: wedge
-  - name: persian wedge, effective: 87, strength: 11, x: 2, z: 303, unit: hoplite, color: #7D3C98FF, shape: wedge
-  - name: persian household guard, effective: 92, strength: 11, x: 0, z: 330, unit: archer, color: #D35400FF
+  - name: persian line, effective: 25, strength: 11, x: 0, z: 31, unit: archer, color: #C0392BFF
+  - name: persian wedge, effective: 30, strength: 11, x: -4, z: 65, unit: hoplite, color: #C0392BFF, shape: wedge
+  - name: persian van, effective: 23, strength: 11, x: 2, z: 99, unit: hoplite, color: #7D3C98FF
+  - name: persian rear, effective: 23, strength: 11, x: -2, z: 110, unit: archer, color: #8E44ADFF
+  - name: persian chargers, effective: 23, strength: 11, x: -2, z: 139, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: persian skirmishers, effective: 38, strength: 11, x: 0, z: 167, unit: hoplite, color: #C0392BFF, shape: loose
+  - name: persian van, effective: 35, strength: 11, x: 0, z: 201, unit: hoplite, color: #C0392BFF
+  - name: persian rear, effective: 35, strength: 11, x: 0, z: 212, unit: archer, color: #A93226FF
+  - name: persian wedge, effective: 42, strength: 11, x: -2, z: 212, unit: archer, color: #C0392BFF, shape: wedge
+  - name: persian skirmishers, effective: 47, strength: 11, x: 0, z: 235, unit: archer, color: #8E44ADFF, shape: loose
+  - name: persian wedge, effective: 66, strength: 11, x: 0, z: 269, unit: archer, color: #8E44ADFF, shape: wedge
+  - name: persian wedge, effective: 71, strength: 11, x: 2, z: 303, unit: hoplite, color: #7D3C98FF, shape: wedge
+  - name: persian household guard, effective: 75, strength: 11, x: 0, z: 330, unit: archer, color: #D35400FF
 
 bosses:
-  - name: Persian Lieutenant, power: 1148, x: 0, z: 146, rank: mini, unit: cataphract
-  - name: Persian Lieutenant, power: 1643, x: 4, z: 282, rank: mini, unit: cataphract
-  - name: The Satrap, power: 4895, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Persian Lieutenant, power: 942, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Persian Lieutenant, power: 1348, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: The Satrap, power: 4015, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Tower, power: 723, x: -4, z: 163, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 14
-  - kind: tower, x: -10, z: 276, health: 1, power: 14
+  - kind: tower, x: 10, z: 242, health: 1, power: 11
+  - kind: tower, x: -10, z: 276, health: 1, power: 11

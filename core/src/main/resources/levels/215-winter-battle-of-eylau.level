@@ -56,42 +56,44 @@ cards:
   - op: plus, param: firepower, val: 1, x: 6, z: 494
 
 enemy_brigades:
-  - name: blizzard line, effective: 136, strength: 17, x: -4, z: 31, unit: light_infantry@enlightenment, color: #7D3C98FF
-  - name: blizzard line, effective: 146, strength: 17, x: -4, z: 65, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: blizzard chargers, effective: 85, strength: 17, x: 0, z: 105, unit: dragoon@enlightenment, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: blizzard left column, effective: 104, strength: 17, x: -5, z: 133, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
-  - name: blizzard right column, effective: 104, strength: 17, x: 5, z: 135, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
-  - name: blizzard skirmishers, effective: 127, strength: 17, x: 0, z: 144, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: loose
-  - name: blizzard left column, effective: 109, strength: 17, x: -5, z: 167, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: column
-  - name: blizzard right column, effective: 109, strength: 17, x: 5, z: 169, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
-  - name: blizzard line, effective: 196, strength: 17, x: 2, z: 201, unit: fusilier, color: #B03A5BFF
-  - name: blizzard van, effective: 113, strength: 17, x: -4, z: 212, unit: fusilier, color: #B03A5BFF
-  - name: blizzard rear, effective: 113, strength: 17, x: 4, z: 223, unit: fusilier, color: #7D3C98FF
-  - name: blizzard left column, effective: 127, strength: 17, x: -5, z: 235, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: column
-  - name: blizzard right column, effective: 127, strength: 17, x: 5, z: 237, unit: light_infantry@enlightenment, color: #7D3C98FF, shape: column
-  - name: blizzard line, effective: 222, strength: 17, x: 0, z: 269, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: blizzard wedge, effective: 187, strength: 17, x: -4, z: 280, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: wedge
-  - name: blizzard chargers, effective: 127, strength: 17, x: 4, z: 309, unit: lancer, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: blizzard line, effective: 196, strength: 17, x: 4, z: 314, unit: fusilier, color: #A93226FF
-  - name: blizzard line, effective: 250, strength: 17, x: -4, z: 337, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: blizzard line, effective: 259, strength: 17, x: 0, z: 371, unit: fusilier, color: #A93226FF
-  - name: blizzard wedge, effective: 210, strength: 17, x: -2, z: 382, unit: light_infantry@enlightenment, color: #A93226FF, shape: wedge
-  - name: blizzard line, effective: 260, strength: 17, x: 2, z: 405, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: blizzard chargers, effective: 155, strength: 17, x: 4, z: 445, unit: dragoon@enlightenment, color: #A93226FF, shape: wedge, charge: 3
-  - name: blizzard line, effective: 260, strength: 17, x: -2, z: 473, unit: fusilier, color: #C0392BFF
-  - name: blizzard skirmishers, effective: 187, strength: 17, x: 0, z: 484, unit: fusilier, color: #A93226FF, shape: loose
-  - name: blizzard van, effective: 201, strength: 17, x: 0, z: 507, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: blizzard rear, effective: 201, strength: 17, x: 0, z: 518, unit: light_infantry@enlightenment, color: #C0392BFF
-  - name: blizzard household guard, effective: 260, strength: 17, x: 0, z: 534, unit: fusilier, color: #8E44ADFF
+  - name: blizzard line, effective: 87, strength: 17, x: -4, z: 31, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: blizzard line, effective: 94, strength: 17, x: -4, z: 65, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: blizzard chargers, effective: 55, strength: 17, x: 0, z: 105, unit: dragoon@enlightenment, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: blizzard left column, effective: 67, strength: 17, x: -5, z: 133, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
+  - name: blizzard right column, effective: 67, strength: 17, x: 5, z: 135, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
+  - name: blizzard skirmishers, effective: 82, strength: 17, x: 0, z: 144, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: loose
+  - name: blizzard left column, effective: 70, strength: 17, x: -5, z: 167, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: column
+  - name: blizzard right column, effective: 70, strength: 17, x: 5, z: 169, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
+  - name: blizzard line, effective: 126, strength: 17, x: 2, z: 201, unit: fusilier, color: #B03A5BFF
+  - name: blizzard van, effective: 73, strength: 17, x: -4, z: 212, unit: fusilier, color: #B03A5BFF
+  - name: blizzard rear, effective: 73, strength: 17, x: 4, z: 223, unit: fusilier, color: #7D3C98FF
+  - name: blizzard left column, effective: 82, strength: 17, x: -5, z: 235, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: column
+  - name: blizzard right column, effective: 82, strength: 17, x: 5, z: 237, unit: light_infantry@enlightenment, color: #7D3C98FF, shape: column
+  - name: blizzard line, effective: 143, strength: 17, x: 0, z: 269, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: blizzard wedge, effective: 120, strength: 17, x: -4, z: 280, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: wedge
+  - name: blizzard chargers, effective: 82, strength: 17, x: 4, z: 309, unit: lancer, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: blizzard line, effective: 126, strength: 17, x: 4, z: 314, unit: fusilier, color: #A93226FF
+  - name: blizzard line, effective: 161, strength: 17, x: -4, z: 337, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: blizzard line, effective: 166, strength: 17, x: 0, z: 371, unit: fusilier, color: #A93226FF
+  - name: blizzard wedge, effective: 135, strength: 17, x: -2, z: 382, unit: light_infantry@enlightenment, color: #A93226FF, shape: wedge
+  - name: blizzard line, effective: 167, strength: 17, x: 2, z: 405, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: blizzard chargers, effective: 100, strength: 17, x: 4, z: 445, unit: dragoon@enlightenment, color: #A93226FF, shape: wedge, charge: 3
+  - name: blizzard line, effective: 167, strength: 17, x: -2, z: 473, unit: fusilier, color: #C0392BFF
+  - name: blizzard skirmishers, effective: 120, strength: 17, x: 0, z: 484, unit: fusilier, color: #A93226FF, shape: loose
+  - name: blizzard van, effective: 129, strength: 17, x: 0, z: 507, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: blizzard rear, effective: 129, strength: 17, x: 0, z: 518, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: blizzard household guard, effective: 167, strength: 17, x: 0, z: 534, unit: fusilier, color: #8E44ADFF
 
 bosses:
-  - name: Blizzard Lieutenant, power: 9849, x: -4, z: 146, rank: mini, unit: lancer
-  - name: Blizzard Lieutenant, power: 12765, x: 4, z: 282, rank: mini, unit: lancer
-  - name: Blizzard Champion, power: 28453, x: -3, z: 286, rank: big, unit: lancer
-  - name: Blizzard Lieutenant, power: 15683, x: 0, z: 418, rank: mini, unit: lancer
-  - name: The White Marshal, power: 70040, x: 0, z: 552, rank: ultra, unit: cannon
+  - name: Blizzard Lieutenant, power: 6330, x: -4, z: 146, rank: mini, unit: lancer
+  - name: Blizzard Lieutenant, power: 8204, x: 4, z: 282, rank: mini, unit: lancer
+  - name: Blizzard Champion, power: 18287, x: -3, z: 286, rank: big, unit: lancer
+  - name: Blizzard Lieutenant, power: 10080, x: 0, z: 418, rank: mini, unit: lancer
+  - name: The White Marshal, power: 45015, x: 0, z: 552, rank: ultra, unit: cannon
+  - name: Fort, power: 18006, x: -3, z: 180, rank: big, structure: fort
+  - name: Turret, power: 8103, x: -4, z: 367, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 29
-  - kind: tower, x: -10, z: 181, health: 1, power: 29
-  - kind: redoubt, x: -10, z: 480, health: 2, power: 39
+  - kind: tower, x: 10, z: 174, health: 1, power: 22
+  - kind: tower, x: -10, z: 181, health: 1, power: 22
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 29

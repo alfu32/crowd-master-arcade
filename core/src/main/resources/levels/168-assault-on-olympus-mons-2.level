@@ -56,60 +56,63 @@ cards:
   - op: minus, param: soldierlife, val: 3, x: 6, z: 596
 
 enemy_brigades:
-  - name: red legion line, effective: 71, strength: 23, x: 2, z: 31, unit: marine, color: #A93226FF
-  - name: red legion line, effective: 74, strength: 23, x: -2, z: 65, unit: marine, color: #7D3C98FF
-  - name: red legion line, effective: 77, strength: 23, x: -2, z: 99, unit: marine, color: #B03A5BFF
-  - name: red legion chargers, effective: 44, strength: 23, x: 4, z: 139, unit: grav_skimmer, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: red legion left column, effective: 51, strength: 23, x: -5, z: 167, unit: marine, color: #A93226FF, shape: column
-  - name: red legion right column, effective: 51, strength: 23, x: 5, z: 169, unit: marine, color: #C0392BFF, shape: column
-  - name: red legion left column, effective: 53, strength: 23, x: -5, z: 201, unit: marine, color: #B03A5BFF, shape: column
-  - name: red legion right column, effective: 53, strength: 23, x: 5, z: 203, unit: marine, color: #C0392BFF, shape: column
-  - name: red legion wedge, effective: 81, strength: 23, x: -2, z: 212, unit: marine, color: #B03A5BFF, shape: wedge
-  - name: red legion line, effective: 93, strength: 23, x: -2, z: 235, unit: marine, color: #8E44ADFF
-  - name: red legion line, effective: 84, strength: 23, x: -4, z: 246, unit: marine, color: #7D3C98FF
-  - name: red legion left column, effective: 57, strength: 23, x: -5, z: 269, unit: marine, color: #8E44ADFF, shape: column
-  - name: red legion right column, effective: 57, strength: 23, x: 5, z: 271, unit: marine, color: #8E44ADFF, shape: column
-  - name: red legion line, effective: 86, strength: 23, x: 4, z: 280, unit: marine, color: #D35400FF
-  - name: red legion van, effective: 65, strength: 23, x: 0, z: 303, unit: marine, color: #B03A5BFF
-  - name: red legion rear, effective: 65, strength: 23, x: 0, z: 314, unit: marine, color: #D35400FF
-  - name: red legion van, effective: 68, strength: 23, x: 2, z: 337, unit: marine, color: #8E44ADFF
-  - name: red legion rear, effective: 68, strength: 23, x: -2, z: 348, unit: marine, color: #A93226FF
-  - name: red legion skirmishers, effective: 72, strength: 23, x: 0, z: 348, unit: marine, color: #B03A5BFF, shape: loose
-  - name: red legion van, effective: 71, strength: 23, x: -4, z: 371, unit: marine, color: #B03A5BFF
-  - name: red legion rear, effective: 71, strength: 23, x: 4, z: 382, unit: marine, color: #B03A5BFF
-  - name: red legion van, effective: 60, strength: 23, x: 2, z: 382, unit: marine, color: #7D3C98FF
-  - name: red legion rear, effective: 60, strength: 23, x: -2, z: 393, unit: marine, color: #7D3C98FF
-  - name: red legion van, effective: 74, strength: 23, x: -2, z: 405, unit: marine, color: #B03A5BFF
-  - name: red legion rear, effective: 74, strength: 23, x: 2, z: 416, unit: marine, color: #A93226FF
-  - name: red legion van, effective: 75, strength: 23, x: 0, z: 439, unit: marine, color: #7D3C98FF
-  - name: red legion rear, effective: 75, strength: 23, x: 0, z: 450, unit: marine, color: #C0392BFF
-  - name: red legion line, effective: 98, strength: 23, x: 2, z: 450, unit: marine, color: #A93226FF
-  - name: red legion skirmishers, effective: 96, strength: 23, x: 0, z: 473, unit: marine, color: #7D3C98FF, shape: loose
-  - name: red legion line, effective: 99, strength: 23, x: -4, z: 484, unit: marine, color: #C0392BFF
-  - name: red legion wedge, effective: 125, strength: 23, x: -2, z: 507, unit: marine, color: #A93226FF, shape: wedge
-  - name: red legion line, effective: 128, strength: 23, x: 2, z: 541, unit: marine, color: #C0392BFF
-  - name: red legion van, effective: 68, strength: 23, x: 4, z: 552, unit: marine, color: #A93226FF
-  - name: red legion rear, effective: 68, strength: 23, x: -4, z: 563, unit: marine, color: #D35400FF
-  - name: red legion left column, effective: 78, strength: 23, x: -5, z: 575, unit: marine, color: #C0392BFF, shape: column
-  - name: red legion right column, effective: 78, strength: 23, x: 5, z: 577, unit: marine, color: #A93226FF, shape: column
-  - name: red legion van, effective: 87, strength: 23, x: 4, z: 609, unit: marine, color: #D35400FF
-  - name: red legion rear, effective: 87, strength: 23, x: -4, z: 620, unit: marine, color: #8E44ADFF
-  - name: red legion household guard, effective: 213, strength: 23, x: 0, z: 636, unit: marine, color: #8E44ADFF
+  - name: red legion line, effective: 64, strength: 23, x: 2, z: 31, unit: marine, color: #A93226FF
+  - name: red legion line, effective: 67, strength: 23, x: -2, z: 65, unit: marine, color: #7D3C98FF
+  - name: red legion line, effective: 69, strength: 23, x: -2, z: 99, unit: marine, color: #B03A5BFF
+  - name: red legion chargers, effective: 40, strength: 23, x: 4, z: 139, unit: grav_skimmer, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: red legion left column, effective: 46, strength: 23, x: -5, z: 167, unit: marine, color: #A93226FF, shape: column
+  - name: red legion right column, effective: 46, strength: 23, x: 5, z: 169, unit: marine, color: #C0392BFF, shape: column
+  - name: red legion left column, effective: 48, strength: 23, x: -5, z: 201, unit: marine, color: #B03A5BFF, shape: column
+  - name: red legion right column, effective: 48, strength: 23, x: 5, z: 203, unit: marine, color: #C0392BFF, shape: column
+  - name: red legion wedge, effective: 73, strength: 23, x: -2, z: 212, unit: marine, color: #B03A5BFF, shape: wedge
+  - name: red legion line, effective: 84, strength: 23, x: -2, z: 235, unit: marine, color: #8E44ADFF
+  - name: red legion line, effective: 76, strength: 23, x: -4, z: 246, unit: marine, color: #7D3C98FF
+  - name: red legion left column, effective: 51, strength: 23, x: -5, z: 269, unit: marine, color: #8E44ADFF, shape: column
+  - name: red legion right column, effective: 51, strength: 23, x: 5, z: 271, unit: marine, color: #8E44ADFF, shape: column
+  - name: red legion line, effective: 77, strength: 23, x: 4, z: 280, unit: marine, color: #D35400FF
+  - name: red legion van, effective: 59, strength: 23, x: 0, z: 303, unit: marine, color: #B03A5BFF
+  - name: red legion rear, effective: 59, strength: 23, x: 0, z: 314, unit: marine, color: #D35400FF
+  - name: red legion van, effective: 61, strength: 23, x: 2, z: 337, unit: marine, color: #8E44ADFF
+  - name: red legion rear, effective: 61, strength: 23, x: -2, z: 348, unit: marine, color: #A93226FF
+  - name: red legion skirmishers, effective: 65, strength: 23, x: 0, z: 348, unit: marine, color: #B03A5BFF, shape: loose
+  - name: red legion van, effective: 64, strength: 23, x: -4, z: 371, unit: marine, color: #B03A5BFF
+  - name: red legion rear, effective: 64, strength: 23, x: 4, z: 382, unit: marine, color: #B03A5BFF
+  - name: red legion van, effective: 54, strength: 23, x: 2, z: 382, unit: marine, color: #7D3C98FF
+  - name: red legion rear, effective: 54, strength: 23, x: -2, z: 393, unit: marine, color: #7D3C98FF
+  - name: red legion van, effective: 67, strength: 23, x: -2, z: 405, unit: marine, color: #B03A5BFF
+  - name: red legion rear, effective: 67, strength: 23, x: 2, z: 416, unit: marine, color: #A93226FF
+  - name: red legion van, effective: 68, strength: 23, x: 0, z: 439, unit: marine, color: #7D3C98FF
+  - name: red legion rear, effective: 68, strength: 23, x: 0, z: 450, unit: marine, color: #C0392BFF
+  - name: red legion line, effective: 88, strength: 23, x: 2, z: 450, unit: marine, color: #A93226FF
+  - name: red legion skirmishers, effective: 86, strength: 23, x: 0, z: 473, unit: marine, color: #7D3C98FF, shape: loose
+  - name: red legion line, effective: 89, strength: 23, x: -4, z: 484, unit: marine, color: #C0392BFF
+  - name: red legion wedge, effective: 113, strength: 23, x: -2, z: 507, unit: marine, color: #A93226FF, shape: wedge
+  - name: red legion line, effective: 115, strength: 23, x: 2, z: 541, unit: marine, color: #C0392BFF
+  - name: red legion van, effective: 61, strength: 23, x: 4, z: 552, unit: marine, color: #A93226FF
+  - name: red legion rear, effective: 61, strength: 23, x: -4, z: 563, unit: marine, color: #D35400FF
+  - name: red legion left column, effective: 70, strength: 23, x: -5, z: 575, unit: marine, color: #C0392BFF, shape: column
+  - name: red legion right column, effective: 70, strength: 23, x: 5, z: 577, unit: marine, color: #A93226FF, shape: column
+  - name: red legion van, effective: 78, strength: 23, x: 4, z: 609, unit: marine, color: #D35400FF
+  - name: red legion rear, effective: 78, strength: 23, x: -4, z: 620, unit: marine, color: #8E44ADFF
+  - name: red legion household guard, effective: 192, strength: 23, x: 0, z: 636, unit: marine, color: #8E44ADFF
 
 bosses:
-  - name: Red Legion Lieutenant, power: 6031, x: 0, z: 146, rank: mini, unit: grav_skimmer
-  - name: Red Legion Lieutenant, power: 7578, x: -4, z: 282, rank: mini, unit: grav_skimmer
-  - name: Red Legion Champion, power: 18095, x: 3, z: 354, rank: big, unit: grav_skimmer
-  - name: Red Legion Lieutenant, power: 9124, x: -4, z: 418, rank: mini, unit: grav_skimmer
-  - name: Red Legion Lieutenant, power: 10672, x: 0, z: 554, rank: mini, unit: grav_skimmer
-  - name: The Summit Lord, power: 37584, x: 0, z: 654, rank: ultra, unit: carrier@starfaring
+  - name: Red Legion Lieutenant, power: 5431, x: 0, z: 146, rank: mini, unit: grav_skimmer
+  - name: Red Legion Lieutenant, power: 6825, x: -4, z: 282, rank: mini, unit: grav_skimmer
+  - name: Red Legion Champion, power: 16296, x: 3, z: 354, rank: big, unit: grav_skimmer
+  - name: Red Legion Lieutenant, power: 8217, x: -4, z: 418, rank: mini, unit: grav_skimmer
+  - name: Red Legion Lieutenant, power: 9611, x: 0, z: 554, rank: mini, unit: grav_skimmer
+  - name: The Summit Lord, power: 33848, x: 0, z: 654, rank: ultra, unit: carrier@starfaring
+  - name: Turret, power: 6093, x: -4, z: 107, rank: mini, structure: turret
+  - name: Bunker, power: 13539, x: -3, z: 331, rank: big, structure: bunker
+  - name: Fort, power: 13539, x: -3, z: 502, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 29
-  - kind: air_defence, x: 10, z: 147, health: 1, power: 34
-  - kind: air_defence, x: 10, z: 242, health: 1, power: 34
-  - kind: tower, x: 10, z: 310, health: 1, power: 29
-  - kind: tower, x: -10, z: 412, health: 1, power: 29
-  - kind: tower, x: 10, z: 446, health: 1, power: 29
-  - kind: redoubt, x: -10, z: 453, health: 2, power: 38
-  - kind: redoubt, x: 10, z: 582, health: 2, power: 38
+  - kind: tower, x: -10, z: 140, health: 1, power: 26
+  - kind: air_defence, x: 10, z: 147, health: 1, power: 31
+  - kind: air_defence, x: 10, z: 242, health: 1, power: 31
+  - kind: tower, x: 10, z: 310, health: 1, power: 26
+  - kind: tower, x: -10, z: 412, health: 1, power: 26
+  - kind: tower, x: 10, z: 446, health: 1, power: 26
+  - kind: redoubt, x: -10, z: 453, health: 2, power: 34
+  - kind: redoubt, x: 10, z: 582, health: 2, power: 34

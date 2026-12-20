@@ -60,62 +60,65 @@ cards:
   - op: plus, param: unit, val: 2, x: 6, z: 664, unit: air
 
 enemy_brigades:
-  - name: horizon line, effective: 167, strength: 26, x: -2, z: 31, unit: shock_marine, color: #B03A5BFF
-  - name: horizon van, effective: 112, strength: 26, x: -2, z: 65, unit: shock_marine, color: #B03A5BFF
-  - name: horizon rear, effective: 112, strength: 26, x: 2, z: 76, unit: shock_marine, color: #C0392BFF
-  - name: horizon wedge, effective: 182, strength: 26, x: 4, z: 99, unit: shock_marine, color: #D35400FF, shape: wedge
-  - name: horizon line, effective: 189, strength: 26, x: -4, z: 133, unit: shock_marine, color: #8E44ADFF
-  - name: horizon line, effective: 182, strength: 26, x: 4, z: 144, unit: shock_marine, color: #7D3C98FF
-  - name: horizon van, effective: 127, strength: 26, x: -2, z: 167, unit: shock_marine, color: #8E44ADFF
-  - name: horizon rear, effective: 127, strength: 26, x: 2, z: 178, unit: shock_marine, color: #B03A5BFF
-  - name: horizon left column, effective: 122, strength: 26, x: -5, z: 201, unit: shock_marine, color: #7D3C98FF, shape: column
-  - name: horizon right column, effective: 122, strength: 26, x: 5, z: 203, unit: shock_marine, color: #8E44ADFF, shape: column
-  - name: horizon wedge, effective: 189, strength: 26, x: 2, z: 212, unit: shock_marine, color: #D35400FF, shape: wedge
-  - name: horizon skirmishers, effective: 172, strength: 26, x: 0, z: 235, unit: shock_marine, color: #8E44ADFF, shape: loose
-  - name: horizon van, effective: 127, strength: 26, x: -4, z: 246, unit: shock_marine, color: #A93226FF
-  - name: horizon rear, effective: 127, strength: 26, x: 4, z: 257, unit: shock_marine, color: #B03A5BFF
-  - name: horizon left column, effective: 129, strength: 26, x: -5, z: 269, unit: shock_marine, color: #D35400FF, shape: column
-  - name: horizon right column, effective: 129, strength: 26, x: 5, z: 271, unit: shock_marine, color: #7D3C98FF, shape: column
-  - name: horizon van, effective: 149, strength: 26, x: 0, z: 303, unit: shock_marine, color: #B03A5BFF
-  - name: horizon rear, effective: 149, strength: 26, x: 0, z: 314, unit: shock_marine, color: #8E44ADFF
-  - name: horizon wedge, effective: 204, strength: 26, x: -4, z: 314, unit: shock_marine, color: #B03A5BFF, shape: wedge
-  - name: horizon line, effective: 234, strength: 26, x: 4, z: 337, unit: shock_marine, color: #8E44ADFF
-  - name: horizon left column, effective: 122, strength: 26, x: -5, z: 348, unit: shock_marine, color: #8E44ADFF, shape: column
-  - name: horizon right column, effective: 122, strength: 26, x: 5, z: 350, unit: shock_marine, color: #B03A5BFF, shape: column
-  - name: horizon skirmishers, effective: 194, strength: 26, x: 0, z: 371, unit: shock_marine, color: #B03A5BFF, shape: loose
-  - name: horizon skirmishers, effective: 172, strength: 26, x: 0, z: 382, unit: shock_marine, color: #8E44ADFF, shape: loose
-  - name: horizon chargers, effective: 137, strength: 26, x: 4, z: 411, unit: shock_marine, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: horizon skirmishers, effective: 174, strength: 26, x: 0, z: 416, unit: shock_marine, color: #7D3C98FF, shape: loose
-  - name: horizon skirmishers, effective: 204, strength: 26, x: 0, z: 439, unit: shock_marine, color: #C0392BFF, shape: loose
-  - name: horizon line, effective: 260, strength: 26, x: 0, z: 473, unit: shock_marine, color: #7D3C98FF
-  - name: horizon left column, effective: 164, strength: 26, x: -5, z: 507, unit: shock_marine, color: #B03A5BFF, shape: column
-  - name: horizon right column, effective: 164, strength: 26, x: 5, z: 509, unit: shock_marine, color: #C0392BFF, shape: column
-  - name: horizon wedge, effective: 260, strength: 26, x: -4, z: 541, unit: shock_marine, color: #D35400FF, shape: wedge
-  - name: horizon van, effective: 152, strength: 26, x: 0, z: 552, unit: shock_marine, color: #8E44ADFF
-  - name: horizon rear, effective: 152, strength: 26, x: 0, z: 563, unit: shock_marine, color: #B03A5BFF
-  - name: horizon van, effective: 187, strength: 26, x: 4, z: 575, unit: shock_marine, color: #D35400FF
-  - name: horizon rear, effective: 187, strength: 26, x: -4, z: 586, unit: shock_marine, color: #C0392BFF
-  - name: horizon skirmishers, effective: 234, strength: 26, x: 0, z: 609, unit: shock_marine, color: #D35400FF, shape: loose
-  - name: horizon wedge, effective: 244, strength: 26, x: 2, z: 620, unit: shock_marine, color: #D35400FF, shape: wedge
-  - name: horizon wedge, effective: 260, strength: 26, x: 4, z: 643, unit: shock_marine, color: #C0392BFF, shape: wedge
-  - name: horizon skirmishers, effective: 244, strength: 26, x: 0, z: 677, unit: shock_marine, color: #D35400FF, shape: loose
-  - name: horizon wedge, effective: 251, strength: 26, x: 2, z: 688, unit: shock_marine, color: #D35400FF, shape: wedge
-  - name: horizon household guard, effective: 260, strength: 26, x: 0, z: 704, unit: shock_marine, color: #D35400FF
+  - name: horizon line, effective: 149, strength: 26, x: -2, z: 31, unit: shock_marine, color: #B03A5BFF
+  - name: horizon van, effective: 100, strength: 26, x: -2, z: 65, unit: shock_marine, color: #B03A5BFF
+  - name: horizon rear, effective: 100, strength: 26, x: 2, z: 76, unit: shock_marine, color: #C0392BFF
+  - name: horizon wedge, effective: 163, strength: 26, x: 4, z: 99, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: horizon line, effective: 169, strength: 26, x: -4, z: 133, unit: shock_marine, color: #8E44ADFF
+  - name: horizon line, effective: 163, strength: 26, x: 4, z: 144, unit: shock_marine, color: #7D3C98FF
+  - name: horizon van, effective: 113, strength: 26, x: -2, z: 167, unit: shock_marine, color: #8E44ADFF
+  - name: horizon rear, effective: 113, strength: 26, x: 2, z: 178, unit: shock_marine, color: #B03A5BFF
+  - name: horizon left column, effective: 109, strength: 26, x: -5, z: 201, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: horizon right column, effective: 109, strength: 26, x: 5, z: 203, unit: shock_marine, color: #8E44ADFF, shape: column
+  - name: horizon wedge, effective: 169, strength: 26, x: 2, z: 212, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: horizon skirmishers, effective: 154, strength: 26, x: 0, z: 235, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: horizon van, effective: 113, strength: 26, x: -4, z: 246, unit: shock_marine, color: #A93226FF
+  - name: horizon rear, effective: 113, strength: 26, x: 4, z: 257, unit: shock_marine, color: #B03A5BFF
+  - name: horizon left column, effective: 115, strength: 26, x: -5, z: 269, unit: shock_marine, color: #D35400FF, shape: column
+  - name: horizon right column, effective: 115, strength: 26, x: 5, z: 271, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: horizon van, effective: 133, strength: 26, x: 0, z: 303, unit: shock_marine, color: #B03A5BFF
+  - name: horizon rear, effective: 133, strength: 26, x: 0, z: 314, unit: shock_marine, color: #8E44ADFF
+  - name: horizon wedge, effective: 182, strength: 26, x: -4, z: 314, unit: shock_marine, color: #B03A5BFF, shape: wedge
+  - name: horizon line, effective: 209, strength: 26, x: 4, z: 337, unit: shock_marine, color: #8E44ADFF
+  - name: horizon left column, effective: 109, strength: 26, x: -5, z: 348, unit: shock_marine, color: #8E44ADFF, shape: column
+  - name: horizon right column, effective: 109, strength: 26, x: 5, z: 350, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: horizon skirmishers, effective: 173, strength: 26, x: 0, z: 371, unit: shock_marine, color: #B03A5BFF, shape: loose
+  - name: horizon skirmishers, effective: 154, strength: 26, x: 0, z: 382, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: horizon chargers, effective: 122, strength: 26, x: 4, z: 411, unit: shock_marine, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: horizon skirmishers, effective: 156, strength: 26, x: 0, z: 416, unit: shock_marine, color: #7D3C98FF, shape: loose
+  - name: horizon skirmishers, effective: 182, strength: 26, x: 0, z: 439, unit: shock_marine, color: #C0392BFF, shape: loose
+  - name: horizon line, effective: 232, strength: 26, x: 0, z: 473, unit: shock_marine, color: #7D3C98FF
+  - name: horizon left column, effective: 147, strength: 26, x: -5, z: 507, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: horizon right column, effective: 147, strength: 26, x: 5, z: 509, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: horizon wedge, effective: 232, strength: 26, x: -4, z: 541, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: horizon van, effective: 136, strength: 26, x: 0, z: 552, unit: shock_marine, color: #8E44ADFF
+  - name: horizon rear, effective: 136, strength: 26, x: 0, z: 563, unit: shock_marine, color: #B03A5BFF
+  - name: horizon van, effective: 167, strength: 26, x: 4, z: 575, unit: shock_marine, color: #D35400FF
+  - name: horizon rear, effective: 167, strength: 26, x: -4, z: 586, unit: shock_marine, color: #C0392BFF
+  - name: horizon skirmishers, effective: 209, strength: 26, x: 0, z: 609, unit: shock_marine, color: #D35400FF, shape: loose
+  - name: horizon wedge, effective: 218, strength: 26, x: 2, z: 620, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: horizon wedge, effective: 232, strength: 26, x: 4, z: 643, unit: shock_marine, color: #C0392BFF, shape: wedge
+  - name: horizon skirmishers, effective: 218, strength: 26, x: 0, z: 677, unit: shock_marine, color: #D35400FF, shape: loose
+  - name: horizon wedge, effective: 224, strength: 26, x: 2, z: 688, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: horizon household guard, effective: 232, strength: 26, x: 0, z: 704, unit: shock_marine, color: #D35400FF
 
 bosses:
-  - name: Horizon Lieutenant, power: 15115, x: 0, z: 146, rank: mini, unit: battleship
-  - name: Horizon Lieutenant, power: 18672, x: 4, z: 282, rank: mini, unit: battleship
-  - name: Horizon Champion, power: 46238, x: 3, z: 388, rank: big, unit: battleship
-  - name: Horizon Lieutenant, power: 22229, x: 4, z: 418, rank: mini, unit: battleship
-  - name: Horizon Lieutenant, power: 25783, x: -4, z: 554, rank: mini, unit: battleship
-  - name: The Final Sovereign, power: 96033, x: 0, z: 722, rank: ultra, unit: battleship
+  - name: Horizon Lieutenant, power: 13508, x: 0, z: 146, rank: mini, unit: battleship
+  - name: Horizon Lieutenant, power: 16687, x: 4, z: 282, rank: mini, unit: battleship
+  - name: Horizon Champion, power: 41322, x: 3, z: 388, rank: big, unit: battleship
+  - name: Horizon Lieutenant, power: 19866, x: 4, z: 418, rank: mini, unit: battleship
+  - name: Horizon Lieutenant, power: 23042, x: -4, z: 554, rank: mini, unit: battleship
+  - name: The Final Sovereign, power: 85823, x: 0, z: 722, rank: ultra, unit: battleship
+  - name: Turret, power: 15447, x: 0, z: 197, rank: mini, structure: turret
+  - name: Bunker, power: 34329, x: -3, z: 435, rank: big, structure: bunker
+  - name: Fort, power: 34329, x: -3, z: 535, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 344, health: 1, power: 39
-  - kind: air_defence, x: 10, z: 378, health: 1, power: 45
-  - kind: tower, x: 10, z: 514, health: 1, power: 39
-  - kind: redoubt, x: -10, z: 521, health: 2, power: 49
-  - kind: tower, x: -10, z: 548, health: 1, power: 39
-  - kind: tower, x: 10, z: 650, health: 1, power: 39
-  - kind: redoubt, x: -10, z: 657, health: 2, power: 49
-  - kind: air_defence, x: 10, z: 664, health: 1, power: 45
+  - kind: tower, x: -10, z: 344, health: 1, power: 35
+  - kind: air_defence, x: 10, z: 378, health: 1, power: 40
+  - kind: tower, x: 10, z: 514, health: 1, power: 35
+  - kind: redoubt, x: -10, z: 521, health: 2, power: 44
+  - kind: tower, x: -10, z: 548, health: 1, power: 35
+  - kind: tower, x: 10, z: 650, health: 1, power: 35
+  - kind: redoubt, x: -10, z: 657, health: 2, power: 44
+  - kind: air_defence, x: 10, z: 664, health: 1, power: 40

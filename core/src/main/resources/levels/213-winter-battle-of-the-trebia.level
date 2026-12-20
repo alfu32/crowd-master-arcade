@@ -39,26 +39,27 @@ cards:
   - op: div, param: firepower, val: 2, x: 6, z: 290
 
 enemy_brigades:
-  - name: frostwater line, effective: 79, strength: 11, x: 0, z: 31, unit: hoplite, color: #7D3C98FF
-  - name: frostwater wedge, effective: 96, strength: 11, x: 0, z: 65, unit: archer, color: #D35400FF, shape: wedge
-  - name: frostwater wedge, effective: 117, strength: 11, x: -4, z: 99, unit: archer, color: #D35400FF, shape: wedge
-  - name: frostwater skirmishers, effective: 109, strength: 11, x: 0, z: 133, unit: hoplite, color: #8E44ADFF, shape: loose
-  - name: frostwater chargers, effective: 84, strength: 11, x: 4, z: 173, unit: horseman, color: #C0392BFF, shape: wedge, charge: 3
-  - name: frostwater van, effective: 113, strength: 11, x: 2, z: 201, unit: hoplite, color: #8E44ADFF
-  - name: frostwater rear, effective: 113, strength: 11, x: -2, z: 212, unit: archer, color: #8E44ADFF
-  - name: frostwater left column, effective: 84, strength: 11, x: -5, z: 212, unit: hoplite, color: #8E44ADFF, shape: column
-  - name: frostwater right column, effective: 84, strength: 11, x: 5, z: 214, unit: hoplite, color: #B03A5BFF, shape: column
-  - name: frostwater wedge, effective: 197, strength: 11, x: -4, z: 235, unit: hoplite, color: #A93226FF, shape: wedge
-  - name: frostwater line, effective: 148, strength: 11, x: 2, z: 246, unit: hoplite, color: #D35400FF
-  - name: frostwater line, effective: 213, strength: 11, x: -4, z: 269, unit: hoplite, color: #A93226FF
-  - name: frostwater wedge, effective: 232, strength: 11, x: -2, z: 303, unit: hoplite, color: #7D3C98FF, shape: wedge
-  - name: frostwater household guard, effective: 249, strength: 11, x: 0, z: 330, unit: archer, color: #A93226FF
+  - name: frostwater line, effective: 165, strength: 11, x: 0, z: 31, unit: hoplite, color: #7D3C98FF
+  - name: frostwater wedge, effective: 201, strength: 11, x: 0, z: 65, unit: archer, color: #D35400FF, shape: wedge
+  - name: frostwater wedge, effective: 245, strength: 11, x: -4, z: 99, unit: archer, color: #D35400FF, shape: wedge
+  - name: frostwater skirmishers, effective: 228, strength: 11, x: 0, z: 133, unit: hoplite, color: #8E44ADFF, shape: loose
+  - name: frostwater chargers, effective: 176, strength: 11, x: 4, z: 173, unit: horseman, color: #C0392BFF, shape: wedge, charge: 3
+  - name: frostwater van, effective: 236, strength: 11, x: 2, z: 201, unit: hoplite, color: #8E44ADFF
+  - name: frostwater rear, effective: 236, strength: 11, x: -2, z: 212, unit: archer, color: #8E44ADFF
+  - name: frostwater left column, effective: 176, strength: 11, x: -5, z: 212, unit: hoplite, color: #8E44ADFF, shape: column
+  - name: frostwater right column, effective: 176, strength: 11, x: 5, z: 214, unit: hoplite, color: #B03A5BFF, shape: column
+  - name: frostwater wedge, effective: 260, strength: 11, x: -4, z: 235, unit: hoplite, color: #A93226FF, shape: wedge
+  - name: frostwater line, effective: 260, strength: 11, x: 2, z: 246, unit: hoplite, color: #D35400FF
+  - name: frostwater line, effective: 260, strength: 11, x: -4, z: 269, unit: hoplite, color: #A93226FF
+  - name: frostwater wedge, effective: 260, strength: 11, x: -2, z: 303, unit: hoplite, color: #7D3C98FF, shape: wedge
+  - name: frostwater household guard, effective: 260, strength: 11, x: 0, z: 330, unit: archer, color: #A93226FF
 
 bosses:
-  - name: Frostwater Lieutenant, power: 3203, x: 4, z: 146, rank: mini, unit: cataphract
-  - name: Frostwater Lieutenant, power: 3895, x: 4, z: 214, rank: mini, unit: cataphract
-  - name: Frostwater Lieutenant, power: 4585, x: 0, z: 282, rank: mini, unit: cataphract
-  - name: The Cold Consul, power: 13654, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Frostwater Lieutenant, power: 6696, x: 4, z: 146, rank: mini, unit: cataphract
+  - name: Frostwater Lieutenant, power: 8143, x: 4, z: 214, rank: mini, unit: cataphract
+  - name: Frostwater Lieutenant, power: 9586, x: 0, z: 282, rank: mini, unit: cataphract
+  - name: The Cold Consul, power: 28546, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Tower, power: 5137, x: -4, z: 197, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 24
+  - kind: tower, x: 10, z: 242, health: 1, power: 34

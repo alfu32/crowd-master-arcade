@@ -70,10 +70,13 @@ bosses:
   - name: The Bone Mill, power: 900000, x: 0, z: 445, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
   - name: Lieutenant, power: 900000, x: 0, z: 123, rank: mini, unit: grav_skimmer
   - name: Lieutenant, power: 900000, x: 4, z: 246, rank: mini, unit: grav_skimmer
+  - name: Turret, power: 900000, x: 0, z: 143, rank: mini, structure: turret
+  - name: Bunker, power: 900000, x: -3, z: 262, rank: big, structure: bunker
+  - name: Fort, power: 900000, x: -3, z: 318, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 70, health: 1, power: 38
-  - kind: tower, x: 10, z: 132, health: 1, power: 38
-  - kind: air_defence, x: -10, z: 194, health: 1, power: 43
-  - kind: tower, x: 10, z: 256, health: 1, power: 38
-  - kind: redoubt, x: -10, z: 318, health: 2, power: 48
+  - kind: tower, x: -10, z: 70, health: 1, power: 53
+  - kind: tower, x: 10, z: 132, health: 1, power: 53
+  - kind: air_defence, x: -10, z: 194, health: 1, power: 60
+  - kind: tower, x: 10, z: 256, health: 1, power: 53
+  - kind: redoubt, x: -10, z: 318, health: 2, power: 60

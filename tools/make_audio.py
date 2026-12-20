@@ -52,11 +52,8 @@ SOUNDS = {
 }
 # Voices: CC0 recordings from freesound.org, by sound id.
 VOICES = {
-    "grunt": [("464486", 0, 0.57), ("413186", 0, 0.38), ("547209", 0, 0.32),
-              ("474651", 0, 0.58), ("474651", 1.31, 0.4), ("474651", 2.42, 0.31), ("474651", 3.49, 0.64)],
-    "death": [("416838", 0.15, 0.65), ("416839", 0, 1.03), ("554443", 0, 1.0),
-              ("577033", 0, 1.6), ("396801", 0, 1.37)],
-    "war_cry": [("621352", 0.3, 3.6)],
+    "heave": [("474651", 0, 0.58), ("474651", 1.31, 0.4), ("474651", 2.42, 0.31), ("474651", 3.49, 0.64)],
+    "death": [("416838", 0.15, 0.6), ("416839", 0, 0.7), ("554443", 0, 0.7)],
 }
 
 
@@ -77,9 +74,10 @@ def encode(source, target, start=0.0, length=None, level=False):
                               "-map_metadata", "-1", str(target)], check=True)
 
 
-shutil.rmtree(OUT, ignore_errors=True)
-(OUT / "sfx").mkdir(parents=True)
-(OUT / "music").mkdir()
+# The spoken quotes (tools/make_quotes.py) stay where they are.
+for folder in ("sfx", "music"):
+    shutil.rmtree(OUT / folder, ignore_errors=True)
+    (OUT / folder).mkdir(parents=True)
 index = []
 for name, variants in SOUNDS.items():
     for number, source in enumerate(variants, 1):

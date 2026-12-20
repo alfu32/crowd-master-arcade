@@ -52,45 +52,47 @@ cards:
   - op: div, param: manpower, val: 2, x: 3.5, z: 562
 
 enemy_brigades:
-  - name: helios line, effective: 50, strength: 21, x: 2, z: 31, unit: exo_trooper, color: #8E44ADFF
-  - name: helios van, effective: 32, strength: 21, x: -2, z: 65, unit: railgun_team, color: #D35400FF
-  - name: helios rear, effective: 32, strength: 21, x: 2, z: 76, unit: exo_trooper, color: #C0392BFF
-  - name: helios wedge, effective: 53, strength: 21, x: 0, z: 99, unit: railgun_team, color: #A93226FF, shape: wedge
-  - name: helios wedge, effective: 56, strength: 21, x: -4, z: 133, unit: railgun_team, color: #A93226FF, shape: wedge
-  - name: helios van, effective: 39, strength: 21, x: 0, z: 167, unit: railgun_team, color: #8E44ADFF
-  - name: helios rear, effective: 39, strength: 21, x: 0, z: 178, unit: exo_trooper, color: #A93226FF
-  - name: helios chargers, effective: 32, strength: 21, x: 2, z: 184, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: helios chargers, effective: 35, strength: 21, x: 0, z: 207, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: helios chargers, effective: 32, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
-  - name: helios line, effective: 66, strength: 21, x: -2, z: 235, unit: exo_trooper, color: #D35400FF
-  - name: helios wedge, effective: 71, strength: 21, x: 4, z: 269, unit: railgun_team, color: #7D3C98FF, shape: wedge
-  - name: helios chargers, effective: 39, strength: 21, x: 2, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: helios skirmishers, effective: 60, strength: 21, x: 0, z: 337, unit: exo_trooper, color: #A93226FF, shape: loose
-  - name: helios chargers, effective: 42, strength: 21, x: 4, z: 377, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
-  - name: helios wedge, effective: 81, strength: 21, x: -4, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: helios left column, effective: 50, strength: 21, x: -5, z: 439, unit: railgun_team, color: #A93226FF, shape: column
-  - name: helios right column, effective: 50, strength: 21, x: 5, z: 441, unit: railgun_team, color: #A93226FF, shape: column
-  - name: helios chargers, effective: 39, strength: 21, x: 0, z: 456, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: helios chargers, effective: 50, strength: 21, x: -4, z: 479, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: helios wedge, effective: 71, strength: 21, x: 4, z: 484, unit: exo_trooper, color: #B03A5BFF, shape: wedge
-  - name: helios wedge, effective: 92, strength: 21, x: 2, z: 507, unit: exo_trooper, color: #D35400FF, shape: wedge
-  - name: helios chargers, effective: 53, strength: 21, x: 4, z: 547, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
-  - name: helios wedge, effective: 77, strength: 21, x: 0, z: 552, unit: railgun_team, color: #D35400FF, shape: wedge
-  - name: helios wedge, effective: 98, strength: 21, x: -4, z: 575, unit: exo_trooper, color: #8E44ADFF, shape: wedge
-  - name: helios household guard, effective: 148, strength: 21, x: 0, z: 602, unit: railgun_team, color: #C0392BFF
+  - name: helios line, effective: 53, strength: 21, x: 2, z: 31, unit: exo_trooper, color: #8E44ADFF
+  - name: helios van, effective: 34, strength: 21, x: -2, z: 65, unit: railgun_team, color: #D35400FF
+  - name: helios rear, effective: 34, strength: 21, x: 2, z: 76, unit: exo_trooper, color: #C0392BFF
+  - name: helios wedge, effective: 56, strength: 21, x: 0, z: 99, unit: railgun_team, color: #A93226FF, shape: wedge
+  - name: helios wedge, effective: 59, strength: 21, x: -4, z: 133, unit: railgun_team, color: #A93226FF, shape: wedge
+  - name: helios van, effective: 41, strength: 21, x: 0, z: 167, unit: railgun_team, color: #8E44ADFF
+  - name: helios rear, effective: 41, strength: 21, x: 0, z: 178, unit: exo_trooper, color: #A93226FF
+  - name: helios chargers, effective: 34, strength: 21, x: 2, z: 184, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: helios chargers, effective: 37, strength: 21, x: 0, z: 207, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: helios chargers, effective: 34, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
+  - name: helios line, effective: 70, strength: 21, x: -2, z: 235, unit: exo_trooper, color: #D35400FF
+  - name: helios wedge, effective: 75, strength: 21, x: 4, z: 269, unit: railgun_team, color: #7D3C98FF, shape: wedge
+  - name: helios chargers, effective: 41, strength: 21, x: 2, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: helios skirmishers, effective: 63, strength: 21, x: 0, z: 337, unit: exo_trooper, color: #A93226FF, shape: loose
+  - name: helios chargers, effective: 44, strength: 21, x: 4, z: 377, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 85, strength: 21, x: -4, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: helios left column, effective: 53, strength: 21, x: -5, z: 439, unit: railgun_team, color: #A93226FF, shape: column
+  - name: helios right column, effective: 53, strength: 21, x: 5, z: 441, unit: railgun_team, color: #A93226FF, shape: column
+  - name: helios chargers, effective: 41, strength: 21, x: 0, z: 456, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: helios chargers, effective: 53, strength: 21, x: -4, z: 479, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 75, strength: 21, x: 4, z: 484, unit: exo_trooper, color: #B03A5BFF, shape: wedge
+  - name: helios wedge, effective: 97, strength: 21, x: 2, z: 507, unit: exo_trooper, color: #D35400FF, shape: wedge
+  - name: helios chargers, effective: 56, strength: 21, x: 4, z: 547, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 81, strength: 21, x: 0, z: 552, unit: railgun_team, color: #D35400FF, shape: wedge
+  - name: helios wedge, effective: 103, strength: 21, x: -4, z: 575, unit: exo_trooper, color: #8E44ADFF, shape: wedge
+  - name: helios household guard, effective: 156, strength: 21, x: 0, z: 602, unit: railgun_team, color: #C0392BFF
 
 bosses:
-  - name: Helios Lieutenant, power: 3951, x: 0, z: 146, rank: mini, unit: fusion_tank
-  - name: Helios Lieutenant, power: 5013, x: -4, z: 282, rank: mini, unit: fusion_tank
-  - name: Helios Champion, power: 11720, x: 3, z: 320, rank: big, unit: fusion_tank
-  - name: Helios Lieutenant, power: 6074, x: -4, z: 418, rank: mini, unit: fusion_tank
-  - name: Helios Lieutenant, power: 7136, x: 0, z: 554, rank: mini, unit: fusion_tank
-  - name: The Sun Warden, power: 28857, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
+  - name: Helios Lieutenant, power: 4165, x: 0, z: 146, rank: mini, unit: fusion_tank
+  - name: Helios Lieutenant, power: 5285, x: -4, z: 282, rank: mini, unit: fusion_tank
+  - name: Helios Champion, power: 12356, x: 3, z: 320, rank: big, unit: fusion_tank
+  - name: Helios Lieutenant, power: 6403, x: -4, z: 418, rank: mini, unit: fusion_tank
+  - name: Helios Lieutenant, power: 7523, x: 0, z: 554, rank: mini, unit: fusion_tank
+  - name: Citadel of The Sun Warden, power: 30422, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion, structure: citadel
+  - name: Bunker, power: 12168, x: -3, z: 234, rank: big, structure: bunker
+  - name: Fort, power: 12168, x: -3, z: 369, rank: big, structure: fort
 
 emplacements:
-  - kind: air_defence, x: -10, z: 140, health: 1, power: 22
-  - kind: air_defence, x: -10, z: 208, health: 1, power: 22
-  - kind: tower, x: 10, z: 310, health: 1, power: 19
-  - kind: tower, x: 10, z: 378, health: 1, power: 19
-  - kind: tower, x: -10, z: 385, health: 1, power: 19
-  - kind: redoubt, x: -10, z: 548, health: 2, power: 25
+  - kind: air_defence, x: -10, z: 140, health: 1, power: 23
+  - kind: air_defence, x: -10, z: 208, health: 1, power: 23
+  - kind: tower, x: 10, z: 310, health: 1, power: 20
+  - kind: tower, x: 10, z: 378, health: 1, power: 20
+  - kind: tower, x: -10, z: 385, health: 1, power: 20
+  - kind: redoubt, x: -10, z: 548, health: 2, power: 26

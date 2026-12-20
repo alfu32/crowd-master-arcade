@@ -60,49 +60,51 @@ cards:
   - op: plus, param: unit, val: 3, x: 6, z: 562, unit: air
 
 enemy_brigades:
-  - name: belt line, effective: 77, strength: 22, x: 0, z: 31, unit: beam_trooper, color: #8E44ADFF
-  - name: belt van, effective: 53, strength: 22, x: 4, z: 65, unit: beam_trooper, color: #D35400FF
-  - name: belt rear, effective: 53, strength: 22, x: -4, z: 76, unit: beam_trooper, color: #7D3C98FF
-  - name: belt line, effective: 85, strength: 22, x: 2, z: 99, unit: beam_trooper, color: #8E44ADFF
-  - name: belt left column, effective: 55, strength: 22, x: -5, z: 133, unit: beam_trooper, color: #8E44ADFF, shape: column
-  - name: belt right column, effective: 55, strength: 22, x: 5, z: 135, unit: beam_trooper, color: #C0392BFF, shape: column
-  - name: belt wedge, effective: 96, strength: 22, x: -4, z: 167, unit: beam_trooper, color: #B03A5BFF, shape: wedge
-  - name: belt line, effective: 99, strength: 22, x: -2, z: 201, unit: beam_trooper, color: #7D3C98FF
-  - name: belt wedge, effective: 105, strength: 22, x: 2, z: 235, unit: beam_trooper, color: #B03A5BFF, shape: wedge
-  - name: belt wedge, effective: 110, strength: 22, x: 4, z: 269, unit: beam_trooper, color: #7D3C98FF, shape: wedge
-  - name: belt van, effective: 63, strength: 22, x: -4, z: 280, unit: beam_trooper, color: #C0392BFF
-  - name: belt rear, effective: 63, strength: 22, x: 4, z: 291, unit: beam_trooper, color: #8E44ADFF
-  - name: belt chargers, effective: 63, strength: 22, x: 2, z: 309, unit: beam_trooper, color: #D35400FF, shape: wedge, charge: 2
-  - name: belt skirmishers, effective: 96, strength: 22, x: 0, z: 337, unit: beam_trooper, color: #8E44ADFF, shape: loose
-  - name: belt left column, effective: 61, strength: 22, x: -5, z: 348, unit: beam_trooper, color: #D35400FF, shape: column
-  - name: belt right column, effective: 61, strength: 22, x: 5, z: 350, unit: beam_trooper, color: #C0392BFF, shape: column
-  - name: belt line, effective: 123, strength: 22, x: 4, z: 371, unit: beam_trooper, color: #7D3C98FF
-  - name: belt wedge, effective: 129, strength: 22, x: 0, z: 405, unit: beam_trooper, color: #B03A5BFF, shape: wedge
-  - name: belt left column, effective: 79, strength: 22, x: -5, z: 439, unit: beam_trooper, color: #7D3C98FF, shape: column
-  - name: belt right column, effective: 79, strength: 22, x: 5, z: 441, unit: beam_trooper, color: #8E44ADFF, shape: column
-  - name: belt wedge, effective: 138, strength: 22, x: -4, z: 473, unit: beam_trooper, color: #A93226FF, shape: wedge
-  - name: belt chargers, effective: 79, strength: 22, x: -4, z: 513, unit: beam_trooper, color: #A93226FF, shape: wedge, charge: 2
-  - name: belt wedge, effective: 116, strength: 22, x: -2, z: 518, unit: beam_trooper, color: #7D3C98FF, shape: wedge
-  - name: belt left column, effective: 90, strength: 22, x: -5, z: 541, unit: beam_trooper, color: #B03A5BFF, shape: column
-  - name: belt right column, effective: 90, strength: 22, x: 5, z: 543, unit: beam_trooper, color: #C0392BFF, shape: column
-  - name: belt skirmishers, effective: 96, strength: 22, x: 0, z: 552, unit: beam_trooper, color: #B03A5BFF, shape: loose
-  - name: belt wedge, effective: 153, strength: 22, x: -4, z: 575, unit: beam_trooper, color: #8E44ADFF, shape: wedge
-  - name: belt line, effective: 122, strength: 22, x: -2, z: 586, unit: beam_trooper, color: #B03A5BFF
-  - name: belt household guard, effective: 236, strength: 22, x: 0, z: 602, unit: beam_trooper, color: #7D3C98FF
+  - name: belt line, effective: 75, strength: 22, x: 0, z: 31, unit: beam_trooper, color: #8E44ADFF
+  - name: belt van, effective: 51, strength: 22, x: 4, z: 65, unit: beam_trooper, color: #D35400FF
+  - name: belt rear, effective: 51, strength: 22, x: -4, z: 76, unit: beam_trooper, color: #7D3C98FF
+  - name: belt line, effective: 83, strength: 22, x: 2, z: 99, unit: beam_trooper, color: #8E44ADFF
+  - name: belt left column, effective: 53, strength: 22, x: -5, z: 133, unit: beam_trooper, color: #8E44ADFF, shape: column
+  - name: belt right column, effective: 53, strength: 22, x: 5, z: 135, unit: beam_trooper, color: #C0392BFF, shape: column
+  - name: belt wedge, effective: 93, strength: 22, x: -4, z: 167, unit: beam_trooper, color: #B03A5BFF, shape: wedge
+  - name: belt line, effective: 96, strength: 22, x: -2, z: 201, unit: beam_trooper, color: #7D3C98FF
+  - name: belt wedge, effective: 102, strength: 22, x: 2, z: 235, unit: beam_trooper, color: #B03A5BFF, shape: wedge
+  - name: belt wedge, effective: 107, strength: 22, x: 4, z: 269, unit: beam_trooper, color: #7D3C98FF, shape: wedge
+  - name: belt van, effective: 61, strength: 22, x: -4, z: 280, unit: beam_trooper, color: #C0392BFF
+  - name: belt rear, effective: 61, strength: 22, x: 4, z: 291, unit: beam_trooper, color: #8E44ADFF
+  - name: belt chargers, effective: 61, strength: 22, x: 2, z: 309, unit: beam_trooper, color: #D35400FF, shape: wedge, charge: 2
+  - name: belt skirmishers, effective: 93, strength: 22, x: 0, z: 337, unit: beam_trooper, color: #8E44ADFF, shape: loose
+  - name: belt left column, effective: 59, strength: 22, x: -5, z: 348, unit: beam_trooper, color: #D35400FF, shape: column
+  - name: belt right column, effective: 59, strength: 22, x: 5, z: 350, unit: beam_trooper, color: #C0392BFF, shape: column
+  - name: belt line, effective: 119, strength: 22, x: 4, z: 371, unit: beam_trooper, color: #7D3C98FF
+  - name: belt wedge, effective: 125, strength: 22, x: 0, z: 405, unit: beam_trooper, color: #B03A5BFF, shape: wedge
+  - name: belt left column, effective: 77, strength: 22, x: -5, z: 439, unit: beam_trooper, color: #7D3C98FF, shape: column
+  - name: belt right column, effective: 77, strength: 22, x: 5, z: 441, unit: beam_trooper, color: #8E44ADFF, shape: column
+  - name: belt wedge, effective: 134, strength: 22, x: -4, z: 473, unit: beam_trooper, color: #A93226FF, shape: wedge
+  - name: belt chargers, effective: 77, strength: 22, x: -4, z: 513, unit: beam_trooper, color: #A93226FF, shape: wedge, charge: 2
+  - name: belt wedge, effective: 113, strength: 22, x: -2, z: 518, unit: beam_trooper, color: #7D3C98FF, shape: wedge
+  - name: belt left column, effective: 87, strength: 22, x: -5, z: 541, unit: beam_trooper, color: #B03A5BFF, shape: column
+  - name: belt right column, effective: 87, strength: 22, x: 5, z: 543, unit: beam_trooper, color: #C0392BFF, shape: column
+  - name: belt skirmishers, effective: 93, strength: 22, x: 0, z: 552, unit: beam_trooper, color: #B03A5BFF, shape: loose
+  - name: belt wedge, effective: 149, strength: 22, x: -4, z: 575, unit: beam_trooper, color: #8E44ADFF, shape: wedge
+  - name: belt line, effective: 118, strength: 22, x: -2, z: 586, unit: beam_trooper, color: #B03A5BFF
+  - name: belt household guard, effective: 229, strength: 22, x: 0, z: 602, unit: beam_trooper, color: #7D3C98FF
 
 bosses:
-  - name: Belt Lieutenant, power: 6515, x: 0, z: 146, rank: mini, unit: grav_tank
-  - name: Belt Lieutenant, power: 8262, x: -4, z: 282, rank: mini, unit: grav_tank
-  - name: Belt Champion, power: 19325, x: 3, z: 320, rank: big, unit: space_frigate
-  - name: Belt Lieutenant, power: 10012, x: 0, z: 418, rank: mini, unit: grav_tank
-  - name: Belt Lieutenant, power: 11763, x: 0, z: 554, rank: mini, unit: grav_tank
-  - name: The Blockade Master, power: 40139, x: 0, z: 620, rank: ultra, unit: space_frigate
+  - name: Belt Lieutenant, power: 6327, x: 0, z: 146, rank: mini, unit: grav_tank
+  - name: Belt Lieutenant, power: 8024, x: -4, z: 282, rank: mini, unit: grav_tank
+  - name: Belt Champion, power: 18769, x: 3, z: 320, rank: big, unit: space_frigate
+  - name: Belt Lieutenant, power: 9724, x: 0, z: 418, rank: mini, unit: grav_tank
+  - name: Belt Lieutenant, power: 11424, x: 0, z: 554, rank: mini, unit: grav_tank
+  - name: The Blockade Master, power: 38983, x: 0, z: 620, rank: ultra, unit: space_frigate
+  - name: Turret, power: 7017, x: 4, z: 127, rank: mini, structure: turret
+  - name: Bunker, power: 15593, x: -3, z: 450, rank: big, structure: bunker
 
 emplacements:
-  - kind: air_defence, x: -10, z: 140, health: 1, power: 32
-  - kind: tower, x: -10, z: 276, health: 1, power: 28
-  - kind: air_defence, x: -10, z: 344, health: 1, power: 32
-  - kind: redoubt, x: -10, z: 412, health: 2, power: 35
-  - kind: tower, x: 10, z: 514, health: 1, power: 28
-  - kind: tower, x: -10, z: 548, health: 1, power: 28
-  - kind: redoubt, x: 10, z: 555, health: 2, power: 35
+  - kind: air_defence, x: -10, z: 140, health: 1, power: 31
+  - kind: tower, x: -10, z: 276, health: 1, power: 27
+  - kind: air_defence, x: -10, z: 344, health: 1, power: 31
+  - kind: redoubt, x: -10, z: 412, health: 2, power: 34
+  - kind: tower, x: 10, z: 514, health: 1, power: 27
+  - kind: tower, x: -10, z: 548, health: 1, power: 27
+  - kind: redoubt, x: 10, z: 555, health: 2, power: 34

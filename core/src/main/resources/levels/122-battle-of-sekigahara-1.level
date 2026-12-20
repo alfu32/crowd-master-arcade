@@ -43,33 +43,34 @@ cards:
   - op: minus, param: soldierlife, val: 3, x: 6, z: 358
 
 enemy_brigades:
-  - name: western line, effective: 61, strength: 14, x: -2, z: 31, unit: arquebusier, color: #7D3C98FF
-  - name: western wedge, effective: 71, strength: 14, x: 4, z: 65, unit: arquebusier, color: #7D3C98FF, shape: wedge
-  - name: western chargers, effective: 43, strength: 14, x: 2, z: 105, unit: hussar, color: #D35400FF, shape: wedge, charge: 3
-  - name: western left column, effective: 53, strength: 14, x: -5, z: 133, unit: arquebusier, color: #8E44ADFF, shape: column
-  - name: western right column, effective: 53, strength: 14, x: 5, z: 135, unit: arquebusier, color: #D35400FF, shape: column
-  - name: western chargers, effective: 43, strength: 14, x: -2, z: 150, unit: hussar, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: western line, effective: 99, strength: 14, x: 0, z: 167, unit: arquebusier, color: #A93226FF
-  - name: western chargers, effective: 58, strength: 14, x: 0, z: 207, unit: hussar, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: western van, effective: 58, strength: 14, x: 4, z: 212, unit: arquebusier, color: #8E44ADFF
-  - name: western rear, effective: 58, strength: 14, x: -4, z: 223, unit: arquebusier, color: #7D3C98FF
-  - name: western line, effective: 120, strength: 14, x: 2, z: 235, unit: arquebusier, color: #C0392BFF
-  - name: western van, effective: 81, strength: 14, x: 2, z: 269, unit: arquebusier, color: #A93226FF
-  - name: western rear, effective: 81, strength: 14, x: -2, z: 280, unit: arquebusier, color: #A93226FF
-  - name: western line, effective: 137, strength: 14, x: 4, z: 303, unit: arquebusier, color: #D35400FF
-  - name: western line, effective: 109, strength: 14, x: 0, z: 314, unit: arquebusier, color: #8E44ADFF
-  - name: western line, effective: 147, strength: 14, x: 0, z: 337, unit: arquebusier, color: #7D3C98FF
-  - name: western chargers, effective: 84, strength: 14, x: -2, z: 377, unit: hussar, color: #D35400FF, shape: wedge, charge: 2
-  - name: western line, effective: 120, strength: 14, x: 0, z: 382, unit: arquebusier, color: #8E44ADFF
-  - name: western household guard, effective: 191, strength: 14, x: 0, z: 398, unit: arquebusier, color: #A93226FF
+  - name: western line, effective: 43, strength: 14, x: -2, z: 31, unit: arquebusier, color: #7D3C98FF
+  - name: western wedge, effective: 50, strength: 14, x: 4, z: 65, unit: arquebusier, color: #7D3C98FF, shape: wedge
+  - name: western chargers, effective: 30, strength: 14, x: 2, z: 105, unit: hussar, color: #D35400FF, shape: wedge, charge: 3
+  - name: western left column, effective: 37, strength: 14, x: -5, z: 133, unit: arquebusier, color: #8E44ADFF, shape: column
+  - name: western right column, effective: 37, strength: 14, x: 5, z: 135, unit: arquebusier, color: #D35400FF, shape: column
+  - name: western chargers, effective: 30, strength: 14, x: -2, z: 150, unit: hussar, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: western line, effective: 70, strength: 14, x: 0, z: 167, unit: arquebusier, color: #A93226FF
+  - name: western chargers, effective: 41, strength: 14, x: 0, z: 207, unit: hussar, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: western van, effective: 41, strength: 14, x: 4, z: 212, unit: arquebusier, color: #8E44ADFF
+  - name: western rear, effective: 41, strength: 14, x: -4, z: 223, unit: arquebusier, color: #7D3C98FF
+  - name: western line, effective: 85, strength: 14, x: 2, z: 235, unit: arquebusier, color: #C0392BFF
+  - name: western van, effective: 57, strength: 14, x: 2, z: 269, unit: arquebusier, color: #A93226FF
+  - name: western rear, effective: 57, strength: 14, x: -2, z: 280, unit: arquebusier, color: #A93226FF
+  - name: western line, effective: 97, strength: 14, x: 4, z: 303, unit: arquebusier, color: #D35400FF
+  - name: western line, effective: 77, strength: 14, x: 0, z: 314, unit: arquebusier, color: #8E44ADFF
+  - name: western line, effective: 104, strength: 14, x: 0, z: 337, unit: arquebusier, color: #7D3C98FF
+  - name: western chargers, effective: 59, strength: 14, x: -2, z: 377, unit: hussar, color: #D35400FF, shape: wedge, charge: 2
+  - name: western line, effective: 85, strength: 14, x: 0, z: 382, unit: arquebusier, color: #8E44ADFF
+  - name: western household guard, effective: 135, strength: 14, x: 0, z: 398, unit: arquebusier, color: #A93226FF
 
 bosses:
-  - name: Western Lieutenant, power: 3822, x: 4, z: 146, rank: mini, unit: cuirassier
-  - name: Western Champion, power: 10220, x: 3, z: 218, rank: big, unit: cuirassier
-  - name: Western Lieutenant, power: 5251, x: 4, z: 282, rank: mini, unit: cuirassier
-  - name: The Daimyo, power: 17295, x: 0, z: 416, rank: ultra, unit: bombard
+  - name: Western Lieutenant, power: 2704, x: 4, z: 146, rank: mini, unit: cuirassier
+  - name: Western Champion, power: 7230, x: 3, z: 218, rank: big, unit: cuirassier
+  - name: Western Lieutenant, power: 3715, x: 4, z: 282, rank: mini, unit: cuirassier
+  - name: The Daimyo, power: 12235, x: 0, z: 416, rank: ultra, unit: bombard
+  - name: Bunker, power: 4894, x: 3, z: 163, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: 10, z: 106, health: 1, power: 18
-  - kind: tower, x: 10, z: 174, health: 1, power: 18
-  - kind: tower, x: -10, z: 181, health: 1, power: 18
+  - kind: tower, x: 10, z: 106, health: 1, power: 14
+  - kind: tower, x: 10, z: 174, health: 1, power: 14
+  - kind: tower, x: -10, z: 181, health: 1, power: 14

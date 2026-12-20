@@ -46,47 +46,49 @@ cards:
   - op: minus, param: soldierlife, val: 3, x: 3.5, z: 460
 
 enemy_brigades:
-  - name: bunker line, effective: 52, strength: 18, x: -2, z: 31, unit: bazooka_team, color: #A93226FF
-  - name: bunker wedge, effective: 57, strength: 18, x: -4, z: 65, unit: bazooka_team, color: #8E44ADFF, shape: wedge
-  - name: bunker line, effective: 62, strength: 18, x: 2, z: 99, unit: bazooka_team, color: #A93226FF
-  - name: bunker van, effective: 43, strength: 18, x: -4, z: 133, unit: infantry, color: #C0392BFF
-  - name: bunker rear, effective: 43, strength: 18, x: 4, z: 144, unit: infantry, color: #7D3C98FF
-  - name: bunker chargers, effective: 33, strength: 18, x: 2, z: 150, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: bunker left column, effective: 43, strength: 18, x: -5, z: 167, unit: bazooka_team, color: #7D3C98FF, shape: column
-  - name: bunker right column, effective: 43, strength: 18, x: 5, z: 169, unit: bazooka_team, color: #D35400FF, shape: column
-  - name: bunker line, effective: 76, strength: 18, x: 0, z: 201, unit: bazooka_team, color: #7D3C98FF
-  - name: bunker van, effective: 43, strength: 18, x: -2, z: 212, unit: bazooka_team, color: #8E44ADFF
-  - name: bunker rear, effective: 43, strength: 18, x: 2, z: 223, unit: bazooka_team, color: #D35400FF
-  - name: bunker van, effective: 52, strength: 18, x: -4, z: 235, unit: bazooka_team, color: #C0392BFF
-  - name: bunker rear, effective: 52, strength: 18, x: 4, z: 246, unit: infantry, color: #A93226FF
-  - name: bunker line, effective: 69, strength: 18, x: -4, z: 246, unit: bazooka_team, color: #C0392BFF
-  - name: bunker skirmishers, effective: 69, strength: 18, x: 0, z: 269, unit: bazooka_team, color: #B03A5BFF, shape: loose
-  - name: bunker line, effective: 92, strength: 18, x: 0, z: 303, unit: bazooka_team, color: #A93226FF
-  - name: bunker left column, effective: 45, strength: 18, x: -5, z: 314, unit: infantry, color: #8E44ADFF, shape: column
-  - name: bunker right column, effective: 45, strength: 18, x: 5, z: 316, unit: infantry, color: #D35400FF, shape: column
-  - name: bunker skirmishers, effective: 76, strength: 18, x: 0, z: 337, unit: bazooka_team, color: #D35400FF, shape: loose
-  - name: bunker wedge, effective: 102, strength: 18, x: -4, z: 371, unit: bazooka_team, color: #8E44ADFF, shape: wedge
-  - name: bunker line, effective: 106, strength: 18, x: 0, z: 405, unit: bazooka_team, color: #8E44ADFF
-  - name: bunker skirmishers, effective: 67, strength: 18, x: 0, z: 416, unit: bazooka_team, color: #7D3C98FF, shape: loose
-  - name: bunker left column, effective: 66, strength: 18, x: -5, z: 439, unit: bazooka_team, color: #8E44ADFF, shape: column
-  - name: bunker right column, effective: 66, strength: 18, x: 5, z: 441, unit: bazooka_team, color: #D35400FF, shape: column
-  - name: bunker wedge, effective: 88, strength: 18, x: 0, z: 450, unit: infantry, color: #8E44ADFF, shape: wedge
-  - name: bunker chargers, effective: 64, strength: 18, x: -2, z: 479, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: bunker van, effective: 59, strength: 18, x: 2, z: 484, unit: infantry, color: #8E44ADFF
-  - name: bunker rear, effective: 59, strength: 18, x: -2, z: 495, unit: infantry, color: #8E44ADFF
-  - name: bunker household guard, effective: 159, strength: 18, x: 0, z: 500, unit: bazooka_team, color: #7D3C98FF
+  - name: bunker line, effective: 47, strength: 18, x: -2, z: 31, unit: bazooka_team, color: #A93226FF
+  - name: bunker wedge, effective: 51, strength: 18, x: -4, z: 65, unit: bazooka_team, color: #8E44ADFF, shape: wedge
+  - name: bunker line, effective: 56, strength: 18, x: 2, z: 99, unit: bazooka_team, color: #A93226FF
+  - name: bunker van, effective: 39, strength: 18, x: -4, z: 133, unit: infantry, color: #C0392BFF
+  - name: bunker rear, effective: 39, strength: 18, x: 4, z: 144, unit: infantry, color: #7D3C98FF
+  - name: bunker chargers, effective: 30, strength: 18, x: 2, z: 150, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: bunker left column, effective: 39, strength: 18, x: -5, z: 167, unit: bazooka_team, color: #7D3C98FF, shape: column
+  - name: bunker right column, effective: 39, strength: 18, x: 5, z: 169, unit: bazooka_team, color: #D35400FF, shape: column
+  - name: bunker line, effective: 68, strength: 18, x: 0, z: 201, unit: bazooka_team, color: #7D3C98FF
+  - name: bunker van, effective: 39, strength: 18, x: -2, z: 212, unit: bazooka_team, color: #8E44ADFF
+  - name: bunker rear, effective: 39, strength: 18, x: 2, z: 223, unit: bazooka_team, color: #D35400FF
+  - name: bunker van, effective: 47, strength: 18, x: -4, z: 235, unit: bazooka_team, color: #C0392BFF
+  - name: bunker rear, effective: 47, strength: 18, x: 4, z: 246, unit: infantry, color: #A93226FF
+  - name: bunker line, effective: 62, strength: 18, x: -4, z: 246, unit: bazooka_team, color: #C0392BFF
+  - name: bunker skirmishers, effective: 62, strength: 18, x: 0, z: 269, unit: bazooka_team, color: #B03A5BFF, shape: loose
+  - name: bunker line, effective: 82, strength: 18, x: 0, z: 303, unit: bazooka_team, color: #A93226FF
+  - name: bunker left column, effective: 40, strength: 18, x: -5, z: 314, unit: infantry, color: #8E44ADFF, shape: column
+  - name: bunker right column, effective: 40, strength: 18, x: 5, z: 316, unit: infantry, color: #D35400FF, shape: column
+  - name: bunker skirmishers, effective: 68, strength: 18, x: 0, z: 337, unit: bazooka_team, color: #D35400FF, shape: loose
+  - name: bunker wedge, effective: 91, strength: 18, x: -4, z: 371, unit: bazooka_team, color: #8E44ADFF, shape: wedge
+  - name: bunker line, effective: 95, strength: 18, x: 0, z: 405, unit: bazooka_team, color: #8E44ADFF
+  - name: bunker skirmishers, effective: 60, strength: 18, x: 0, z: 416, unit: bazooka_team, color: #7D3C98FF, shape: loose
+  - name: bunker left column, effective: 59, strength: 18, x: -5, z: 439, unit: bazooka_team, color: #8E44ADFF, shape: column
+  - name: bunker right column, effective: 59, strength: 18, x: 5, z: 441, unit: bazooka_team, color: #D35400FF, shape: column
+  - name: bunker wedge, effective: 79, strength: 18, x: 0, z: 450, unit: infantry, color: #8E44ADFF, shape: wedge
+  - name: bunker chargers, effective: 57, strength: 18, x: -2, z: 479, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: bunker van, effective: 53, strength: 18, x: 2, z: 484, unit: infantry, color: #8E44ADFF
+  - name: bunker rear, effective: 53, strength: 18, x: -2, z: 495, unit: infantry, color: #8E44ADFF
+  - name: bunker household guard, effective: 142, strength: 18, x: 0, z: 500, unit: bazooka_team, color: #7D3C98FF
 
 bosses:
-  - name: Bunker Lieutenant, power: 3980, x: -4, z: 146, rank: mini, unit: scout_car@modern
-  - name: Bunker Lieutenant, power: 4602, x: 0, z: 214, rank: mini, unit: scout_car@modern
-  - name: Bunker Lieutenant, power: 5224, x: 0, z: 282, rank: mini, unit: tank
-  - name: Bunker Champion, power: 11319, x: 3, z: 286, rank: big, unit: tank
-  - name: Bunker Lieutenant, power: 5847, x: 4, z: 350, rank: mini, unit: scout_car@modern
-  - name: Bunker Lieutenant, power: 6468, x: 0, z: 418, rank: mini, unit: tank
-  - name: The Atlantic Battery, power: 23510, x: 0, z: 518, rank: ultra, unit: tank
+  - name: Bunker Lieutenant, power: 3565, x: -4, z: 146, rank: mini, unit: scout_car@modern
+  - name: Bunker Lieutenant, power: 4122, x: 0, z: 214, rank: mini, unit: scout_car@modern
+  - name: Bunker Lieutenant, power: 4679, x: 0, z: 282, rank: mini, unit: tank
+  - name: Bunker Champion, power: 10138, x: 3, z: 286, rank: big, unit: tank
+  - name: Bunker Lieutenant, power: 5237, x: 4, z: 350, rank: mini, unit: scout_car@modern
+  - name: Bunker Lieutenant, power: 5793, x: 0, z: 418, rank: mini, unit: tank
+  - name: The Atlantic Battery, power: 21058, x: 0, z: 518, rank: ultra, unit: tank
+  - name: Tower, power: 3790, x: 0, z: 129, rank: mini, structure: tower
+  - name: Turret, power: 3790, x: 0, z: 399, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 208, health: 1, power: 16
-  - kind: air_defence, x: -10, z: 276, health: 1, power: 19
-  - kind: tower, x: 10, z: 310, health: 1, power: 16
-  - kind: redoubt, x: 10, z: 446, health: 2, power: 21
+  - kind: tower, x: -10, z: 208, health: 1, power: 14
+  - kind: air_defence, x: -10, z: 276, health: 1, power: 17
+  - kind: tower, x: 10, z: 310, health: 1, power: 14
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 19

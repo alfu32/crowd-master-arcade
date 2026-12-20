@@ -39,24 +39,25 @@ cards:
   - op: times, param: manpower, val: 2, x: 6, z: 290
 
 enemy_brigades:
-  - name: immortal line, effective: 85, strength: 12, x: 4, z: 31, unit: hoplite, color: #7D3C98FF
-  - name: immortal line, effective: 104, strength: 12, x: 4, z: 65, unit: hoplite, color: #D35400FF
-  - name: immortal skirmishers, effective: 99, strength: 12, x: 0, z: 99, unit: hoplite, color: #A93226FF, shape: loose
-  - name: immortal line, effective: 144, strength: 12, x: 4, z: 133, unit: hoplite, color: #D35400FF
-  - name: immortal skirmishers, effective: 129, strength: 12, x: 0, z: 167, unit: hoplite, color: #A93226FF, shape: loose
-  - name: immortal wedge, effective: 184, strength: 12, x: -4, z: 201, unit: archer, color: #B03A5BFF, shape: wedge
-  - name: immortal van, effective: 129, strength: 12, x: 2, z: 235, unit: hoplite, color: #B03A5BFF
-  - name: immortal rear, effective: 129, strength: 12, x: -2, z: 246, unit: hoplite, color: #C0392BFF
-  - name: immortal chargers, effective: 85, strength: 12, x: -4, z: 252, unit: cataphract, color: #B03A5BFF, shape: wedge, charge: 2
-  - name: immortal van, effective: 144, strength: 12, x: -2, z: 269, unit: hoplite, color: #C0392BFF
-  - name: immortal rear, effective: 144, strength: 12, x: 2, z: 280, unit: hoplite, color: #A93226FF
-  - name: immortal skirmishers, effective: 193, strength: 12, x: 0, z: 303, unit: archer, color: #7D3C98FF, shape: loose
-  - name: immortal household guard, effective: 260, strength: 12, x: 0, z: 330, unit: hoplite, color: #A93226FF
+  - name: immortal line, effective: 83, strength: 12, x: 4, z: 31, unit: hoplite, color: #7D3C98FF
+  - name: immortal line, effective: 102, strength: 12, x: 4, z: 65, unit: hoplite, color: #D35400FF
+  - name: immortal skirmishers, effective: 97, strength: 12, x: 0, z: 99, unit: hoplite, color: #A93226FF, shape: loose
+  - name: immortal line, effective: 141, strength: 12, x: 4, z: 133, unit: hoplite, color: #D35400FF
+  - name: immortal skirmishers, effective: 127, strength: 12, x: 0, z: 167, unit: hoplite, color: #A93226FF, shape: loose
+  - name: immortal wedge, effective: 181, strength: 12, x: -4, z: 201, unit: archer, color: #B03A5BFF, shape: wedge
+  - name: immortal van, effective: 127, strength: 12, x: 2, z: 235, unit: hoplite, color: #B03A5BFF
+  - name: immortal rear, effective: 127, strength: 12, x: -2, z: 246, unit: hoplite, color: #C0392BFF
+  - name: immortal chargers, effective: 83, strength: 12, x: -4, z: 252, unit: cataphract, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: immortal van, effective: 141, strength: 12, x: -2, z: 269, unit: hoplite, color: #C0392BFF
+  - name: immortal rear, effective: 141, strength: 12, x: 2, z: 280, unit: hoplite, color: #A93226FF
+  - name: immortal skirmishers, effective: 189, strength: 12, x: 0, z: 303, unit: archer, color: #7D3C98FF, shape: loose
+  - name: immortal household guard, effective: 255, strength: 12, x: 0, z: 330, unit: hoplite, color: #A93226FF
 
 bosses:
-  - name: Immortal Lieutenant, power: 3871, x: 4, z: 146, rank: mini, unit: cataphract
-  - name: Immortal Lieutenant, power: 5541, x: 4, z: 282, rank: mini, unit: cataphract
-  - name: The King of Kings, power: 16497, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Immortal Lieutenant, power: 3801, x: 4, z: 146, rank: mini, unit: cataphract
+  - name: Immortal Lieutenant, power: 5440, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: The King of Kings, power: 16197, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Tower, power: 2915, x: -4, z: 164, rank: mini, structure: tower
 
 emplacements:
   - kind: tower, x: -10, z: 208, health: 1, power: 24

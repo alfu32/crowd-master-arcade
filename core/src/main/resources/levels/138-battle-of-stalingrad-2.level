@@ -47,47 +47,49 @@ cards:
   - op: plus, param: bulletpower, val: 3, x: 6, z: 460
 
 enemy_brigades:
-  - name: frozen front line, effective: 53, strength: 17, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
-  - name: frozen front van, effective: 36, strength: 17, x: 2, z: 65, unit: infantry, color: #8E44ADFF
-  - name: frozen front rear, effective: 36, strength: 17, x: -2, z: 76, unit: bazooka_team, color: #D35400FF
-  - name: frozen front skirmishers, effective: 51, strength: 17, x: 0, z: 99, unit: bazooka_team, color: #8E44ADFF, shape: loose
-  - name: frozen front line, effective: 67, strength: 17, x: 2, z: 133, unit: infantry, color: #A93226FF
-  - name: frozen front van, effective: 41, strength: 17, x: 4, z: 144, unit: infantry, color: #7D3C98FF
-  - name: frozen front rear, effective: 41, strength: 17, x: -4, z: 155, unit: infantry, color: #7D3C98FF
-  - name: frozen front skirmishers, effective: 59, strength: 17, x: 0, z: 167, unit: infantry, color: #D35400FF, shape: loose
-  - name: frozen front van, effective: 43, strength: 17, x: -4, z: 178, unit: infantry, color: #B03A5BFF
-  - name: frozen front rear, effective: 43, strength: 17, x: 4, z: 189, unit: bazooka_team, color: #8E44ADFF
-  - name: frozen front van, effective: 51, strength: 17, x: 4, z: 201, unit: infantry, color: #8E44ADFF
-  - name: frozen front rear, effective: 51, strength: 17, x: -4, z: 212, unit: bazooka_team, color: #7D3C98FF
-  - name: frozen front skirmishers, effective: 56, strength: 17, x: 0, z: 212, unit: infantry, color: #A93226FF, shape: loose
-  - name: frozen front skirmishers, effective: 67, strength: 17, x: 0, z: 235, unit: infantry, color: #D35400FF, shape: loose
-  - name: frozen front skirmishers, effective: 57, strength: 17, x: 0, z: 246, unit: infantry, color: #7D3C98FF, shape: loose
-  - name: frozen front van, effective: 59, strength: 17, x: 2, z: 269, unit: infantry, color: #7D3C98FF
-  - name: frozen front rear, effective: 59, strength: 17, x: -2, z: 280, unit: bazooka_team, color: #7D3C98FF
-  - name: frozen front van, effective: 61, strength: 17, x: 2, z: 303, unit: infantry, color: #8E44ADFF
-  - name: frozen front rear, effective: 61, strength: 17, x: -2, z: 314, unit: infantry, color: #A93226FF
-  - name: frozen front van, effective: 64, strength: 17, x: 0, z: 337, unit: bazooka_team, color: #D35400FF
-  - name: frozen front rear, effective: 64, strength: 17, x: 0, z: 348, unit: bazooka_team, color: #C0392BFF
-  - name: frozen front van, effective: 53, strength: 17, x: 2, z: 348, unit: infantry, color: #8E44ADFF
-  - name: frozen front rear, effective: 53, strength: 17, x: -2, z: 359, unit: bazooka_team, color: #7D3C98FF
-  - name: frozen front line, effective: 105, strength: 17, x: -2, z: 371, unit: infantry, color: #8E44ADFF
-  - name: frozen front van, effective: 72, strength: 17, x: 4, z: 405, unit: infantry, color: #A93226FF
-  - name: frozen front rear, effective: 72, strength: 17, x: -4, z: 416, unit: bazooka_team, color: #C0392BFF
-  - name: frozen front van, effective: 76, strength: 17, x: 2, z: 439, unit: bazooka_team, color: #B03A5BFF
-  - name: frozen front rear, effective: 76, strength: 17, x: -2, z: 450, unit: infantry, color: #7D3C98FF
-  - name: frozen front chargers, effective: 49, strength: 17, x: -2, z: 456, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: frozen front van, effective: 79, strength: 17, x: -4, z: 473, unit: infantry, color: #B03A5BFF
-  - name: frozen front rear, effective: 79, strength: 17, x: 4, z: 484, unit: infantry, color: #B03A5BFF
-  - name: frozen front van, effective: 61, strength: 17, x: -2, z: 484, unit: bazooka_team, color: #7D3C98FF
-  - name: frozen front rear, effective: 61, strength: 17, x: 2, z: 495, unit: infantry, color: #A93226FF
-  - name: frozen front household guard, effective: 166, strength: 17, x: 0, z: 500, unit: bazooka_team, color: #D35400FF
+  - name: frozen front line, effective: 52, strength: 17, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
+  - name: frozen front van, effective: 35, strength: 17, x: 2, z: 65, unit: infantry, color: #8E44ADFF
+  - name: frozen front rear, effective: 35, strength: 17, x: -2, z: 76, unit: bazooka_team, color: #D35400FF
+  - name: frozen front skirmishers, effective: 50, strength: 17, x: 0, z: 99, unit: bazooka_team, color: #8E44ADFF, shape: loose
+  - name: frozen front line, effective: 66, strength: 17, x: 2, z: 133, unit: infantry, color: #A93226FF
+  - name: frozen front van, effective: 40, strength: 17, x: 4, z: 144, unit: infantry, color: #7D3C98FF
+  - name: frozen front rear, effective: 40, strength: 17, x: -4, z: 155, unit: infantry, color: #7D3C98FF
+  - name: frozen front skirmishers, effective: 58, strength: 17, x: 0, z: 167, unit: infantry, color: #D35400FF, shape: loose
+  - name: frozen front van, effective: 42, strength: 17, x: -4, z: 178, unit: infantry, color: #B03A5BFF
+  - name: frozen front rear, effective: 42, strength: 17, x: 4, z: 189, unit: bazooka_team, color: #8E44ADFF
+  - name: frozen front van, effective: 50, strength: 17, x: 4, z: 201, unit: infantry, color: #8E44ADFF
+  - name: frozen front rear, effective: 50, strength: 17, x: -4, z: 212, unit: bazooka_team, color: #7D3C98FF
+  - name: frozen front skirmishers, effective: 55, strength: 17, x: 0, z: 212, unit: infantry, color: #A93226FF, shape: loose
+  - name: frozen front skirmishers, effective: 66, strength: 17, x: 0, z: 235, unit: infantry, color: #D35400FF, shape: loose
+  - name: frozen front skirmishers, effective: 56, strength: 17, x: 0, z: 246, unit: infantry, color: #7D3C98FF, shape: loose
+  - name: frozen front van, effective: 58, strength: 17, x: 2, z: 269, unit: infantry, color: #7D3C98FF
+  - name: frozen front rear, effective: 58, strength: 17, x: -2, z: 280, unit: bazooka_team, color: #7D3C98FF
+  - name: frozen front van, effective: 60, strength: 17, x: 2, z: 303, unit: infantry, color: #8E44ADFF
+  - name: frozen front rear, effective: 60, strength: 17, x: -2, z: 314, unit: infantry, color: #A93226FF
+  - name: frozen front van, effective: 63, strength: 17, x: 0, z: 337, unit: bazooka_team, color: #D35400FF
+  - name: frozen front rear, effective: 63, strength: 17, x: 0, z: 348, unit: bazooka_team, color: #C0392BFF
+  - name: frozen front van, effective: 52, strength: 17, x: 2, z: 348, unit: infantry, color: #8E44ADFF
+  - name: frozen front rear, effective: 52, strength: 17, x: -2, z: 359, unit: bazooka_team, color: #7D3C98FF
+  - name: frozen front line, effective: 103, strength: 17, x: -2, z: 371, unit: infantry, color: #8E44ADFF
+  - name: frozen front van, effective: 71, strength: 17, x: 4, z: 405, unit: infantry, color: #A93226FF
+  - name: frozen front rear, effective: 71, strength: 17, x: -4, z: 416, unit: bazooka_team, color: #C0392BFF
+  - name: frozen front van, effective: 75, strength: 17, x: 2, z: 439, unit: bazooka_team, color: #B03A5BFF
+  - name: frozen front rear, effective: 75, strength: 17, x: -2, z: 450, unit: infantry, color: #7D3C98FF
+  - name: frozen front chargers, effective: 48, strength: 17, x: -2, z: 456, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: frozen front van, effective: 78, strength: 17, x: -4, z: 473, unit: infantry, color: #B03A5BFF
+  - name: frozen front rear, effective: 78, strength: 17, x: 4, z: 484, unit: infantry, color: #B03A5BFF
+  - name: frozen front van, effective: 60, strength: 17, x: -2, z: 484, unit: bazooka_team, color: #7D3C98FF
+  - name: frozen front rear, effective: 60, strength: 17, x: 2, z: 495, unit: infantry, color: #A93226FF
+  - name: frozen front household guard, effective: 163, strength: 17, x: 0, z: 500, unit: bazooka_team, color: #D35400FF
 
 bosses:
-  - name: Frozen Front Lieutenant, power: 3955, x: 4, z: 146, rank: mini, unit: tank
-  - name: Frozen Front Lieutenant, power: 5192, x: -4, z: 282, rank: mini, unit: tank
-  - name: Frozen Front Champion, power: 11248, x: -3, z: 286, rank: big, unit: tank
-  - name: Frozen Front Lieutenant, power: 6428, x: -4, z: 418, rank: mini, unit: tank
-  - name: The Steel Column, power: 23362, x: 0, z: 518, rank: ultra, unit: tank
+  - name: Frozen Front Lieutenant, power: 3892, x: 4, z: 146, rank: mini, unit: tank
+  - name: Frozen Front Lieutenant, power: 5110, x: -4, z: 282, rank: mini, unit: tank
+  - name: Frozen Front Champion, power: 11070, x: -3, z: 286, rank: big, unit: tank
+  - name: Frozen Front Lieutenant, power: 6326, x: -4, z: 418, rank: mini, unit: tank
+  - name: The Steel Column, power: 22992, x: 0, z: 518, rank: ultra, unit: tank
+  - name: Tower, power: 4138, x: -4, z: 166, rank: mini, structure: tower
+  - name: Turret, power: 4138, x: -4, z: 336, rank: mini, structure: turret
 
 emplacements:
   - kind: air_defence, x: 10, z: 378, health: 1, power: 28

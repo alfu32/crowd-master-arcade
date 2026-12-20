@@ -54,53 +54,56 @@ cards:
   - op: plus, param: manpower, val: 30, x: 6, z: 562
 
 enemy_brigades:
-  - name: methane line, effective: 117, strength: 23, x: -2, z: 31, unit: marine, color: #C0392BFF
-  - name: methane wedge, effective: 126, strength: 23, x: 2, z: 65, unit: marine, color: #8E44ADFF, shape: wedge
-  - name: methane line, effective: 131, strength: 23, x: 2, z: 99, unit: marine, color: #B03A5BFF
-  - name: methane line, effective: 137, strength: 23, x: 4, z: 133, unit: marine, color: #A93226FF
-  - name: methane van, effective: 84, strength: 23, x: -4, z: 144, unit: marine, color: #7D3C98FF
-  - name: methane rear, effective: 84, strength: 23, x: 4, z: 155, unit: marine, color: #D35400FF
-  - name: methane wedge, effective: 146, strength: 23, x: 0, z: 167, unit: marine, color: #B03A5BFF, shape: wedge
-  - name: methane skirmishers, effective: 122, strength: 23, x: 0, z: 201, unit: marine, color: #C0392BFF, shape: loose
-  - name: methane skirmishers, effective: 128, strength: 23, x: 0, z: 235, unit: marine, color: #7D3C98FF, shape: loose
-  - name: methane line, effective: 166, strength: 23, x: 2, z: 269, unit: marine, color: #8E44ADFF
-  - name: methane wedge, effective: 146, strength: 23, x: 0, z: 280, unit: marine, color: #D35400FF, shape: wedge
-  - name: methane skirmishers, effective: 137, strength: 23, x: 0, z: 303, unit: marine, color: #C0392BFF, shape: loose
-  - name: methane van, effective: 117, strength: 23, x: 0, z: 337, unit: marine, color: #A93226FF
-  - name: methane rear, effective: 117, strength: 23, x: 0, z: 348, unit: marine, color: #8E44ADFF
-  - name: methane van, effective: 119, strength: 23, x: 2, z: 371, unit: marine, color: #C0392BFF
-  - name: methane rear, effective: 119, strength: 23, x: -2, z: 382, unit: marine, color: #B03A5BFF
-  - name: methane line, effective: 160, strength: 23, x: -4, z: 382, unit: marine, color: #C0392BFF
-  - name: methane line, effective: 192, strength: 23, x: 4, z: 405, unit: marine, color: #A93226FF
-  - name: methane skirmishers, effective: 131, strength: 23, x: 0, z: 416, unit: marine, color: #C0392BFF, shape: loose
-  - name: methane line, effective: 201, strength: 23, x: -2, z: 439, unit: marine, color: #C0392BFF
-  - name: methane skirmishers, effective: 134, strength: 23, x: 0, z: 450, unit: marine, color: #D35400FF, shape: loose
-  - name: methane wedge, effective: 207, strength: 23, x: -4, z: 473, unit: marine, color: #A93226FF, shape: wedge
-  - name: methane van, effective: 111, strength: 23, x: 2, z: 484, unit: marine, color: #A93226FF
-  - name: methane rear, effective: 111, strength: 23, x: -2, z: 495, unit: marine, color: #D35400FF
-  - name: methane skirmishers, effective: 172, strength: 23, x: 0, z: 507, unit: marine, color: #8E44ADFF, shape: loose
-  - name: methane line, effective: 175, strength: 23, x: 2, z: 518, unit: marine, color: #8E44ADFF
-  - name: methane wedge, effective: 221, strength: 23, x: 0, z: 541, unit: marine, color: #8E44ADFF, shape: wedge
-  - name: methane left column, effective: 108, strength: 23, x: -5, z: 552, unit: marine, color: #B03A5BFF, shape: column
-  - name: methane right column, effective: 108, strength: 23, x: 5, z: 554, unit: marine, color: #B03A5BFF, shape: column
-  - name: methane line, effective: 227, strength: 23, x: -4, z: 575, unit: marine, color: #D35400FF
-  - name: methane skirmishers, effective: 146, strength: 23, x: 0, z: 586, unit: marine, color: #8E44ADFF, shape: loose
-  - name: methane household guard, effective: 230, strength: 23, x: 0, z: 602, unit: marine, color: #C0392BFF
+  - name: methane line, effective: 122, strength: 23, x: -2, z: 31, unit: marine, color: #C0392BFF
+  - name: methane wedge, effective: 131, strength: 23, x: 2, z: 65, unit: marine, color: #8E44ADFF, shape: wedge
+  - name: methane line, effective: 136, strength: 23, x: 2, z: 99, unit: marine, color: #B03A5BFF
+  - name: methane line, effective: 143, strength: 23, x: 4, z: 133, unit: marine, color: #A93226FF
+  - name: methane van, effective: 87, strength: 23, x: -4, z: 144, unit: marine, color: #7D3C98FF
+  - name: methane rear, effective: 87, strength: 23, x: 4, z: 155, unit: marine, color: #D35400FF
+  - name: methane wedge, effective: 152, strength: 23, x: 0, z: 167, unit: marine, color: #B03A5BFF, shape: wedge
+  - name: methane skirmishers, effective: 127, strength: 23, x: 0, z: 201, unit: marine, color: #C0392BFF, shape: loose
+  - name: methane skirmishers, effective: 133, strength: 23, x: 0, z: 235, unit: marine, color: #7D3C98FF, shape: loose
+  - name: methane line, effective: 173, strength: 23, x: 2, z: 269, unit: marine, color: #8E44ADFF
+  - name: methane wedge, effective: 152, strength: 23, x: 0, z: 280, unit: marine, color: #D35400FF, shape: wedge
+  - name: methane skirmishers, effective: 143, strength: 23, x: 0, z: 303, unit: marine, color: #C0392BFF, shape: loose
+  - name: methane van, effective: 122, strength: 23, x: 0, z: 337, unit: marine, color: #A93226FF
+  - name: methane rear, effective: 122, strength: 23, x: 0, z: 348, unit: marine, color: #8E44ADFF
+  - name: methane van, effective: 124, strength: 23, x: 2, z: 371, unit: marine, color: #C0392BFF
+  - name: methane rear, effective: 124, strength: 23, x: -2, z: 382, unit: marine, color: #B03A5BFF
+  - name: methane line, effective: 167, strength: 23, x: -4, z: 382, unit: marine, color: #C0392BFF
+  - name: methane line, effective: 200, strength: 23, x: 4, z: 405, unit: marine, color: #A93226FF
+  - name: methane skirmishers, effective: 136, strength: 23, x: 0, z: 416, unit: marine, color: #C0392BFF, shape: loose
+  - name: methane line, effective: 209, strength: 23, x: -2, z: 439, unit: marine, color: #C0392BFF
+  - name: methane skirmishers, effective: 139, strength: 23, x: 0, z: 450, unit: marine, color: #D35400FF, shape: loose
+  - name: methane wedge, effective: 215, strength: 23, x: -4, z: 473, unit: marine, color: #A93226FF, shape: wedge
+  - name: methane van, effective: 116, strength: 23, x: 2, z: 484, unit: marine, color: #A93226FF
+  - name: methane rear, effective: 116, strength: 23, x: -2, z: 495, unit: marine, color: #D35400FF
+  - name: methane skirmishers, effective: 179, strength: 23, x: 0, z: 507, unit: marine, color: #8E44ADFF, shape: loose
+  - name: methane line, effective: 182, strength: 23, x: 2, z: 518, unit: marine, color: #8E44ADFF
+  - name: methane wedge, effective: 230, strength: 23, x: 0, z: 541, unit: marine, color: #8E44ADFF, shape: wedge
+  - name: methane left column, effective: 112, strength: 23, x: -5, z: 552, unit: marine, color: #B03A5BFF, shape: column
+  - name: methane right column, effective: 112, strength: 23, x: 5, z: 554, unit: marine, color: #B03A5BFF, shape: column
+  - name: methane line, effective: 236, strength: 23, x: -4, z: 575, unit: marine, color: #D35400FF
+  - name: methane skirmishers, effective: 152, strength: 23, x: 0, z: 586, unit: marine, color: #8E44ADFF, shape: loose
+  - name: methane household guard, effective: 239, strength: 23, x: 0, z: 602, unit: marine, color: #C0392BFF
 
 bosses:
-  - name: Methane Lieutenant, power: 10444, x: -4, z: 146, rank: mini, unit: grav_skimmer
-  - name: Methane Lieutenant, power: 13250, x: 4, z: 282, rank: mini, unit: grav_skimmer
-  - name: Methane Champion, power: 30986, x: 3, z: 320, rank: big, unit: grav_skimmer
-  - name: Methane Lieutenant, power: 16052, x: 4, z: 418, rank: mini, unit: grav_skimmer
-  - name: Methane Lieutenant, power: 18858, x: -4, z: 554, rank: mini, unit: grav_skimmer
-  - name: The Tide Admiral, power: 52440, x: 0, z: 620, rank: ultra, unit: carrier@starfaring
+  - name: Methane Lieutenant, power: 10872, x: -4, z: 146, rank: mini, unit: grav_skimmer
+  - name: Methane Lieutenant, power: 13793, x: 4, z: 282, rank: mini, unit: grav_skimmer
+  - name: Methane Champion, power: 32255, x: 3, z: 320, rank: big, unit: grav_skimmer
+  - name: Methane Lieutenant, power: 16709, x: 4, z: 418, rank: mini, unit: grav_skimmer
+  - name: Methane Lieutenant, power: 19630, x: -4, z: 554, rank: mini, unit: grav_skimmer
+  - name: The Tide Admiral, power: 54588, x: 0, z: 620, rank: ultra, unit: carrier@starfaring
+  - name: Fort, power: 21835, x: 3, z: 127, rank: big, structure: fort
+  - name: Turret, power: 9826, x: 4, z: 338, rank: mini, structure: turret
+  - name: Bunker, power: 21835, x: -3, z: 484, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: 10, z: 310, health: 1, power: 22
-  - kind: tower, x: 10, z: 378, health: 1, power: 22
-  - kind: redoubt, x: -10, z: 412, health: 2, power: 28
-  - kind: air_defence, x: 10, z: 419, health: 1, power: 26
-  - kind: tower, x: -10, z: 480, health: 1, power: 22
-  - kind: tower, x: 10, z: 487, health: 1, power: 22
-  - kind: redoubt, x: -10, z: 548, health: 2, power: 28
-  - kind: air_defence, x: 10, z: 555, health: 1, power: 26
+  - kind: tower, x: 10, z: 310, health: 1, power: 23
+  - kind: tower, x: 10, z: 378, health: 1, power: 23
+  - kind: redoubt, x: -10, z: 412, health: 2, power: 29
+  - kind: air_defence, x: 10, z: 419, health: 1, power: 27
+  - kind: tower, x: -10, z: 480, health: 1, power: 23
+  - kind: tower, x: 10, z: 487, health: 1, power: 23
+  - kind: redoubt, x: -10, z: 548, health: 2, power: 29
+  - kind: air_defence, x: 10, z: 555, health: 1, power: 27

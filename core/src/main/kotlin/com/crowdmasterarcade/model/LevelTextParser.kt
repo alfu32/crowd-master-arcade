@@ -85,7 +85,11 @@ object LevelTextParser {
                                     BossRank.entries.firstOrNull { it.name.equals(rank, ignoreCase = true) }
                                         ?: error("Unknown boss rank: $rank")
                                 } ?: BossRank.BIG,
-                                unit = item["unit"]
+                                unit = item["unit"],
+                                structure = item["structure"]?.let { kind ->
+                                    Structure.entries.firstOrNull { it.name.equals(kind, ignoreCase = true) }
+                                        ?: error("Unknown structure: $kind")
+                                }
                             )
                         }
                     } catch (exception: RuntimeException) {

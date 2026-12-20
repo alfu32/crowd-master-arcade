@@ -43,37 +43,38 @@ cards:
   - op: plus, param: firepower, val: 1, x: 6, z: 392
 
 enemy_brigades:
-  - name: dune line, effective: 33, strength: 14, x: 2, z: 31, unit: pikeman, color: #B03A5BFF
-  - name: dune wedge, effective: 38, strength: 14, x: 4, z: 65, unit: pikeman, color: #8E44ADFF, shape: wedge
-  - name: dune chargers, effective: 23, strength: 14, x: -2, z: 105, unit: knight, color: #C0392BFF, shape: wedge, charge: 3
-  - name: dune wedge, effective: 47, strength: 14, x: 2, z: 133, unit: crossbowman, color: #D35400FF, shape: wedge
-  - name: dune chargers, effective: 23, strength: 14, x: 0, z: 150, unit: knight, color: #A93226FF, shape: wedge, charge: 2
-  - name: dune wedge, effective: 52, strength: 14, x: 4, z: 167, unit: pikeman, color: #C0392BFF, shape: wedge
-  - name: dune left column, effective: 27, strength: 14, x: -5, z: 178, unit: pikeman, color: #A93226FF, shape: column
-  - name: dune right column, effective: 27, strength: 14, x: 5, z: 180, unit: pikeman, color: #B03A5BFF, shape: column
-  - name: dune left column, effective: 34, strength: 14, x: -5, z: 201, unit: crossbowman, color: #A93226FF, shape: column
-  - name: dune right column, effective: 34, strength: 14, x: 5, z: 203, unit: crossbowman, color: #7D3C98FF, shape: column
-  - name: dune wedge, effective: 61, strength: 14, x: 4, z: 235, unit: pikeman, color: #7D3C98FF, shape: wedge
-  - name: dune skirmishers, effective: 39, strength: 14, x: 0, z: 246, unit: crossbowman, color: #D35400FF, shape: loose
-  - name: dune line, effective: 67, strength: 14, x: -4, z: 269, unit: pikeman, color: #C0392BFF
-  - name: dune skirmishers, effective: 57, strength: 14, x: 0, z: 303, unit: pikeman, color: #7D3C98FF, shape: loose
-  - name: dune chargers, effective: 41, strength: 14, x: -4, z: 343, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: dune left column, effective: 35, strength: 14, x: -5, z: 348, unit: pikeman, color: #7D3C98FF, shape: column
-  - name: dune right column, effective: 35, strength: 14, x: 5, z: 350, unit: pikeman, color: #A93226FF, shape: column
-  - name: dune van, effective: 52, strength: 14, x: 2, z: 371, unit: pikeman, color: #C0392BFF
-  - name: dune rear, effective: 52, strength: 14, x: -2, z: 382, unit: crossbowman, color: #C0392BFF
-  - name: dune skirmishers, effective: 68, strength: 14, x: 0, z: 405, unit: crossbowman, color: #A93226FF, shape: loose
-  - name: dune household guard, effective: 104, strength: 14, x: 0, z: 432, unit: pikeman, color: #7D3C98FF
+  - name: dune line, effective: 17, strength: 14, x: 2, z: 31, unit: pikeman, color: #B03A5BFF
+  - name: dune wedge, effective: 20, strength: 14, x: 4, z: 65, unit: pikeman, color: #8E44ADFF, shape: wedge
+  - name: dune chargers, effective: 12, strength: 14, x: -2, z: 105, unit: knight, color: #C0392BFF, shape: wedge, charge: 3
+  - name: dune wedge, effective: 24, strength: 14, x: 2, z: 133, unit: crossbowman, color: #D35400FF, shape: wedge
+  - name: dune chargers, effective: 12, strength: 14, x: 0, z: 150, unit: knight, color: #A93226FF, shape: wedge, charge: 2
+  - name: dune wedge, effective: 27, strength: 14, x: 4, z: 167, unit: pikeman, color: #C0392BFF, shape: wedge
+  - name: dune left column, effective: 14, strength: 14, x: -5, z: 178, unit: pikeman, color: #A93226FF, shape: column
+  - name: dune right column, effective: 14, strength: 14, x: 5, z: 180, unit: pikeman, color: #B03A5BFF, shape: column
+  - name: dune left column, effective: 18, strength: 14, x: -5, z: 201, unit: crossbowman, color: #A93226FF, shape: column
+  - name: dune right column, effective: 18, strength: 14, x: 5, z: 203, unit: crossbowman, color: #7D3C98FF, shape: column
+  - name: dune wedge, effective: 32, strength: 14, x: 4, z: 235, unit: pikeman, color: #7D3C98FF, shape: wedge
+  - name: dune skirmishers, effective: 20, strength: 14, x: 0, z: 246, unit: crossbowman, color: #D35400FF, shape: loose
+  - name: dune line, effective: 35, strength: 14, x: -4, z: 269, unit: pikeman, color: #C0392BFF
+  - name: dune skirmishers, effective: 30, strength: 14, x: 0, z: 303, unit: pikeman, color: #7D3C98FF, shape: loose
+  - name: dune chargers, effective: 21, strength: 14, x: -4, z: 343, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: dune left column, effective: 18, strength: 14, x: -5, z: 348, unit: pikeman, color: #7D3C98FF, shape: column
+  - name: dune right column, effective: 18, strength: 14, x: 5, z: 350, unit: pikeman, color: #A93226FF, shape: column
+  - name: dune van, effective: 27, strength: 14, x: 2, z: 371, unit: pikeman, color: #C0392BFF
+  - name: dune rear, effective: 27, strength: 14, x: -2, z: 382, unit: crossbowman, color: #C0392BFF
+  - name: dune skirmishers, effective: 35, strength: 14, x: 0, z: 405, unit: crossbowman, color: #A93226FF, shape: loose
+  - name: dune household guard, effective: 54, strength: 14, x: 0, z: 432, unit: pikeman, color: #7D3C98FF
 
 bosses:
-  - name: Dune Lieutenant, power: 2056, x: 4, z: 146, rank: mini, unit: knight
-  - name: Dune Lieutenant, power: 2416, x: 4, z: 214, rank: mini, unit: knight
-  - name: Dune Champion, power: 5627, x: 3, z: 252, rank: big, unit: knight
-  - name: Dune Lieutenant, power: 2776, x: -4, z: 282, rank: mini, unit: knight
-  - name: Dune Lieutenant, power: 3138, x: -4, z: 350, rank: mini, unit: knight
-  - name: The Sultan's Shield, power: 11687, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Dune Lieutenant, power: 1068, x: 4, z: 146, rank: mini, unit: knight
+  - name: Dune Lieutenant, power: 1255, x: 4, z: 214, rank: mini, unit: knight
+  - name: Dune Champion, power: 2923, x: 3, z: 252, rank: big, unit: knight
+  - name: Dune Lieutenant, power: 1442, x: -4, z: 282, rank: mini, unit: knight
+  - name: Dune Lieutenant, power: 1630, x: -4, z: 350, rank: mini, unit: knight
+  - name: The Sultan's Shield, power: 6071, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Bunker, power: 2428, x: 3, z: 166, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 18
-  - kind: tower, x: 10, z: 378, health: 1, power: 18
-  - kind: redoubt, x: -10, z: 385, health: 2, power: 25
+  - kind: tower, x: -10, z: 140, health: 1, power: 14
+  - kind: tower, x: 10, z: 378, health: 1, power: 14
+  - kind: redoubt, x: -10, z: 385, health: 2, power: 19

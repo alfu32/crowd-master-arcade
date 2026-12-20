@@ -68,11 +68,12 @@ enemy_brigades:
   - name: last infected legion, effective: 260, strength: 23, x: -7, z: 372,  color: #D69948FF
 
 bosses:
-  - name: Sheriff Rotjaw, power: 270518, x: 0, z: 483,  color: #D69948FF
-  - name: Mother Badlands, power: 450863, x: 0, z: 531,  color: #775798FF
-  - name: The Zombie Baron, power: 773586, x: 0, z: 579,  color: #57EC57FF
+  - name: Sheriff Rotjaw, power: 272285, x: 0, z: 483,  color: #D69948FF
+  - name: Mother Badlands, power: 453809, x: 0, z: 531,  color: #775798FF
+  - name: The Zombie Baron, power: 778640, x: 0, z: 579,  color: #57EC57FF
   - name: Dead Mesa Colossus, power: 900000, x: 0, z: 627,  model: assets/clown-head.obj,  color: #C46533FF, rank: ultra
-  - name: Lieutenant, power: 5609, x: 0, z: 241, rank: mini, unit: scout
+  - name: Lieutenant, power: 5646, x: 0, z: 241, rank: mini, unit: scout
+  - name: Tower, power: 163058, x: 4, z: 451, rank: mini, structure: tower
 
 emplacements:
   - kind: tower, x: -10, z: 251, health: 1, power: 15

@@ -52,49 +52,51 @@ cards:
   - op: plus, param: weapon, val: 1, x: 6, z: 528, weapon: pierce
 
 enemy_brigades:
-  - name: lunar line, effective: 68, strength: 21, x: 0, z: 31, unit: railgun_team, color: #C0392BFF
-  - name: lunar chargers, effective: 39, strength: 21, x: -4, z: 71, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: lunar skirmishers, effective: 63, strength: 21, x: 0, z: 99, unit: railgun_team, color: #D35400FF, shape: loose
-  - name: lunar skirmishers, effective: 65, strength: 21, x: 0, z: 133, unit: exo_trooper, color: #8E44ADFF, shape: loose
-  - name: lunar left column, effective: 44, strength: 21, x: -5, z: 144, unit: railgun_team, color: #C0392BFF, shape: column
-  - name: lunar right column, effective: 44, strength: 21, x: 5, z: 146, unit: railgun_team, color: #C0392BFF, shape: column
-  - name: lunar van, effective: 57, strength: 21, x: 2, z: 167, unit: exo_trooper, color: #8E44ADFF
-  - name: lunar rear, effective: 57, strength: 21, x: -2, z: 178, unit: exo_trooper, color: #A93226FF
-  - name: lunar line, effective: 94, strength: 21, x: 4, z: 201, unit: railgun_team, color: #A93226FF
-  - name: lunar line, effective: 96, strength: 21, x: 0, z: 235, unit: railgun_team, color: #B03A5BFF
-  - name: lunar line, effective: 102, strength: 21, x: 2, z: 269, unit: railgun_team, color: #B03A5BFF
-  - name: lunar van, effective: 57, strength: 21, x: -2, z: 280, unit: railgun_team, color: #8E44ADFF
-  - name: lunar rear, effective: 57, strength: 21, x: 2, z: 291, unit: railgun_team, color: #A93226FF
-  - name: lunar chargers, effective: 57, strength: 21, x: -4, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: lunar line, effective: 91, strength: 21, x: -4, z: 314, unit: railgun_team, color: #C0392BFF
-  - name: lunar van, effective: 73, strength: 21, x: 2, z: 337, unit: exo_trooper, color: #B03A5BFF
-  - name: lunar rear, effective: 73, strength: 21, x: -2, z: 348, unit: railgun_team, color: #D35400FF
-  - name: lunar line, effective: 115, strength: 21, x: -4, z: 371, unit: exo_trooper, color: #7D3C98FF
-  - name: lunar wedge, effective: 120, strength: 21, x: -2, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: lunar van, effective: 81, strength: 21, x: 0, z: 439, unit: exo_trooper, color: #A93226FF
-  - name: lunar rear, effective: 81, strength: 21, x: 0, z: 450, unit: railgun_team, color: #C0392BFF
-  - name: lunar line, effective: 102, strength: 21, x: 4, z: 450, unit: exo_trooper, color: #B03A5BFF
-  - name: lunar van, effective: 83, strength: 21, x: 2, z: 473, unit: exo_trooper, color: #A93226FF
-  - name: lunar rear, effective: 83, strength: 21, x: -2, z: 484, unit: railgun_team, color: #8E44ADFF
-  - name: lunar wedge, effective: 133, strength: 21, x: -4, z: 507, unit: railgun_team, color: #7D3C98FF, shape: wedge
-  - name: lunar line, effective: 141, strength: 21, x: 4, z: 541, unit: railgun_team, color: #D35400FF
-  - name: lunar household guard, effective: 208, strength: 21, x: 0, z: 568, unit: railgun_team, color: #C0392BFF
+  - name: lunar line, effective: 56, strength: 21, x: 0, z: 31, unit: railgun_team, color: #C0392BFF
+  - name: lunar chargers, effective: 32, strength: 21, x: -4, z: 71, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: lunar skirmishers, effective: 52, strength: 21, x: 0, z: 99, unit: railgun_team, color: #D35400FF, shape: loose
+  - name: lunar skirmishers, effective: 54, strength: 21, x: 0, z: 133, unit: exo_trooper, color: #8E44ADFF, shape: loose
+  - name: lunar left column, effective: 36, strength: 21, x: -5, z: 144, unit: railgun_team, color: #C0392BFF, shape: column
+  - name: lunar right column, effective: 36, strength: 21, x: 5, z: 146, unit: railgun_team, color: #C0392BFF, shape: column
+  - name: lunar van, effective: 47, strength: 21, x: 2, z: 167, unit: exo_trooper, color: #8E44ADFF
+  - name: lunar rear, effective: 47, strength: 21, x: -2, z: 178, unit: exo_trooper, color: #A93226FF
+  - name: lunar line, effective: 77, strength: 21, x: 4, z: 201, unit: railgun_team, color: #A93226FF
+  - name: lunar line, effective: 79, strength: 21, x: 0, z: 235, unit: railgun_team, color: #B03A5BFF
+  - name: lunar line, effective: 84, strength: 21, x: 2, z: 269, unit: railgun_team, color: #B03A5BFF
+  - name: lunar van, effective: 47, strength: 21, x: -2, z: 280, unit: railgun_team, color: #8E44ADFF
+  - name: lunar rear, effective: 47, strength: 21, x: 2, z: 291, unit: railgun_team, color: #A93226FF
+  - name: lunar chargers, effective: 47, strength: 21, x: -4, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: lunar line, effective: 75, strength: 21, x: -4, z: 314, unit: railgun_team, color: #C0392BFF
+  - name: lunar van, effective: 60, strength: 21, x: 2, z: 337, unit: exo_trooper, color: #B03A5BFF
+  - name: lunar rear, effective: 60, strength: 21, x: -2, z: 348, unit: railgun_team, color: #D35400FF
+  - name: lunar line, effective: 95, strength: 21, x: -4, z: 371, unit: exo_trooper, color: #7D3C98FF
+  - name: lunar wedge, effective: 99, strength: 21, x: -2, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: lunar van, effective: 67, strength: 21, x: 0, z: 439, unit: exo_trooper, color: #A93226FF
+  - name: lunar rear, effective: 67, strength: 21, x: 0, z: 450, unit: railgun_team, color: #C0392BFF
+  - name: lunar line, effective: 84, strength: 21, x: 4, z: 450, unit: exo_trooper, color: #B03A5BFF
+  - name: lunar van, effective: 68, strength: 21, x: 2, z: 473, unit: exo_trooper, color: #A93226FF
+  - name: lunar rear, effective: 68, strength: 21, x: -2, z: 484, unit: railgun_team, color: #8E44ADFF
+  - name: lunar wedge, effective: 110, strength: 21, x: -4, z: 507, unit: railgun_team, color: #7D3C98FF, shape: wedge
+  - name: lunar line, effective: 116, strength: 21, x: 4, z: 541, unit: railgun_team, color: #D35400FF
+  - name: lunar household guard, effective: 171, strength: 21, x: 0, z: 568, unit: railgun_team, color: #C0392BFF
 
 bosses:
-  - name: Lunar Lieutenant, power: 5767, x: -4, z: 146, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 6580, x: -4, z: 214, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 7393, x: -4, z: 282, rank: mini, unit: fusion_tank
-  - name: Lunar Champion, power: 16897, x: 3, z: 320, rank: big, unit: hover_frigate@fusion
-  - name: Lunar Lieutenant, power: 8204, x: 4, z: 350, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 9017, x: -4, z: 418, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 9830, x: 0, z: 486, rank: mini, unit: fusion_tank
-  - name: The Night Marshal, power: 28595, x: 0, z: 586, rank: ultra, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 4751, x: -4, z: 146, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 5421, x: -4, z: 214, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 6091, x: -4, z: 282, rank: mini, unit: fusion_tank
+  - name: Lunar Champion, power: 13921, x: 3, z: 320, rank: big, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 6759, x: 4, z: 350, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 7429, x: -4, z: 418, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 8099, x: 0, z: 486, rank: mini, unit: fusion_tank
+  - name: The Night Marshal, power: 23559, x: 0, z: 586, rank: ultra, unit: hover_frigate@fusion
+  - name: Fort, power: 9424, x: -3, z: 129, rank: big, structure: fort
+  - name: Turret, power: 4240, x: 0, z: 366, rank: mini, structure: turret
 
 emplacements:
-  - kind: air_defence, x: 10, z: 242, health: 1, power: 21
-  - kind: redoubt, x: 10, z: 378, health: 2, power: 24
-  - kind: tower, x: -10, z: 480, health: 1, power: 18
-  - kind: tower, x: 10, z: 514, health: 1, power: 18
-  - kind: tower, x: -10, z: 521, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 528, health: 2, power: 24
-  - kind: air_defence, x: -10, z: 535, health: 1, power: 21
+  - kind: air_defence, x: 10, z: 242, health: 1, power: 17
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 20
+  - kind: tower, x: -10, z: 480, health: 1, power: 15
+  - kind: tower, x: 10, z: 514, health: 1, power: 15
+  - kind: tower, x: -10, z: 521, health: 1, power: 15
+  - kind: redoubt, x: 10, z: 528, health: 2, power: 20
+  - kind: air_defence, x: -10, z: 535, health: 1, power: 17

@@ -49,13 +49,14 @@ enemy_brigades:
   - name: hittite right column, effective: 68, strength: 11, x: 5, z: 135, unit: spearman, color: #D35400FF, shape: column
   - name: hittite skirmishers, effective: 105, strength: 11, x: 0, z: 167, unit: slinger, color: #B03A5BFF, shape: loose
   - name: hittite skirmishers, effective: 120, strength: 11, x: 0, z: 201, unit: slinger, color: #8E44ADFF, shape: loose
-  - name: hittite line, effective: 169, strength: 11, x: -4, z: 235, unit: spearman, color: #C0392BFF
-  - name: hittite wedge, effective: 188, strength: 11, x: 2, z: 269, unit: slinger, color: #A93226FF, shape: wedge
-  - name: hittite household guard, effective: 192, strength: 11, x: 0, z: 296, unit: slinger, color: #D35400FF
+  - name: hittite line, effective: 170, strength: 11, x: -4, z: 235, unit: spearman, color: #C0392BFF
+  - name: hittite wedge, effective: 189, strength: 11, x: 2, z: 269, unit: slinger, color: #A93226FF, shape: wedge
+  - name: hittite household guard, effective: 193, strength: 11, x: 0, z: 296, unit: slinger, color: #D35400FF
 
 bosses:
-  - name: Hittite Lieutenant, power: 1993, x: 4, z: 146, rank: mini, unit: scout
-  - name: The Great King, power: 8157, x: 0, z: 314, rank: ultra, unit: scout
+  - name: Hittite Lieutenant, power: 1999, x: 4, z: 146, rank: mini, unit: scout
+  - name: The Great King, power: 8182, x: 0, z: 314, rank: ultra, unit: scout
+  - name: Tower, power: 1473, x: -4, z: 195, rank: mini, structure: tower
 
 emplacements:
   - kind: tower, x: -10, z: 208, health: 1, power: 21

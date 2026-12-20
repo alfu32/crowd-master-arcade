@@ -58,42 +58,44 @@ cards:
   - op: div, param: firepower, val: 2, x: 6, z: 494
 
 enemy_brigades:
-  - name: orchard line, effective: 174, strength: 20, x: 2, z: 31, unit: machine_gunner, color: #C0392BFF
-  - name: orchard line, effective: 190, strength: 20, x: -4, z: 65, unit: machine_gunner, color: #A93226FF
-  - name: orchard line, effective: 202, strength: 20, x: -4, z: 99, unit: machine_gunner, color: #D35400FF
-  - name: orchard chargers, effective: 117, strength: 20, x: 2, z: 139, unit: cuirassier@gunpowder, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: orchard line, effective: 202, strength: 20, x: 2, z: 144, unit: machine_gunner, color: #8E44ADFF
-  - name: orchard left column, effective: 141, strength: 20, x: -5, z: 167, unit: machine_gunner, color: #D35400FF, shape: column
-  - name: orchard right column, effective: 141, strength: 20, x: 5, z: 169, unit: machine_gunner, color: #7D3C98FF, shape: column
-  - name: orchard wedge, effective: 210, strength: 20, x: 0, z: 178, unit: machine_gunner, color: #8E44ADFF, shape: wedge
-  - name: orchard van, effective: 162, strength: 20, x: -2, z: 201, unit: rifleman, color: #C0392BFF
-  - name: orchard rear, effective: 162, strength: 20, x: 2, z: 212, unit: machine_gunner, color: #C0392BFF
-  - name: orchard skirmishers, effective: 174, strength: 20, x: 0, z: 212, unit: rifleman, color: #8E44ADFF, shape: loose
-  - name: orchard line, effective: 259, strength: 20, x: -2, z: 235, unit: rifleman, color: #7D3C98FF
-  - name: orchard chargers, effective: 125, strength: 20, x: 4, z: 252, unit: cuirassier@gunpowder, color: #D35400FF, shape: wedge, charge: 3
-  - name: orchard van, effective: 174, strength: 20, x: 4, z: 269, unit: machine_gunner, color: #7D3C98FF
-  - name: orchard rear, effective: 174, strength: 20, x: -4, z: 280, unit: machine_gunner, color: #7D3C98FF
-  - name: orchard left column, effective: 170, strength: 20, x: -5, z: 303, unit: machine_gunner, color: #B03A5BFF, shape: column
-  - name: orchard right column, effective: 170, strength: 20, x: 5, z: 305, unit: machine_gunner, color: #8E44ADFF, shape: column
-  - name: orchard van, effective: 198, strength: 20, x: 0, z: 337, unit: rifleman, color: #A93226FF
-  - name: orchard rear, effective: 198, strength: 20, x: 0, z: 348, unit: machine_gunner, color: #C0392BFF
-  - name: orchard wedge, effective: 260, strength: 20, x: -4, z: 371, unit: machine_gunner, color: #D35400FF, shape: wedge
-  - name: orchard line, effective: 260, strength: 20, x: -2, z: 405, unit: machine_gunner, color: #C0392BFF
-  - name: orchard line, effective: 260, strength: 20, x: -2, z: 439, unit: machine_gunner, color: #B03A5BFF
-  - name: orchard van, effective: 234, strength: 20, x: 4, z: 473, unit: machine_gunner, color: #8E44ADFF
-  - name: orchard rear, effective: 234, strength: 20, x: -4, z: 484, unit: machine_gunner, color: #B03A5BFF
-  - name: orchard line, effective: 260, strength: 20, x: 2, z: 484, unit: rifleman, color: #C0392BFF
-  - name: orchard wedge, effective: 260, strength: 20, x: 4, z: 507, unit: rifleman, color: #7D3C98FF, shape: wedge
-  - name: orchard van, effective: 190, strength: 20, x: 2, z: 518, unit: machine_gunner, color: #A93226FF
-  - name: orchard rear, effective: 190, strength: 20, x: -2, z: 529, unit: machine_gunner, color: #D35400FF
-  - name: orchard household guard, effective: 260, strength: 20, x: 0, z: 534, unit: rifleman, color: #7D3C98FF
+  - name: orchard line, effective: 172, strength: 20, x: 2, z: 31, unit: machine_gunner, color: #C0392BFF
+  - name: orchard line, effective: 188, strength: 20, x: -4, z: 65, unit: machine_gunner, color: #A93226FF
+  - name: orchard line, effective: 200, strength: 20, x: -4, z: 99, unit: machine_gunner, color: #D35400FF
+  - name: orchard chargers, effective: 116, strength: 20, x: 2, z: 139, unit: cuirassier@gunpowder, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: orchard line, effective: 200, strength: 20, x: 2, z: 144, unit: machine_gunner, color: #8E44ADFF
+  - name: orchard left column, effective: 139, strength: 20, x: -5, z: 167, unit: machine_gunner, color: #D35400FF, shape: column
+  - name: orchard right column, effective: 139, strength: 20, x: 5, z: 169, unit: machine_gunner, color: #7D3C98FF, shape: column
+  - name: orchard wedge, effective: 208, strength: 20, x: 0, z: 178, unit: machine_gunner, color: #8E44ADFF, shape: wedge
+  - name: orchard van, effective: 160, strength: 20, x: -2, z: 201, unit: rifleman, color: #C0392BFF
+  - name: orchard rear, effective: 160, strength: 20, x: 2, z: 212, unit: machine_gunner, color: #C0392BFF
+  - name: orchard skirmishers, effective: 172, strength: 20, x: 0, z: 212, unit: rifleman, color: #8E44ADFF, shape: loose
+  - name: orchard line, effective: 256, strength: 20, x: -2, z: 235, unit: rifleman, color: #7D3C98FF
+  - name: orchard chargers, effective: 124, strength: 20, x: 4, z: 252, unit: cuirassier@gunpowder, color: #D35400FF, shape: wedge, charge: 3
+  - name: orchard van, effective: 172, strength: 20, x: 4, z: 269, unit: machine_gunner, color: #7D3C98FF
+  - name: orchard rear, effective: 172, strength: 20, x: -4, z: 280, unit: machine_gunner, color: #7D3C98FF
+  - name: orchard left column, effective: 168, strength: 20, x: -5, z: 303, unit: machine_gunner, color: #B03A5BFF, shape: column
+  - name: orchard right column, effective: 168, strength: 20, x: 5, z: 305, unit: machine_gunner, color: #8E44ADFF, shape: column
+  - name: orchard van, effective: 196, strength: 20, x: 0, z: 337, unit: rifleman, color: #A93226FF
+  - name: orchard rear, effective: 196, strength: 20, x: 0, z: 348, unit: machine_gunner, color: #C0392BFF
+  - name: orchard wedge, effective: 257, strength: 20, x: -4, z: 371, unit: machine_gunner, color: #D35400FF, shape: wedge
+  - name: orchard line, effective: 257, strength: 20, x: -2, z: 405, unit: machine_gunner, color: #C0392BFF
+  - name: orchard line, effective: 257, strength: 20, x: -2, z: 439, unit: machine_gunner, color: #B03A5BFF
+  - name: orchard van, effective: 232, strength: 20, x: 4, z: 473, unit: machine_gunner, color: #8E44ADFF
+  - name: orchard rear, effective: 232, strength: 20, x: -4, z: 484, unit: machine_gunner, color: #B03A5BFF
+  - name: orchard line, effective: 257, strength: 20, x: 2, z: 484, unit: rifleman, color: #C0392BFF
+  - name: orchard wedge, effective: 257, strength: 20, x: 4, z: 507, unit: rifleman, color: #7D3C98FF, shape: wedge
+  - name: orchard van, effective: 188, strength: 20, x: 2, z: 518, unit: machine_gunner, color: #A93226FF
+  - name: orchard rear, effective: 188, strength: 20, x: -2, z: 529, unit: machine_gunner, color: #D35400FF
+  - name: orchard household guard, effective: 257, strength: 20, x: 0, z: 534, unit: rifleman, color: #7D3C98FF
 
 bosses:
-  - name: Orchard Lieutenant, power: 14591, x: 0, z: 146, rank: mini, unit: field_gun
-  - name: Orchard Lieutenant, power: 18920, x: 4, z: 282, rank: mini, unit: field_gun
-  - name: Orchard Champion, power: 42165, x: 3, z: 286, rank: big, unit: cuirassier@gunpowder
-  - name: Orchard Lieutenant, power: 23241, x: 0, z: 418, rank: mini, unit: field_gun
-  - name: The Dawn General, power: 71360, x: 0, z: 552, rank: ultra, unit: field_gun
+  - name: Orchard Lieutenant, power: 14435, x: 0, z: 146, rank: mini, unit: field_gun
+  - name: Orchard Lieutenant, power: 18718, x: 4, z: 282, rank: mini, unit: field_gun
+  - name: Orchard Champion, power: 41716, x: 3, z: 286, rank: big, unit: cuirassier@gunpowder
+  - name: Orchard Lieutenant, power: 22993, x: 0, z: 418, rank: mini, unit: field_gun
+  - name: Citadel of The Dawn General, power: 70599, x: 0, z: 552, rank: ultra, unit: field_gun, structure: citadel
+  - name: Turret, power: 12707, x: 0, z: 180, rank: mini, structure: turret
+  - name: Bunker, power: 28240, x: 3, z: 350, rank: big, structure: bunker
 
 emplacements:
   - kind: tower, x: 10, z: 174, health: 1, power: 31

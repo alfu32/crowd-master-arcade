@@ -50,41 +50,43 @@ cards:
   - op: plus, param: strike, val: 2, x: 6, z: 494
 
 enemy_brigades:
-  - name: forest front line, effective: 226, strength: 20, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
-  - name: forest front van, effective: 160, strength: 20, x: 0, z: 65, unit: infantry, color: #8E44ADFF
-  - name: forest front rear, effective: 160, strength: 20, x: 0, z: 76, unit: infantry, color: #C0392BFF
-  - name: forest front chargers, effective: 141, strength: 20, x: 2, z: 105, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: forest front chargers, effective: 153, strength: 20, x: -4, z: 139, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: forest front wedge, effective: 260, strength: 20, x: 0, z: 167, unit: bazooka_team, color: #D35400FF, shape: wedge
-  - name: forest front line, effective: 260, strength: 20, x: -2, z: 201, unit: infantry, color: #B03A5BFF
-  - name: forest front wedge, effective: 260, strength: 20, x: 0, z: 235, unit: infantry, color: #8E44ADFF, shape: wedge
-  - name: forest front van, effective: 188, strength: 20, x: 2, z: 246, unit: bazooka_team, color: #B03A5BFF
-  - name: forest front rear, effective: 188, strength: 20, x: -2, z: 257, unit: infantry, color: #C0392BFF
-  - name: forest front chargers, effective: 194, strength: 20, x: -4, z: 275, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2
-  - name: forest front wedge, effective: 260, strength: 20, x: 0, z: 280, unit: bazooka_team, color: #A93226FF, shape: wedge
-  - name: forest front chargers, effective: 200, strength: 20, x: 4, z: 309, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: forest front wedge, effective: 260, strength: 20, x: 2, z: 314, unit: infantry, color: #7D3C98FF, shape: wedge
-  - name: forest front wedge, effective: 260, strength: 20, x: 4, z: 337, unit: bazooka_team, color: #D35400FF, shape: wedge
-  - name: forest front wedge, effective: 260, strength: 20, x: 4, z: 371, unit: infantry, color: #7D3C98FF, shape: wedge
-  - name: forest front van, effective: 213, strength: 20, x: 2, z: 382, unit: bazooka_team, color: #B03A5BFF
-  - name: forest front rear, effective: 213, strength: 20, x: -2, z: 393, unit: infantry, color: #D35400FF
-  - name: forest front wedge, effective: 260, strength: 20, x: 4, z: 405, unit: bazooka_team, color: #D35400FF, shape: wedge
-  - name: forest front van, effective: 260, strength: 20, x: 0, z: 439, unit: bazooka_team, color: #A93226FF
-  - name: forest front rear, effective: 260, strength: 20, x: 0, z: 450, unit: infantry, color: #8E44ADFF
-  - name: forest front wedge, effective: 260, strength: 20, x: -2, z: 450, unit: bazooka_team, color: #7D3C98FF, shape: wedge
-  - name: forest front line, effective: 260, strength: 20, x: -2, z: 473, unit: infantry, color: #C0392BFF
-  - name: forest front left column, effective: 260, strength: 20, x: -5, z: 507, unit: infantry, color: #B03A5BFF, shape: column
-  - name: forest front right column, effective: 260, strength: 20, x: 5, z: 509, unit: infantry, color: #A93226FF, shape: column
-  - name: forest front left column, effective: 226, strength: 20, x: -5, z: 518, unit: infantry, color: #8E44ADFF, shape: column
-  - name: forest front right column, effective: 226, strength: 20, x: 5, z: 520, unit: infantry, color: #D35400FF, shape: column
-  - name: forest front household guard, effective: 260, strength: 20, x: 0, z: 534, unit: infantry, color: #B03A5BFF
+  - name: forest front line, effective: 224, strength: 20, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
+  - name: forest front van, effective: 158, strength: 20, x: 0, z: 65, unit: infantry, color: #8E44ADFF
+  - name: forest front rear, effective: 158, strength: 20, x: 0, z: 76, unit: infantry, color: #C0392BFF
+  - name: forest front chargers, effective: 139, strength: 20, x: 2, z: 105, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: forest front chargers, effective: 151, strength: 20, x: -4, z: 139, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: forest front wedge, effective: 257, strength: 20, x: 0, z: 167, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: forest front line, effective: 257, strength: 20, x: -2, z: 201, unit: infantry, color: #B03A5BFF
+  - name: forest front wedge, effective: 257, strength: 20, x: 0, z: 235, unit: infantry, color: #8E44ADFF, shape: wedge
+  - name: forest front van, effective: 186, strength: 20, x: 2, z: 246, unit: bazooka_team, color: #B03A5BFF
+  - name: forest front rear, effective: 186, strength: 20, x: -2, z: 257, unit: infantry, color: #C0392BFF
+  - name: forest front chargers, effective: 192, strength: 20, x: -4, z: 275, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2
+  - name: forest front wedge, effective: 257, strength: 20, x: 0, z: 280, unit: bazooka_team, color: #A93226FF, shape: wedge
+  - name: forest front chargers, effective: 198, strength: 20, x: 4, z: 309, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: forest front wedge, effective: 257, strength: 20, x: 2, z: 314, unit: infantry, color: #7D3C98FF, shape: wedge
+  - name: forest front wedge, effective: 257, strength: 20, x: 4, z: 337, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: forest front wedge, effective: 257, strength: 20, x: 4, z: 371, unit: infantry, color: #7D3C98FF, shape: wedge
+  - name: forest front van, effective: 211, strength: 20, x: 2, z: 382, unit: bazooka_team, color: #B03A5BFF
+  - name: forest front rear, effective: 211, strength: 20, x: -2, z: 393, unit: infantry, color: #D35400FF
+  - name: forest front wedge, effective: 257, strength: 20, x: 4, z: 405, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: forest front van, effective: 257, strength: 20, x: 0, z: 439, unit: bazooka_team, color: #A93226FF
+  - name: forest front rear, effective: 257, strength: 20, x: 0, z: 450, unit: infantry, color: #8E44ADFF
+  - name: forest front wedge, effective: 257, strength: 20, x: -2, z: 450, unit: bazooka_team, color: #7D3C98FF, shape: wedge
+  - name: forest front line, effective: 257, strength: 20, x: -2, z: 473, unit: infantry, color: #C0392BFF
+  - name: forest front left column, effective: 257, strength: 20, x: -5, z: 507, unit: infantry, color: #B03A5BFF, shape: column
+  - name: forest front right column, effective: 257, strength: 20, x: 5, z: 509, unit: infantry, color: #A93226FF, shape: column
+  - name: forest front left column, effective: 224, strength: 20, x: -5, z: 518, unit: infantry, color: #8E44ADFF, shape: column
+  - name: forest front right column, effective: 224, strength: 20, x: 5, z: 520, unit: infantry, color: #D35400FF, shape: column
+  - name: forest front household guard, effective: 257, strength: 20, x: 0, z: 534, unit: infantry, color: #B03A5BFF
 
 bosses:
-  - name: Forest Front Lieutenant, power: 18845, x: -4, z: 146, rank: mini, unit: scout_car@modern
-  - name: Forest Front Lieutenant, power: 24437, x: -4, z: 282, rank: mini, unit: tank
-  - name: Forest Front Champion, power: 54464, x: -3, z: 286, rank: big, unit: tank
-  - name: Forest Front Lieutenant, power: 30020, x: 4, z: 418, rank: mini, unit: tank
-  - name: The Fog Column, power: 92169, x: 0, z: 552, rank: ultra, unit: tank
+  - name: Forest Front Lieutenant, power: 18644, x: -4, z: 146, rank: mini, unit: scout_car@modern
+  - name: Forest Front Lieutenant, power: 24177, x: -4, z: 282, rank: mini, unit: tank
+  - name: Forest Front Champion, power: 53884, x: -3, z: 286, rank: big, unit: tank
+  - name: Forest Front Lieutenant, power: 29700, x: 4, z: 418, rank: mini, unit: tank
+  - name: Citadel of The Fog Column, power: 91187, x: 0, z: 552, rank: ultra, unit: tank, structure: citadel
+  - name: Turret, power: 16413, x: -4, z: 178, rank: mini, structure: turret
+  - name: Bunker, power: 36474, x: -3, z: 438, rank: big, structure: bunker
 
 emplacements:
   - kind: air_defence, x: 10, z: 174, health: 1, power: 39

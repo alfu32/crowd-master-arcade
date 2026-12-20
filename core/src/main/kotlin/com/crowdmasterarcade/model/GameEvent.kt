@@ -15,7 +15,7 @@ sealed class GameEvent {
         val impulse: Vector3
     ) : GameEvent()
     data class Gate(val position: Vector3, val label: String, val title: String, val good: Boolean) : GameEvent()
-    data class BossDown(val position: Vector3, val size: Float, val rank: BossRank) : GameEvent()
+    data class BossDown(val position: Vector3, val size: Float, val rank: BossRank, val building: Boolean = false) : GameEvent()
     data class EnemyFire(val from: Vector3) : GameEvent()
     data class StrikeCalled(val name: String) : GameEvent()
     /** An aircraft or a flight of missiles passing over to deliver a strike. */

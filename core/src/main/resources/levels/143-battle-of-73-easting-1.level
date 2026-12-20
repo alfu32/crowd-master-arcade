@@ -47,44 +47,46 @@ cards:
   - op: div, param: firepower, val: 2, x: 6, z: 460
 
 enemy_brigades:
-  - name: desert armour line, effective: 72, strength: 18, x: 4, z: 31, unit: assault_infantry, color: #C0392BFF
-  - name: desert armour wedge, effective: 79, strength: 18, x: -4, z: 65, unit: assault_infantry, color: #8E44ADFF, shape: wedge
-  - name: desert armour wedge, effective: 84, strength: 18, x: 4, z: 99, unit: missile_team, color: #D35400FF, shape: wedge
-  - name: desert armour left column, effective: 54, strength: 18, x: -5, z: 133, unit: missile_team, color: #A93226FF, shape: column
-  - name: desert armour right column, effective: 54, strength: 18, x: 5, z: 135, unit: missile_team, color: #C0392BFF, shape: column
-  - name: desert armour van, effective: 54, strength: 18, x: 4, z: 144, unit: missile_team, color: #7D3C98FF
-  - name: desert armour rear, effective: 54, strength: 18, x: -4, z: 155, unit: assault_infantry, color: #A93226FF
-  - name: desert armour van, effective: 63, strength: 18, x: 0, z: 167, unit: assault_infantry, color: #7D3C98FF
-  - name: desert armour rear, effective: 63, strength: 18, x: 0, z: 178, unit: missile_team, color: #D35400FF
-  - name: desert armour skirmishers, effective: 84, strength: 18, x: 0, z: 201, unit: missile_team, color: #A93226FF, shape: loose
-  - name: desert armour van, effective: 72, strength: 18, x: -2, z: 235, unit: assault_infantry, color: #8E44ADFF
-  - name: desert armour rear, effective: 72, strength: 18, x: 2, z: 246, unit: assault_infantry, color: #A93226FF
-  - name: desert armour skirmishers, effective: 93, strength: 18, x: 0, z: 269, unit: assault_infantry, color: #A93226FF, shape: loose
-  - name: desert armour line, effective: 126, strength: 18, x: 4, z: 303, unit: missile_team, color: #D35400FF
-  - name: desert armour van, effective: 84, strength: 18, x: 0, z: 337, unit: assault_infantry, color: #B03A5BFF
-  - name: desert armour rear, effective: 84, strength: 18, x: 0, z: 348, unit: missile_team, color: #C0392BFF
-  - name: desert armour chargers, effective: 58, strength: 18, x: 2, z: 354, unit: gun_drone, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: desert armour line, effective: 138, strength: 18, x: 4, z: 371, unit: assault_infantry, color: #D35400FF
-  - name: desert armour left column, effective: 86, strength: 18, x: -5, z: 405, unit: assault_infantry, color: #B03A5BFF, shape: column
-  - name: desert armour right column, effective: 86, strength: 18, x: 5, z: 407, unit: assault_infantry, color: #B03A5BFF, shape: column
-  - name: desert armour line, effective: 151, strength: 18, x: 4, z: 439, unit: missile_team, color: #A93226FF
-  - name: desert armour chargers, effective: 86, strength: 18, x: -2, z: 479, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: desert armour van, effective: 79, strength: 18, x: 4, z: 484, unit: missile_team, color: #8E44ADFF
-  - name: desert armour rear, effective: 79, strength: 18, x: -4, z: 495, unit: assault_infantry, color: #8E44ADFF
-  - name: desert armour household guard, effective: 209, strength: 18, x: 0, z: 500, unit: assault_infantry, color: #7D3C98FF
+  - name: desert armour line, effective: 75, strength: 18, x: 4, z: 31, unit: assault_infantry, color: #C0392BFF
+  - name: desert armour wedge, effective: 82, strength: 18, x: -4, z: 65, unit: assault_infantry, color: #8E44ADFF, shape: wedge
+  - name: desert armour wedge, effective: 87, strength: 18, x: 4, z: 99, unit: missile_team, color: #D35400FF, shape: wedge
+  - name: desert armour left column, effective: 56, strength: 18, x: -5, z: 133, unit: missile_team, color: #A93226FF, shape: column
+  - name: desert armour right column, effective: 56, strength: 18, x: 5, z: 135, unit: missile_team, color: #C0392BFF, shape: column
+  - name: desert armour van, effective: 56, strength: 18, x: 4, z: 144, unit: missile_team, color: #7D3C98FF
+  - name: desert armour rear, effective: 56, strength: 18, x: -4, z: 155, unit: assault_infantry, color: #A93226FF
+  - name: desert armour van, effective: 66, strength: 18, x: 0, z: 167, unit: assault_infantry, color: #7D3C98FF
+  - name: desert armour rear, effective: 66, strength: 18, x: 0, z: 178, unit: missile_team, color: #D35400FF
+  - name: desert armour skirmishers, effective: 87, strength: 18, x: 0, z: 201, unit: missile_team, color: #A93226FF, shape: loose
+  - name: desert armour van, effective: 75, strength: 18, x: -2, z: 235, unit: assault_infantry, color: #8E44ADFF
+  - name: desert armour rear, effective: 75, strength: 18, x: 2, z: 246, unit: assault_infantry, color: #A93226FF
+  - name: desert armour skirmishers, effective: 97, strength: 18, x: 0, z: 269, unit: assault_infantry, color: #A93226FF, shape: loose
+  - name: desert armour line, effective: 131, strength: 18, x: 4, z: 303, unit: missile_team, color: #D35400FF
+  - name: desert armour van, effective: 87, strength: 18, x: 0, z: 337, unit: assault_infantry, color: #B03A5BFF
+  - name: desert armour rear, effective: 87, strength: 18, x: 0, z: 348, unit: missile_team, color: #C0392BFF
+  - name: desert armour chargers, effective: 60, strength: 18, x: 2, z: 354, unit: gun_drone, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: desert armour line, effective: 144, strength: 18, x: 4, z: 371, unit: assault_infantry, color: #D35400FF
+  - name: desert armour left column, effective: 89, strength: 18, x: -5, z: 405, unit: assault_infantry, color: #B03A5BFF, shape: column
+  - name: desert armour right column, effective: 89, strength: 18, x: 5, z: 407, unit: assault_infantry, color: #B03A5BFF, shape: column
+  - name: desert armour line, effective: 157, strength: 18, x: 4, z: 439, unit: missile_team, color: #A93226FF
+  - name: desert armour chargers, effective: 89, strength: 18, x: -2, z: 479, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: desert armour van, effective: 82, strength: 18, x: 4, z: 484, unit: missile_team, color: #8E44ADFF
+  - name: desert armour rear, effective: 82, strength: 18, x: -4, z: 495, unit: assault_infantry, color: #8E44ADFF
+  - name: desert armour household guard, effective: 217, strength: 18, x: 0, z: 500, unit: assault_infantry, color: #7D3C98FF
 
 bosses:
-  - name: Desert Armour Lieutenant, power: 5601, x: 4, z: 146, rank: mini, unit: main_battle_tank
-  - name: Desert Armour Lieutenant, power: 6478, x: 4, z: 214, rank: mini, unit: main_battle_tank
-  - name: Desert Armour Lieutenant, power: 7352, x: 4, z: 282, rank: mini, unit: main_battle_tank
-  - name: Desert Armour Champion, power: 15932, x: -3, z: 286, rank: big, unit: main_battle_tank
-  - name: Desert Armour Lieutenant, power: 8227, x: -4, z: 350, rank: mini, unit: main_battle_tank
-  - name: Desert Armour Lieutenant, power: 9104, x: 4, z: 418, rank: mini, unit: main_battle_tank
-  - name: The Armoured Spearhead, power: 26963, x: 0, z: 518, rank: ultra, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 5828, x: 4, z: 146, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 6740, x: 4, z: 214, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 7649, x: 4, z: 282, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Champion, power: 16577, x: -3, z: 286, rank: big, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 8560, x: -4, z: 350, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 9472, x: 4, z: 418, rank: mini, unit: main_battle_tank
+  - name: The Armoured Spearhead, power: 28054, x: 0, z: 518, rank: ultra, unit: main_battle_tank
+  - name: Fort, power: 11221, x: 3, z: 165, rank: big, structure: fort
+  - name: Turret, power: 5049, x: 4, z: 401, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 18
-  - kind: air_defence, x: 10, z: 310, health: 1, power: 22
-  - kind: tower, x: 10, z: 378, health: 1, power: 18
-  - kind: tower, x: -10, z: 385, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 446, health: 2, power: 23
+  - kind: tower, x: -10, z: 140, health: 1, power: 19
+  - kind: air_defence, x: 10, z: 310, health: 1, power: 23
+  - kind: tower, x: 10, z: 378, health: 1, power: 19
+  - kind: tower, x: -10, z: 385, health: 1, power: 19
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 24

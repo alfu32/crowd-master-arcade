@@ -40,36 +40,37 @@ cards:
   - op: minus, param: bulletpower, val: 3, x: 3.5, z: 358
 
 enemy_brigades:
-  - name: coalition line, effective: 102, strength: 15, x: 4, z: 31, unit: fusilier, color: #D35400FF
-  - name: coalition line, effective: 118, strength: 15, x: 2, z: 65, unit: fusilier, color: #A93226FF
-  - name: coalition van, effective: 84, strength: 15, x: -2, z: 99, unit: fusilier, color: #A93226FF
-  - name: coalition rear, effective: 84, strength: 15, x: 2, z: 110, unit: fusilier, color: #A93226FF
-  - name: coalition van, effective: 97, strength: 15, x: 0, z: 133, unit: fusilier, color: #7D3C98FF
-  - name: coalition rear, effective: 97, strength: 15, x: 0, z: 144, unit: light_infantry@enlightenment, color: #C0392BFF
-  - name: coalition line, effective: 130, strength: 15, x: -2, z: 144, unit: light_infantry@enlightenment, color: #C0392BFF
-  - name: coalition left column, effective: 97, strength: 15, x: -5, z: 167, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
-  - name: coalition right column, effective: 97, strength: 15, x: 5, z: 169, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
-  - name: coalition van, effective: 89, strength: 15, x: 0, z: 178, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: coalition rear, effective: 89, strength: 15, x: 0, z: 189, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: coalition skirmishers, effective: 143, strength: 15, x: 0, z: 201, unit: light_infantry@enlightenment, color: #C0392BFF, shape: loose
-  - name: coalition line, effective: 148, strength: 15, x: -2, z: 212, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: coalition line, effective: 194, strength: 15, x: -2, z: 235, unit: fusilier, color: #8E44ADFF
-  - name: coalition line, effective: 156, strength: 15, x: -4, z: 246, unit: fusilier, color: #B03A5BFF
-  - name: coalition van, effective: 135, strength: 15, x: -4, z: 269, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: coalition rear, effective: 135, strength: 15, x: 4, z: 280, unit: fusilier, color: #C0392BFF
-  - name: coalition skirmishers, effective: 181, strength: 15, x: 0, z: 303, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
-  - name: coalition van, effective: 156, strength: 15, x: 2, z: 337, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: coalition rear, effective: 156, strength: 15, x: -2, z: 348, unit: fusilier, color: #7D3C98FF
-  - name: coalition line, effective: 186, strength: 15, x: -2, z: 348, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: coalition line, effective: 257, strength: 15, x: -4, z: 371, unit: fusilier, color: #7D3C98FF
+  - name: coalition line, effective: 110, strength: 15, x: 4, z: 31, unit: fusilier, color: #D35400FF
+  - name: coalition line, effective: 128, strength: 15, x: 2, z: 65, unit: fusilier, color: #A93226FF
+  - name: coalition van, effective: 91, strength: 15, x: -2, z: 99, unit: fusilier, color: #A93226FF
+  - name: coalition rear, effective: 91, strength: 15, x: 2, z: 110, unit: fusilier, color: #A93226FF
+  - name: coalition van, effective: 105, strength: 15, x: 0, z: 133, unit: fusilier, color: #7D3C98FF
+  - name: coalition rear, effective: 105, strength: 15, x: 0, z: 144, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: coalition line, effective: 141, strength: 15, x: -2, z: 144, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: coalition left column, effective: 105, strength: 15, x: -5, z: 167, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
+  - name: coalition right column, effective: 105, strength: 15, x: 5, z: 169, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
+  - name: coalition van, effective: 96, strength: 15, x: 0, z: 178, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: coalition rear, effective: 96, strength: 15, x: 0, z: 189, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: coalition skirmishers, effective: 155, strength: 15, x: 0, z: 201, unit: light_infantry@enlightenment, color: #C0392BFF, shape: loose
+  - name: coalition line, effective: 160, strength: 15, x: -2, z: 212, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: coalition line, effective: 210, strength: 15, x: -2, z: 235, unit: fusilier, color: #8E44ADFF
+  - name: coalition line, effective: 169, strength: 15, x: -4, z: 246, unit: fusilier, color: #B03A5BFF
+  - name: coalition van, effective: 146, strength: 15, x: -4, z: 269, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: coalition rear, effective: 146, strength: 15, x: 4, z: 280, unit: fusilier, color: #C0392BFF
+  - name: coalition skirmishers, effective: 196, strength: 15, x: 0, z: 303, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
+  - name: coalition van, effective: 169, strength: 15, x: 2, z: 337, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: coalition rear, effective: 169, strength: 15, x: -2, z: 348, unit: fusilier, color: #7D3C98FF
+  - name: coalition line, effective: 201, strength: 15, x: -2, z: 348, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: coalition line, effective: 260, strength: 15, x: -4, z: 371, unit: fusilier, color: #7D3C98FF
   - name: coalition household guard, effective: 260, strength: 15, x: 0, z: 398, unit: light_infantry@enlightenment, color: #8E44ADFF
 
 bosses:
-  - name: Coalition Lieutenant, power: 6760, x: -4, z: 146, rank: mini, unit: lancer
-  - name: Coalition Champion, power: 18069, x: 3, z: 218, rank: big, unit: lancer
-  - name: Coalition Lieutenant, power: 9286, x: 4, z: 282, rank: mini, unit: lancer
-  - name: The Field Marshal, power: 30578, x: 0, z: 416, rank: ultra, unit: cannon
+  - name: Coalition Lieutenant, power: 7315, x: -4, z: 146, rank: mini, unit: lancer
+  - name: Coalition Champion, power: 19552, x: 3, z: 218, rank: big, unit: lancer
+  - name: Coalition Lieutenant, power: 10048, x: 4, z: 282, rank: mini, unit: lancer
+  - name: The Field Marshal, power: 33087, x: 0, z: 416, rank: ultra, unit: cannon
+  - name: Bunker, power: 13235, x: -3, z: 298, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: -10, z: 276, health: 1, power: 28
-  - kind: tower, x: 10, z: 283, health: 1, power: 28
+  - kind: tower, x: -10, z: 276, health: 1, power: 30
+  - kind: tower, x: 10, z: 283, health: 1, power: 30

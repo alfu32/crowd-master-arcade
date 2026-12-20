@@ -187,7 +187,7 @@ object CollisionSystem {
         val wasAlive = boss.alive
         boss.alive = boss.health > 0f
         if (wasAlive && !boss.alive) {
-            appModel.emit(GameEvent.BossDown(boss.position.cpy(), boss.hitHalfWidth, boss.rank))
+            appModel.emit(GameEvent.BossDown(boss.position.cpy(), boss.hitHalfWidth, boss.rank, boss.structure != null))
             if (boss.rank == BossRank.ULTRA && appModel.bosses.none { it.rank == BossRank.ULTRA && it.alive }) rout(appModel)
         }
     }

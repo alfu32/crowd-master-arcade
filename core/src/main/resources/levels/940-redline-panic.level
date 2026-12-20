@@ -67,13 +67,16 @@ enemy_brigades:
 bosses:
   - name: Redline Panic Vanguard, power: 900000, x: -2, z: 304, color: #C56CFFFF
   - name: Redline Panic Engine, power: 900000, x: 2, z: 342, model: assets/bigbot.obj, color: #FFB347FF
-  - name: Code Crimson, power: 900000, x: 0, z: 380, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra
-  - name: Lieutenant, power: 899159, x: 0, z: 101, rank: mini, unit: grav_skimmer
-  - name: Lieutenant, power: 899159, x: 0, z: 202, rank: mini, unit: grav_skimmer
+  - name: Citadel of Code Crimson, power: 900000, x: 0, z: 380, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra, structure: citadel
+  - name: Lieutenant, power: 900000, x: 0, z: 101, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 900000, x: 0, z: 202, rank: mini, unit: grav_skimmer
+  - name: Bunker, power: 900000, x: 3, z: 140, rank: big, structure: bunker
+  - name: Fort, power: 900000, x: 3, z: 236, rank: big, structure: fort
+  - name: Turret, power: 900000, x: 0, z: 258, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 64, health: 1, power: 35
-  - kind: tower, x: 10, z: 113, health: 1, power: 35
-  - kind: air_defence, x: -10, z: 162, health: 1, power: 41
-  - kind: tower, x: 10, z: 210, health: 1, power: 35
-  - kind: redoubt, x: -10, z: 259, health: 2, power: 45
+  - kind: tower, x: -10, z: 64, health: 1, power: 49
+  - kind: tower, x: 10, z: 113, health: 1, power: 49
+  - kind: air_defence, x: -10, z: 162, health: 1, power: 57
+  - kind: tower, x: 10, z: 210, health: 1, power: 49
+  - kind: redoubt, x: -10, z: 259, health: 2, power: 60

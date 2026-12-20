@@ -44,35 +44,36 @@ cards:
   - op: minus, param: soldierlife, val: 3, x: 6, z: 358
 
 enemy_brigades:
-  - name: persian line, effective: 34, strength: 12, x: 2, z: 31, unit: hoplite, color: #7D3C98FF
-  - name: persian skirmishers, effective: 34, strength: 12, x: 0, z: 65, unit: archer, color: #8E44ADFF, shape: loose
-  - name: persian left column, effective: 29, strength: 12, x: -5, z: 99, unit: hoplite, color: #D35400FF, shape: column
-  - name: persian right column, effective: 29, strength: 12, x: 5, z: 101, unit: hoplite, color: #C0392BFF, shape: column
-  - name: persian left column, effective: 33, strength: 12, x: -5, z: 133, unit: hoplite, color: #7D3C98FF, shape: column
-  - name: persian right column, effective: 33, strength: 12, x: 5, z: 135, unit: hoplite, color: #D35400FF, shape: column
-  - name: persian line, effective: 64, strength: 12, x: -2, z: 167, unit: hoplite, color: #B03A5BFF
-  - name: persian wedge, effective: 72, strength: 12, x: 2, z: 201, unit: archer, color: #A93226FF, shape: wedge
-  - name: persian van, effective: 37, strength: 12, x: -4, z: 212, unit: hoplite, color: #C0392BFF
-  - name: persian rear, effective: 37, strength: 12, x: 4, z: 223, unit: hoplite, color: #C0392BFF
-  - name: persian wedge, effective: 78, strength: 12, x: 0, z: 235, unit: hoplite, color: #A93226FF, shape: wedge
-  - name: persian left column, effective: 51, strength: 12, x: -5, z: 269, unit: archer, color: #C0392BFF, shape: column
-  - name: persian right column, effective: 51, strength: 12, x: 5, z: 271, unit: archer, color: #7D3C98FF, shape: column
-  - name: persian wedge, effective: 91, strength: 12, x: 4, z: 303, unit: hoplite, color: #C0392BFF, shape: wedge
-  - name: persian wedge, effective: 70, strength: 12, x: 4, z: 314, unit: hoplite, color: #D35400FF, shape: wedge
-  - name: persian wedge, effective: 99, strength: 12, x: -2, z: 337, unit: hoplite, color: #7D3C98FF, shape: wedge
-  - name: persian chargers, effective: 41, strength: 12, x: 4, z: 354, unit: horseman, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: persian van, effective: 68, strength: 12, x: 2, z: 371, unit: hoplite, color: #D35400FF
-  - name: persian rear, effective: 68, strength: 12, x: -2, z: 382, unit: hoplite, color: #B03A5BFF
-  - name: persian household guard, effective: 112, strength: 12, x: 0, z: 398, unit: hoplite, color: #B03A5BFF
+  - name: persian line, effective: 33, strength: 12, x: 2, z: 31, unit: hoplite, color: #7D3C98FF
+  - name: persian skirmishers, effective: 33, strength: 12, x: 0, z: 65, unit: archer, color: #8E44ADFF, shape: loose
+  - name: persian left column, effective: 28, strength: 12, x: -5, z: 99, unit: hoplite, color: #D35400FF, shape: column
+  - name: persian right column, effective: 28, strength: 12, x: 5, z: 101, unit: hoplite, color: #C0392BFF, shape: column
+  - name: persian left column, effective: 32, strength: 12, x: -5, z: 133, unit: hoplite, color: #7D3C98FF, shape: column
+  - name: persian right column, effective: 32, strength: 12, x: 5, z: 135, unit: hoplite, color: #D35400FF, shape: column
+  - name: persian line, effective: 62, strength: 12, x: -2, z: 167, unit: hoplite, color: #B03A5BFF
+  - name: persian wedge, effective: 69, strength: 12, x: 2, z: 201, unit: archer, color: #A93226FF, shape: wedge
+  - name: persian van, effective: 36, strength: 12, x: -4, z: 212, unit: hoplite, color: #C0392BFF
+  - name: persian rear, effective: 36, strength: 12, x: 4, z: 223, unit: hoplite, color: #C0392BFF
+  - name: persian wedge, effective: 75, strength: 12, x: 0, z: 235, unit: hoplite, color: #A93226FF, shape: wedge
+  - name: persian left column, effective: 49, strength: 12, x: -5, z: 269, unit: archer, color: #C0392BFF, shape: column
+  - name: persian right column, effective: 49, strength: 12, x: 5, z: 271, unit: archer, color: #7D3C98FF, shape: column
+  - name: persian wedge, effective: 88, strength: 12, x: 4, z: 303, unit: hoplite, color: #C0392BFF, shape: wedge
+  - name: persian wedge, effective: 68, strength: 12, x: 4, z: 314, unit: hoplite, color: #D35400FF, shape: wedge
+  - name: persian wedge, effective: 96, strength: 12, x: -2, z: 337, unit: hoplite, color: #7D3C98FF, shape: wedge
+  - name: persian chargers, effective: 40, strength: 12, x: 4, z: 354, unit: horseman, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: persian van, effective: 66, strength: 12, x: 2, z: 371, unit: hoplite, color: #D35400FF
+  - name: persian rear, effective: 66, strength: 12, x: -2, z: 382, unit: hoplite, color: #B03A5BFF
+  - name: persian household guard, effective: 108, strength: 12, x: 0, z: 398, unit: hoplite, color: #B03A5BFF
 
 bosses:
-  - name: Persian Lieutenant, power: 1477, x: 0, z: 146, rank: mini, unit: cataphract
-  - name: Persian Lieutenant, power: 1752, x: 4, z: 214, rank: mini, unit: cataphract
-  - name: Persian Champion, power: 3948, x: -3, z: 218, rank: big, unit: cataphract
-  - name: Persian Lieutenant, power: 2029, x: 4, z: 282, rank: mini, unit: cataphract
-  - name: Persian Lieutenant, power: 2304, x: -4, z: 350, rank: mini, unit: cataphract
-  - name: The Satrap, power: 9719, x: 0, z: 416, rank: ultra, unit: cataphract
+  - name: Persian Lieutenant, power: 1426, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Persian Lieutenant, power: 1691, x: 4, z: 214, rank: mini, unit: cataphract
+  - name: Persian Champion, power: 3811, x: -3, z: 218, rank: big, unit: cataphract
+  - name: Persian Lieutenant, power: 1959, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: Persian Lieutenant, power: 2224, x: -4, z: 350, rank: mini, unit: cataphract
+  - name: Citadel of The Satrap, power: 9381, x: 0, z: 416, rank: ultra, unit: cataphract, structure: citadel
+  - name: Tower, power: 1688, x: -4, z: 176, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 18
-  - kind: redoubt, x: -10, z: 344, health: 2, power: 26
+  - kind: tower, x: -10, z: 140, health: 1, power: 17
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 25

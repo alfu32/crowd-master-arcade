@@ -52,42 +52,44 @@ cards:
   - op: minus, param: soldierlife, val: 3, x: 6, z: 494
 
 enemy_brigades:
-  - name: redwood line, effective: 64, strength: 17, x: 4, z: 31, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: redwood skirmishers, effective: 54, strength: 17, x: 0, z: 65, unit: fusilier, color: #C0392BFF, shape: loose
-  - name: redwood wedge, effective: 75, strength: 17, x: 2, z: 99, unit: fusilier, color: #D35400FF, shape: wedge
-  - name: redwood van, effective: 53, strength: 17, x: -2, z: 133, unit: light_infantry@enlightenment, color: #A93226FF
-  - name: redwood rear, effective: 53, strength: 17, x: 2, z: 144, unit: fusilier, color: #C0392BFF
-  - name: redwood chargers, effective: 39, strength: 17, x: -2, z: 150, unit: lancer, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: redwood van, effective: 54, strength: 17, x: 0, z: 167, unit: light_infantry@enlightenment, color: #7D3C98FF
-  - name: redwood rear, effective: 54, strength: 17, x: 0, z: 178, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: redwood line, effective: 76, strength: 17, x: 4, z: 178, unit: light_infantry@enlightenment, color: #7D3C98FF
-  - name: redwood line, effective: 91, strength: 17, x: -4, z: 201, unit: light_infantry@enlightenment, color: #7D3C98FF
-  - name: redwood skirmishers, effective: 64, strength: 17, x: 0, z: 212, unit: fusilier, color: #D35400FF, shape: loose
-  - name: redwood skirmishers, effective: 79, strength: 17, x: 0, z: 235, unit: light_infantry@enlightenment, color: #A93226FF, shape: loose
-  - name: redwood skirmishers, effective: 83, strength: 17, x: 0, z: 269, unit: light_infantry@enlightenment, color: #A93226FF, shape: loose
-  - name: redwood skirmishers, effective: 69, strength: 17, x: 0, z: 280, unit: fusilier, color: #D35400FF, shape: loose
-  - name: redwood van, effective: 69, strength: 17, x: 2, z: 303, unit: fusilier, color: #8E44ADFF
-  - name: redwood rear, effective: 69, strength: 17, x: -2, z: 314, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: redwood skirmishers, effective: 72, strength: 17, x: 0, z: 314, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
-  - name: redwood skirmishers, effective: 91, strength: 17, x: 0, z: 337, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
-  - name: redwood line, effective: 94, strength: 17, x: 2, z: 348, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: redwood skirmishers, effective: 96, strength: 17, x: 0, z: 371, unit: fusilier, color: #C0392BFF, shape: loose
-  - name: redwood wedge, effective: 126, strength: 17, x: 2, z: 405, unit: light_infantry@enlightenment, color: #7D3C98FF, shape: wedge
-  - name: redwood skirmishers, effective: 80, strength: 17, x: 0, z: 416, unit: fusilier, color: #A93226FF, shape: loose
-  - name: redwood line, effective: 133, strength: 17, x: 0, z: 439, unit: fusilier, color: #C0392BFF
-  - name: redwood wedge, effective: 137, strength: 17, x: 4, z: 473, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
-  - name: redwood line, effective: 109, strength: 17, x: -2, z: 484, unit: fusilier, color: #8E44ADFF
-  - name: redwood skirmishers, effective: 115, strength: 17, x: 0, z: 507, unit: light_infantry@enlightenment, color: #D35400FF, shape: loose
-  - name: redwood household guard, effective: 194, strength: 17, x: 0, z: 534, unit: fusilier, color: #C0392BFF
+  - name: redwood line, effective: 69, strength: 17, x: 4, z: 31, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: redwood skirmishers, effective: 58, strength: 17, x: 0, z: 65, unit: fusilier, color: #C0392BFF, shape: loose
+  - name: redwood wedge, effective: 80, strength: 17, x: 2, z: 99, unit: fusilier, color: #D35400FF, shape: wedge
+  - name: redwood van, effective: 57, strength: 17, x: -2, z: 133, unit: light_infantry@enlightenment, color: #A93226FF
+  - name: redwood rear, effective: 57, strength: 17, x: 2, z: 144, unit: fusilier, color: #C0392BFF
+  - name: redwood chargers, effective: 42, strength: 17, x: -2, z: 150, unit: lancer, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: redwood van, effective: 58, strength: 17, x: 0, z: 167, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: redwood rear, effective: 58, strength: 17, x: 0, z: 178, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: redwood line, effective: 81, strength: 17, x: 4, z: 178, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: redwood line, effective: 98, strength: 17, x: -4, z: 201, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: redwood skirmishers, effective: 69, strength: 17, x: 0, z: 212, unit: fusilier, color: #D35400FF, shape: loose
+  - name: redwood skirmishers, effective: 85, strength: 17, x: 0, z: 235, unit: light_infantry@enlightenment, color: #A93226FF, shape: loose
+  - name: redwood skirmishers, effective: 89, strength: 17, x: 0, z: 269, unit: light_infantry@enlightenment, color: #A93226FF, shape: loose
+  - name: redwood skirmishers, effective: 74, strength: 17, x: 0, z: 280, unit: fusilier, color: #D35400FF, shape: loose
+  - name: redwood van, effective: 74, strength: 17, x: 2, z: 303, unit: fusilier, color: #8E44ADFF
+  - name: redwood rear, effective: 74, strength: 17, x: -2, z: 314, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: redwood skirmishers, effective: 77, strength: 17, x: 0, z: 314, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
+  - name: redwood skirmishers, effective: 98, strength: 17, x: 0, z: 337, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
+  - name: redwood line, effective: 101, strength: 17, x: 2, z: 348, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: redwood skirmishers, effective: 103, strength: 17, x: 0, z: 371, unit: fusilier, color: #C0392BFF, shape: loose
+  - name: redwood wedge, effective: 135, strength: 17, x: 2, z: 405, unit: light_infantry@enlightenment, color: #7D3C98FF, shape: wedge
+  - name: redwood skirmishers, effective: 86, strength: 17, x: 0, z: 416, unit: fusilier, color: #A93226FF, shape: loose
+  - name: redwood line, effective: 143, strength: 17, x: 0, z: 439, unit: fusilier, color: #C0392BFF
+  - name: redwood wedge, effective: 147, strength: 17, x: 4, z: 473, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: wedge
+  - name: redwood line, effective: 117, strength: 17, x: -2, z: 484, unit: fusilier, color: #8E44ADFF
+  - name: redwood skirmishers, effective: 123, strength: 17, x: 0, z: 507, unit: light_infantry@enlightenment, color: #D35400FF, shape: loose
+  - name: redwood household guard, effective: 208, strength: 17, x: 0, z: 534, unit: fusilier, color: #C0392BFF
 
 bosses:
-  - name: Redwood Lieutenant, power: 4572, x: 0, z: 146, rank: mini, unit: lancer
-  - name: Redwood Lieutenant, power: 5925, x: -4, z: 282, rank: mini, unit: lancer
-  - name: Redwood Champion, power: 13205, x: -3, z: 286, rank: big, unit: cannon
-  - name: Redwood Lieutenant, power: 7278, x: 0, z: 418, rank: mini, unit: lancer
-  - name: The Gentleman General, power: 32504, x: 0, z: 552, rank: ultra, unit: cannon
+  - name: Redwood Lieutenant, power: 4902, x: 0, z: 146, rank: mini, unit: lancer
+  - name: Redwood Lieutenant, power: 6353, x: -4, z: 282, rank: mini, unit: lancer
+  - name: Redwood Champion, power: 14159, x: -3, z: 286, rank: big, unit: cannon
+  - name: Redwood Lieutenant, power: 7804, x: 0, z: 418, rank: mini, unit: lancer
+  - name: The Gentleman General, power: 34851, x: 0, z: 552, rank: ultra, unit: cannon
+  - name: Bunker, power: 13940, x: 3, z: 164, rank: big, structure: bunker
+  - name: Fort, power: 13940, x: 3, z: 365, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 29
-  - kind: tower, x: 10, z: 378, health: 1, power: 29
-  - kind: redoubt, x: -10, z: 480, health: 2, power: 39
+  - kind: tower, x: 10, z: 242, health: 1, power: 31
+  - kind: tower, x: 10, z: 378, health: 1, power: 31
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 42

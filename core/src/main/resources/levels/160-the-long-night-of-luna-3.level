@@ -63,50 +63,52 @@ cards:
   - op: plus, param: firepower, val: 1, x: 6, z: 596
 
 enemy_brigades:
-  - name: lunar line, effective: 30, strength: 21, x: 0, z: 31, unit: railgun_team, color: #C0392BFF
-  - name: lunar chargers, effective: 17, strength: 21, x: 0, z: 71, unit: pulse_gunner, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: lunar chargers, effective: 17, strength: 21, x: 0, z: 105, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 3
-  - name: lunar van, effective: 22, strength: 21, x: -2, z: 133, unit: exo_trooper, color: #A93226FF
-  - name: lunar rear, effective: 22, strength: 21, x: 2, z: 144, unit: railgun_team, color: #B03A5BFF
-  - name: lunar wedge, effective: 33, strength: 21, x: 2, z: 144, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: lunar line, effective: 37, strength: 21, x: -2, z: 167, unit: railgun_team, color: #C0392BFF
-  - name: lunar chargers, effective: 21, strength: 21, x: -4, z: 207, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: lunar wedge, effective: 40, strength: 21, x: -4, z: 235, unit: railgun_team, color: #B03A5BFF, shape: wedge
-  - name: lunar wedge, effective: 36, strength: 21, x: -2, z: 246, unit: exo_trooper, color: #8E44ADFF, shape: wedge
-  - name: lunar skirmishers, effective: 33, strength: 21, x: 0, z: 269, unit: railgun_team, color: #B03A5BFF, shape: loose
-  - name: lunar wedge, effective: 44, strength: 21, x: 2, z: 303, unit: railgun_team, color: #B03A5BFF, shape: wedge
-  - name: lunar left column, effective: 27, strength: 21, x: -5, z: 337, unit: railgun_team, color: #8E44ADFF, shape: column
-  - name: lunar right column, effective: 27, strength: 21, x: 5, z: 339, unit: railgun_team, color: #7D3C98FF, shape: column
-  - name: lunar left column, effective: 28, strength: 21, x: -5, z: 371, unit: railgun_team, color: #8E44ADFF, shape: column
-  - name: lunar right column, effective: 28, strength: 21, x: 5, z: 373, unit: railgun_team, color: #C0392BFF, shape: column
-  - name: lunar line, effective: 49, strength: 21, x: -4, z: 405, unit: exo_trooper, color: #7D3C98FF
-  - name: lunar skirmishers, effective: 41, strength: 21, x: 0, z: 439, unit: railgun_team, color: #7D3C98FF, shape: loose
-  - name: lunar chargers, effective: 23, strength: 21, x: 0, z: 456, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
-  - name: lunar skirmishers, effective: 42, strength: 21, x: 0, z: 473, unit: exo_trooper, color: #B03A5BFF, shape: loose
-  - name: lunar line, effective: 43, strength: 21, x: 0, z: 484, unit: railgun_team, color: #B03A5BFF
-  - name: lunar skirmishers, effective: 43, strength: 21, x: 0, z: 507, unit: railgun_team, color: #C0392BFF, shape: loose
-  - name: lunar van, effective: 29, strength: 21, x: -2, z: 518, unit: exo_trooper, color: #D35400FF
-  - name: lunar rear, effective: 29, strength: 21, x: 2, z: 529, unit: railgun_team, color: #C0392BFF
-  - name: lunar line, effective: 56, strength: 21, x: -2, z: 541, unit: railgun_team, color: #C0392BFF
-  - name: lunar skirmishers, effective: 46, strength: 21, x: 0, z: 575, unit: exo_trooper, color: #A93226FF, shape: loose
-  - name: lunar line, effective: 60, strength: 21, x: 2, z: 609, unit: railgun_team, color: #D35400FF
-  - name: lunar left column, effective: 28, strength: 21, x: -5, z: 620, unit: exo_trooper, color: #B03A5BFF, shape: column
-  - name: lunar right column, effective: 28, strength: 21, x: 5, z: 622, unit: exo_trooper, color: #B03A5BFF, shape: column
-  - name: lunar household guard, effective: 78, strength: 21, x: 0, z: 636, unit: exo_trooper, color: #C0392BFF
+  - name: lunar line, effective: 37, strength: 21, x: 0, z: 31, unit: railgun_team, color: #C0392BFF
+  - name: lunar chargers, effective: 21, strength: 21, x: 0, z: 71, unit: pulse_gunner, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: lunar chargers, effective: 21, strength: 21, x: 0, z: 105, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 3
+  - name: lunar van, effective: 27, strength: 21, x: -2, z: 133, unit: exo_trooper, color: #A93226FF
+  - name: lunar rear, effective: 27, strength: 21, x: 2, z: 144, unit: railgun_team, color: #B03A5BFF
+  - name: lunar wedge, effective: 41, strength: 21, x: 2, z: 144, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: lunar line, effective: 46, strength: 21, x: -2, z: 167, unit: railgun_team, color: #C0392BFF
+  - name: lunar chargers, effective: 26, strength: 21, x: -4, z: 207, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: lunar wedge, effective: 49, strength: 21, x: -4, z: 235, unit: railgun_team, color: #B03A5BFF, shape: wedge
+  - name: lunar wedge, effective: 44, strength: 21, x: -2, z: 246, unit: exo_trooper, color: #8E44ADFF, shape: wedge
+  - name: lunar skirmishers, effective: 41, strength: 21, x: 0, z: 269, unit: railgun_team, color: #B03A5BFF, shape: loose
+  - name: lunar wedge, effective: 54, strength: 21, x: 2, z: 303, unit: railgun_team, color: #B03A5BFF, shape: wedge
+  - name: lunar left column, effective: 33, strength: 21, x: -5, z: 337, unit: railgun_team, color: #8E44ADFF, shape: column
+  - name: lunar right column, effective: 33, strength: 21, x: 5, z: 339, unit: railgun_team, color: #7D3C98FF, shape: column
+  - name: lunar left column, effective: 34, strength: 21, x: -5, z: 371, unit: railgun_team, color: #8E44ADFF, shape: column
+  - name: lunar right column, effective: 34, strength: 21, x: 5, z: 373, unit: railgun_team, color: #C0392BFF, shape: column
+  - name: lunar line, effective: 60, strength: 21, x: -4, z: 405, unit: exo_trooper, color: #7D3C98FF
+  - name: lunar skirmishers, effective: 51, strength: 21, x: 0, z: 439, unit: railgun_team, color: #7D3C98FF, shape: loose
+  - name: lunar chargers, effective: 28, strength: 21, x: 0, z: 456, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
+  - name: lunar skirmishers, effective: 52, strength: 21, x: 0, z: 473, unit: exo_trooper, color: #B03A5BFF, shape: loose
+  - name: lunar line, effective: 53, strength: 21, x: 0, z: 484, unit: railgun_team, color: #B03A5BFF
+  - name: lunar skirmishers, effective: 53, strength: 21, x: 0, z: 507, unit: railgun_team, color: #C0392BFF, shape: loose
+  - name: lunar van, effective: 36, strength: 21, x: -2, z: 518, unit: exo_trooper, color: #D35400FF
+  - name: lunar rear, effective: 36, strength: 21, x: 2, z: 529, unit: railgun_team, color: #C0392BFF
+  - name: lunar line, effective: 69, strength: 21, x: -2, z: 541, unit: railgun_team, color: #C0392BFF
+  - name: lunar skirmishers, effective: 57, strength: 21, x: 0, z: 575, unit: exo_trooper, color: #A93226FF, shape: loose
+  - name: lunar line, effective: 74, strength: 21, x: 2, z: 609, unit: railgun_team, color: #D35400FF
+  - name: lunar left column, effective: 34, strength: 21, x: -5, z: 620, unit: exo_trooper, color: #B03A5BFF, shape: column
+  - name: lunar right column, effective: 34, strength: 21, x: 5, z: 622, unit: exo_trooper, color: #B03A5BFF, shape: column
+  - name: lunar household guard, effective: 96, strength: 21, x: 0, z: 636, unit: exo_trooper, color: #C0392BFF
 
 bosses:
-  - name: Lunar Lieutenant, power: 2461, x: 4, z: 146, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 3093, x: 0, z: 282, rank: mini, unit: fusion_tank
-  - name: Lunar Champion, power: 7385, x: 3, z: 354, rank: big, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 3724, x: -4, z: 418, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 4355, x: 4, z: 554, rank: mini, unit: fusion_tank
-  - name: The Night Marshal, power: 18179, x: 0, z: 654, rank: ultra, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 3032, x: 4, z: 146, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 3810, x: 0, z: 282, rank: mini, unit: fusion_tank
+  - name: Lunar Champion, power: 9098, x: 3, z: 354, rank: big, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 4588, x: -4, z: 418, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 5365, x: 4, z: 554, rank: mini, unit: fusion_tank
+  - name: Citadel of The Night Marshal, power: 22395, x: 0, z: 654, rank: ultra, unit: hover_frigate@fusion, structure: citadel
+  - name: Bunker, power: 8957, x: 3, z: 179, rank: big, structure: bunker
+  - name: Fort, power: 8957, x: -3, z: 468, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 208, health: 1, power: 18
-  - kind: tower, x: -10, z: 276, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 446, health: 2, power: 23
-  - kind: air_defence, x: -10, z: 453, health: 1, power: 21
-  - kind: tower, x: -10, z: 480, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 582, health: 2, power: 23
-  - kind: air_defence, x: -10, z: 589, health: 1, power: 21
+  - kind: tower, x: -10, z: 208, health: 1, power: 22
+  - kind: tower, x: -10, z: 276, health: 1, power: 22
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 28
+  - kind: air_defence, x: -10, z: 453, health: 1, power: 26
+  - kind: tower, x: -10, z: 480, health: 1, power: 22
+  - kind: redoubt, x: 10, z: 582, health: 2, power: 28
+  - kind: air_defence, x: -10, z: 589, health: 1, power: 26

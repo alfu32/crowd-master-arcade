@@ -70,10 +70,13 @@ bosses:
   - name: The Last Beat, power: 900000, x: 0, z: 430, model: assets/clown-head.obj, color: #5CE1E6FF, rank: ultra
   - name: Lieutenant, power: 900000, x: 4, z: 118, rank: mini, unit: space_cruiser
   - name: Lieutenant, power: 900000, x: 4, z: 236, rank: mini, unit: space_cruiser
+  - name: Turret, power: 900000, x: -4, z: 136, rank: mini, structure: turret
+  - name: Bunker, power: 900000, x: -3, z: 259, rank: big, structure: bunker
+  - name: Fort, power: 900000, x: -3, z: 371, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 69, health: 1, power: 38
-  - kind: tower, x: 10, z: 128, health: 1, power: 38
-  - kind: air_defence, x: -10, z: 187, health: 1, power: 43
-  - kind: tower, x: 10, z: 245, health: 1, power: 38
-  - kind: redoubt, x: -10, z: 304, health: 2, power: 48
+  - kind: tower, x: -10, z: 69, health: 1, power: 53
+  - kind: tower, x: 10, z: 128, health: 1, power: 53
+  - kind: air_defence, x: -10, z: 187, health: 1, power: 60
+  - kind: tower, x: 10, z: 245, health: 1, power: 53
+  - kind: redoubt, x: -10, z: 304, health: 2, power: 60

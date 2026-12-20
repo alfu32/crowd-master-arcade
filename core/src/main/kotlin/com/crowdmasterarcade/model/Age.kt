@@ -26,6 +26,9 @@ enum class EmplacementKind { TOWER, REDOUBT, AIR_DEFENCE }
 
 enum class BossRank { MINI, BIG, ULTRA }
 
+/** A boss that is a building standing across the road: it shoots, and has to be shot down. */
+enum class Structure { TOWER, TURRET, BUNKER, FORT, CITADEL }
+
 /** Permanent upgrades offered by weapon gates. */
 enum class WeaponPerk(val title: String) {
     EXPLOSIVE("Explosive rounds"),
@@ -254,6 +257,34 @@ enum class Age(
             this == INFORMATION -> "unit.missile_launcher@information"
             this == AUTOMATION -> "bld.defence_turret@automation"
             else -> "unit.laser_battery@fusion"
+        }
+    }
+
+    /** The model of a building that bars the road. */
+    fun structureKey(structure: Structure): String = when (structure) {
+        Structure.TOWER -> emplacementKey(EmplacementKind.TOWER)
+        Structure.TURRET -> when {
+            this <= INDUSTRIAL -> emplacementKey(EmplacementKind.TOWER)
+            this <= AUTOMATION -> "bld.defence_turret@automation"
+            else -> "unit.laser_battery@fusion"
+        }
+        Structure.BUNKER -> emplacementKey(EmplacementKind.REDOUBT)
+        Structure.FORT -> when (this) {
+            INDUSTRIAL -> "bld.fort@industrial"
+            MODERN, INFORMATION -> "bld.fort@modern"
+            else -> emplacementKey(EmplacementKind.REDOUBT)
+        }
+        Structure.CITADEL -> when (this) {
+            ANCIENT -> "bld.city@ancient"
+            CLASSICAL -> "bld.city@classical"
+            MEDIEVAL -> "bld.city@medieval"
+            GUNPOWDER -> "bld.city@gunpowder"
+            ENLIGHTENMENT -> "bld.star_fort@enlightenment"
+            INDUSTRIAL -> "bld.star_fort@industrial"
+            MODERN, INFORMATION -> "bld.fortress@modern"
+            AUTOMATION -> "bld.star_fort@automation"
+            FUSION, EXPANSION -> "bld.citadel@fusion"
+            else -> "bld.ground_battery@starfaring"
         }
     }
 

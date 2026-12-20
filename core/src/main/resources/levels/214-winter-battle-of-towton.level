@@ -45,30 +45,31 @@ cards:
   - op: plus, param: strike, val: 1, x: 6, z: 392
 
 enemy_brigades:
-  - name: snowfield line, effective: 63, strength: 14, x: -2, z: 31, unit: pikeman, color: #8E44ADFF
-  - name: snowfield line, effective: 74, strength: 14, x: -2, z: 65, unit: crossbowman, color: #D35400FF
-  - name: snowfield chargers, effective: 44, strength: 14, x: 2, z: 105, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: snowfield wedge, effective: 90, strength: 14, x: 4, z: 133, unit: pikeman, color: #D35400FF, shape: wedge
-  - name: snowfield chargers, effective: 55, strength: 14, x: -2, z: 173, unit: knight, color: #A93226FF, shape: wedge, charge: 3
-  - name: snowfield chargers, effective: 60, strength: 14, x: -4, z: 207, unit: knight, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: snowfield chargers, effective: 66, strength: 14, x: -2, z: 241, unit: knight, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: snowfield chargers, effective: 69, strength: 14, x: -2, z: 275, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2
-  - name: snowfield wedge, effective: 134, strength: 14, x: 0, z: 303, unit: crossbowman, color: #8E44ADFF, shape: wedge
-  - name: snowfield wedge, effective: 143, strength: 14, x: -2, z: 337, unit: crossbowman, color: #7D3C98FF, shape: wedge
-  - name: snowfield chargers, effective: 60, strength: 14, x: 0, z: 354, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: snowfield chargers, effective: 85, strength: 14, x: 4, z: 377, unit: knight, color: #D35400FF, shape: wedge, charge: 2
-  - name: snowfield left column, effective: 96, strength: 14, x: -5, z: 405, unit: crossbowman, color: #7D3C98FF, shape: column
-  - name: snowfield right column, effective: 96, strength: 14, x: 5, z: 407, unit: crossbowman, color: #8E44ADFF, shape: column
-  - name: snowfield chargers, effective: 69, strength: 14, x: 4, z: 422, unit: knight, color: #D35400FF, shape: wedge, charge: 2
-  - name: snowfield household guard, effective: 197, strength: 14, x: 0, z: 432, unit: crossbowman, color: #C0392BFF
+  - name: snowfield line, effective: 91, strength: 14, x: -2, z: 31, unit: pikeman, color: #8E44ADFF
+  - name: snowfield line, effective: 107, strength: 14, x: -2, z: 65, unit: crossbowman, color: #D35400FF
+  - name: snowfield chargers, effective: 64, strength: 14, x: 2, z: 105, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: snowfield wedge, effective: 130, strength: 14, x: 4, z: 133, unit: pikeman, color: #D35400FF, shape: wedge
+  - name: snowfield chargers, effective: 80, strength: 14, x: -2, z: 173, unit: knight, color: #A93226FF, shape: wedge, charge: 3
+  - name: snowfield chargers, effective: 87, strength: 14, x: -4, z: 207, unit: knight, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: snowfield chargers, effective: 95, strength: 14, x: -2, z: 241, unit: knight, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: snowfield chargers, effective: 100, strength: 14, x: -2, z: 275, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2
+  - name: snowfield wedge, effective: 194, strength: 14, x: 0, z: 303, unit: crossbowman, color: #8E44ADFF, shape: wedge
+  - name: snowfield wedge, effective: 207, strength: 14, x: -2, z: 337, unit: crossbowman, color: #7D3C98FF, shape: wedge
+  - name: snowfield chargers, effective: 87, strength: 14, x: 0, z: 354, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: snowfield chargers, effective: 123, strength: 14, x: 4, z: 377, unit: knight, color: #D35400FF, shape: wedge, charge: 2
+  - name: snowfield left column, effective: 139, strength: 14, x: -5, z: 405, unit: crossbowman, color: #7D3C98FF, shape: column
+  - name: snowfield right column, effective: 139, strength: 14, x: 5, z: 407, unit: crossbowman, color: #8E44ADFF, shape: column
+  - name: snowfield chargers, effective: 100, strength: 14, x: 4, z: 422, unit: knight, color: #D35400FF, shape: wedge, charge: 2
+  - name: snowfield household guard, effective: 260, strength: 14, x: 0, z: 432, unit: crossbowman, color: #C0392BFF
 
 bosses:
-  - name: Snowfield Lieutenant, power: 3898, x: 0, z: 146, rank: mini, unit: knight
-  - name: Snowfield Champion, power: 10668, x: 3, z: 252, rank: big, unit: knight
-  - name: Snowfield Lieutenant, power: 5266, x: 0, z: 282, rank: mini, unit: knight
-  - name: The Winter Duke, power: 22159, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Snowfield Lieutenant, power: 5635, x: 0, z: 146, rank: mini, unit: knight
+  - name: Snowfield Champion, power: 15423, x: 3, z: 252, rank: big, unit: knight
+  - name: Snowfield Lieutenant, power: 7613, x: 0, z: 282, rank: mini, unit: knight
+  - name: The Winter Duke, power: 32036, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Turret, power: 5766, x: -4, z: 298, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: 10, z: 106, health: 1, power: 18
-  - kind: tower, x: -10, z: 208, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 378, health: 2, power: 25
+  - kind: tower, x: 10, z: 106, health: 1, power: 25
+  - kind: tower, x: -10, z: 208, health: 1, power: 25
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 35

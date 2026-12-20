@@ -51,47 +51,49 @@ cards:
   - op: plus, param: unit, val: 2, x: 6, z: 494, unit: marksman
 
 enemy_brigades:
-  - name: moor line, effective: 176, strength: 17, x: 0, z: 31, unit: light_infantry@enlightenment, color: #C0392BFF
-  - name: moor skirmishers, effective: 153, strength: 17, x: 0, z: 65, unit: fusilier, color: #B03A5BFF, shape: loose
-  - name: moor van, effective: 132, strength: 17, x: -2, z: 99, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: moor rear, effective: 132, strength: 17, x: 2, z: 110, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: moor line, effective: 224, strength: 17, x: -4, z: 133, unit: fusilier, color: #A93226FF
-  - name: moor chargers, effective: 109, strength: 17, x: 0, z: 150, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2
-  - name: moor left column, effective: 139, strength: 17, x: -5, z: 167, unit: light_infantry@enlightenment, color: #7D3C98FF, shape: column
-  - name: moor right column, effective: 139, strength: 17, x: 5, z: 169, unit: light_infantry@enlightenment, color: #C0392BFF, shape: column
-  - name: moor skirmishers, effective: 207, strength: 17, x: 0, z: 201, unit: light_infantry@enlightenment, color: #D35400FF, shape: loose
-  - name: moor left column, effective: 132, strength: 17, x: -5, z: 212, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
-  - name: moor right column, effective: 132, strength: 17, x: 5, z: 214, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
-  - name: moor chargers, effective: 146, strength: 17, x: 0, z: 241, unit: dragoon@enlightenment, color: #A93226FF, shape: wedge, charge: 2
-  - name: moor van, effective: 153, strength: 17, x: 4, z: 246, unit: light_infantry@enlightenment, color: #A93226FF
-  - name: moor rear, effective: 153, strength: 17, x: -4, z: 257, unit: fusilier, color: #8E44ADFF
-  - name: moor left column, effective: 170, strength: 17, x: -5, z: 269, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
-  - name: moor right column, effective: 170, strength: 17, x: 5, z: 271, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
-  - name: moor skirmishers, effective: 244, strength: 17, x: 0, z: 303, unit: light_infantry@enlightenment, color: #A93226FF, shape: loose
-  - name: moor chargers, effective: 176, strength: 17, x: -4, z: 343, unit: lancer, color: #D35400FF, shape: wedge, charge: 2
-  - name: moor van, effective: 217, strength: 17, x: 2, z: 371, unit: light_infantry@enlightenment, color: #A93226FF
-  - name: moor rear, effective: 217, strength: 17, x: -2, z: 382, unit: fusilier, color: #A93226FF
-  - name: moor left column, effective: 163, strength: 17, x: -5, z: 382, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
-  - name: moor right column, effective: 163, strength: 17, x: 5, z: 384, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
-  - name: moor chargers, effective: 193, strength: 17, x: -4, z: 411, unit: lancer, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: moor van, effective: 237, strength: 17, x: 2, z: 439, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: moor rear, effective: 237, strength: 17, x: -2, z: 450, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: moor skirmishers, effective: 260, strength: 17, x: 0, z: 473, unit: fusilier, color: #B03A5BFF, shape: loose
-  - name: moor van, effective: 260, strength: 17, x: 4, z: 507, unit: light_infantry@enlightenment, color: #7D3C98FF
-  - name: moor rear, effective: 260, strength: 17, x: -4, z: 518, unit: fusilier, color: #B03A5BFF
-  - name: moor household guard, effective: 260, strength: 17, x: 0, z: 534, unit: fusilier, color: #A93226FF
+  - name: moor line, effective: 166, strength: 17, x: 0, z: 31, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: moor skirmishers, effective: 144, strength: 17, x: 0, z: 65, unit: fusilier, color: #B03A5BFF, shape: loose
+  - name: moor van, effective: 125, strength: 17, x: -2, z: 99, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: moor rear, effective: 125, strength: 17, x: 2, z: 110, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: moor line, effective: 211, strength: 17, x: -4, z: 133, unit: fusilier, color: #A93226FF
+  - name: moor chargers, effective: 103, strength: 17, x: 0, z: 150, unit: dragoon@enlightenment, color: #C0392BFF, shape: wedge, charge: 2
+  - name: moor left column, effective: 131, strength: 17, x: -5, z: 167, unit: light_infantry@enlightenment, color: #7D3C98FF, shape: column
+  - name: moor right column, effective: 131, strength: 17, x: 5, z: 169, unit: light_infantry@enlightenment, color: #C0392BFF, shape: column
+  - name: moor skirmishers, effective: 195, strength: 17, x: 0, z: 201, unit: light_infantry@enlightenment, color: #D35400FF, shape: loose
+  - name: moor left column, effective: 125, strength: 17, x: -5, z: 212, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
+  - name: moor right column, effective: 125, strength: 17, x: 5, z: 214, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
+  - name: moor chargers, effective: 138, strength: 17, x: 0, z: 241, unit: dragoon@enlightenment, color: #A93226FF, shape: wedge, charge: 2
+  - name: moor van, effective: 144, strength: 17, x: 4, z: 246, unit: light_infantry@enlightenment, color: #A93226FF
+  - name: moor rear, effective: 144, strength: 17, x: -4, z: 257, unit: fusilier, color: #8E44ADFF
+  - name: moor left column, effective: 160, strength: 17, x: -5, z: 269, unit: light_infantry@enlightenment, color: #D35400FF, shape: column
+  - name: moor right column, effective: 160, strength: 17, x: 5, z: 271, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
+  - name: moor skirmishers, effective: 230, strength: 17, x: 0, z: 303, unit: light_infantry@enlightenment, color: #A93226FF, shape: loose
+  - name: moor chargers, effective: 166, strength: 17, x: -4, z: 343, unit: lancer, color: #D35400FF, shape: wedge, charge: 2
+  - name: moor van, effective: 205, strength: 17, x: 2, z: 371, unit: light_infantry@enlightenment, color: #A93226FF
+  - name: moor rear, effective: 205, strength: 17, x: -2, z: 382, unit: fusilier, color: #A93226FF
+  - name: moor left column, effective: 154, strength: 17, x: -5, z: 382, unit: light_infantry@enlightenment, color: #A93226FF, shape: column
+  - name: moor right column, effective: 154, strength: 17, x: 5, z: 384, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: column
+  - name: moor chargers, effective: 182, strength: 17, x: -4, z: 411, unit: lancer, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: moor van, effective: 224, strength: 17, x: 2, z: 439, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: moor rear, effective: 224, strength: 17, x: -2, z: 450, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: moor skirmishers, effective: 245, strength: 17, x: 0, z: 473, unit: fusilier, color: #B03A5BFF, shape: loose
+  - name: moor van, effective: 245, strength: 17, x: 4, z: 507, unit: light_infantry@enlightenment, color: #7D3C98FF
+  - name: moor rear, effective: 245, strength: 17, x: -4, z: 518, unit: fusilier, color: #B03A5BFF
+  - name: moor household guard, effective: 245, strength: 17, x: 0, z: 534, unit: fusilier, color: #A93226FF
 
 bosses:
-  - name: Moor Lieutenant, power: 12721, x: 0, z: 146, rank: mini, unit: lancer
-  - name: Moor Lieutenant, power: 16489, x: 4, z: 282, rank: mini, unit: lancer
-  - name: Moor Champion, power: 36750, x: 3, z: 286, rank: big, unit: lancer
-  - name: Moor Lieutenant, power: 20257, x: 0, z: 418, rank: mini, unit: lancer
-  - name: The Highland Chief, power: 90464, x: 0, z: 552, rank: ultra, unit: cannon
+  - name: Moor Lieutenant, power: 12002, x: 0, z: 146, rank: mini, unit: lancer
+  - name: Moor Lieutenant, power: 15556, x: 4, z: 282, rank: mini, unit: lancer
+  - name: Moor Champion, power: 34672, x: 3, z: 286, rank: big, unit: lancer
+  - name: Moor Lieutenant, power: 19111, x: 0, z: 418, rank: mini, unit: lancer
+  - name: The Highland Chief, power: 85348, x: 0, z: 552, rank: ultra, unit: cannon
+  - name: Fort, power: 34139, x: -3, z: 230, rank: big, structure: fort
+  - name: Turret, power: 15362, x: -4, z: 434, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 29
-  - kind: tower, x: -10, z: 208, health: 1, power: 29
-  - kind: tower, x: 10, z: 310, health: 1, power: 29
-  - kind: redoubt, x: -10, z: 344, health: 2, power: 39
-  - kind: tower, x: 10, z: 378, health: 1, power: 29
-  - kind: redoubt, x: -10, z: 480, health: 2, power: 39
+  - kind: tower, x: -10, z: 140, health: 1, power: 27
+  - kind: tower, x: -10, z: 208, health: 1, power: 27
+  - kind: tower, x: 10, z: 310, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 37
+  - kind: tower, x: 10, z: 378, health: 1, power: 27
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 37

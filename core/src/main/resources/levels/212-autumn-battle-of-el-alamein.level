@@ -50,46 +50,48 @@ cards:
   - op: plus, param: unit, val: 2, x: 6, z: 494, unit: siege
 
 enemy_brigades:
-  - name: minefield line, effective: 105, strength: 20, x: -2, z: 31, unit: bazooka_team, color: #C0392BFF
-  - name: minefield line, effective: 113, strength: 20, x: 4, z: 65, unit: bazooka_team, color: #D35400FF
-  - name: minefield skirmishers, effective: 97, strength: 20, x: 0, z: 99, unit: infantry, color: #7D3C98FF, shape: loose
-  - name: minefield left column, effective: 77, strength: 20, x: -5, z: 133, unit: infantry, color: #B03A5BFF, shape: column
-  - name: minefield right column, effective: 77, strength: 20, x: 5, z: 135, unit: infantry, color: #D35400FF, shape: column
-  - name: minefield skirmishers, effective: 113, strength: 20, x: 0, z: 167, unit: bazooka_team, color: #7D3C98FF, shape: loose
-  - name: minefield left column, effective: 85, strength: 20, x: -5, z: 201, unit: infantry, color: #B03A5BFF, shape: column
-  - name: minefield right column, effective: 85, strength: 20, x: 5, z: 203, unit: infantry, color: #D35400FF, shape: column
-  - name: minefield left column, effective: 77, strength: 20, x: -5, z: 212, unit: bazooka_team, color: #8E44ADFF, shape: column
-  - name: minefield right column, effective: 77, strength: 20, x: 5, z: 214, unit: bazooka_team, color: #D35400FF, shape: column
-  - name: minefield line, effective: 154, strength: 20, x: -4, z: 235, unit: infantry, color: #7D3C98FF
-  - name: minefield skirmishers, effective: 129, strength: 20, x: 0, z: 269, unit: bazooka_team, color: #A93226FF, shape: loose
-  - name: minefield skirmishers, effective: 137, strength: 20, x: 0, z: 303, unit: infantry, color: #7D3C98FF, shape: loose
-  - name: minefield line, effective: 146, strength: 20, x: 4, z: 314, unit: infantry, color: #C0392BFF
-  - name: minefield chargers, effective: 97, strength: 20, x: 4, z: 343, unit: scout_car@modern, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: minefield chargers, effective: 97, strength: 20, x: 4, z: 377, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: minefield line, effective: 190, strength: 20, x: -2, z: 405, unit: infantry, color: #D35400FF
-  - name: minefield van, effective: 129, strength: 20, x: 2, z: 439, unit: infantry, color: #C0392BFF
-  - name: minefield rear, effective: 129, strength: 20, x: -2, z: 450, unit: infantry, color: #D35400FF
-  - name: minefield line, effective: 158, strength: 20, x: 0, z: 450, unit: bazooka_team, color: #C0392BFF
-  - name: minefield chargers, effective: 113, strength: 20, x: 0, z: 479, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: minefield van, effective: 146, strength: 20, x: 2, z: 507, unit: bazooka_team, color: #A93226FF
-  - name: minefield rear, effective: 146, strength: 20, x: -2, z: 518, unit: infantry, color: #D35400FF
+  - name: minefield line, effective: 152, strength: 20, x: -2, z: 31, unit: bazooka_team, color: #C0392BFF
+  - name: minefield line, effective: 164, strength: 20, x: 4, z: 65, unit: bazooka_team, color: #D35400FF
+  - name: minefield skirmishers, effective: 141, strength: 20, x: 0, z: 99, unit: infantry, color: #7D3C98FF, shape: loose
+  - name: minefield left column, effective: 112, strength: 20, x: -5, z: 133, unit: infantry, color: #B03A5BFF, shape: column
+  - name: minefield right column, effective: 112, strength: 20, x: 5, z: 135, unit: infantry, color: #D35400FF, shape: column
+  - name: minefield skirmishers, effective: 164, strength: 20, x: 0, z: 167, unit: bazooka_team, color: #7D3C98FF, shape: loose
+  - name: minefield left column, effective: 123, strength: 20, x: -5, z: 201, unit: infantry, color: #B03A5BFF, shape: column
+  - name: minefield right column, effective: 123, strength: 20, x: 5, z: 203, unit: infantry, color: #D35400FF, shape: column
+  - name: minefield left column, effective: 112, strength: 20, x: -5, z: 212, unit: bazooka_team, color: #8E44ADFF, shape: column
+  - name: minefield right column, effective: 112, strength: 20, x: 5, z: 214, unit: bazooka_team, color: #D35400FF, shape: column
+  - name: minefield line, effective: 224, strength: 20, x: -4, z: 235, unit: infantry, color: #7D3C98FF
+  - name: minefield skirmishers, effective: 187, strength: 20, x: 0, z: 269, unit: bazooka_team, color: #A93226FF, shape: loose
+  - name: minefield skirmishers, effective: 199, strength: 20, x: 0, z: 303, unit: infantry, color: #7D3C98FF, shape: loose
+  - name: minefield line, effective: 212, strength: 20, x: 4, z: 314, unit: infantry, color: #C0392BFF
+  - name: minefield chargers, effective: 141, strength: 20, x: 4, z: 343, unit: scout_car@modern, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: minefield chargers, effective: 141, strength: 20, x: 4, z: 377, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: minefield line, effective: 260, strength: 20, x: -2, z: 405, unit: infantry, color: #D35400FF
+  - name: minefield van, effective: 187, strength: 20, x: 2, z: 439, unit: infantry, color: #C0392BFF
+  - name: minefield rear, effective: 187, strength: 20, x: -2, z: 450, unit: infantry, color: #D35400FF
+  - name: minefield line, effective: 229, strength: 20, x: 0, z: 450, unit: bazooka_team, color: #C0392BFF
+  - name: minefield chargers, effective: 164, strength: 20, x: 0, z: 479, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: minefield van, effective: 212, strength: 20, x: 2, z: 507, unit: bazooka_team, color: #A93226FF
+  - name: minefield rear, effective: 212, strength: 20, x: -2, z: 518, unit: infantry, color: #D35400FF
   - name: minefield household guard, effective: 260, strength: 20, x: 0, z: 534, unit: bazooka_team, color: #7D3C98FF
 
 bosses:
-  - name: Minefield Lieutenant, power: 8650, x: 0, z: 146, rank: mini, unit: tank
-  - name: Minefield Lieutenant, power: 11220, x: 0, z: 282, rank: mini, unit: scout_car@modern
-  - name: Minefield Champion, power: 25003, x: 3, z: 286, rank: big, unit: tank
-  - name: Minefield Lieutenant, power: 13783, x: 0, z: 418, rank: mini, unit: scout_car@modern
-  - name: The Desert Fox Hunter, power: 42323, x: 0, z: 552, rank: ultra, unit: tank
+  - name: Minefield Lieutenant, power: 12562, x: 0, z: 146, rank: mini, unit: tank
+  - name: Minefield Lieutenant, power: 16294, x: 0, z: 282, rank: mini, unit: scout_car@modern
+  - name: Minefield Champion, power: 36311, x: 3, z: 286, rank: big, unit: tank
+  - name: Minefield Lieutenant, power: 20017, x: 0, z: 418, rank: mini, unit: scout_car@modern
+  - name: Citadel of The Desert Fox Hunter, power: 61465, x: 0, z: 552, rank: ultra, unit: tank, structure: citadel
+  - name: Fort, power: 24586, x: 3, z: 236, rank: big, structure: fort
+  - name: Turret, power: 11063, x: 4, z: 399, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 25
-  - kind: tower, x: 10, z: 147, health: 1, power: 25
-  - kind: tower, x: -10, z: 208, health: 1, power: 25
-  - kind: tower, x: 10, z: 242, health: 1, power: 25
-  - kind: air_defence, x: -10, z: 249, health: 1, power: 29
-  - kind: air_defence, x: 10, z: 310, health: 1, power: 29
-  - kind: redoubt, x: -10, z: 344, health: 2, power: 34
-  - kind: tower, x: 10, z: 378, health: 1, power: 25
-  - kind: tower, x: 10, z: 446, health: 1, power: 25
-  - kind: redoubt, x: -10, z: 480, health: 2, power: 34
+  - kind: tower, x: -10, z: 140, health: 1, power: 35
+  - kind: tower, x: 10, z: 147, health: 1, power: 35
+  - kind: tower, x: -10, z: 208, health: 1, power: 35
+  - kind: tower, x: 10, z: 242, health: 1, power: 35
+  - kind: air_defence, x: -10, z: 249, health: 1, power: 41
+  - kind: air_defence, x: 10, z: 310, health: 1, power: 41
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 48
+  - kind: tower, x: 10, z: 378, health: 1, power: 35
+  - kind: tower, x: 10, z: 446, health: 1, power: 35
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 48

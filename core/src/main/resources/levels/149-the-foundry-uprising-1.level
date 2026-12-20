@@ -52,40 +52,42 @@ cards:
   - op: div, param: firepower, val: 2, x: 6, z: 460
 
 enemy_brigades:
-  - name: foundry line, effective: 97, strength: 19, x: 0, z: 31, unit: combat_robot, color: #8E44ADFF
-  - name: foundry wedge, effective: 107, strength: 19, x: -4, z: 65, unit: combat_robot, color: #8E44ADFF, shape: wedge
-  - name: foundry wedge, effective: 116, strength: 19, x: 0, z: 99, unit: combat_robot, color: #C0392BFF, shape: wedge
-  - name: foundry skirmishers, effective: 97, strength: 19, x: 0, z: 133, unit: combat_robot, color: #8E44ADFF, shape: loose
-  - name: foundry line, effective: 128, strength: 19, x: 4, z: 167, unit: combat_robot, color: #A93226FF
-  - name: foundry chargers, effective: 76, strength: 19, x: 4, z: 207, unit: drone_fighter, color: #C0392BFF, shape: wedge, charge: 2
-  - name: foundry line, effective: 122, strength: 19, x: 0, z: 212, unit: combat_robot, color: #8E44ADFF
-  - name: foundry chargers, effective: 80, strength: 19, x: -4, z: 241, unit: drone_fighter, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: foundry van, effective: 82, strength: 19, x: 0, z: 246, unit: combat_robot, color: #7D3C98FF
-  - name: foundry rear, effective: 82, strength: 19, x: 0, z: 257, unit: combat_robot, color: #A93226FF
-  - name: foundry wedge, effective: 155, strength: 19, x: -2, z: 269, unit: combat_robot, color: #C0392BFF, shape: wedge
-  - name: foundry wedge, effective: 130, strength: 19, x: 4, z: 280, unit: combat_robot, color: #D35400FF, shape: wedge
-  - name: foundry left column, effective: 97, strength: 19, x: -5, z: 303, unit: combat_robot, color: #A93226FF, shape: column
-  - name: foundry right column, effective: 97, strength: 19, x: 5, z: 305, unit: combat_robot, color: #C0392BFF, shape: column
-  - name: foundry line, effective: 172, strength: 19, x: -2, z: 337, unit: combat_robot, color: #B03A5BFF
-  - name: foundry left column, effective: 109, strength: 19, x: -5, z: 371, unit: combat_robot, color: #B03A5BFF, shape: column
-  - name: foundry right column, effective: 109, strength: 19, x: 5, z: 373, unit: combat_robot, color: #D35400FF, shape: column
-  - name: foundry chargers, effective: 80, strength: 19, x: -4, z: 388, unit: drone_fighter, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: foundry line, effective: 189, strength: 19, x: -2, z: 405, unit: combat_robot, color: #8E44ADFF
-  - name: foundry wedge, effective: 197, strength: 19, x: 0, z: 439, unit: combat_robot, color: #B03A5BFF, shape: wedge
-  - name: foundry chargers, effective: 111, strength: 19, x: 2, z: 479, unit: drone_fighter, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: foundry line, effective: 162, strength: 19, x: -2, z: 484, unit: combat_robot, color: #A93226FF
+  - name: foundry line, effective: 107, strength: 19, x: 0, z: 31, unit: combat_robot, color: #8E44ADFF
+  - name: foundry wedge, effective: 119, strength: 19, x: -4, z: 65, unit: combat_robot, color: #8E44ADFF, shape: wedge
+  - name: foundry wedge, effective: 129, strength: 19, x: 0, z: 99, unit: combat_robot, color: #C0392BFF, shape: wedge
+  - name: foundry skirmishers, effective: 107, strength: 19, x: 0, z: 133, unit: combat_robot, color: #8E44ADFF, shape: loose
+  - name: foundry line, effective: 142, strength: 19, x: 4, z: 167, unit: combat_robot, color: #A93226FF
+  - name: foundry chargers, effective: 84, strength: 19, x: 4, z: 207, unit: drone_fighter, color: #C0392BFF, shape: wedge, charge: 2
+  - name: foundry line, effective: 135, strength: 19, x: 0, z: 212, unit: combat_robot, color: #8E44ADFF
+  - name: foundry chargers, effective: 89, strength: 19, x: -4, z: 241, unit: drone_fighter, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: foundry van, effective: 91, strength: 19, x: 0, z: 246, unit: combat_robot, color: #7D3C98FF
+  - name: foundry rear, effective: 91, strength: 19, x: 0, z: 257, unit: combat_robot, color: #A93226FF
+  - name: foundry wedge, effective: 172, strength: 19, x: -2, z: 269, unit: combat_robot, color: #C0392BFF, shape: wedge
+  - name: foundry wedge, effective: 144, strength: 19, x: 4, z: 280, unit: combat_robot, color: #D35400FF, shape: wedge
+  - name: foundry left column, effective: 107, strength: 19, x: -5, z: 303, unit: combat_robot, color: #A93226FF, shape: column
+  - name: foundry right column, effective: 107, strength: 19, x: 5, z: 305, unit: combat_robot, color: #C0392BFF, shape: column
+  - name: foundry line, effective: 191, strength: 19, x: -2, z: 337, unit: combat_robot, color: #B03A5BFF
+  - name: foundry left column, effective: 121, strength: 19, x: -5, z: 371, unit: combat_robot, color: #B03A5BFF, shape: column
+  - name: foundry right column, effective: 121, strength: 19, x: 5, z: 373, unit: combat_robot, color: #D35400FF, shape: column
+  - name: foundry chargers, effective: 89, strength: 19, x: -4, z: 388, unit: drone_fighter, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: foundry line, effective: 209, strength: 19, x: -2, z: 405, unit: combat_robot, color: #8E44ADFF
+  - name: foundry wedge, effective: 218, strength: 19, x: 0, z: 439, unit: combat_robot, color: #B03A5BFF, shape: wedge
+  - name: foundry chargers, effective: 123, strength: 19, x: 2, z: 479, unit: drone_fighter, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: foundry line, effective: 180, strength: 19, x: -2, z: 484, unit: combat_robot, color: #A93226FF
   - name: foundry household guard, effective: 260, strength: 19, x: 0, z: 500, unit: combat_robot, color: #7D3C98FF
 
 bosses:
-  - name: Foundry Lieutenant, power: 7912, x: 4, z: 146, rank: mini, unit: robot_tank
-  - name: Foundry Lieutenant, power: 10382, x: -4, z: 282, rank: mini, unit: robot_tank
-  - name: Foundry Champion, power: 22502, x: 3, z: 286, rank: big, unit: drone_cruiser
-  - name: Foundry Lieutenant, power: 12857, x: 4, z: 418, rank: mini, unit: robot_tank
-  - name: The Overseer, power: 38077, x: 0, z: 518, rank: ultra, unit: robot_tank
+  - name: Foundry Lieutenant, power: 8767, x: 4, z: 146, rank: mini, unit: robot_tank
+  - name: Foundry Lieutenant, power: 11504, x: -4, z: 282, rank: mini, unit: robot_tank
+  - name: Foundry Champion, power: 24933, x: 3, z: 286, rank: big, unit: drone_cruiser
+  - name: Foundry Lieutenant, power: 14246, x: 4, z: 418, rank: mini, unit: robot_tank
+  - name: The Overseer, power: 42191, x: 0, z: 518, rank: ultra, unit: robot_tank
+  - name: Fort, power: 16875, x: -3, z: 164, rank: big, structure: fort
+  - name: Turret, power: 7593, x: -4, z: 436, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 208, health: 1, power: 29
-  - kind: tower, x: 10, z: 242, health: 1, power: 29
-  - kind: tower, x: -10, z: 276, health: 1, power: 29
-  - kind: air_defence, x: 10, z: 283, health: 1, power: 36
-  - kind: redoubt, x: 10, z: 446, health: 2, power: 39
+  - kind: tower, x: -10, z: 208, health: 1, power: 32
+  - kind: tower, x: 10, z: 242, health: 1, power: 32
+  - kind: tower, x: -10, z: 276, health: 1, power: 32
+  - kind: air_defence, x: 10, z: 283, health: 1, power: 40
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 43

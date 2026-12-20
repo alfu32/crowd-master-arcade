@@ -56,54 +56,57 @@ cards:
   - op: minus, param: bulletpower, val: 3, x: 6, z: 596
 
 enemy_brigades:
-  - name: gilded line, effective: 163, strength: 24, x: -4, z: 31, unit: shock_marine, color: #8E44ADFF
-  - name: gilded chargers, effective: 91, strength: 24, x: -2, z: 71, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 2
-  - name: gilded left column, effective: 106, strength: 24, x: -5, z: 99, unit: shock_marine, color: #D35400FF, shape: column
-  - name: gilded right column, effective: 106, strength: 24, x: 5, z: 101, unit: shock_marine, color: #A93226FF, shape: column
-  - name: gilded chargers, effective: 102, strength: 24, x: 2, z: 139, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 3
-  - name: gilded wedge, effective: 193, strength: 24, x: -2, z: 167, unit: shock_marine, color: #8E44ADFF, shape: wedge
-  - name: gilded chargers, effective: 110, strength: 24, x: 2, z: 207, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: gilded skirmishers, effective: 147, strength: 24, x: 0, z: 212, unit: shock_marine, color: #8E44ADFF, shape: loose
-  - name: gilded chargers, effective: 117, strength: 24, x: 4, z: 241, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: gilded chargers, effective: 106, strength: 24, x: 2, z: 252, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: gilded wedge, effective: 219, strength: 24, x: 2, z: 269, unit: shock_marine, color: #D35400FF, shape: wedge
-  - name: gilded van, effective: 129, strength: 24, x: 2, z: 280, unit: shock_marine, color: #7D3C98FF
-  - name: gilded rear, effective: 129, strength: 24, x: -2, z: 291, unit: shock_marine, color: #B03A5BFF
-  - name: gilded skirmishers, effective: 181, strength: 24, x: 0, z: 303, unit: shock_marine, color: #D35400FF, shape: loose
-  - name: gilded skirmishers, effective: 189, strength: 24, x: 0, z: 337, unit: shock_marine, color: #A93226FF, shape: loose
-  - name: gilded line, effective: 208, strength: 24, x: -2, z: 348, unit: shock_marine, color: #8E44ADFF
-  - name: gilded chargers, effective: 132, strength: 24, x: -4, z: 377, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: gilded chargers, effective: 117, strength: 24, x: 0, z: 388, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 2
-  - name: gilded left column, effective: 152, strength: 24, x: -5, z: 405, unit: shock_marine, color: #7D3C98FF, shape: column
-  - name: gilded right column, effective: 152, strength: 24, x: 5, z: 407, unit: shock_marine, color: #8E44ADFF, shape: column
-  - name: gilded wedge, effective: 220, strength: 24, x: 0, z: 439, unit: shock_marine, color: #7D3C98FF, shape: wedge
-  - name: gilded skirmishers, effective: 178, strength: 24, x: 0, z: 450, unit: shock_marine, color: #C0392BFF, shape: loose
-  - name: gilded wedge, effective: 220, strength: 24, x: 2, z: 473, unit: shock_marine, color: #A93226FF, shape: wedge
-  - name: gilded skirmishers, effective: 181, strength: 24, x: 0, z: 484, unit: shock_marine, color: #A93226FF, shape: loose
-  - name: gilded chargers, effective: 152, strength: 24, x: -2, z: 513, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: gilded van, effective: 185, strength: 24, x: -4, z: 541, unit: shock_marine, color: #7D3C98FF
-  - name: gilded rear, effective: 185, strength: 24, x: 4, z: 552, unit: shock_marine, color: #C0392BFF
-  - name: gilded wedge, effective: 220, strength: 24, x: -2, z: 552, unit: shock_marine, color: #7D3C98FF, shape: wedge
-  - name: gilded left column, effective: 178, strength: 24, x: -5, z: 575, unit: shock_marine, color: #C0392BFF, shape: column
-  - name: gilded right column, effective: 178, strength: 24, x: 5, z: 577, unit: shock_marine, color: #B03A5BFF, shape: column
-  - name: gilded chargers, effective: 132, strength: 24, x: 0, z: 592, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: gilded chargers, effective: 167, strength: 24, x: -4, z: 615, unit: shock_marine, color: #D35400FF, shape: wedge, charge: 3
-  - name: gilded household guard, effective: 220, strength: 24, x: 0, z: 636, unit: shock_marine, color: #D35400FF
+  - name: gilded line, effective: 121, strength: 24, x: -4, z: 31, unit: shock_marine, color: #8E44ADFF
+  - name: gilded chargers, effective: 68, strength: 24, x: -2, z: 71, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 2
+  - name: gilded left column, effective: 79, strength: 24, x: -5, z: 99, unit: shock_marine, color: #D35400FF, shape: column
+  - name: gilded right column, effective: 79, strength: 24, x: 5, z: 101, unit: shock_marine, color: #A93226FF, shape: column
+  - name: gilded chargers, effective: 76, strength: 24, x: 2, z: 139, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 3
+  - name: gilded wedge, effective: 144, strength: 24, x: -2, z: 167, unit: shock_marine, color: #8E44ADFF, shape: wedge
+  - name: gilded chargers, effective: 82, strength: 24, x: 2, z: 207, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: gilded skirmishers, effective: 109, strength: 24, x: 0, z: 212, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: gilded chargers, effective: 87, strength: 24, x: 4, z: 241, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: gilded chargers, effective: 79, strength: 24, x: 2, z: 252, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: gilded wedge, effective: 163, strength: 24, x: 2, z: 269, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: gilded van, effective: 96, strength: 24, x: 2, z: 280, unit: shock_marine, color: #7D3C98FF
+  - name: gilded rear, effective: 96, strength: 24, x: -2, z: 291, unit: shock_marine, color: #B03A5BFF
+  - name: gilded skirmishers, effective: 135, strength: 24, x: 0, z: 303, unit: shock_marine, color: #D35400FF, shape: loose
+  - name: gilded skirmishers, effective: 141, strength: 24, x: 0, z: 337, unit: shock_marine, color: #A93226FF, shape: loose
+  - name: gilded line, effective: 155, strength: 24, x: -2, z: 348, unit: shock_marine, color: #8E44ADFF
+  - name: gilded chargers, effective: 98, strength: 24, x: -4, z: 377, unit: shock_marine, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: gilded chargers, effective: 87, strength: 24, x: 0, z: 388, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: gilded left column, effective: 113, strength: 24, x: -5, z: 405, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: gilded right column, effective: 113, strength: 24, x: 5, z: 407, unit: shock_marine, color: #8E44ADFF, shape: column
+  - name: gilded wedge, effective: 164, strength: 24, x: 0, z: 439, unit: shock_marine, color: #7D3C98FF, shape: wedge
+  - name: gilded skirmishers, effective: 133, strength: 24, x: 0, z: 450, unit: shock_marine, color: #C0392BFF, shape: loose
+  - name: gilded wedge, effective: 164, strength: 24, x: 2, z: 473, unit: shock_marine, color: #A93226FF, shape: wedge
+  - name: gilded skirmishers, effective: 135, strength: 24, x: 0, z: 484, unit: shock_marine, color: #A93226FF, shape: loose
+  - name: gilded chargers, effective: 113, strength: 24, x: -2, z: 513, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: gilded van, effective: 138, strength: 24, x: -4, z: 541, unit: shock_marine, color: #7D3C98FF
+  - name: gilded rear, effective: 138, strength: 24, x: 4, z: 552, unit: shock_marine, color: #C0392BFF
+  - name: gilded wedge, effective: 164, strength: 24, x: -2, z: 552, unit: shock_marine, color: #7D3C98FF, shape: wedge
+  - name: gilded left column, effective: 133, strength: 24, x: -5, z: 575, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: gilded right column, effective: 133, strength: 24, x: 5, z: 577, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: gilded chargers, effective: 98, strength: 24, x: 0, z: 592, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: gilded chargers, effective: 124, strength: 24, x: -4, z: 615, unit: shock_marine, color: #D35400FF, shape: wedge, charge: 3
+  - name: gilded household guard, effective: 164, strength: 24, x: 0, z: 636, unit: shock_marine, color: #D35400FF
 
 bosses:
-  - name: Gilded Lieutenant, power: 14468, x: 4, z: 146, rank: mini, unit: space_cruiser
-  - name: Gilded Lieutenant, power: 18177, x: 0, z: 282, rank: mini, unit: space_cruiser
-  - name: Gilded Champion, power: 43408, x: 3, z: 354, rank: big, unit: space_cruiser
-  - name: Gilded Lieutenant, power: 21890, x: 0, z: 418, rank: mini, unit: space_cruiser
-  - name: Gilded Lieutenant, power: 25599, x: 4, z: 554, rank: mini, unit: space_cruiser
-  - name: The Ringmaster, power: 73460, x: 0, z: 654, rank: ultra, unit: space_cruiser
+  - name: Gilded Lieutenant, power: 10775, x: 4, z: 146, rank: mini, unit: space_cruiser
+  - name: Gilded Lieutenant, power: 13538, x: 0, z: 282, rank: mini, unit: space_cruiser
+  - name: Gilded Champion, power: 32329, x: 3, z: 354, rank: big, unit: space_cruiser
+  - name: Gilded Lieutenant, power: 16303, x: 0, z: 418, rank: mini, unit: space_cruiser
+  - name: Gilded Lieutenant, power: 19066, x: 4, z: 554, rank: mini, unit: space_cruiser
+  - name: The Ringmaster, power: 54711, x: 0, z: 654, rank: ultra, unit: space_cruiser
+  - name: Fort, power: 21884, x: -3, z: 162, rank: big, structure: fort
+  - name: Turret, power: 9847, x: 4, z: 378, rank: mini, structure: turret
+  - name: Bunker, power: 21884, x: -3, z: 570, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: 10, z: 106, health: 1, power: 23
-  - kind: tower, x: 10, z: 174, health: 1, power: 23
-  - kind: tower, x: 10, z: 310, health: 1, power: 23
-  - kind: tower, x: 10, z: 378, health: 1, power: 23
-  - kind: air_defence, x: -10, z: 385, health: 1, power: 26
-  - kind: redoubt, x: 10, z: 446, health: 2, power: 29
-  - kind: air_defence, x: 10, z: 514, health: 1, power: 26
-  - kind: redoubt, x: 10, z: 582, health: 2, power: 29
+  - kind: tower, x: 10, z: 106, health: 1, power: 17
+  - kind: tower, x: 10, z: 174, health: 1, power: 17
+  - kind: tower, x: 10, z: 310, health: 1, power: 17
+  - kind: tower, x: 10, z: 378, health: 1, power: 17
+  - kind: air_defence, x: -10, z: 385, health: 1, power: 20
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 22
+  - kind: air_defence, x: 10, z: 514, health: 1, power: 20
+  - kind: redoubt, x: 10, z: 582, health: 2, power: 22

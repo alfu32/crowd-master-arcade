@@ -160,7 +160,10 @@ data class Boss(
     var hitFlash: Float = 0f,
     val rank: BossRank = BossRank.BIG,
     /** Baked model to use instead of the age's own bosses. */
-    val unit: String? = null
+    val unit: String? = null,
+    /** Set for a building on the road, which fires on the column until it falls. */
+    val structure: Structure? = null,
+    var cooldown: Float = 0f
 )
 
 /** A tower, redoubt or air-defence gun beside the road, firing on the column. */

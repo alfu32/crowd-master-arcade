@@ -19,7 +19,7 @@ class SoundPlanTest {
         val wanted = ProjectileStyle.entries.flatMap { style ->
             UnitClass.entries.map { SoundPlan.weapon(style, it) } + SoundPlan.artillery(style)
         } + Age.entries.map(SoundPlan::flyOver) + listOf(
-            "blast_small", "blast_large", "collapse", "incoming", "grunt", "death", "war_cry",
+            "blast_small", "blast_large", "collapse", "incoming", "death", "heave",
             "gate_good", "gate_bad", "victory", "defeat"
         )
         wanted.forEach { assertTrue(it in names, it) }

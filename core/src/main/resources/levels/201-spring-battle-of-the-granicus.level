@@ -38,23 +38,24 @@ cards:
   - op: plus, param: medic, val: 1, x: 6, z: 290
 
 enemy_brigades:
-  - name: river guard line, effective: 48, strength: 11, x: 0, z: 31, unit: archer, color: #A93226FF
-  - name: river guard van, effective: 36, strength: 11, x: 4, z: 65, unit: archer, color: #7D3C98FF
-  - name: river guard rear, effective: 36, strength: 11, x: -4, z: 76, unit: hoplite, color: #B03A5BFF
-  - name: river guard skirmishers, effective: 55, strength: 11, x: 0, z: 99, unit: hoplite, color: #D35400FF, shape: loose
-  - name: river guard wedge, effective: 81, strength: 11, x: 4, z: 133, unit: hoplite, color: #A93226FF, shape: wedge
-  - name: river guard wedge, effective: 94, strength: 11, x: -4, z: 167, unit: archer, color: #8E44ADFF, shape: wedge
-  - name: river guard left column, effective: 63, strength: 11, x: -5, z: 201, unit: hoplite, color: #8E44ADFF, shape: column
-  - name: river guard right column, effective: 63, strength: 11, x: 5, z: 203, unit: hoplite, color: #7D3C98FF, shape: column
-  - name: river guard chargers, effective: 63, strength: 11, x: -4, z: 241, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: river guard chargers, effective: 70, strength: 11, x: 4, z: 275, unit: horseman, color: #D35400FF, shape: wedge, charge: 2
-  - name: river guard chargers, effective: 76, strength: 11, x: 2, z: 309, unit: cataphract, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: river guard household guard, effective: 149, strength: 11, x: 0, z: 330, unit: hoplite, color: #C0392BFF
+  - name: river guard line, effective: 47, strength: 11, x: 0, z: 31, unit: archer, color: #A93226FF
+  - name: river guard van, effective: 35, strength: 11, x: 4, z: 65, unit: archer, color: #7D3C98FF
+  - name: river guard rear, effective: 35, strength: 11, x: -4, z: 76, unit: hoplite, color: #B03A5BFF
+  - name: river guard skirmishers, effective: 53, strength: 11, x: 0, z: 99, unit: hoplite, color: #D35400FF, shape: loose
+  - name: river guard wedge, effective: 79, strength: 11, x: 4, z: 133, unit: hoplite, color: #A93226FF, shape: wedge
+  - name: river guard wedge, effective: 91, strength: 11, x: -4, z: 167, unit: archer, color: #8E44ADFF, shape: wedge
+  - name: river guard left column, effective: 61, strength: 11, x: -5, z: 201, unit: hoplite, color: #8E44ADFF, shape: column
+  - name: river guard right column, effective: 61, strength: 11, x: 5, z: 203, unit: hoplite, color: #7D3C98FF, shape: column
+  - name: river guard chargers, effective: 61, strength: 11, x: -4, z: 241, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: river guard chargers, effective: 68, strength: 11, x: 4, z: 275, unit: horseman, color: #D35400FF, shape: wedge, charge: 2
+  - name: river guard chargers, effective: 74, strength: 11, x: 2, z: 309, unit: cataphract, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: river guard household guard, effective: 145, strength: 11, x: 0, z: 330, unit: hoplite, color: #C0392BFF
 
 bosses:
-  - name: River Guard Lieutenant, power: 1920, x: -4, z: 146, rank: mini, unit: cataphract
-  - name: River Guard Lieutenant, power: 2748, x: -4, z: 282, rank: mini, unit: cataphract
-  - name: The River Satrap, power: 8184, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: River Guard Lieutenant, power: 1863, x: -4, z: 146, rank: mini, unit: cataphract
+  - name: River Guard Lieutenant, power: 2666, x: -4, z: 282, rank: mini, unit: cataphract
+  - name: The River Satrap, power: 7940, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Tower, power: 1429, x: 4, z: 177, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 21
+  - kind: tower, x: 10, z: 174, health: 1, power: 20

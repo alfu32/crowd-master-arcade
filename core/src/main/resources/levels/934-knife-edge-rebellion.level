@@ -67,11 +67,13 @@ bosses:
   - name: Knife-Edge Rebellion Vanguard, power: 900000, x: -2, z: 314, color: #C56CFFFF
   - name: Knife-Edge Rebellion Engine, power: 900000, x: 2, z: 352, model: assets/bigbot.obj, color: #FFB347FF
   - name: The Usurper, power: 900000, x: 0, z: 390, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra
-  - name: Lieutenant, power: 642749, x: 4, z: 104, rank: mini, unit: fusion_tank
-  - name: Lieutenant, power: 642749, x: 0, z: 209, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 900000, x: 4, z: 104, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 900000, x: 0, z: 209, rank: mini, unit: fusion_tank
+  - name: Bunker, power: 900000, x: -3, z: 134, rank: big, structure: bunker
+  - name: Fort, power: 900000, x: -3, z: 276, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 71, health: 1, power: 34
-  - kind: tower, x: 10, z: 135, health: 1, power: 34
-  - kind: air_defence, x: -10, z: 198, health: 1, power: 39
-  - kind: redoubt, x: 10, z: 262, health: 2, power: 43
+  - kind: tower, x: -10, z: 71, health: 1, power: 48
+  - kind: tower, x: 10, z: 135, health: 1, power: 48
+  - kind: air_defence, x: -10, z: 198, health: 1, power: 55
+  - kind: redoubt, x: 10, z: 262, health: 2, power: 60

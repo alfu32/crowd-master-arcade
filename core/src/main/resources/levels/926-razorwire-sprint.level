@@ -52,23 +52,25 @@ cards:
   - op: times, param: firepower, val: 2, x: -6, z: 218
 
 enemy_brigades:
-  - name: razor scouts, effective: 260, strength: 18, x: -6, z: 29, color: #5CE1E6FF
-  - name: razor left hook, effective: 260, strength: 19, x: 6, z: 54, color: #FF5C8AFF
-  - name: razor right hook, effective: 260, strength: 20, x: -3, z: 83, color: #A8FF60FF
-  - name: razor breaker line, effective: 260, strength: 21, x: 3, z: 114, color: #C56CFFFF
-  - name: razor kill box, effective: 260, strength: 22, x: 0, z: 147, color: #FFE66DFF
-  - name: razor reserve, effective: 260, strength: 23, x: -6, z: 185, color: #FFB347FF
-  - name: razor last wall, effective: 260, strength: 24, x: 6, z: 225, color: #5CE1E6FF
-  - name: razor death guard, effective: 260, strength: 25, x: 0, z: 268, color: #FF5C8AFF
+  - name: razor scouts, effective: 196, strength: 18, x: -6, z: 29, color: #5CE1E6FF
+  - name: razor left hook, effective: 196, strength: 19, x: 6, z: 54, color: #FF5C8AFF
+  - name: razor right hook, effective: 196, strength: 20, x: -3, z: 83, color: #A8FF60FF
+  - name: razor breaker line, effective: 196, strength: 21, x: 3, z: 114, color: #C56CFFFF
+  - name: razor kill box, effective: 196, strength: 22, x: 0, z: 147, color: #FFE66DFF
+  - name: razor reserve, effective: 196, strength: 23, x: -6, z: 185, color: #FFB347FF
+  - name: razor last wall, effective: 196, strength: 24, x: 6, z: 225, color: #5CE1E6FF
+  - name: razor death guard, effective: 196, strength: 25, x: 0, z: 268, color: #FF5C8AFF
 
 bosses:
-  - name: Razorwire Sprint Vanguard, power: 900000, x: -3, z: 294, color: #FF5C8AFF
-  - name: Razorwire Sprint Engine, power: 900000, x: 3, z: 332, model: assets/bigbot.obj, color: #C56CFFFF
-  - name: Razor King, power: 900000, x: 0, z: 370, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
-  - name: Lieutenant, power: 381803, x: 4, z: 98, rank: mini, unit: main_battle_tank
-  - name: Lieutenant, power: 381803, x: 0, z: 196, rank: mini, unit: main_battle_tank
+  - name: Razorwire Sprint Vanguard, power: 679267, x: -3, z: 294, color: #FF5C8AFF
+  - name: Razorwire Sprint Engine, power: 679267, x: 3, z: 332, model: assets/bigbot.obj, color: #C56CFFFF
+  - name: Razor King, power: 679267, x: 0, z: 370, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
+  - name: Lieutenant, power: 288162, x: 4, z: 98, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 288162, x: 0, z: 196, rank: mini, unit: main_battle_tank
+  - name: Fort, power: 271707, x: 3, z: 135, rank: big, structure: fort
+  - name: Turret, power: 122268, x: -4, z: 243, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 79, health: 1, power: 31
-  - kind: air_defence, x: 10, z: 157, health: 1, power: 38
-  - kind: redoubt, x: -10, z: 235, health: 2, power: 41
+  - kind: tower, x: -10, z: 79, health: 1, power: 23
+  - kind: air_defence, x: 10, z: 157, health: 1, power: 29
+  - kind: redoubt, x: -10, z: 235, health: 2, power: 31

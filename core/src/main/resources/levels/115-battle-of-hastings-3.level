@@ -48,32 +48,33 @@ cards:
   - op: plus, param: supply, val: 1, x: 6, z: 392
 
 enemy_brigades:
-  - name: shieldwall line, effective: 39, strength: 13, x: -2, z: 31, unit: pikeman, color: #B03A5BFF
-  - name: shieldwall skirmishers, effective: 36, strength: 13, x: 0, z: 65, unit: pikeman, color: #D35400FF, shape: loose
-  - name: shieldwall chargers, effective: 28, strength: 13, x: -2, z: 105, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 3
-  - name: shieldwall skirmishers, effective: 46, strength: 13, x: 0, z: 133, unit: crossbowman, color: #7D3C98FF, shape: loose
-  - name: shieldwall left column, effective: 37, strength: 13, x: -5, z: 167, unit: crossbowman, color: #C0392BFF, shape: column
-  - name: shieldwall right column, effective: 37, strength: 13, x: 5, z: 169, unit: crossbowman, color: #A93226FF, shape: column
-  - name: shieldwall skirmishers, effective: 57, strength: 13, x: 0, z: 201, unit: crossbowman, color: #8E44ADFF, shape: loose
-  - name: shieldwall skirmishers, effective: 46, strength: 13, x: 0, z: 212, unit: crossbowman, color: #C0392BFF, shape: loose
-  - name: shieldwall wedge, effective: 78, strength: 13, x: 4, z: 235, unit: crossbowman, color: #C0392BFF, shape: wedge
-  - name: shieldwall van, effective: 53, strength: 13, x: 4, z: 269, unit: pikeman, color: #A93226FF
-  - name: shieldwall rear, effective: 53, strength: 13, x: -4, z: 280, unit: pikeman, color: #C0392BFF
-  - name: shieldwall line, effective: 66, strength: 13, x: 4, z: 280, unit: pikeman, color: #C0392BFF
-  - name: shieldwall left column, effective: 53, strength: 13, x: -5, z: 303, unit: pikeman, color: #B03A5BFF, shape: column
-  - name: shieldwall right column, effective: 53, strength: 13, x: 5, z: 305, unit: pikeman, color: #D35400FF, shape: column
-  - name: shieldwall chargers, effective: 53, strength: 13, x: 0, z: 343, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: shieldwall line, effective: 101, strength: 13, x: 0, z: 371, unit: pikeman, color: #D35400FF
-  - name: shieldwall van, effective: 69, strength: 13, x: 2, z: 405, unit: pikeman, color: #A93226FF
-  - name: shieldwall rear, effective: 69, strength: 13, x: -2, z: 416, unit: crossbowman, color: #D35400FF
-  - name: shieldwall household guard, effective: 123, strength: 13, x: 0, z: 432, unit: pikeman, color: #8E44ADFF
+  - name: shieldwall line, effective: 37, strength: 13, x: -2, z: 31, unit: pikeman, color: #B03A5BFF
+  - name: shieldwall skirmishers, effective: 34, strength: 13, x: 0, z: 65, unit: pikeman, color: #D35400FF, shape: loose
+  - name: shieldwall chargers, effective: 26, strength: 13, x: -2, z: 105, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 3
+  - name: shieldwall skirmishers, effective: 43, strength: 13, x: 0, z: 133, unit: crossbowman, color: #7D3C98FF, shape: loose
+  - name: shieldwall left column, effective: 35, strength: 13, x: -5, z: 167, unit: crossbowman, color: #C0392BFF, shape: column
+  - name: shieldwall right column, effective: 35, strength: 13, x: 5, z: 169, unit: crossbowman, color: #A93226FF, shape: column
+  - name: shieldwall skirmishers, effective: 53, strength: 13, x: 0, z: 201, unit: crossbowman, color: #8E44ADFF, shape: loose
+  - name: shieldwall skirmishers, effective: 43, strength: 13, x: 0, z: 212, unit: crossbowman, color: #C0392BFF, shape: loose
+  - name: shieldwall wedge, effective: 73, strength: 13, x: 4, z: 235, unit: crossbowman, color: #C0392BFF, shape: wedge
+  - name: shieldwall van, effective: 50, strength: 13, x: 4, z: 269, unit: pikeman, color: #A93226FF
+  - name: shieldwall rear, effective: 50, strength: 13, x: -4, z: 280, unit: pikeman, color: #C0392BFF
+  - name: shieldwall line, effective: 62, strength: 13, x: 4, z: 280, unit: pikeman, color: #C0392BFF
+  - name: shieldwall left column, effective: 50, strength: 13, x: -5, z: 303, unit: pikeman, color: #B03A5BFF, shape: column
+  - name: shieldwall right column, effective: 50, strength: 13, x: 5, z: 305, unit: pikeman, color: #D35400FF, shape: column
+  - name: shieldwall chargers, effective: 50, strength: 13, x: 0, z: 343, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: shieldwall line, effective: 95, strength: 13, x: 0, z: 371, unit: pikeman, color: #D35400FF
+  - name: shieldwall van, effective: 65, strength: 13, x: 2, z: 405, unit: pikeman, color: #A93226FF
+  - name: shieldwall rear, effective: 65, strength: 13, x: -2, z: 416, unit: crossbowman, color: #D35400FF
+  - name: shieldwall household guard, effective: 115, strength: 13, x: 0, z: 432, unit: pikeman, color: #8E44ADFF
 
 bosses:
-  - name: Shieldwall Lieutenant, power: 1991, x: 4, z: 146, rank: mini, unit: knight
-  - name: Shieldwall Champion, power: 5450, x: -3, z: 252, rank: big, unit: knight
-  - name: Shieldwall Lieutenant, power: 2690, x: 0, z: 282, rank: mini, unit: knight
-  - name: The Last Earl, power: 13414, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Shieldwall Lieutenant, power: 1865, x: 4, z: 146, rank: mini, unit: knight
+  - name: Shieldwall Champion, power: 5105, x: -3, z: 252, rank: big, unit: knight
+  - name: Shieldwall Lieutenant, power: 2519, x: 0, z: 282, rank: mini, unit: knight
+  - name: Citadel of The Last Earl, power: 12564, x: 0, z: 450, rank: ultra, unit: knight, structure: citadel
+  - name: Tower, power: 2261, x: -4, z: 163, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 20
-  - kind: redoubt, x: 10, z: 378, health: 2, power: 27
+  - kind: tower, x: 10, z: 242, health: 1, power: 19
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 25

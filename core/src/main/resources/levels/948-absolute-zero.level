@@ -68,15 +68,18 @@ enemy_brigades:
 bosses:
   - name: Absolute Zero Vanguard, power: 900000, x: -4, z: 544, color: #FFB347FF
   - name: Absolute Zero Engine, power: 900000, x: 4, z: 582, model: assets/bigbot.obj, color: #FF5C8AFF
-  - name: Absolute Zero, power: 900000, x: 0, z: 620, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
+  - name: Citadel of Absolute Zero, power: 900000, x: 0, z: 620, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra, structure: citadel
   - name: Lieutenant, power: 900000, x: 0, z: 136, rank: mini, unit: battleship
   - name: Lieutenant, power: 900000, x: 4, z: 272, rank: mini, unit: battleship
   - name: Lieutenant, power: 900000, x: 4, z: 408, rank: mini, unit: battleship
+  - name: Turret, power: 900000, x: 4, z: 169, rank: mini, structure: turret
+  - name: Bunker, power: 900000, x: 3, z: 301, rank: big, structure: bunker
+  - name: Fort, power: 900000, x: -3, z: 516, rank: big, structure: fort
 
 emplacements:
-  - kind: tower, x: -10, z: 80, health: 1, power: 39
-  - kind: tower, x: 10, z: 161, health: 1, power: 39
-  - kind: tower, x: -10, z: 241, health: 1, power: 39
-  - kind: air_defence, x: 10, z: 322, health: 1, power: 45
-  - kind: tower, x: -10, z: 403, health: 1, power: 39
-  - kind: redoubt, x: 10, z: 483, health: 2, power: 49
+  - kind: tower, x: -10, z: 80, health: 1, power: 55
+  - kind: tower, x: 10, z: 161, health: 1, power: 55
+  - kind: tower, x: -10, z: 241, health: 1, power: 55
+  - kind: air_defence, x: 10, z: 322, health: 1, power: 60
+  - kind: tower, x: -10, z: 403, health: 1, power: 55
+  - kind: redoubt, x: 10, z: 483, health: 2, power: 60

@@ -59,57 +59,60 @@ cards:
   - op: plus, param: manpower, val: 40, x: 6, z: 630
 
 enemy_brigades:
-  - name: methane line, effective: 260, strength: 24, x: 0, z: 31, unit: marine, color: #D35400FF
-  - name: methane chargers, effective: 238, strength: 24, x: 0, z: 71, unit: grav_skimmer, color: #A93226FF, shape: wedge, charge: 3
-  - name: methane left column, effective: 260, strength: 24, x: -5, z: 99, unit: marine, color: #A93226FF, shape: column
-  - name: methane right column, effective: 260, strength: 24, x: 5, z: 101, unit: marine, color: #D35400FF, shape: column
-  - name: methane wedge, effective: 260, strength: 24, x: -2, z: 133, unit: marine, color: #C0392BFF, shape: wedge
-  - name: methane chargers, effective: 238, strength: 24, x: -4, z: 150, unit: grav_skimmer, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: methane chargers, effective: 260, strength: 24, x: -2, z: 173, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: methane chargers, effective: 246, strength: 24, x: 4, z: 184, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: methane wedge, effective: 260, strength: 24, x: 4, z: 201, unit: marine, color: #D35400FF, shape: wedge
-  - name: methane chargers, effective: 260, strength: 24, x: 2, z: 241, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: methane wedge, effective: 260, strength: 24, x: 2, z: 246, unit: marine, color: #A93226FF, shape: wedge
-  - name: methane left column, effective: 260, strength: 24, x: -5, z: 269, unit: marine, color: #8E44ADFF, shape: column
-  - name: methane right column, effective: 260, strength: 24, x: 5, z: 271, unit: marine, color: #C0392BFF, shape: column
-  - name: methane chargers, effective: 260, strength: 24, x: 2, z: 286, unit: grav_skimmer, color: #C0392BFF, shape: wedge, charge: 2
-  - name: methane van, effective: 260, strength: 24, x: -2, z: 303, unit: marine, color: #A93226FF
-  - name: methane rear, effective: 260, strength: 24, x: 2, z: 314, unit: marine, color: #8E44ADFF
-  - name: methane chargers, effective: 260, strength: 24, x: 4, z: 320, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: methane chargers, effective: 260, strength: 24, x: 4, z: 343, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: methane chargers, effective: 260, strength: 24, x: -2, z: 377, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: methane chargers, effective: 260, strength: 24, x: -4, z: 388, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2
-  - name: methane chargers, effective: 260, strength: 24, x: 0, z: 411, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: methane chargers, effective: 260, strength: 24, x: 4, z: 422, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: methane chargers, effective: 260, strength: 24, x: 4, z: 445, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: methane line, effective: 260, strength: 24, x: 4, z: 450, unit: marine, color: #8E44ADFF
-  - name: methane skirmishers, effective: 260, strength: 24, x: 0, z: 473, unit: marine, color: #8E44ADFF, shape: loose
-  - name: methane chargers, effective: 260, strength: 24, x: -4, z: 490, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 3
-  - name: methane chargers, effective: 260, strength: 24, x: 2, z: 513, unit: grav_skimmer, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: methane left column, effective: 260, strength: 24, x: -5, z: 541, unit: marine, color: #C0392BFF, shape: column
-  - name: methane right column, effective: 260, strength: 24, x: 5, z: 543, unit: marine, color: #7D3C98FF, shape: column
-  - name: methane chargers, effective: 260, strength: 24, x: 2, z: 581, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: methane chargers, effective: 260, strength: 24, x: 0, z: 592, unit: grav_skimmer, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: methane left column, effective: 260, strength: 24, x: -5, z: 609, unit: marine, color: #B03A5BFF, shape: column
-  - name: methane right column, effective: 260, strength: 24, x: 5, z: 611, unit: marine, color: #D35400FF, shape: column
-  - name: methane chargers, effective: 260, strength: 24, x: -4, z: 626, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: methane chargers, effective: 260, strength: 24, x: -2, z: 649, unit: grav_skimmer, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: methane household guard, effective: 260, strength: 24, x: 0, z: 670, unit: marine, color: #8E44ADFF
+  - name: methane line, effective: 145, strength: 24, x: 0, z: 31, unit: marine, color: #D35400FF
+  - name: methane chargers, effective: 133, strength: 24, x: 0, z: 71, unit: grav_skimmer, color: #A93226FF, shape: wedge, charge: 3
+  - name: methane left column, effective: 145, strength: 24, x: -5, z: 99, unit: marine, color: #A93226FF, shape: column
+  - name: methane right column, effective: 145, strength: 24, x: 5, z: 101, unit: marine, color: #D35400FF, shape: column
+  - name: methane wedge, effective: 145, strength: 24, x: -2, z: 133, unit: marine, color: #C0392BFF, shape: wedge
+  - name: methane chargers, effective: 133, strength: 24, x: -4, z: 150, unit: grav_skimmer, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: methane chargers, effective: 145, strength: 24, x: -2, z: 173, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: methane chargers, effective: 137, strength: 24, x: 4, z: 184, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: methane wedge, effective: 145, strength: 24, x: 4, z: 201, unit: marine, color: #D35400FF, shape: wedge
+  - name: methane chargers, effective: 145, strength: 24, x: 2, z: 241, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: methane wedge, effective: 145, strength: 24, x: 2, z: 246, unit: marine, color: #A93226FF, shape: wedge
+  - name: methane left column, effective: 145, strength: 24, x: -5, z: 269, unit: marine, color: #8E44ADFF, shape: column
+  - name: methane right column, effective: 145, strength: 24, x: 5, z: 271, unit: marine, color: #C0392BFF, shape: column
+  - name: methane chargers, effective: 145, strength: 24, x: 2, z: 286, unit: grav_skimmer, color: #C0392BFF, shape: wedge, charge: 2
+  - name: methane van, effective: 145, strength: 24, x: -2, z: 303, unit: marine, color: #A93226FF
+  - name: methane rear, effective: 145, strength: 24, x: 2, z: 314, unit: marine, color: #8E44ADFF
+  - name: methane chargers, effective: 145, strength: 24, x: 4, z: 320, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: methane chargers, effective: 145, strength: 24, x: 4, z: 343, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: methane chargers, effective: 145, strength: 24, x: -2, z: 377, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: methane chargers, effective: 145, strength: 24, x: -4, z: 388, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2
+  - name: methane chargers, effective: 145, strength: 24, x: 0, z: 411, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: methane chargers, effective: 145, strength: 24, x: 4, z: 422, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: methane chargers, effective: 145, strength: 24, x: 4, z: 445, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: methane line, effective: 145, strength: 24, x: 4, z: 450, unit: marine, color: #8E44ADFF
+  - name: methane skirmishers, effective: 145, strength: 24, x: 0, z: 473, unit: marine, color: #8E44ADFF, shape: loose
+  - name: methane chargers, effective: 145, strength: 24, x: -4, z: 490, unit: grav_skimmer, color: #D35400FF, shape: wedge, charge: 3
+  - name: methane chargers, effective: 145, strength: 24, x: 2, z: 513, unit: grav_skimmer, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: methane left column, effective: 145, strength: 24, x: -5, z: 541, unit: marine, color: #C0392BFF, shape: column
+  - name: methane right column, effective: 145, strength: 24, x: 5, z: 543, unit: marine, color: #7D3C98FF, shape: column
+  - name: methane chargers, effective: 145, strength: 24, x: 2, z: 581, unit: grav_skimmer, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: methane chargers, effective: 145, strength: 24, x: 0, z: 592, unit: grav_skimmer, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: methane left column, effective: 145, strength: 24, x: -5, z: 609, unit: marine, color: #B03A5BFF, shape: column
+  - name: methane right column, effective: 145, strength: 24, x: 5, z: 611, unit: marine, color: #D35400FF, shape: column
+  - name: methane chargers, effective: 145, strength: 24, x: -4, z: 626, unit: grav_skimmer, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: methane chargers, effective: 145, strength: 24, x: -2, z: 649, unit: grav_skimmer, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: methane household guard, effective: 145, strength: 24, x: 0, z: 670, unit: marine, color: #8E44ADFF
 
 bosses:
-  - name: Methane Lieutenant, power: 35522, x: 0, z: 146, rank: mini, unit: grav_skimmer
-  - name: Methane Lieutenant, power: 44239, x: -4, z: 282, rank: mini, unit: grav_skimmer
-  - name: Methane Champion, power: 107668, x: 3, z: 354, rank: big, unit: orbital_fighter
-  - name: Methane Lieutenant, power: 52956, x: -4, z: 418, rank: mini, unit: grav_skimmer
-  - name: Methane Lieutenant, power: 61673, x: -4, z: 554, rank: mini, unit: grav_skimmer
-  - name: The Tide Admiral, power: 265036, x: 0, z: 688, rank: ultra, unit: carrier@starfaring
+  - name: Methane Lieutenant, power: 19829, x: 0, z: 146, rank: mini, unit: grav_skimmer
+  - name: Methane Lieutenant, power: 24695, x: -4, z: 282, rank: mini, unit: grav_skimmer
+  - name: Methane Champion, power: 60103, x: 3, z: 354, rank: big, unit: orbital_fighter
+  - name: Methane Lieutenant, power: 29562, x: -4, z: 418, rank: mini, unit: grav_skimmer
+  - name: Methane Lieutenant, power: 34428, x: -4, z: 554, rank: mini, unit: grav_skimmer
+  - name: Citadel of The Tide Admiral, power: 147950, x: 0, z: 688, rank: ultra, unit: carrier@starfaring, structure: citadel
+  - name: Bunker, power: 59180, x: 3, z: 163, rank: big, structure: bunker
+  - name: Fort, power: 59180, x: -3, z: 401, rank: big, structure: fort
+  - name: Turret, power: 26631, x: 0, z: 536, rank: mini, structure: turret
 
 emplacements:
-  - kind: air_defence, x: -10, z: 140, health: 1, power: 43
-  - kind: tower, x: 10, z: 174, health: 1, power: 38
-  - kind: tower, x: 10, z: 310, health: 1, power: 38
-  - kind: air_defence, x: -10, z: 412, health: 1, power: 43
-  - kind: tower, x: 10, z: 446, health: 1, power: 38
-  - kind: tower, x: -10, z: 480, health: 1, power: 38
-  - kind: redoubt, x: 10, z: 487, health: 2, power: 48
-  - kind: redoubt, x: -10, z: 616, health: 2, power: 48
+  - kind: air_defence, x: -10, z: 140, health: 1, power: 32
+  - kind: tower, x: 10, z: 174, health: 1, power: 29
+  - kind: tower, x: 10, z: 310, health: 1, power: 29
+  - kind: air_defence, x: -10, z: 412, health: 1, power: 32
+  - kind: tower, x: 10, z: 446, health: 1, power: 29
+  - kind: tower, x: -10, z: 480, health: 1, power: 29
+  - kind: redoubt, x: 10, z: 487, health: 2, power: 36
+  - kind: redoubt, x: -10, z: 616, health: 2, power: 36

@@ -67,11 +67,13 @@ bosses:
   - name: Zero Hour Vanguard, power: 900000, x: -4, z: 384, color: #FFE66DFF
   - name: Zero Hour Engine, power: 900000, x: 4, z: 422, model: assets/bigbot.obj, color: #5CE1E6FF
   - name: Zero King, power: 900000, x: 0, z: 460, model: assets/clown-head.obj, color: #A8FF60FF, rank: ultra
-  - name: Lieutenant, power: 681623, x: 0, z: 128, rank: mini, unit: fusion_tank
-  - name: Lieutenant, power: 681623, x: -4, z: 256, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 900000, x: 0, z: 128, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 900000, x: -4, z: 256, rank: mini, unit: fusion_tank
+  - name: Fort, power: 900000, x: -3, z: 167, rank: big, structure: fort
+  - name: Turret, power: 900000, x: 4, z: 352, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 80, health: 1, power: 35
-  - kind: tower, x: 10, z: 161, health: 1, power: 35
-  - kind: air_defence, x: -10, z: 242, health: 1, power: 41
-  - kind: redoubt, x: 10, z: 323, health: 2, power: 45
+  - kind: tower, x: -10, z: 80, health: 1, power: 49
+  - kind: tower, x: 10, z: 161, health: 1, power: 49
+  - kind: air_defence, x: -10, z: 242, health: 1, power: 57
+  - kind: redoubt, x: 10, z: 323, health: 2, power: 60

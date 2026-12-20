@@ -43,29 +43,30 @@ cards:
   - op: plus, param: medic, val: 1, x: 6, z: 324
 
 enemy_brigades:
-  - name: immortal line, effective: 41, strength: 12, x: 0, z: 31, unit: archer, color: #D35400FF
-  - name: immortal line, effective: 49, strength: 12, x: 0, z: 65, unit: hoplite, color: #8E44ADFF
-  - name: immortal chargers, effective: 32, strength: 12, x: 4, z: 105, unit: cataphract, color: #B03A5BFF, shape: wedge, charge: 2
-  - name: immortal van, effective: 43, strength: 12, x: 0, z: 133, unit: hoplite, color: #8E44ADFF
-  - name: immortal rear, effective: 43, strength: 12, x: 0, z: 144, unit: hoplite, color: #7D3C98FF
-  - name: immortal line, effective: 75, strength: 12, x: 0, z: 167, unit: hoplite, color: #A93226FF
-  - name: immortal left column, effective: 49, strength: 12, x: -5, z: 201, unit: archer, color: #D35400FF, shape: column
-  - name: immortal right column, effective: 49, strength: 12, x: 5, z: 203, unit: archer, color: #C0392BFF, shape: column
-  - name: immortal line, effective: 93, strength: 12, x: 2, z: 235, unit: hoplite, color: #B03A5BFF
-  - name: immortal van, effective: 64, strength: 12, x: 4, z: 269, unit: hoplite, color: #B03A5BFF
-  - name: immortal rear, effective: 64, strength: 12, x: -4, z: 280, unit: hoplite, color: #A93226FF
-  - name: immortal wedge, effective: 110, strength: 12, x: 0, z: 303, unit: hoplite, color: #A93226FF, shape: wedge
-  - name: immortal chargers, effective: 45, strength: 12, x: 0, z: 320, unit: horseman, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: immortal left column, effective: 71, strength: 12, x: -5, z: 337, unit: archer, color: #D35400FF, shape: column
-  - name: immortal right column, effective: 71, strength: 12, x: 5, z: 339, unit: archer, color: #B03A5BFF, shape: column
-  - name: immortal household guard, effective: 129, strength: 12, x: 0, z: 364, unit: hoplite, color: #D35400FF
+  - name: immortal line, effective: 60, strength: 12, x: 0, z: 31, unit: archer, color: #D35400FF
+  - name: immortal line, effective: 72, strength: 12, x: 0, z: 65, unit: hoplite, color: #8E44ADFF
+  - name: immortal chargers, effective: 47, strength: 12, x: 4, z: 105, unit: cataphract, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: immortal van, effective: 63, strength: 12, x: 0, z: 133, unit: hoplite, color: #8E44ADFF
+  - name: immortal rear, effective: 63, strength: 12, x: 0, z: 144, unit: hoplite, color: #7D3C98FF
+  - name: immortal line, effective: 110, strength: 12, x: 0, z: 167, unit: hoplite, color: #A93226FF
+  - name: immortal left column, effective: 72, strength: 12, x: -5, z: 201, unit: archer, color: #D35400FF, shape: column
+  - name: immortal right column, effective: 72, strength: 12, x: 5, z: 203, unit: archer, color: #C0392BFF, shape: column
+  - name: immortal line, effective: 136, strength: 12, x: 2, z: 235, unit: hoplite, color: #B03A5BFF
+  - name: immortal van, effective: 94, strength: 12, x: 4, z: 269, unit: hoplite, color: #B03A5BFF
+  - name: immortal rear, effective: 94, strength: 12, x: -4, z: 280, unit: hoplite, color: #A93226FF
+  - name: immortal wedge, effective: 161, strength: 12, x: 0, z: 303, unit: hoplite, color: #A93226FF, shape: wedge
+  - name: immortal chargers, effective: 66, strength: 12, x: 0, z: 320, unit: horseman, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: immortal left column, effective: 104, strength: 12, x: -5, z: 337, unit: archer, color: #D35400FF, shape: column
+  - name: immortal right column, effective: 104, strength: 12, x: 5, z: 339, unit: archer, color: #B03A5BFF, shape: column
+  - name: immortal household guard, effective: 189, strength: 12, x: 0, z: 364, unit: hoplite, color: #D35400FF
 
 bosses:
-  - name: Immortal Lieutenant, power: 1916, x: 0, z: 146, rank: mini, unit: cataphract
-  - name: Immortal Lieutenant, power: 2298, x: 4, z: 214, rank: mini, unit: cataphract
-  - name: Immortal Champion, power: 4980, x: 3, z: 218, rank: big, unit: cataphract
-  - name: Immortal Lieutenant, power: 2682, x: -4, z: 282, rank: mini, unit: cataphract
-  - name: The King of Kings, power: 10345, x: 0, z: 382, rank: ultra, unit: cataphract
+  - name: Immortal Lieutenant, power: 2808, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Immortal Lieutenant, power: 3368, x: 4, z: 214, rank: mini, unit: cataphract
+  - name: Immortal Champion, power: 7298, x: 3, z: 218, rank: big, unit: cataphract
+  - name: Immortal Lieutenant, power: 3930, x: -4, z: 282, rank: mini, unit: cataphract
+  - name: The King of Kings, power: 15160, x: 0, z: 382, rank: ultra, unit: cataphract
+  - name: Tower, power: 2729, x: 4, z: 234, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 310, health: 1, power: 22
+  - kind: tower, x: 10, z: 310, health: 1, power: 31

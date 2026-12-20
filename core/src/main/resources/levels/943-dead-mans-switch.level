@@ -70,10 +70,13 @@ bosses:
   - name: The Final Switch, power: 900000, x: 0, z: 495, model: assets/clown-head.obj, color: #FFE66DFF, rank: ultra
   - name: Lieutenant, power: 900000, x: -4, z: 139, rank: mini, unit: space_cruiser
   - name: Lieutenant, power: 900000, x: 0, z: 279, rank: mini, unit: space_cruiser
+  - name: Bunker, power: 900000, x: -3, z: 167, rank: big, structure: bunker
+  - name: Fort, power: 900000, x: -3, z: 229, rank: big, structure: fort
+  - name: Turret, power: 900000, x: 0, z: 435, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 75, health: 1, power: 38
-  - kind: tower, x: 10, z: 147, health: 1, power: 38
-  - kind: air_defence, x: -10, z: 219, health: 1, power: 43
-  - kind: tower, x: 10, z: 291, health: 1, power: 38
-  - kind: redoubt, x: -10, z: 363, health: 2, power: 48
+  - kind: tower, x: -10, z: 75, health: 1, power: 53
+  - kind: tower, x: 10, z: 147, health: 1, power: 53
+  - kind: air_defence, x: -10, z: 219, health: 1, power: 60
+  - kind: tower, x: 10, z: 291, health: 1, power: 53
+  - kind: redoubt, x: -10, z: 363, health: 2, power: 60

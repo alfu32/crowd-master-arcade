@@ -123,5 +123,6 @@ data class BossDefinition(
     val modelPath: String?,
     val color: LevelColor?,
     val rank: BossRank = BossRank.BIG,
-    val unit: String? = null
+    val unit: String? = null,
+    val structure: Structure? = null
 )

@@ -69,9 +69,11 @@ bosses:
   - name: Break King, power: 900000, x: 0, z: 507,  color: #CC72DFFF
   - name: Iron Regent, power: 900000, x: 0, z: 555,  color: #8A7A7BFF
   - name: Broken Crown, power: 900000, x: 0, z: 603,  model: assets/clown-head.obj,  color: #588098FF, rank: ultra
-  - name: Lieutenant, power: 260001, x: 0, z: 229, rank: mini, unit: field_gun
+  - name: Lieutenant, power: 900000, x: 0, z: 229, rank: mini, unit: field_gun
+  - name: Tower, power: 900000, x: 0, z: 189, rank: mini, structure: tower
+  - name: Turret, power: 900000, x: -4, z: 416, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 106, health: 1, power: 29
-  - kind: air_defence, x: 10, z: 239, health: 1, power: 35
-  - kind: redoubt, x: -10, z: 372, health: 2, power: 39
+  - kind: tower, x: -10, z: 106, health: 1, power: 41
+  - kind: air_defence, x: 10, z: 239, health: 1, power: 49
+  - kind: redoubt, x: -10, z: 372, health: 2, power: 55

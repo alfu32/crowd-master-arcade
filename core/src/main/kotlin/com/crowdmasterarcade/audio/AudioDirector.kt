@@ -5,6 +5,7 @@ import com.badlogic.gdx.audio.Music
 import com.badlogic.gdx.audio.Sound
 import com.badlogic.gdx.math.Vector3
 import com.badlogic.gdx.utils.Disposable
+import com.badlogic.gdx.utils.Timer
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.BossRank
 import com.crowdmasterarcade.model.GameEvent
@@ -21,6 +22,15 @@ class AudioDirector : Disposable {
     private var music: Music? = null
     private var battle: AppModel? = null
     private var state = GameState.RUNNING
+    private var hushed = false
+    /** Loaded as each is first needed. */
+    private val quotes = object {
+        val loaded = HashMap<String, Sound>()
+        operator fun get(id: String): Sound? = loaded[id]
+            ?: runCatching { Gdx.audio.newSound(Gdx.files.internal("audio/quotes/$id.ogg")) }
+                .onFailure { Gdx.app.error("audio", "No quote $id", it) }
+                .getOrNull()?.also { loaded[id] = it }
+    }
 
     var musicOn: Boolean = preferences.getBoolean("music", true)
         set(value) {
@@ -40,6 +50,7 @@ class AudioDirector : Disposable {
     fun menu() {
         battle = null
         music(SoundPlan.MENU_MUSIC)
+        hush(false)
     }
 
     /** Called every frame of a game, before the view takes the events away. */
@@ -48,36 +59,56 @@ class AudioDirector : Disposable {
             battle = model
             state = model.gameState
             music(SoundPlan.music(model.age))
-            play("war_cry", 0.6f)
+            hush(false)
         }
         model.events.forEach { handle(model, it) }
         if (state != model.gameState) {
             state = model.gameState
-            if (state == GameState.WON) play("victory", 0.8f)
+            if (state == GameState.WON) {
+                play("victory", 0.5f)
+                speak(Quote.forBattle(model.age, model.levelData.levelNumber))
+            }
             if (state == GameState.LOST) play("defeat", 0.8f)
         }
+    }
+
+    /** A short grunt, then the commander's words, over music turned down and after the fanfare has sounded. */
+    private fun speak(quote: Quote) {
+        if (!soundOn) return
+        hush(true)
+        Timer.schedule(object : Timer.Task() {
+            override fun run() {
+                if (stillWon()) play("heave", 0.9f)
+            }
+        }, 1.2f)
+        Timer.schedule(object : Timer.Task() {
+            override fun run() {
+                if (stillWon()) quotes[quote.id]?.play(1f)
+            }
+        }, 1.8f)
+    }
+
+    private fun stillWon() = state == GameState.WON && battle != null && soundOn
+
+    private fun hush(quiet: Boolean) {
+        hushed = quiet
+        music?.volume = if (quiet) MUSIC_VOLUME * 0.35f else MUSIC_VOLUME
     }
 
     private fun handle(model: AppModel, event: GameEvent) {
         val style = model.age.projectile
         when (event) {
-            is GameEvent.Shot -> play(SoundPlan.weapon(style, event.unitClass), 0.3f, event.position, 110)
-            is GameEvent.EnemyFire -> play(SoundPlan.artillery(style), 0.6f, event.from, 180)
+            is GameEvent.Shot -> fire(SoundPlan.weapon(style, event.unitClass), 0.3f, event.position, 110)
+            is GameEvent.EnemyFire -> fire(SoundPlan.artillery(style), 0.6f, event.from, 180)
             is GameEvent.Explosion ->
                 if (event.radius < 1.5f) play("blast_small", 0.45f, event.position, 90)
                 else play("blast_large", 0.7f, event.position, 220)
-            is GameEvent.Death ->
-                // Not every casualty cries out; the rest only grunt.
-                if (Random.nextInt(if (event.friendly) 2 else 4) == 0) play("death", 0.7f, event.position, 260)
-                else play("grunt", 0.6f, event.position, 120)
             is GameEvent.BossDown -> {
                 play("blast_large", 1f, event.position)
-                if (event.rank == BossRank.ULTRA) {
-                    play("collapse", 1f, event.position)
-                    play("war_cry", 0.9f)
-                } else {
-                    play("death", 1f, event.position)
-                }
+                if (event.building) play("collapse", 1f, event.position)
+                // Only a commander cries out; the rank and file fall silently.
+                else play("death", 1f, event.position)
+                if (event.building && event.rank == BossRank.ULTRA) play("blast_large", 1f)
             }
             is GameEvent.Gate -> play(if (event.good) "gate_good" else "gate_bad", 0.55f)
             is GameEvent.StrikeCalled -> {
@@ -86,9 +117,22 @@ class AudioDirector : Disposable {
             }
             is GameEvent.FlyOver -> play(SoundPlan.flyOver(model.age), 0.7f, spacing = 800)
             is GameEvent.Fallen -> play("collapse", 0.9f, event.position, 150)
+            // A foe cut down at arm's length: the effort of the blow is heard, never the fallen.
+            is GameEvent.Death ->
+                if (!event.friendly && event.position.z < front(model) + MELEE_REACH) {
+                    play("heave", 0.5f, event.position, 450)
+                }
             is GameEvent.Impact, is GameEvent.Healed, is GameEvent.Notice -> Unit
         }
     }
+
+    /** Slings and siege engines are worked by hand, and it shows. */
+    private fun fire(weapon: String, volume: Float, at: Vector3, spacing: Int) {
+        play(weapon, volume, at, spacing)
+        if (weapon == "sling" || weapon == "catapult") play("heave", volume, at, 1600)
+    }
+
+    private fun front(model: AppModel): Float = model.player.soldiers.maxOfOrNull { it.worldPosition.z } ?: 0f
 
     /**
      * Plays one of a sound's recordings, fainter the farther off it happens. A sound asked for again
@@ -119,7 +163,7 @@ class AudioDirector : Disposable {
             .onFailure { Gdx.app.error("audio", "No music ${tracks[track]}", it) }
             .getOrNull()
         music?.apply {
-            volume = MUSIC_VOLUME
+            volume = if (hushed) MUSIC_VOLUME * 0.35f else MUSIC_VOLUME
             isLooping = tracks.size == 1
             setOnCompletionListener {
                 // Not from inside the callback: the next frame may dispose this one safely.
@@ -143,10 +187,12 @@ class AudioDirector : Disposable {
 
     override fun dispose() {
         music?.dispose()
+        quotes.loaded.values.forEach(Sound::dispose)
         sounds.values.forEach { variants -> variants.forEach(Sound::dispose) }
     }
 
     private companion object {
         const val MUSIC_VOLUME = 0.7f
+        const val MELEE_REACH = 1.5f
     }
 }

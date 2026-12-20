@@ -15,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener
 import com.badlogic.gdx.utils.Array
 import com.badlogic.gdx.utils.viewport.ScreenViewport
+import com.crowdmasterarcade.model.Structure
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.AppModelFactory
 import com.crowdmasterarcade.model.BackgroundDecorationDefinition
@@ -255,6 +256,10 @@ class LevelEditorView(
         float("x", boss.x) { boss.x = it }
         float("z", boss.z) { boss.z = it }
         nullablePath("model", boss.modelPath) { boss.modelPath = it }
+        // tower, turret, bunker, fort or citadel: a building on the road instead of a commander.
+        nullableText("structure", boss.structure?.name?.lowercase()) { value ->
+            boss.structure = Structure.entries.firstOrNull { it.name.equals(value, ignoreCase = true) }
+        }
         nullableColor("color", boss.color) { boss.color = it }
     }
 
@@ -786,7 +791,7 @@ class LevelEditorView(
                 decorations = decorations.map { DecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
                 backgroundDecorations = backgroundDecorations.map { BackgroundDecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
                 enemyBrigades = enemies.map { EnemyBrigadeDefinition(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color, it.unit, it.charge, it.shape) },
-                bosses = bosses.map { BossDefinition(it.power, it.name, it.x, it.z, it.modelPath, it.color, it.rank, it.unit) }
+                bosses = bosses.map { BossDefinition(it.power, it.name, it.x, it.z, it.modelPath, it.color, it.rank, it.unit, it.structure) }
             )
 
         companion object {
@@ -819,7 +824,7 @@ class LevelEditorView(
                     decorations = level.decorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
                     backgroundDecorations = level.backgroundDecorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
                     enemies = level.enemyBrigades.map { EditableEnemy(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color, it.unit, it.charge, it.shape) }.toMutableList(),
-                    bosses = level.bosses.map { EditableBoss(it.power, it.name, it.x, it.z, it.modelPath, it.color, it.rank, it.unit) }.toMutableList(),
+                    bosses = level.bosses.map { EditableBoss(it.power, it.name, it.x, it.z, it.modelPath, it.color, it.rank, it.unit, it.structure) }.toMutableList(),
                     source = level
                 )
         }
@@ -833,7 +838,7 @@ class LevelEditorView(
     private data class EditableDecoration(var name: String, var power: Float, var x: Float, var z: Float, var modelPath: String, var color: LevelColor?)
     private data class EditableBoss(
         var power: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?,
-        var rank: com.crowdmasterarcade.model.BossRank = com.crowdmasterarcade.model.BossRank.BIG, var unit: String? = null
+        var rank: com.crowdmasterarcade.model.BossRank = com.crowdmasterarcade.model.BossRank.BIG, var unit: String? = null, var structure: Structure? = null
     )
 
     private sealed interface EditorSelection {

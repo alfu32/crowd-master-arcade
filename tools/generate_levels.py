@@ -384,6 +384,51 @@ def reinforce(path, index, total):
     path.write_text("\n".join(lines) + "\n\nemplacements:\n" + "\n".join(posts) + "\n")
 
 
+def fortify(path, number):
+    """Bars the road with buildings: a few along the way, and a citadel to end a battle."""
+    text = path.read_text()
+    if "structure:" in text:
+        return
+    rng = random.Random(4000 + number)
+    if number >= 900:
+        d, last = (number - 901) / 47, (number - 901) % 4 == 3
+    elif number >= 200:
+        d, last = (number - 201) % 4 * 0.22 + 0.1, (number - 201) % 4 == 3
+    else:
+        d, last = (number - 101) / 83, (number - 101) % 3 == 2
+    lines = text.rstrip("\n").split("\n")
+    first = lines.index("bosses:") + 1
+    stop = next((i for i in range(first, len(lines)) if not lines[i].lstrip().startswith("- ")), len(lines))
+    rows = range(first, stop)
+    at = lambda line: float(re.search(r"z: ([\d.]+)", line).group(1))
+    ultra = max((i for i in rows if "rank: ultra" in lines[i]), key=lambda i: at(lines[i]))
+    taken = [at(lines[i]) for i in rows]
+    gates = [float(z) for z in re.findall(r"(?m)^\s*- op:.*z: ([\d.]+)", text)]
+    end = at(lines[ultra])
+    kinds = ["tower"] if d < 0.2 else ["tower", "turret", "bunker"] if d < 0.5 else ["turret", "bunker", "fort"]
+    count = 1 + int(d * 2.5)
+    added = []
+    for i in range(count):
+        z = int(60 + (end - 110) * (i + rng.random() * 0.6 + 0.2) / count)
+        for _ in range(60):
+            if all(abs(z - other) >= 16 for other in taken) and all(abs(z - g) >= 7 for g in gates):
+                break
+            z += 3
+        if z > end - 30:
+            continue
+        taken.append(z)
+        kind = kinds[(i + number) % len(kinds)]
+        rank = "big" if kind in ("bunker", "fort") else "mini"
+        # In proportion to the commander, whose strength the balancer has already set.
+        power = max(100, int(float(re.search(r"power: (\d+)", lines[ultra]).group(1)) * (0.4 if rank == "big" else 0.18)))
+        x = rng.choice([-3, 3]) if rank == "big" else rng.choice([-4, 0, 4])
+        added.append(f"  - name: {kind.title()}, power: {power}, x: {x}, z: {z}, rank: {rank}, structure: {kind}")
+    if last:
+        lines[ultra] = re.sub(r"name: ([^,]+)", r"name: Citadel of \1", lines[ultra]) + ", structure: citadel"
+    lines[stop:stop] = added
+    path.write_text("\n".join(lines) + "\n")
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -416,6 +461,8 @@ def main():
             (LEVELS / name).write_text(text)
             names.append(name)
             number += 1
+    for name in names + classic:
+        fortify(LEVELS / name, int(name.split("-")[0]))
     (LEVELS / "index.txt").write_text("\n".join(names + classic) + "\n")
     print(f"{len(names)} campaign levels, {len(classic)} gauntlet levels")
 

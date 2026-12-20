@@ -51,22 +51,23 @@ cards:
   - op: times,  param: bulletrange, val: 2, x: 4, z: 156
 
 enemy_brigades:
-  - name: ridge front, effective: 260, strength: 16, x: -7, z: 40,  color: #333C27FF
-  - name: ridge right, effective: 260, strength: 17, x: -4, z: 69,  color: #DD95C2FF
-  - name: ridge left, effective: 260, strength: 18, x: 0, z: 87,  color: #DFCC72FF
-  - name: ridge brace, effective: 260, strength: 19, x: 4, z: 103,  color: #7B8A7AFF
-  - name: ridge grip, effective: 260, strength: 20, x: 7, z: 128,  color: #985880FF
-  - name: ridge core, effective: 260, strength: 21, x: -1, z: 184,  color: #27333CFF
-  - name: ridge apex, effective: 260, strength: 22, x: 1, z: 204,  color: #C2DD95FF
-  - name: ridge final, effective: 260, strength: 23, x: -7, z: 224,  color: #72DFCCFF
-  - name: ridge crown, effective: 260, strength: 24, x: -4, z: 280,  color: #7A7B8AFF
+  - name: ridge front, effective: 207, strength: 16, x: -7, z: 40,  color: #333C27FF
+  - name: ridge right, effective: 207, strength: 17, x: -4, z: 69,  color: #DD95C2FF
+  - name: ridge left, effective: 207, strength: 18, x: 0, z: 87,  color: #DFCC72FF
+  - name: ridge brace, effective: 207, strength: 19, x: 4, z: 103,  color: #7B8A7AFF
+  - name: ridge grip, effective: 207, strength: 20, x: 7, z: 128,  color: #985880FF
+  - name: ridge core, effective: 207, strength: 21, x: -1, z: 184,  color: #27333CFF
+  - name: ridge apex, effective: 207, strength: 22, x: 1, z: 204,  color: #C2DD95FF
+  - name: ridge final, effective: 207, strength: 23, x: -7, z: 224,  color: #72DFCCFF
+  - name: ridge crown, effective: 207, strength: 24, x: -4, z: 280,  color: #7A7B8AFF
 
 bosses:
-  - name: Ridge Captain, power: 217860, x: 0, z: 362,  color: #95C2DDFF
-  - name: The Relentless, power: 441234, x: 0, z: 410,  color: #CC72DFFF
-  - name: Summit Breaker, power: 900000, x: 0, z: 458,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 9071, x: 0, z: 181, rank: mini, unit: cuirassier
+  - name: Ridge Captain, power: 173735, x: 0, z: 362,  color: #95C2DDFF
+  - name: The Relentless, power: 351866, x: 0, z: 410,  color: #CC72DFFF
+  - name: Summit Breaker, power: 717714, x: 0, z: 458,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
+  - name: Lieutenant, power: 7234, x: 0, z: 181, rank: mini, unit: cuirassier
+  - name: Bunker, power: 287086, x: -3, z: 307, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: -10, z: 115, health: 1, power: 25
-  - kind: tower, x: 10, z: 266, health: 1, power: 25
+  - kind: tower, x: -10, z: 115, health: 1, power: 20
+  - kind: tower, x: 10, z: 266, health: 1, power: 20

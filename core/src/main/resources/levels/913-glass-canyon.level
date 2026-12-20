@@ -64,8 +64,9 @@ bosses:
   - name: Shard Marshal, power: 900000, x: 0, z: 380,  color: #95C2DDFF
   - name: Canyon Prism, power: 900000, x: 0, z: 428,  color: #CC72DFFF
   - name: The Glass King, power: 900000, x: 0, z: 476,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 121336, x: 0, z: 190, rank: mini, unit: cuirassier
+  - name: Lieutenant, power: 759473, x: 0, z: 190, rank: mini, unit: cuirassier
+  - name: Turret, power: 900000, x: 0, z: 335, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: -10, z: 120, health: 1, power: 25
-  - kind: tower, x: 10, z: 280, health: 1, power: 25
+  - kind: tower, x: -10, z: 120, health: 1, power: 35
+  - kind: tower, x: 10, z: 280, health: 1, power: 35

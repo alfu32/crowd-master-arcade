@@ -38,6 +38,7 @@ object WarfareSystem {
         appModel.strikes.removeAll(due)
         due.forEach { _ -> land(appModel) }
         fireEmplacements(appModel, deltaTime)
+        fireStructures(appModel, deltaTime)
         landShells(appModel, deltaTime)
         support(appModel, deltaTime)
     }
@@ -133,6 +134,26 @@ object WarfareSystem {
             val from = post.position.cpy().add(0f, 3f, 0f)
             val target = Vector3(appModel.player.position.x, 0.3f, 1.2f)
             appModel.incoming += EnemyShell(from, target, post.power, SHELL_SECONDS)
+            appModel.emit(GameEvent.EnemyFire(from))
+        }
+    }
+
+    /** Buildings barring the road shoot like the strongpoints beside it, the bigger the harder. */
+    private fun fireStructures(appModel: AppModel, deltaTime: Float) {
+        appModel.bosses.forEach { boss ->
+            if (boss.structure == null || !boss.active || !boss.alive) return@forEach
+            if (boss.position.z > FIRE_RANGE || boss.position.z < boss.hitHalfDepth) return@forEach
+            boss.cooldown -= deltaTime
+            if (boss.cooldown > 0f) return@forEach
+            val (pause, power) = when (boss.rank) {
+                BossRank.MINI -> 2.6f to 10f
+                BossRank.BIG -> 2.1f to 14f
+                BossRank.ULTRA -> 1.6f to 18f
+            }
+            boss.cooldown = pause
+            val from = boss.position.cpy().add(0f, 3f, 0f)
+            val target = Vector3(appModel.player.position.x, 0.3f, 1.2f)
+            appModel.incoming += EnemyShell(from, target, power, SHELL_SECONDS)
             appModel.emit(GameEvent.EnemyFire(from))
         }
     }

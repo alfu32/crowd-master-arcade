@@ -61,7 +61,8 @@ bosses:
   - name: Divider General, power: 900000, x: 0, z: 341,  color: #95C2DDFF
   - name: Blackout Engine, power: 900000, x: 0, z: 389,  color: #CC72DFFF
   - name: Night Splitter, power: 900000, x: 0, z: 437,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 84755, x: 0, z: 170, rank: mini, unit: knight
+  - name: Lieutenant, power: 491241, x: 0, z: 170, rank: mini, unit: knight
+  - name: Tower, power: 900000, x: 0, z: 141, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: -10, z: 180, health: 1, power: 25
+  - kind: tower, x: -10, z: 180, health: 1, power: 35

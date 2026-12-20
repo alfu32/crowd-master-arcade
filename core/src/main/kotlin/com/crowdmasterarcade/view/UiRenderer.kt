@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.viewport.ExtendViewport
+import com.crowdmasterarcade.audio.Quote
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.GameState
 import com.crowdmasterarcade.model.Support
@@ -58,6 +59,10 @@ class UiRenderer(
     private val dialog = Table()
     private val dialogTitle = label(1f)
     private val dialogText = label(0.4f, Color(0.8f, 0.86f, 1f, 1f))
+    private val quoteLabel = label(0.34f, Color(1f, 0.86f, 0.45f, 1f)).apply {
+        setWrap(true)
+        setAlignment(Align.center)
+    }
     private val buttons = Table()
     private var dialogState: GameState? = null
     private val orange = rounded(Color(0.92f, 0.45f, 0.08f, 1f))
@@ -116,6 +121,7 @@ class UiRenderer(
         card.pad(26f, 48f, 30f, 48f)
         card.add(dialogTitle).row()
         card.add(dialogText).padBottom(18f).row()
+        card.add(quoteLabel).width(520f).height(0f).row()
         card.add(buttons)
         dialog.add(card)
         dialog.isVisible = false
@@ -195,6 +201,12 @@ class UiRenderer(
             }
         )
         dialogText.setText(appModel.levelData.name)
+        val quote = if (appModel.gameState == GameState.WON) {
+            Quote.forBattle(appModel.age, appModel.levelData.levelNumber)
+        } else null
+        quoteLabel.setText(quote?.let { "\"${it.words}\"\n- ${it.speaker}" }.orEmpty())
+        (quoteLabel.parent as Table).getCell(quoteLabel).height(if (quote == null) 0f else 150f)
+        (quoteLabel.parent as Table).invalidateHierarchy()
         choices.forEachIndexed { index, (text, action) ->
             buttons.add(button(text, if (index == 0) blue else slate, 0.45f, action)).size(360f, 62f).pad(5f).row()
         }

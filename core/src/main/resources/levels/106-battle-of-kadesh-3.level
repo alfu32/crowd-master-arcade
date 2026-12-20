@@ -47,29 +47,30 @@ cards:
   - op: minus, param: manpower, val: 8, x: 3.5, z: 358
 
 enemy_brigades:
-  - name: hittite line, effective: 27, strength: 11, x: 2, z: 31, unit: spearman, color: #B03A5BFF
-  - name: hittite line, effective: 33, strength: 11, x: -4, z: 65, unit: slinger, color: #B03A5BFF
-  - name: hittite line, effective: 39, strength: 11, x: 4, z: 99, unit: slinger, color: #A93226FF
-  - name: hittite chargers, effective: 24, strength: 11, x: -4, z: 139, unit: scout, color: #C0392BFF, shape: wedge, charge: 3
-  - name: hittite skirmishers, effective: 30, strength: 11, x: 0, z: 144, unit: spearman, color: #B03A5BFF, shape: loose
-  - name: hittite line, effective: 51, strength: 11, x: 2, z: 167, unit: spearman, color: #C0392BFF
-  - name: hittite line, effective: 56, strength: 11, x: -2, z: 201, unit: spearman, color: #C0392BFF
-  - name: hittite line, effective: 62, strength: 11, x: 4, z: 235, unit: spearman, color: #A93226FF
-  - name: hittite skirmishers, effective: 54, strength: 11, x: 0, z: 269, unit: slinger, color: #8E44ADFF, shape: loose
-  - name: hittite van, effective: 48, strength: 11, x: -2, z: 303, unit: slinger, color: #8E44ADFF
-  - name: hittite rear, effective: 48, strength: 11, x: 2, z: 314, unit: slinger, color: #8E44ADFF
-  - name: hittite line, effective: 56, strength: 11, x: 2, z: 314, unit: slinger, color: #7D3C98FF
-  - name: hittite wedge, effective: 80, strength: 11, x: 2, z: 337, unit: slinger, color: #D35400FF, shape: wedge
-  - name: hittite left column, effective: 51, strength: 11, x: -5, z: 371, unit: spearman, color: #7D3C98FF, shape: column
-  - name: hittite right column, effective: 51, strength: 11, x: 5, z: 373, unit: spearman, color: #8E44ADFF, shape: column
-  - name: hittite household guard, effective: 88, strength: 11, x: 0, z: 398, unit: spearman, color: #C0392BFF
+  - name: hittite line, effective: 25, strength: 11, x: 2, z: 31, unit: spearman, color: #B03A5BFF
+  - name: hittite line, effective: 30, strength: 11, x: -4, z: 65, unit: slinger, color: #B03A5BFF
+  - name: hittite line, effective: 36, strength: 11, x: 4, z: 99, unit: slinger, color: #A93226FF
+  - name: hittite chargers, effective: 22, strength: 11, x: -4, z: 139, unit: scout, color: #C0392BFF, shape: wedge, charge: 3
+  - name: hittite skirmishers, effective: 27, strength: 11, x: 0, z: 144, unit: spearman, color: #B03A5BFF, shape: loose
+  - name: hittite line, effective: 47, strength: 11, x: 2, z: 167, unit: spearman, color: #C0392BFF
+  - name: hittite line, effective: 51, strength: 11, x: -2, z: 201, unit: spearman, color: #C0392BFF
+  - name: hittite line, effective: 57, strength: 11, x: 4, z: 235, unit: spearman, color: #A93226FF
+  - name: hittite skirmishers, effective: 49, strength: 11, x: 0, z: 269, unit: slinger, color: #8E44ADFF, shape: loose
+  - name: hittite van, effective: 44, strength: 11, x: -2, z: 303, unit: slinger, color: #8E44ADFF
+  - name: hittite rear, effective: 44, strength: 11, x: 2, z: 314, unit: slinger, color: #8E44ADFF
+  - name: hittite line, effective: 51, strength: 11, x: 2, z: 314, unit: slinger, color: #7D3C98FF
+  - name: hittite wedge, effective: 73, strength: 11, x: 2, z: 337, unit: slinger, color: #D35400FF, shape: wedge
+  - name: hittite left column, effective: 47, strength: 11, x: -5, z: 371, unit: spearman, color: #7D3C98FF, shape: column
+  - name: hittite right column, effective: 47, strength: 11, x: 5, z: 373, unit: spearman, color: #8E44ADFF, shape: column
+  - name: hittite household guard, effective: 81, strength: 11, x: 0, z: 398, unit: spearman, color: #C0392BFF
 
 bosses:
-  - name: Hittite Lieutenant, power: 960, x: 4, z: 146, rank: mini, unit: scout
-  - name: Hittite Champion, power: 2566, x: 3, z: 218, rank: big, unit: spearman
-  - name: Hittite Lieutenant, power: 1318, x: 4, z: 282, rank: mini, unit: scout
-  - name: The Great King, power: 6318, x: 0, z: 416, rank: ultra, unit: scout
+  - name: Hittite Lieutenant, power: 879, x: 4, z: 146, rank: mini, unit: scout
+  - name: Hittite Champion, power: 2350, x: 3, z: 218, rank: big, unit: spearman
+  - name: Hittite Lieutenant, power: 1207, x: 4, z: 282, rank: mini, unit: scout
+  - name: Citadel of The Great King, power: 5785, x: 0, z: 416, rank: ultra, unit: scout, structure: citadel
+  - name: Tower, power: 1041, x: 4, z: 197, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 14
-  - kind: redoubt, x: -10, z: 344, health: 2, power: 19
+  - kind: tower, x: 10, z: 242, health: 1, power: 13
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 17

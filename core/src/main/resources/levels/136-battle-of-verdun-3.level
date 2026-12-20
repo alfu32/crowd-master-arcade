@@ -54,38 +54,40 @@ cards:
   - op: plus, param: manpower, val: 14, x: 6, z: 494
 
 enemy_brigades:
-  - name: trench line, effective: 259, strength: 17, x: 0, z: 31, unit: rifleman, color: #B03A5BFF
-  - name: trench skirmishers, effective: 231, strength: 17, x: 0, z: 65, unit: rifleman, color: #C0392BFF, shape: loose
-  - name: trench line, effective: 260, strength: 17, x: 2, z: 99, unit: machine_gunner, color: #C0392BFF
-  - name: trench van, effective: 213, strength: 17, x: 4, z: 133, unit: rifleman, color: #D35400FF
-  - name: trench rear, effective: 213, strength: 17, x: -4, z: 144, unit: rifleman, color: #8E44ADFF
-  - name: trench chargers, effective: 195, strength: 17, x: -2, z: 173, unit: cuirassier@gunpowder, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: trench skirmishers, effective: 259, strength: 17, x: 0, z: 178, unit: machine_gunner, color: #8E44ADFF, shape: loose
-  - name: trench skirmishers, effective: 260, strength: 17, x: 0, z: 201, unit: rifleman, color: #D35400FF, shape: loose
-  - name: trench skirmishers, effective: 260, strength: 17, x: 0, z: 235, unit: machine_gunner, color: #A93226FF, shape: loose
-  - name: trench wedge, effective: 260, strength: 17, x: -4, z: 269, unit: machine_gunner, color: #D35400FF, shape: wedge
-  - name: trench skirmishers, effective: 260, strength: 17, x: 0, z: 303, unit: machine_gunner, color: #7D3C98FF, shape: loose
-  - name: trench wedge, effective: 260, strength: 17, x: 4, z: 337, unit: rifleman, color: #B03A5BFF, shape: wedge
-  - name: trench line, effective: 260, strength: 17, x: 2, z: 348, unit: rifleman, color: #A93226FF
-  - name: trench wedge, effective: 260, strength: 17, x: 4, z: 371, unit: machine_gunner, color: #D35400FF, shape: wedge
-  - name: trench chargers, effective: 222, strength: 17, x: 2, z: 388, unit: armoured_car, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: trench line, effective: 260, strength: 17, x: -2, z: 405, unit: machine_gunner, color: #A93226FF
-  - name: trench skirmishers, effective: 260, strength: 17, x: 0, z: 439, unit: rifleman, color: #8E44ADFF, shape: loose
-  - name: trench left column, effective: 260, strength: 17, x: -5, z: 473, unit: machine_gunner, color: #B03A5BFF, shape: column
-  - name: trench right column, effective: 260, strength: 17, x: 5, z: 475, unit: machine_gunner, color: #7D3C98FF, shape: column
-  - name: trench van, effective: 260, strength: 17, x: -2, z: 507, unit: machine_gunner, color: #B03A5BFF
-  - name: trench rear, effective: 260, strength: 17, x: 2, z: 518, unit: rifleman, color: #A93226FF
-  - name: trench household guard, effective: 260, strength: 17, x: 0, z: 534, unit: rifleman, color: #A93226FF
+  - name: trench line, effective: 249, strength: 17, x: 0, z: 31, unit: rifleman, color: #B03A5BFF
+  - name: trench skirmishers, effective: 222, strength: 17, x: 0, z: 65, unit: rifleman, color: #C0392BFF, shape: loose
+  - name: trench line, effective: 250, strength: 17, x: 2, z: 99, unit: machine_gunner, color: #C0392BFF
+  - name: trench van, effective: 205, strength: 17, x: 4, z: 133, unit: rifleman, color: #D35400FF
+  - name: trench rear, effective: 205, strength: 17, x: -4, z: 144, unit: rifleman, color: #8E44ADFF
+  - name: trench chargers, effective: 188, strength: 17, x: -2, z: 173, unit: cuirassier@gunpowder, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: trench skirmishers, effective: 249, strength: 17, x: 0, z: 178, unit: machine_gunner, color: #8E44ADFF, shape: loose
+  - name: trench skirmishers, effective: 250, strength: 17, x: 0, z: 201, unit: rifleman, color: #D35400FF, shape: loose
+  - name: trench skirmishers, effective: 250, strength: 17, x: 0, z: 235, unit: machine_gunner, color: #A93226FF, shape: loose
+  - name: trench wedge, effective: 250, strength: 17, x: -4, z: 269, unit: machine_gunner, color: #D35400FF, shape: wedge
+  - name: trench skirmishers, effective: 250, strength: 17, x: 0, z: 303, unit: machine_gunner, color: #7D3C98FF, shape: loose
+  - name: trench wedge, effective: 250, strength: 17, x: 4, z: 337, unit: rifleman, color: #B03A5BFF, shape: wedge
+  - name: trench line, effective: 250, strength: 17, x: 2, z: 348, unit: rifleman, color: #A93226FF
+  - name: trench wedge, effective: 250, strength: 17, x: 4, z: 371, unit: machine_gunner, color: #D35400FF, shape: wedge
+  - name: trench chargers, effective: 213, strength: 17, x: 2, z: 388, unit: armoured_car, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: trench line, effective: 250, strength: 17, x: -2, z: 405, unit: machine_gunner, color: #A93226FF
+  - name: trench skirmishers, effective: 250, strength: 17, x: 0, z: 439, unit: rifleman, color: #8E44ADFF, shape: loose
+  - name: trench left column, effective: 250, strength: 17, x: -5, z: 473, unit: machine_gunner, color: #B03A5BFF, shape: column
+  - name: trench right column, effective: 250, strength: 17, x: 5, z: 475, unit: machine_gunner, color: #7D3C98FF, shape: column
+  - name: trench van, effective: 250, strength: 17, x: -2, z: 507, unit: machine_gunner, color: #B03A5BFF
+  - name: trench rear, effective: 250, strength: 17, x: 2, z: 518, unit: rifleman, color: #A93226FF
+  - name: trench household guard, effective: 250, strength: 17, x: 0, z: 534, unit: rifleman, color: #A93226FF
 
 bosses:
-  - name: Trench Lieutenant, power: 18706, x: 4, z: 146, rank: mini, unit: field_gun
-  - name: Trench Lieutenant, power: 24258, x: 0, z: 282, rank: mini, unit: field_gun
-  - name: Trench Champion, power: 54060, x: 3, z: 286, rank: big, unit: field_gun
-  - name: Trench Lieutenant, power: 29799, x: 4, z: 418, rank: mini, unit: field_gun
-  - name: The Iron Crown, power: 133080, x: 0, z: 552, rank: ultra, unit: field_gun
+  - name: Trench Lieutenant, power: 17988, x: 4, z: 146, rank: mini, unit: field_gun
+  - name: Trench Lieutenant, power: 23327, x: 0, z: 282, rank: mini, unit: field_gun
+  - name: Trench Champion, power: 51986, x: 3, z: 286, rank: big, unit: field_gun
+  - name: Trench Lieutenant, power: 28656, x: 4, z: 418, rank: mini, unit: field_gun
+  - name: Citadel of The Iron Crown, power: 127974, x: 0, z: 552, rank: ultra, unit: field_gun, structure: citadel
+  - name: Turret, power: 23035, x: -4, z: 195, rank: mini, structure: turret
+  - name: Bunker, power: 51190, x: -3, z: 401, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 29
-  - kind: air_defence, x: -10, z: 412, health: 1, power: 35
-  - kind: tower, x: -10, z: 480, health: 1, power: 29
-  - kind: redoubt, x: 10, z: 487, health: 2, power: 39
+  - kind: tower, x: -10, z: 140, health: 1, power: 28
+  - kind: air_defence, x: -10, z: 412, health: 1, power: 34
+  - kind: tower, x: -10, z: 480, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 487, health: 2, power: 38

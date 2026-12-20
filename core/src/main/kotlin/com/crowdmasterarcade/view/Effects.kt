@@ -133,6 +133,8 @@ class Effects {
                 }
                 debris(event.position, if (big) 60 else 24, if (big) 9f else 6f)
                 column(event.position, if (big) 26 else 10)
+                // Masonry comes down with it.
+                if (event.building) debris(event.position, if (big) 70 else 30, if (big) 7f else 5f)
                 shake = if (big) 1f else 0.6f
                 if (event.rank == BossRank.ULTRA) {
                     finale = 0f

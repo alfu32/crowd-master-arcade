@@ -47,42 +47,44 @@ cards:
   - op: plus, param: weapon, val: 1, x: 6, z: 460, weapon: explosive
 
 enemy_brigades:
-  - name: network line, effective: 151, strength: 19, x: 0, z: 31, unit: assault_infantry, color: #8E44ADFF
-  - name: network chargers, effective: 90, strength: 19, x: 0, z: 71, unit: gun_drone, color: #B03A5BFF, shape: wedge, charge: 3
-  - name: network chargers, effective: 94, strength: 19, x: 4, z: 105, unit: gun_drone, color: #C0392BFF, shape: wedge, charge: 2
-  - name: network left column, effective: 114, strength: 19, x: -5, z: 133, unit: assault_infantry, color: #A93226FF, shape: column
-  - name: network right column, effective: 114, strength: 19, x: 5, z: 135, unit: assault_infantry, color: #B03A5BFF, shape: column
-  - name: network wedge, effective: 175, strength: 19, x: 2, z: 144, unit: missile_team, color: #A93226FF, shape: wedge
-  - name: network chargers, effective: 114, strength: 19, x: 0, z: 173, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: network line, effective: 183, strength: 19, x: 2, z: 178, unit: missile_team, color: #C0392BFF
-  - name: network skirmishers, effective: 175, strength: 19, x: 0, z: 201, unit: assault_infantry, color: #7D3C98FF, shape: loose
-  - name: network chargers, effective: 104, strength: 19, x: 2, z: 218, unit: gun_drone, color: #A93226FF, shape: wedge, charge: 3
-  - name: network van, effective: 151, strength: 19, x: 0, z: 235, unit: assault_infantry, color: #D35400FF
-  - name: network rear, effective: 151, strength: 19, x: 0, z: 246, unit: missile_team, color: #8E44ADFF
-  - name: network wedge, effective: 244, strength: 19, x: -2, z: 269, unit: assault_infantry, color: #8E44ADFF, shape: wedge
-  - name: network left column, effective: 155, strength: 19, x: -5, z: 303, unit: missile_team, color: #A93226FF, shape: column
-  - name: network right column, effective: 155, strength: 19, x: 5, z: 305, unit: missile_team, color: #A93226FF, shape: column
-  - name: network skirmishers, effective: 216, strength: 19, x: 0, z: 337, unit: missile_team, color: #8E44ADFF, shape: loose
-  - name: network van, effective: 183, strength: 19, x: 4, z: 371, unit: missile_team, color: #7D3C98FF
-  - name: network rear, effective: 183, strength: 19, x: -4, z: 382, unit: missile_team, color: #7D3C98FF
-  - name: network van, effective: 151, strength: 19, x: 4, z: 382, unit: missile_team, color: #C0392BFF
-  - name: network rear, effective: 151, strength: 19, x: -4, z: 393, unit: assault_infantry, color: #D35400FF
-  - name: network chargers, effective: 165, strength: 19, x: -2, z: 411, unit: gun_drone, color: #C0392BFF, shape: wedge, charge: 2
+  - name: network line, effective: 162, strength: 19, x: 0, z: 31, unit: assault_infantry, color: #8E44ADFF
+  - name: network chargers, effective: 97, strength: 19, x: 0, z: 71, unit: gun_drone, color: #B03A5BFF, shape: wedge, charge: 3
+  - name: network chargers, effective: 101, strength: 19, x: 4, z: 105, unit: gun_drone, color: #C0392BFF, shape: wedge, charge: 2
+  - name: network left column, effective: 122, strength: 19, x: -5, z: 133, unit: assault_infantry, color: #A93226FF, shape: column
+  - name: network right column, effective: 122, strength: 19, x: 5, z: 135, unit: assault_infantry, color: #B03A5BFF, shape: column
+  - name: network wedge, effective: 188, strength: 19, x: 2, z: 144, unit: missile_team, color: #A93226FF, shape: wedge
+  - name: network chargers, effective: 122, strength: 19, x: 0, z: 173, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: network line, effective: 197, strength: 19, x: 2, z: 178, unit: missile_team, color: #C0392BFF
+  - name: network skirmishers, effective: 188, strength: 19, x: 0, z: 201, unit: assault_infantry, color: #7D3C98FF, shape: loose
+  - name: network chargers, effective: 112, strength: 19, x: 2, z: 218, unit: gun_drone, color: #A93226FF, shape: wedge, charge: 3
+  - name: network van, effective: 162, strength: 19, x: 0, z: 235, unit: assault_infantry, color: #D35400FF
+  - name: network rear, effective: 162, strength: 19, x: 0, z: 246, unit: missile_team, color: #8E44ADFF
+  - name: network wedge, effective: 260, strength: 19, x: -2, z: 269, unit: assault_infantry, color: #8E44ADFF, shape: wedge
+  - name: network left column, effective: 167, strength: 19, x: -5, z: 303, unit: missile_team, color: #A93226FF, shape: column
+  - name: network right column, effective: 167, strength: 19, x: 5, z: 305, unit: missile_team, color: #A93226FF, shape: column
+  - name: network skirmishers, effective: 232, strength: 19, x: 0, z: 337, unit: missile_team, color: #8E44ADFF, shape: loose
+  - name: network van, effective: 197, strength: 19, x: 4, z: 371, unit: missile_team, color: #7D3C98FF
+  - name: network rear, effective: 197, strength: 19, x: -4, z: 382, unit: missile_team, color: #7D3C98FF
+  - name: network van, effective: 162, strength: 19, x: 4, z: 382, unit: missile_team, color: #C0392BFF
+  - name: network rear, effective: 162, strength: 19, x: -4, z: 393, unit: assault_infantry, color: #D35400FF
+  - name: network chargers, effective: 177, strength: 19, x: -2, z: 411, unit: gun_drone, color: #C0392BFF, shape: wedge, charge: 2
   - name: network wedge, effective: 260, strength: 19, x: 4, z: 439, unit: assault_infantry, color: #7D3C98FF, shape: wedge
-  - name: network chargers, effective: 179, strength: 19, x: 4, z: 479, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: network skirmishers, effective: 204, strength: 19, x: 0, z: 484, unit: missile_team, color: #D35400FF, shape: loose
+  - name: network chargers, effective: 192, strength: 19, x: 4, z: 479, unit: gun_drone, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: network skirmishers, effective: 219, strength: 19, x: 0, z: 484, unit: missile_team, color: #D35400FF, shape: loose
   - name: network household guard, effective: 260, strength: 19, x: 0, z: 500, unit: missile_team, color: #8E44ADFF
 
 bosses:
-  - name: Network Lieutenant, power: 12023, x: 0, z: 146, rank: mini, unit: main_battle_tank
-  - name: Network Lieutenant, power: 15781, x: 4, z: 282, rank: mini, unit: main_battle_tank
-  - name: Network Champion, power: 34195, x: 3, z: 286, rank: big, unit: main_battle_tank
-  - name: Network Lieutenant, power: 19537, x: -4, z: 418, rank: mini, unit: main_battle_tank
-  - name: The Jammer, power: 57869, x: 0, z: 518, rank: ultra, unit: main_battle_tank
+  - name: Network Lieutenant, power: 12916, x: 0, z: 146, rank: mini, unit: main_battle_tank
+  - name: Network Lieutenant, power: 16953, x: 4, z: 282, rank: mini, unit: main_battle_tank
+  - name: Network Champion, power: 36734, x: 3, z: 286, rank: big, unit: main_battle_tank
+  - name: Network Lieutenant, power: 20988, x: -4, z: 418, rank: mini, unit: main_battle_tank
+  - name: The Jammer, power: 62166, x: 0, z: 518, rank: ultra, unit: main_battle_tank
+  - name: Fort, power: 24866, x: 3, z: 195, rank: big, structure: fort
+  - name: Turret, power: 11189, x: 4, z: 376, rank: mini, structure: turret
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 31
-  - kind: air_defence, x: -10, z: 276, health: 1, power: 38
-  - kind: tower, x: -10, z: 412, health: 1, power: 31
-  - kind: tower, x: 10, z: 419, health: 1, power: 31
-  - kind: redoubt, x: 10, z: 446, health: 2, power: 41
+  - kind: tower, x: 10, z: 174, health: 1, power: 33
+  - kind: air_defence, x: -10, z: 276, health: 1, power: 41
+  - kind: tower, x: -10, z: 412, health: 1, power: 33
+  - kind: tower, x: 10, z: 419, health: 1, power: 33
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 44

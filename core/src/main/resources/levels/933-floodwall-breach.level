@@ -67,11 +67,13 @@ bosses:
   - name: Floodwall Breach Vanguard, power: 900000, x: -4, z: 429, color: #A8FF60FF
   - name: Floodwall Breach Engine, power: 900000, x: 4, z: 467, model: assets/bigbot.obj, color: #FFE66DFF
   - name: The Deluge, power: 900000, x: 0, z: 505, model: assets/clown-head.obj, color: #5CE1E6FF, rank: ultra
-  - name: Lieutenant, power: 605252, x: 4, z: 143, rank: mini, unit: fusion_tank
-  - name: Lieutenant, power: 605252, x: 4, z: 286, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 900000, x: 4, z: 143, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 900000, x: 4, z: 286, rank: mini, unit: fusion_tank
+  - name: Turret, power: 900000, x: 4, z: 170, rank: mini, structure: turret
+  - name: Bunker, power: 900000, x: 3, z: 413, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: -10, z: 86, health: 1, power: 34
-  - kind: tower, x: 10, z: 178, health: 1, power: 34
-  - kind: air_defence, x: -10, z: 270, health: 1, power: 39
-  - kind: redoubt, x: 10, z: 362, health: 2, power: 43
+  - kind: tower, x: -10, z: 86, health: 1, power: 48
+  - kind: tower, x: 10, z: 178, health: 1, power: 48
+  - kind: air_defence, x: -10, z: 270, health: 1, power: 55
+  - kind: redoubt, x: 10, z: 362, health: 2, power: 60

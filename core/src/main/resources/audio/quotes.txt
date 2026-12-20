@@ -1,0 +1,16 @@
+# id|age ("any" serves the ages without their own)|voice|who said it|the words
+suntzu1|ancient|bm_george|Sun Tzu|The supreme art of war is to subdue the enemy without fighting.
+suntzu2|ancient|bm_george|Sun Tzu|He who knows when he can fight, and when he cannot, will be victorious.
+caesar1|classical|am_onyx|Julius Caesar|I came, I saw, I conquered.
+caesar2|classical|am_onyx|Julius Caesar|The die is cast.
+joan|medieval|bf_emma|Joan of Arc|Act, and God will act.
+cromwell|gunpowder|bm_george|attributed to Oliver Cromwell|Put your trust in God, and keep your powder dry.
+nelson|enlightenment|bm_fable|Horatio Nelson|England expects that every man will do his duty.
+wellington|enlightenment|bm_george|The Duke of Wellington|Nothing except a battle lost can be half so melancholy as a battle won.
+farragut|industrial|am_onyx|attributed to David Farragut|Damn the torpedoes! Full speed ahead!
+foch|industrial|bm_fable|attributed to Ferdinand Foch|My centre is giving way, my right is retreating. Situation excellent. I am attacking.
+macarthur|modern|am_onyx|Douglas MacArthur|I shall return.
+eisenhower|modern|am_onyx|Dwight D. Eisenhower|Plans are worthless, but planning is everything.
+napoleon|any|bm_george|Napoleon Bonaparte|Victory belongs to the most persevering.
+moltke|any|bm_fable|after Helmuth von Moltke|No plan survives first contact with the enemy.
+nelson2|any|bm_george|Horatio Nelson|No captain can do very wrong if he places his ship alongside that of an enemy.

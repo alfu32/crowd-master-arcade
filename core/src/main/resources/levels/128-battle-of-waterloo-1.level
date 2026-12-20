@@ -42,39 +42,40 @@ cards:
   - op: times, param: manpower, val: 2, x: 6, z: 392
 
 enemy_brigades:
-  - name: imperial line, effective: 78, strength: 15, x: -2, z: 31, unit: fusilier, color: #A93226FF
+  - name: imperial line, effective: 77, strength: 15, x: -2, z: 31, unit: fusilier, color: #A93226FF
   - name: imperial left column, effective: 52, strength: 15, x: -5, z: 65, unit: fusilier, color: #B03A5BFF, shape: column
   - name: imperial right column, effective: 52, strength: 15, x: 5, z: 67, unit: fusilier, color: #7D3C98FF, shape: column
-  - name: imperial skirmishers, effective: 78, strength: 15, x: 0, z: 99, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: loose
-  - name: imperial van, effective: 72, strength: 15, x: 2, z: 133, unit: fusilier, color: #8E44ADFF
-  - name: imperial rear, effective: 72, strength: 15, x: -2, z: 144, unit: light_infantry@enlightenment, color: #8E44ADFF
-  - name: imperial van, effective: 78, strength: 15, x: -2, z: 167, unit: fusilier, color: #8E44ADFF
-  - name: imperial rear, effective: 78, strength: 15, x: 2, z: 178, unit: fusilier, color: #8E44ADFF
-  - name: imperial van, effective: 65, strength: 15, x: 2, z: 178, unit: light_infantry@enlightenment, color: #B03A5BFF
-  - name: imperial rear, effective: 65, strength: 15, x: -2, z: 189, unit: fusilier, color: #7D3C98FF
-  - name: imperial skirmishers, effective: 102, strength: 15, x: 0, z: 201, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
-  - name: imperial line, effective: 139, strength: 15, x: -4, z: 235, unit: fusilier, color: #7D3C98FF
-  - name: imperial skirmishers, effective: 122, strength: 15, x: 0, z: 269, unit: light_infantry@enlightenment, color: #D35400FF, shape: loose
-  - name: imperial left column, effective: 72, strength: 15, x: -5, z: 280, unit: fusilier, color: #D35400FF, shape: column
-  - name: imperial right column, effective: 72, strength: 15, x: 5, z: 282, unit: fusilier, color: #A93226FF, shape: column
-  - name: imperial van, effective: 105, strength: 15, x: 0, z: 303, unit: light_infantry@enlightenment, color: #A93226FF
-  - name: imperial rear, effective: 105, strength: 15, x: 0, z: 314, unit: fusilier, color: #B03A5BFF
-  - name: imperial van, effective: 111, strength: 15, x: -2, z: 337, unit: fusilier, color: #D35400FF
-  - name: imperial rear, effective: 111, strength: 15, x: 2, z: 348, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: imperial line, effective: 183, strength: 15, x: 2, z: 371, unit: fusilier, color: #8E44ADFF
-  - name: imperial left column, effective: 83, strength: 15, x: -5, z: 382, unit: fusilier, color: #C0392BFF, shape: column
-  - name: imperial right column, effective: 83, strength: 15, x: 5, z: 384, unit: fusilier, color: #B03A5BFF, shape: column
-  - name: imperial van, effective: 124, strength: 15, x: 4, z: 405, unit: light_infantry@enlightenment, color: #D35400FF
-  - name: imperial rear, effective: 124, strength: 15, x: -4, z: 416, unit: fusilier, color: #B03A5BFF
-  - name: imperial household guard, effective: 246, strength: 15, x: 0, z: 432, unit: light_infantry@enlightenment, color: #C0392BFF
+  - name: imperial skirmishers, effective: 77, strength: 15, x: 0, z: 99, unit: light_infantry@enlightenment, color: #B03A5BFF, shape: loose
+  - name: imperial van, effective: 71, strength: 15, x: 2, z: 133, unit: fusilier, color: #8E44ADFF
+  - name: imperial rear, effective: 71, strength: 15, x: -2, z: 144, unit: light_infantry@enlightenment, color: #8E44ADFF
+  - name: imperial van, effective: 77, strength: 15, x: -2, z: 167, unit: fusilier, color: #8E44ADFF
+  - name: imperial rear, effective: 77, strength: 15, x: 2, z: 178, unit: fusilier, color: #8E44ADFF
+  - name: imperial van, effective: 64, strength: 15, x: 2, z: 178, unit: light_infantry@enlightenment, color: #B03A5BFF
+  - name: imperial rear, effective: 64, strength: 15, x: -2, z: 189, unit: fusilier, color: #7D3C98FF
+  - name: imperial skirmishers, effective: 101, strength: 15, x: 0, z: 201, unit: light_infantry@enlightenment, color: #8E44ADFF, shape: loose
+  - name: imperial line, effective: 138, strength: 15, x: -4, z: 235, unit: fusilier, color: #7D3C98FF
+  - name: imperial skirmishers, effective: 121, strength: 15, x: 0, z: 269, unit: light_infantry@enlightenment, color: #D35400FF, shape: loose
+  - name: imperial left column, effective: 71, strength: 15, x: -5, z: 280, unit: fusilier, color: #D35400FF, shape: column
+  - name: imperial right column, effective: 71, strength: 15, x: 5, z: 282, unit: fusilier, color: #A93226FF, shape: column
+  - name: imperial van, effective: 104, strength: 15, x: 0, z: 303, unit: light_infantry@enlightenment, color: #A93226FF
+  - name: imperial rear, effective: 104, strength: 15, x: 0, z: 314, unit: fusilier, color: #B03A5BFF
+  - name: imperial van, effective: 110, strength: 15, x: -2, z: 337, unit: fusilier, color: #D35400FF
+  - name: imperial rear, effective: 110, strength: 15, x: 2, z: 348, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: imperial line, effective: 181, strength: 15, x: 2, z: 371, unit: fusilier, color: #8E44ADFF
+  - name: imperial left column, effective: 82, strength: 15, x: -5, z: 382, unit: fusilier, color: #C0392BFF, shape: column
+  - name: imperial right column, effective: 82, strength: 15, x: 5, z: 384, unit: fusilier, color: #B03A5BFF, shape: column
+  - name: imperial van, effective: 123, strength: 15, x: 4, z: 405, unit: light_infantry@enlightenment, color: #D35400FF
+  - name: imperial rear, effective: 123, strength: 15, x: -4, z: 416, unit: fusilier, color: #B03A5BFF
+  - name: imperial household guard, effective: 244, strength: 15, x: 0, z: 432, unit: light_infantry@enlightenment, color: #C0392BFF
 
 bosses:
-  - name: Imperial Lieutenant, power: 5346, x: 0, z: 146, rank: mini, unit: lancer
-  - name: Imperial Lieutenant, power: 6284, x: 4, z: 214, rank: mini, unit: lancer
-  - name: Imperial Champion, power: 14635, x: -3, z: 252, rank: big, unit: cannon
-  - name: Imperial Lieutenant, power: 7221, x: -4, z: 282, rank: mini, unit: lancer
-  - name: Imperial Lieutenant, power: 8161, x: 4, z: 350, rank: mini, unit: lancer
-  - name: The Old Guard, power: 24764, x: 0, z: 450, rank: ultra, unit: cannon
+  - name: Imperial Lieutenant, power: 5295, x: 0, z: 146, rank: mini, unit: lancer
+  - name: Imperial Lieutenant, power: 6224, x: 4, z: 214, rank: mini, unit: lancer
+  - name: Imperial Champion, power: 14496, x: -3, z: 252, rank: big, unit: cannon
+  - name: Imperial Lieutenant, power: 7152, x: -4, z: 282, rank: mini, unit: lancer
+  - name: Imperial Lieutenant, power: 8084, x: 4, z: 350, rank: mini, unit: lancer
+  - name: The Old Guard, power: 24529, x: 0, z: 450, rank: ultra, unit: cannon
+  - name: Bunker, power: 9811, x: -3, z: 299, rank: big, structure: bunker
 
 emplacements:
   - kind: tower, x: 10, z: 174, health: 1, power: 26

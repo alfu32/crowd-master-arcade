@@ -56,46 +56,48 @@ cards:
   - op: plus, param: unit, val: 3, x: 6, z: 562, unit: air
 
 enemy_brigades:
-  - name: lunar line, effective: 108, strength: 21, x: -4, z: 31, unit: exo_trooper, color: #8E44ADFF
-  - name: lunar wedge, effective: 120, strength: 21, x: -4, z: 65, unit: exo_trooper, color: #A93226FF, shape: wedge
-  - name: lunar chargers, effective: 66, strength: 21, x: 2, z: 105, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2
-  - name: lunar chargers, effective: 73, strength: 21, x: 4, z: 139, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: lunar chargers, effective: 73, strength: 21, x: 4, z: 173, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: lunar wedge, effective: 147, strength: 21, x: -2, z: 201, unit: railgun_team, color: #D35400FF, shape: wedge
-  - name: lunar chargers, effective: 73, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 3
-  - name: lunar wedge, effective: 154, strength: 21, x: -4, z: 235, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: lunar chargers, effective: 89, strength: 21, x: 0, z: 275, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: lunar chargers, effective: 93, strength: 21, x: 4, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: lunar line, effective: 147, strength: 21, x: 2, z: 314, unit: exo_trooper, color: #A93226FF
-  - name: lunar chargers, effective: 97, strength: 21, x: 4, z: 343, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
-  - name: lunar wedge, effective: 181, strength: 21, x: -4, z: 371, unit: exo_trooper, color: #D35400FF, shape: wedge
-  - name: lunar van, effective: 120, strength: 21, x: -4, z: 405, unit: railgun_team, color: #7D3C98FF
-  - name: lunar rear, effective: 120, strength: 21, x: 4, z: 416, unit: exo_trooper, color: #7D3C98FF
-  - name: lunar wedge, effective: 158, strength: 21, x: -2, z: 416, unit: railgun_team, color: #C0392BFF, shape: wedge
-  - name: lunar wedge, effective: 201, strength: 21, x: 4, z: 439, unit: railgun_team, color: #D35400FF, shape: wedge
-  - name: lunar chargers, effective: 89, strength: 21, x: 2, z: 456, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: lunar wedge, effective: 205, strength: 21, x: -2, z: 473, unit: railgun_team, color: #B03A5BFF, shape: wedge
-  - name: lunar chargers, effective: 116, strength: 21, x: 0, z: 513, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: lunar van, effective: 143, strength: 21, x: 4, z: 541, unit: railgun_team, color: #8E44ADFF
-  - name: lunar rear, effective: 143, strength: 21, x: -4, z: 552, unit: exo_trooper, color: #D35400FF
-  - name: lunar wedge, effective: 174, strength: 21, x: 0, z: 552, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: lunar van, effective: 147, strength: 21, x: -4, z: 575, unit: railgun_team, color: #A93226FF
-  - name: lunar rear, effective: 147, strength: 21, x: 4, z: 586, unit: exo_trooper, color: #D35400FF
+  - name: lunar line, effective: 116, strength: 21, x: -4, z: 31, unit: exo_trooper, color: #8E44ADFF
+  - name: lunar wedge, effective: 129, strength: 21, x: -4, z: 65, unit: exo_trooper, color: #A93226FF, shape: wedge
+  - name: lunar chargers, effective: 71, strength: 21, x: 2, z: 105, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: lunar chargers, effective: 78, strength: 21, x: 4, z: 139, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: lunar chargers, effective: 78, strength: 21, x: 4, z: 173, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: lunar wedge, effective: 158, strength: 21, x: -2, z: 201, unit: railgun_team, color: #D35400FF, shape: wedge
+  - name: lunar chargers, effective: 78, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 3
+  - name: lunar wedge, effective: 165, strength: 21, x: -4, z: 235, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: lunar chargers, effective: 96, strength: 21, x: 0, z: 275, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: lunar chargers, effective: 100, strength: 21, x: 4, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: lunar line, effective: 158, strength: 21, x: 2, z: 314, unit: exo_trooper, color: #A93226FF
+  - name: lunar chargers, effective: 104, strength: 21, x: 4, z: 343, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
+  - name: lunar wedge, effective: 194, strength: 21, x: -4, z: 371, unit: exo_trooper, color: #D35400FF, shape: wedge
+  - name: lunar van, effective: 129, strength: 21, x: -4, z: 405, unit: railgun_team, color: #7D3C98FF
+  - name: lunar rear, effective: 129, strength: 21, x: 4, z: 416, unit: exo_trooper, color: #7D3C98FF
+  - name: lunar wedge, effective: 170, strength: 21, x: -2, z: 416, unit: railgun_team, color: #C0392BFF, shape: wedge
+  - name: lunar wedge, effective: 216, strength: 21, x: 4, z: 439, unit: railgun_team, color: #D35400FF, shape: wedge
+  - name: lunar chargers, effective: 96, strength: 21, x: 2, z: 456, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: lunar wedge, effective: 220, strength: 21, x: -2, z: 473, unit: railgun_team, color: #B03A5BFF, shape: wedge
+  - name: lunar chargers, effective: 125, strength: 21, x: 0, z: 513, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: lunar van, effective: 154, strength: 21, x: 4, z: 541, unit: railgun_team, color: #8E44ADFF
+  - name: lunar rear, effective: 154, strength: 21, x: -4, z: 552, unit: exo_trooper, color: #D35400FF
+  - name: lunar wedge, effective: 187, strength: 21, x: 0, z: 552, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: lunar van, effective: 158, strength: 21, x: -4, z: 575, unit: railgun_team, color: #A93226FF
+  - name: lunar rear, effective: 158, strength: 21, x: 4, z: 586, unit: exo_trooper, color: #D35400FF
   - name: lunar household guard, effective: 260, strength: 21, x: 0, z: 602, unit: exo_trooper, color: #B03A5BFF
 
 bosses:
-  - name: Lunar Lieutenant, power: 9289, x: 0, z: 146, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 11791, x: 4, z: 282, rank: mini, unit: fusion_tank
-  - name: Lunar Champion, power: 27563, x: -3, z: 320, rank: big, unit: hover_frigate@fusion
-  - name: Lunar Lieutenant, power: 14282, x: 0, z: 418, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 16776, x: -4, z: 554, rank: mini, unit: fusion_tank
-  - name: The Night Marshal, power: 57254, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 9977, x: 0, z: 146, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 12664, x: 4, z: 282, rank: mini, unit: fusion_tank
+  - name: Lunar Champion, power: 29604, x: -3, z: 320, rank: big, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 15340, x: 0, z: 418, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 18018, x: -4, z: 554, rank: mini, unit: fusion_tank
+  - name: The Night Marshal, power: 61493, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
+  - name: Turret, power: 11068, x: 0, z: 179, rank: mini, structure: turret
+  - name: Bunker, power: 24597, x: 3, z: 469, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 20
-  - kind: air_defence, x: -10, z: 249, health: 1, power: 22
-  - kind: tower, x: -10, z: 344, health: 1, power: 20
-  - kind: redoubt, x: -10, z: 412, health: 2, power: 25
-  - kind: tower, x: 10, z: 446, health: 1, power: 20
-  - kind: air_defence, x: -10, z: 453, health: 1, power: 22
-  - kind: redoubt, x: -10, z: 548, health: 2, power: 25
+  - kind: tower, x: 10, z: 242, health: 1, power: 21
+  - kind: air_defence, x: -10, z: 249, health: 1, power: 24
+  - kind: tower, x: -10, z: 344, health: 1, power: 21
+  - kind: redoubt, x: -10, z: 412, health: 2, power: 27
+  - kind: tower, x: 10, z: 446, health: 1, power: 21
+  - kind: air_defence, x: -10, z: 453, health: 1, power: 24
+  - kind: redoubt, x: -10, z: 548, health: 2, power: 27

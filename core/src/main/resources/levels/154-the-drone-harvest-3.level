@@ -55,53 +55,55 @@ cards:
   - op: plus, param: bulletpower, val: 6, x: 6, z: 562
 
 enemy_brigades:
-  - name: swarm line, effective: 79, strength: 20, x: 4, z: 31, unit: combat_robot, color: #D35400FF
-  - name: swarm wedge, effective: 84, strength: 20, x: 0, z: 65, unit: combat_robot, color: #7D3C98FF, shape: wedge
-  - name: swarm wedge, effective: 88, strength: 20, x: -2, z: 99, unit: combat_robot, color: #B03A5BFF, shape: wedge
-  - name: swarm skirmishers, effective: 75, strength: 20, x: 0, z: 133, unit: combat_robot, color: #8E44ADFF, shape: loose
-  - name: swarm line, effective: 99, strength: 20, x: 0, z: 167, unit: combat_robot, color: #8E44ADFF
-  - name: swarm left column, effective: 55, strength: 20, x: -5, z: 178, unit: combat_robot, color: #8E44ADFF, shape: column
-  - name: swarm right column, effective: 55, strength: 20, x: 5, z: 180, unit: combat_robot, color: #8E44ADFF, shape: column
-  - name: swarm chargers, effective: 57, strength: 20, x: 4, z: 207, unit: drone_fighter, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: swarm line, effective: 111, strength: 20, x: 2, z: 235, unit: combat_robot, color: #B03A5BFF
-  - name: swarm left column, effective: 59, strength: 20, x: -5, z: 246, unit: combat_robot, color: #7D3C98FF, shape: column
-  - name: swarm right column, effective: 59, strength: 20, x: 5, z: 248, unit: combat_robot, color: #A93226FF, shape: column
-  - name: swarm left column, effective: 68, strength: 20, x: -5, z: 269, unit: combat_robot, color: #C0392BFF, shape: column
-  - name: swarm right column, effective: 68, strength: 20, x: 5, z: 271, unit: combat_robot, color: #7D3C98FF, shape: column
-  - name: swarm skirmishers, effective: 98, strength: 20, x: 0, z: 303, unit: combat_robot, color: #C0392BFF, shape: loose
-  - name: swarm chargers, effective: 68, strength: 20, x: 0, z: 343, unit: drone_fighter, color: #A93226FF, shape: wedge, charge: 2
-  - name: swarm wedge, effective: 106, strength: 20, x: -4, z: 348, unit: combat_robot, color: #C0392BFF, shape: wedge
-  - name: swarm wedge, effective: 132, strength: 20, x: 0, z: 371, unit: combat_robot, color: #7D3C98FF, shape: wedge
-  - name: swarm wedge, effective: 111, strength: 20, x: 4, z: 382, unit: combat_robot, color: #B03A5BFF, shape: wedge
-  - name: swarm left column, effective: 82, strength: 20, x: -5, z: 405, unit: combat_robot, color: #B03A5BFF, shape: column
-  - name: swarm right column, effective: 82, strength: 20, x: 5, z: 407, unit: combat_robot, color: #C0392BFF, shape: column
-  - name: swarm van, effective: 93, strength: 20, x: 4, z: 439, unit: combat_robot, color: #B03A5BFF
-  - name: swarm rear, effective: 93, strength: 20, x: -4, z: 450, unit: combat_robot, color: #8E44ADFF
-  - name: swarm line, effective: 147, strength: 20, x: 2, z: 473, unit: combat_robot, color: #C0392BFF
-  - name: swarm line, effective: 154, strength: 20, x: 0, z: 507, unit: combat_robot, color: #7D3C98FF
-  - name: swarm left column, effective: 95, strength: 20, x: -5, z: 541, unit: combat_robot, color: #7D3C98FF, shape: column
-  - name: swarm right column, effective: 95, strength: 20, x: 5, z: 543, unit: combat_robot, color: #7D3C98FF, shape: column
-  - name: swarm left column, effective: 98, strength: 20, x: -5, z: 575, unit: combat_robot, color: #A93226FF, shape: column
-  - name: swarm right column, effective: 98, strength: 20, x: 5, z: 577, unit: combat_robot, color: #C0392BFF, shape: column
-  - name: swarm line, effective: 129, strength: 20, x: -4, z: 586, unit: combat_robot, color: #C0392BFF
-  - name: swarm household guard, effective: 242, strength: 20, x: 0, z: 602, unit: combat_robot, color: #A93226FF
+  - name: swarm line, effective: 71, strength: 20, x: 4, z: 31, unit: combat_robot, color: #D35400FF
+  - name: swarm wedge, effective: 76, strength: 20, x: 0, z: 65, unit: combat_robot, color: #7D3C98FF, shape: wedge
+  - name: swarm wedge, effective: 79, strength: 20, x: -2, z: 99, unit: combat_robot, color: #B03A5BFF, shape: wedge
+  - name: swarm skirmishers, effective: 68, strength: 20, x: 0, z: 133, unit: combat_robot, color: #8E44ADFF, shape: loose
+  - name: swarm line, effective: 89, strength: 20, x: 0, z: 167, unit: combat_robot, color: #8E44ADFF
+  - name: swarm left column, effective: 50, strength: 20, x: -5, z: 178, unit: combat_robot, color: #8E44ADFF, shape: column
+  - name: swarm right column, effective: 50, strength: 20, x: 5, z: 180, unit: combat_robot, color: #8E44ADFF, shape: column
+  - name: swarm chargers, effective: 51, strength: 20, x: 4, z: 207, unit: drone_fighter, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: swarm line, effective: 100, strength: 20, x: 2, z: 235, unit: combat_robot, color: #B03A5BFF
+  - name: swarm left column, effective: 53, strength: 20, x: -5, z: 246, unit: combat_robot, color: #7D3C98FF, shape: column
+  - name: swarm right column, effective: 53, strength: 20, x: 5, z: 248, unit: combat_robot, color: #A93226FF, shape: column
+  - name: swarm left column, effective: 61, strength: 20, x: -5, z: 269, unit: combat_robot, color: #C0392BFF, shape: column
+  - name: swarm right column, effective: 61, strength: 20, x: 5, z: 271, unit: combat_robot, color: #7D3C98FF, shape: column
+  - name: swarm skirmishers, effective: 88, strength: 20, x: 0, z: 303, unit: combat_robot, color: #C0392BFF, shape: loose
+  - name: swarm chargers, effective: 61, strength: 20, x: 0, z: 343, unit: drone_fighter, color: #A93226FF, shape: wedge, charge: 2
+  - name: swarm wedge, effective: 96, strength: 20, x: -4, z: 348, unit: combat_robot, color: #C0392BFF, shape: wedge
+  - name: swarm wedge, effective: 119, strength: 20, x: 0, z: 371, unit: combat_robot, color: #7D3C98FF, shape: wedge
+  - name: swarm wedge, effective: 100, strength: 20, x: 4, z: 382, unit: combat_robot, color: #B03A5BFF, shape: wedge
+  - name: swarm left column, effective: 74, strength: 20, x: -5, z: 405, unit: combat_robot, color: #B03A5BFF, shape: column
+  - name: swarm right column, effective: 74, strength: 20, x: 5, z: 407, unit: combat_robot, color: #C0392BFF, shape: column
+  - name: swarm van, effective: 84, strength: 20, x: 4, z: 439, unit: combat_robot, color: #B03A5BFF
+  - name: swarm rear, effective: 84, strength: 20, x: -4, z: 450, unit: combat_robot, color: #8E44ADFF
+  - name: swarm line, effective: 133, strength: 20, x: 2, z: 473, unit: combat_robot, color: #C0392BFF
+  - name: swarm line, effective: 139, strength: 20, x: 0, z: 507, unit: combat_robot, color: #7D3C98FF
+  - name: swarm left column, effective: 86, strength: 20, x: -5, z: 541, unit: combat_robot, color: #7D3C98FF, shape: column
+  - name: swarm right column, effective: 86, strength: 20, x: 5, z: 543, unit: combat_robot, color: #7D3C98FF, shape: column
+  - name: swarm left column, effective: 88, strength: 20, x: -5, z: 575, unit: combat_robot, color: #A93226FF, shape: column
+  - name: swarm right column, effective: 88, strength: 20, x: 5, z: 577, unit: combat_robot, color: #C0392BFF, shape: column
+  - name: swarm line, effective: 116, strength: 20, x: -4, z: 586, unit: combat_robot, color: #C0392BFF
+  - name: swarm household guard, effective: 218, strength: 20, x: 0, z: 602, unit: combat_robot, color: #A93226FF
 
 bosses:
-  - name: Swarm Lieutenant, power: 6389, x: 0, z: 146, rank: mini, unit: robot_tank
-  - name: Swarm Lieutenant, power: 7247, x: -4, z: 214, rank: mini, unit: robot_tank
-  - name: Swarm Lieutenant, power: 8104, x: 4, z: 282, rank: mini, unit: robot_tank
-  - name: Swarm Champion, power: 18955, x: -3, z: 320, rank: big, unit: drone_cruiser
-  - name: Swarm Lieutenant, power: 8963, x: 4, z: 350, rank: mini, unit: robot_tank
-  - name: Swarm Lieutenant, power: 9820, x: 4, z: 418, rank: mini, unit: robot_tank
-  - name: Swarm Lieutenant, power: 10677, x: 4, z: 486, rank: mini, unit: robot_tank
-  - name: Swarm Lieutenant, power: 11534, x: 4, z: 554, rank: mini, unit: robot_tank
-  - name: The Hive Mind, power: 46659, x: 0, z: 620, rank: ultra, unit: robot_tank
+  - name: Swarm Lieutenant, power: 5759, x: 0, z: 146, rank: mini, unit: robot_tank
+  - name: Swarm Lieutenant, power: 6533, x: -4, z: 214, rank: mini, unit: robot_tank
+  - name: Swarm Lieutenant, power: 7305, x: 4, z: 282, rank: mini, unit: robot_tank
+  - name: Swarm Champion, power: 17087, x: -3, z: 320, rank: big, unit: drone_cruiser
+  - name: Swarm Lieutenant, power: 8080, x: 4, z: 350, rank: mini, unit: robot_tank
+  - name: Swarm Lieutenant, power: 8852, x: 4, z: 418, rank: mini, unit: robot_tank
+  - name: Swarm Lieutenant, power: 9625, x: 4, z: 486, rank: mini, unit: robot_tank
+  - name: Swarm Lieutenant, power: 10397, x: 4, z: 554, rank: mini, unit: robot_tank
+  - name: Citadel of The Hive Mind, power: 42061, x: 0, z: 620, rank: ultra, unit: robot_tank, structure: citadel
+  - name: Bunker, power: 16824, x: 3, z: 163, rank: big, structure: bunker
+  - name: Fort, power: 16824, x: 3, z: 502, rank: big, structure: fort
 
 emplacements:
-  - kind: air_defence, x: -10, z: 344, health: 1, power: 33
-  - kind: tower, x: -10, z: 412, health: 1, power: 28
-  - kind: redoubt, x: 10, z: 419, health: 2, power: 36
-  - kind: tower, x: 10, z: 446, health: 1, power: 28
-  - kind: air_defence, x: -10, z: 480, health: 1, power: 33
-  - kind: tower, x: -10, z: 548, health: 1, power: 28
-  - kind: redoubt, x: 10, z: 555, health: 2, power: 36
+  - kind: air_defence, x: -10, z: 344, health: 1, power: 30
+  - kind: tower, x: -10, z: 412, health: 1, power: 25
+  - kind: redoubt, x: 10, z: 419, health: 2, power: 32
+  - kind: tower, x: 10, z: 446, health: 1, power: 25
+  - kind: air_defence, x: -10, z: 480, health: 1, power: 30
+  - kind: tower, x: -10, z: 548, health: 1, power: 25
+  - kind: redoubt, x: 10, z: 555, health: 2, power: 32

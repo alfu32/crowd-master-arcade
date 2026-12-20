@@ -39,26 +39,27 @@ cards:
   - op: plus, param: manpower, val: 14, x: 6, z: 324
 
 enemy_brigades:
-  - name: shieldwall line, effective: 24, strength: 12, x: 2, z: 31, unit: crossbowman, color: #7D3C98FF
-  - name: shieldwall van, effective: 18, strength: 12, x: -2, z: 65, unit: crossbowman, color: #B03A5BFF
-  - name: shieldwall rear, effective: 18, strength: 12, x: 2, z: 76, unit: pikeman, color: #7D3C98FF
-  - name: shieldwall line, effective: 34, strength: 12, x: 4, z: 99, unit: pikeman, color: #7D3C98FF
-  - name: shieldwall chargers, effective: 21, strength: 12, x: 0, z: 139, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: shieldwall skirmishers, effective: 35, strength: 12, x: 0, z: 167, unit: crossbowman, color: #7D3C98FF, shape: loose
-  - name: shieldwall line, effective: 49, strength: 12, x: 0, z: 201, unit: crossbowman, color: #B03A5BFF
-  - name: shieldwall line, effective: 54, strength: 12, x: 4, z: 235, unit: pikeman, color: #C0392BFF
-  - name: shieldwall line, effective: 41, strength: 12, x: 2, z: 246, unit: crossbowman, color: #8E44ADFF
-  - name: shieldwall left column, effective: 35, strength: 12, x: -5, z: 269, unit: pikeman, color: #A93226FF, shape: column
-  - name: shieldwall right column, effective: 35, strength: 12, x: 5, z: 271, unit: pikeman, color: #7D3C98FF, shape: column
-  - name: shieldwall wedge, effective: 63, strength: 12, x: 2, z: 303, unit: pikeman, color: #7D3C98FF, shape: wedge
-  - name: shieldwall skirmishers, effective: 54, strength: 12, x: 0, z: 337, unit: pikeman, color: #7D3C98FF, shape: loose
-  - name: shieldwall household guard, effective: 76, strength: 12, x: 0, z: 364, unit: pikeman, color: #7D3C98FF
+  - name: shieldwall line, effective: 41, strength: 12, x: 2, z: 31, unit: crossbowman, color: #7D3C98FF
+  - name: shieldwall van, effective: 31, strength: 12, x: -2, z: 65, unit: crossbowman, color: #B03A5BFF
+  - name: shieldwall rear, effective: 31, strength: 12, x: 2, z: 76, unit: pikeman, color: #7D3C98FF
+  - name: shieldwall line, effective: 59, strength: 12, x: 4, z: 99, unit: pikeman, color: #7D3C98FF
+  - name: shieldwall chargers, effective: 36, strength: 12, x: 0, z: 139, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: shieldwall skirmishers, effective: 60, strength: 12, x: 0, z: 167, unit: crossbowman, color: #7D3C98FF, shape: loose
+  - name: shieldwall line, effective: 84, strength: 12, x: 0, z: 201, unit: crossbowman, color: #B03A5BFF
+  - name: shieldwall line, effective: 93, strength: 12, x: 4, z: 235, unit: pikeman, color: #C0392BFF
+  - name: shieldwall line, effective: 71, strength: 12, x: 2, z: 246, unit: crossbowman, color: #8E44ADFF
+  - name: shieldwall left column, effective: 60, strength: 12, x: -5, z: 269, unit: pikeman, color: #A93226FF, shape: column
+  - name: shieldwall right column, effective: 60, strength: 12, x: 5, z: 271, unit: pikeman, color: #7D3C98FF, shape: column
+  - name: shieldwall wedge, effective: 108, strength: 12, x: 2, z: 303, unit: pikeman, color: #7D3C98FF, shape: wedge
+  - name: shieldwall skirmishers, effective: 93, strength: 12, x: 0, z: 337, unit: pikeman, color: #7D3C98FF, shape: loose
+  - name: shieldwall household guard, effective: 131, strength: 12, x: 0, z: 364, unit: pikeman, color: #7D3C98FF
 
 bosses:
-  - name: Shieldwall Lieutenant, power: 1209, x: 4, z: 146, rank: mini, unit: knight
-  - name: Shieldwall Lieutenant, power: 1451, x: -4, z: 214, rank: mini, unit: knight
-  - name: Shieldwall Lieutenant, power: 1693, x: 4, z: 282, rank: mini, unit: knight
-  - name: The Last Earl, power: 5322, x: 0, z: 382, rank: ultra, unit: knight
+  - name: Shieldwall Lieutenant, power: 2080, x: 4, z: 146, rank: mini, unit: knight
+  - name: Shieldwall Lieutenant, power: 2497, x: -4, z: 214, rank: mini, unit: knight
+  - name: Shieldwall Lieutenant, power: 2913, x: 4, z: 282, rank: mini, unit: knight
+  - name: The Last Earl, power: 9157, x: 0, z: 382, rank: ultra, unit: knight
+  - name: Tower, power: 1647, x: 0, z: 128, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 14
+  - kind: tower, x: 10, z: 174, health: 1, power: 20

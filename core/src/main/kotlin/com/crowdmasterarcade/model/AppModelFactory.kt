@@ -206,20 +206,30 @@ object AppModelFactory {
                 BossRank.BIG -> 1f
                 BossRank.ULTRA -> 1.6f
             }
+            // A building's size comes from its rank, not from the soldier model a level names.
+            val built = definition.structure != null
+            val half = when (definition.rank) {
+                BossRank.MINI -> 1.4f
+                BossRank.BIG -> 2.6f
+                BossRank.ULTRA -> 4.5f
+            }
             Boss(
-                name = definition.name ?: "General $index",
+                name = definition.name
+                    ?: definition.structure?.name?.lowercase()?.replaceFirstChar { it.uppercase() }
+                    ?: "General $index",
                 position = Vector3(definition.x, 1.2f, definition.z + zOffset),
                 health = definition.power,
                 maxHealth = definition.power,
                 modelPath = modelPath,
                 color = definition.color ?: levelColors.boss,
-                hitHalfWidth = footprint.halfWidth * size,
-                hitHalfDepth = footprint.halfDepth * size,
+                hitHalfWidth = if (built) half else footprint.halfWidth * size,
+                hitHalfDepth = if (built) half * 0.8f else footprint.halfDepth * size,
                 speed = GameConfig.BOSS_SPEED,
                 active = true,
                 alive = true,
                 rank = definition.rank,
-                unit = definition.unit
+                unit = definition.unit,
+                structure = definition.structure
             )
         }
 

@@ -46,30 +46,31 @@ cards:
   - op: plus, param: unit, val: 3, x: 6, z: 324, unit: siege
 
 enemy_brigades:
-  - name: rampart line, effective: 32, strength: 13, x: 4, z: 31, unit: arquebusier, color: #7D3C98FF
-  - name: rampart van, effective: 24, strength: 13, x: 0, z: 65, unit: arquebusier, color: #B03A5BFF
-  - name: rampart rear, effective: 24, strength: 13, x: 0, z: 76, unit: arquebusier, color: #D35400FF
-  - name: rampart chargers, effective: 23, strength: 13, x: 0, z: 105, unit: arquebusier, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: rampart left column, effective: 29, strength: 13, x: -5, z: 133, unit: arquebusier, color: #A93226FF, shape: column
-  - name: rampart right column, effective: 29, strength: 13, x: 5, z: 135, unit: arquebusier, color: #C0392BFF, shape: column
-  - name: rampart wedge, effective: 42, strength: 13, x: -2, z: 144, unit: arquebusier, color: #B03A5BFF, shape: wedge
-  - name: rampart van, effective: 36, strength: 13, x: -4, z: 167, unit: arquebusier, color: #B03A5BFF
-  - name: rampart rear, effective: 36, strength: 13, x: 4, z: 178, unit: arquebusier, color: #8E44ADFF
-  - name: rampart wedge, effective: 46, strength: 13, x: 2, z: 178, unit: arquebusier, color: #8E44ADFF, shape: wedge
-  - name: rampart left column, effective: 36, strength: 13, x: -5, z: 201, unit: arquebusier, color: #7D3C98FF, shape: column
-  - name: rampart right column, effective: 36, strength: 13, x: 5, z: 203, unit: arquebusier, color: #A93226FF, shape: column
-  - name: rampart left column, effective: 39, strength: 13, x: -5, z: 235, unit: arquebusier, color: #D35400FF, shape: column
-  - name: rampart right column, effective: 39, strength: 13, x: 5, z: 237, unit: arquebusier, color: #8E44ADFF, shape: column
-  - name: rampart skirmishers, effective: 58, strength: 13, x: 0, z: 269, unit: arquebusier, color: #A93226FF, shape: loose
-  - name: rampart skirmishers, effective: 62, strength: 13, x: 0, z: 303, unit: arquebusier, color: #A93226FF, shape: loose
-  - name: rampart wedge, effective: 84, strength: 13, x: 2, z: 337, unit: arquebusier, color: #7D3C98FF, shape: wedge
-  - name: rampart household guard, effective: 100, strength: 13, x: 0, z: 364, unit: arquebusier, color: #B03A5BFF
+  - name: rampart line, effective: 19, strength: 13, x: 4, z: 31, unit: arquebusier, color: #7D3C98FF
+  - name: rampart van, effective: 14, strength: 13, x: 0, z: 65, unit: arquebusier, color: #B03A5BFF
+  - name: rampart rear, effective: 14, strength: 13, x: 0, z: 76, unit: arquebusier, color: #D35400FF
+  - name: rampart chargers, effective: 14, strength: 13, x: 0, z: 105, unit: arquebusier, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: rampart left column, effective: 17, strength: 13, x: -5, z: 133, unit: arquebusier, color: #A93226FF, shape: column
+  - name: rampart right column, effective: 17, strength: 13, x: 5, z: 135, unit: arquebusier, color: #C0392BFF, shape: column
+  - name: rampart wedge, effective: 25, strength: 13, x: -2, z: 144, unit: arquebusier, color: #B03A5BFF, shape: wedge
+  - name: rampart van, effective: 21, strength: 13, x: -4, z: 167, unit: arquebusier, color: #B03A5BFF
+  - name: rampart rear, effective: 21, strength: 13, x: 4, z: 178, unit: arquebusier, color: #8E44ADFF
+  - name: rampart wedge, effective: 27, strength: 13, x: 2, z: 178, unit: arquebusier, color: #8E44ADFF, shape: wedge
+  - name: rampart left column, effective: 21, strength: 13, x: -5, z: 201, unit: arquebusier, color: #7D3C98FF, shape: column
+  - name: rampart right column, effective: 21, strength: 13, x: 5, z: 203, unit: arquebusier, color: #A93226FF, shape: column
+  - name: rampart left column, effective: 23, strength: 13, x: -5, z: 235, unit: arquebusier, color: #D35400FF, shape: column
+  - name: rampart right column, effective: 23, strength: 13, x: 5, z: 237, unit: arquebusier, color: #8E44ADFF, shape: column
+  - name: rampart skirmishers, effective: 35, strength: 13, x: 0, z: 269, unit: arquebusier, color: #A93226FF, shape: loose
+  - name: rampart skirmishers, effective: 37, strength: 13, x: 0, z: 303, unit: arquebusier, color: #A93226FF, shape: loose
+  - name: rampart wedge, effective: 50, strength: 13, x: 2, z: 337, unit: arquebusier, color: #7D3C98FF, shape: wedge
+  - name: rampart household guard, effective: 60, strength: 13, x: 0, z: 364, unit: arquebusier, color: #B03A5BFF
 
 bosses:
-  - name: Rampart Lieutenant, power: 1915, x: 4, z: 146, rank: mini, unit: cuirassier
-  - name: Rampart Champion, power: 4981, x: -3, z: 218, rank: big, unit: cuirassier
-  - name: Rampart Lieutenant, power: 2682, x: -4, z: 282, rank: mini, unit: cuirassier
-  - name: The Warden of the Walls, power: 8429, x: 0, z: 382, rank: ultra, unit: bombard
+  - name: Rampart Lieutenant, power: 1142, x: 4, z: 146, rank: mini, unit: cuirassier
+  - name: Rampart Champion, power: 2970, x: -3, z: 218, rank: big, unit: cuirassier
+  - name: Rampart Lieutenant, power: 1599, x: -4, z: 282, rank: mini, unit: cuirassier
+  - name: The Warden of the Walls, power: 5026, x: 0, z: 382, rank: ultra, unit: bombard
+  - name: Bunker, power: 2010, x: 3, z: 164, rank: big, structure: bunker
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 17
+  - kind: tower, x: 10, z: 174, health: 1, power: 13

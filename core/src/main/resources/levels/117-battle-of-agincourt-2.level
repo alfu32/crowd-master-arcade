@@ -46,33 +46,34 @@ cards:
   - op: plus, param: unit, val: 3, x: 6, z: 358, unit: champion
 
 enemy_brigades:
-  - name: armoured line, effective: 37, strength: 13, x: -4, z: 31, unit: crossbowman, color: #D35400FF
-  - name: armoured line, effective: 44, strength: 13, x: 0, z: 65, unit: pikeman, color: #7D3C98FF
-  - name: armoured line, effective: 51, strength: 13, x: 4, z: 99, unit: pikeman, color: #A93226FF
-  - name: armoured skirmishers, effective: 46, strength: 13, x: 0, z: 133, unit: crossbowman, color: #7D3C98FF, shape: loose
-  - name: armoured left column, effective: 37, strength: 13, x: -5, z: 167, unit: pikeman, color: #8E44ADFF, shape: column
-  - name: armoured right column, effective: 37, strength: 13, x: 5, z: 169, unit: pikeman, color: #7D3C98FF, shape: column
-  - name: armoured van, effective: 34, strength: 13, x: 4, z: 178, unit: pikeman, color: #8E44ADFF
-  - name: armoured rear, effective: 34, strength: 13, x: -4, z: 189, unit: pikeman, color: #C0392BFF
-  - name: armoured chargers, effective: 37, strength: 13, x: -4, z: 207, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: armoured van, effective: 50, strength: 13, x: 0, z: 235, unit: crossbowman, color: #A93226FF
-  - name: armoured rear, effective: 50, strength: 13, x: 0, z: 246, unit: crossbowman, color: #B03A5BFF
-  - name: armoured chargers, effective: 34, strength: 13, x: -4, z: 252, unit: knight, color: #C0392BFF, shape: wedge, charge: 3
-  - name: armoured line, effective: 84, strength: 13, x: 0, z: 269, unit: crossbowman, color: #A93226FF
-  - name: armoured chargers, effective: 47, strength: 13, x: 0, z: 309, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: armoured chargers, effective: 37, strength: 13, x: 0, z: 320, unit: knight, color: #C0392BFF, shape: wedge, charge: 2
-  - name: armoured wedge, effective: 96, strength: 13, x: 0, z: 337, unit: pikeman, color: #C0392BFF, shape: wedge
-  - name: armoured van, effective: 46, strength: 13, x: 0, z: 348, unit: crossbowman, color: #7D3C98FF
-  - name: armoured rear, effective: 46, strength: 13, x: 0, z: 359, unit: crossbowman, color: #7D3C98FF
-  - name: armoured wedge, effective: 102, strength: 13, x: -4, z: 371, unit: crossbowman, color: #B03A5BFF, shape: wedge
-  - name: armoured household guard, effective: 118, strength: 13, x: 0, z: 398, unit: crossbowman, color: #D35400FF
+  - name: armoured line, effective: 36, strength: 13, x: -4, z: 31, unit: crossbowman, color: #D35400FF
+  - name: armoured line, effective: 42, strength: 13, x: 0, z: 65, unit: pikeman, color: #7D3C98FF
+  - name: armoured line, effective: 49, strength: 13, x: 4, z: 99, unit: pikeman, color: #A93226FF
+  - name: armoured skirmishers, effective: 44, strength: 13, x: 0, z: 133, unit: crossbowman, color: #7D3C98FF, shape: loose
+  - name: armoured left column, effective: 36, strength: 13, x: -5, z: 167, unit: pikeman, color: #8E44ADFF, shape: column
+  - name: armoured right column, effective: 36, strength: 13, x: 5, z: 169, unit: pikeman, color: #7D3C98FF, shape: column
+  - name: armoured van, effective: 33, strength: 13, x: 4, z: 178, unit: pikeman, color: #8E44ADFF
+  - name: armoured rear, effective: 33, strength: 13, x: -4, z: 189, unit: pikeman, color: #C0392BFF
+  - name: armoured chargers, effective: 36, strength: 13, x: -4, z: 207, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: armoured van, effective: 48, strength: 13, x: 0, z: 235, unit: crossbowman, color: #A93226FF
+  - name: armoured rear, effective: 48, strength: 13, x: 0, z: 246, unit: crossbowman, color: #B03A5BFF
+  - name: armoured chargers, effective: 33, strength: 13, x: -4, z: 252, unit: knight, color: #C0392BFF, shape: wedge, charge: 3
+  - name: armoured line, effective: 81, strength: 13, x: 0, z: 269, unit: crossbowman, color: #A93226FF
+  - name: armoured chargers, effective: 45, strength: 13, x: 0, z: 309, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: armoured chargers, effective: 36, strength: 13, x: 0, z: 320, unit: knight, color: #C0392BFF, shape: wedge, charge: 2
+  - name: armoured wedge, effective: 93, strength: 13, x: 0, z: 337, unit: pikeman, color: #C0392BFF, shape: wedge
+  - name: armoured van, effective: 44, strength: 13, x: 0, z: 348, unit: crossbowman, color: #7D3C98FF
+  - name: armoured rear, effective: 44, strength: 13, x: 0, z: 359, unit: crossbowman, color: #7D3C98FF
+  - name: armoured wedge, effective: 99, strength: 13, x: -4, z: 371, unit: crossbowman, color: #B03A5BFF, shape: wedge
+  - name: armoured household guard, effective: 114, strength: 13, x: 0, z: 398, unit: crossbowman, color: #D35400FF
 
 bosses:
-  - name: Armoured Lieutenant, power: 2093, x: -4, z: 146, rank: mini, unit: knight
-  - name: Armoured Champion, power: 5597, x: -3, z: 218, rank: big, unit: knight
-  - name: Armoured Lieutenant, power: 2875, x: -4, z: 282, rank: mini, unit: knight
-  - name: The Constable, power: 11624, x: 0, z: 416, rank: ultra, unit: knight
+  - name: Armoured Lieutenant, power: 2021, x: -4, z: 146, rank: mini, unit: knight
+  - name: Armoured Champion, power: 5405, x: -3, z: 218, rank: big, unit: knight
+  - name: Armoured Lieutenant, power: 2776, x: -4, z: 282, rank: mini, unit: knight
+  - name: The Constable, power: 11225, x: 0, z: 416, rank: ultra, unit: knight
+  - name: Tower, power: 2020, x: -4, z: 299, rank: mini, structure: tower
 
 emplacements:
-  - kind: tower, x: 10, z: 310, health: 1, power: 22
-  - kind: redoubt, x: -10, z: 344, health: 2, power: 31
+  - kind: tower, x: 10, z: 310, health: 1, power: 21
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 30

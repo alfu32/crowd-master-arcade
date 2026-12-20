@@ -51,7 +51,10 @@ cards:
 
 ## Sound
 
-Each age has its own theme and interlude, with weapons, artillery, explosions and voices to match.
+Each age has its own theme and interlude, with weapons, artillery and explosions to match. Soldiers
+grunt with effort; only bosses cry out when they fall. A victory ends on a short grunt and a
+commander's saying, spoken by a synthetic voice (`audio/quotes.txt`, made by
+`tools/make_quotes.py`).
 `M` or the menu button switches the music, `N` the sound effects. `python3 tools/make_audio.py`
 rebuilds the recordings from the sibling projects and `tools/voices` (sources and licences in
 `tools/voices/SOURCES.md`).
@@ -76,6 +79,12 @@ bosses:
 `python3 tools/generate_levels.py` writes the battle and season campaigns, then
 `./gradlew :core:balanceLevels` plays every level headless and scales it so that a competent player
 can win and a careless one usually cannot (`-Plevels=101-,142-` for some of them).
+
+### Buildings on the road
+
+A boss with `structure: tower`, `turret`, `bunker`, `fort` or `citadel` is a building that stands
+on the road. It shells the army from range until it is brought down. Campaign levels get theirs
+from `tools/generate_levels.py`, and each "Last Stand" ends at a citadel.
 
 ## Assets and packaging
 
