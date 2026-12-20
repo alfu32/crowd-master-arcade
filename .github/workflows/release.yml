@@ -58,6 +58,9 @@ jobs:
           desktop-file-validate "$appdir/io.github.alfu32.CrowdMasterArcade.desktop"
           appstreamcli validate --no-net "$appdir/usr/share/metainfo/io.github.alfu32.CrowdMasterArcade.appdata.xml"
           test -f dist/*-x86_64.AppImage.zsync
+      # snapcraft builds in its own machine, which does not see this job's environment.
+      - name: Stamp the snap version
+        run: sed -i 's/^\( *SNAP_VERSION=\).*/\1"'"$RELEASE_VERSION"'"/' snapcraft.yaml
       - uses: snapcore/action-build@v1
         id: snapcraft
         env:
