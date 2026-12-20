@@ -49,6 +49,13 @@ cards:
   - op: plus, param: weapon, val: 1, x: 4, z: 40, weapon: explosive  # explosive, pierce, multishot, shield
 ```
 
+## Sound
+
+Each age has its own theme and interlude, with weapons, artillery, explosions and voices to match.
+`M` or the menu button switches the music, `N` the sound effects. `python3 tools/make_audio.py`
+rebuilds the recordings from the sibling projects and `tools/voices` (sources and licences in
+`tools/voices/SOURCES.md`).
+
 ## Strongpoints, support and difficulty
 
 Every gate has the same width. It is taken as soon as any soldier of your column touches it, and only

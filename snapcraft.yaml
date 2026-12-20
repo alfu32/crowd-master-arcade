@@ -35,6 +35,8 @@ apps:
     environment:
       CROWD_MASTER_ARCADE_HOME: $SNAP_USER_COMMON/.crowdmaster
       ALSA_CONFIG_PATH: $SNAP/usr/share/alsa/alsa.conf
+      # PulseAudio's private library, which audio-playback needs, lives a folder down.
+      LD_LIBRARY_PATH: $SNAP/usr/lib/x86_64-linux-gnu/pulseaudio:$LD_LIBRARY_PATH
     plugs:
       - desktop
       - desktop-legacy
@@ -55,6 +57,7 @@ parts:
     stage-packages:
       - libasound2t64
       - libasound2-data
+      - libpulse0
       - alsa-topology-conf
       - alsa-ucm-conf
       - libdrm2

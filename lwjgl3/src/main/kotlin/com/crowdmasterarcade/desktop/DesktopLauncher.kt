@@ -28,6 +28,8 @@ fun main() {
             setWindowedMode(capture?.let { System.getProperty("cma.width")?.toInt() } ?: 1280,
                 capture?.let { System.getProperty("cma.height")?.toInt() } ?: 720)
             useVsync(true)
+            // Enough voices for a volley, a few explosions and the music at once.
+            setAudioConfig(32, 1024, 9)
             setForegroundFPS(60)
         }
         Lwjgl3Application(CrowdDefenseGame(capture), config)

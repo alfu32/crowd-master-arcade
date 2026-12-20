@@ -25,7 +25,9 @@ class CampaignMenuView(
     private val onCreate: () -> Unit,
     private val onDelete: (Int) -> Unit,
     private val onResetHome: () -> Unit,
-    private val onExit: () -> Unit
+    private val onExit: () -> Unit,
+    private val onToggleMusic: () -> Unit,
+    private val onToggleSound: () -> Unit
 ) {
     val stage = Stage(ExtendViewport(1280f, 720f))
     private val kit = UiKit()
@@ -42,6 +44,8 @@ class CampaignMenuView(
     private val subheading = kit.label("", 0.3f, Color(1f, 0.8f, 0.3f, 1f))
     private val progress = kit.label("", 0.32f, Color(0.75f, 0.82f, 0.95f, 1f))
     private val play = kit.button("PLAY", go, 0.85f) { activatePlay() }
+    private val musicButton = kit.button("Music on", shut, 0.3f) { onToggleMusic() }
+    private val soundButton = kit.button("Sound on", shut, 0.3f) { onToggleSound() }
     private val statusLabel = kit.label("", 0.32f, Color(1f, 0.6f, 0.45f, 1f))
 
     var selectedIndex = initialSelection.coerceIn(0, (levels.size - 1).coerceAtLeast(0))
@@ -64,6 +68,11 @@ class CampaignMenuView(
         stage.viewport.update(Gdx.graphics.width, Gdx.graphics.height, true)
         stage.act(Gdx.graphics.deltaTime)
         stage.draw()
+    }
+
+    fun showAudio(music: Boolean, sound: Boolean) {
+        musicButton.setText(if (music) "Music on" else "Music off")
+        soundButton.setText(if (sound) "Sound on" else "Sound off")
     }
 
     fun moveSelection(delta: Int) {
@@ -127,6 +136,8 @@ class CampaignMenuView(
             "Reset data" to { confirmReset() },
             "Exit" to onExit
         ).forEach { (text, action) -> tools.add(kit.button(text, shut, 0.3f, action)).width(if (text.length > 6) 138f else 90f) }
+        tools.add(musicButton).width(138f)
+        tools.add(soundButton).width(138f)
         tools.add(statusLabel).left().padLeft(10f)
         root.add(tools).left().colspan(3).padTop(12f)
         stage.addActor(root)

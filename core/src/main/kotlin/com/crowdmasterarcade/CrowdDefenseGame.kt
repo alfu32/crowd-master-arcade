@@ -7,6 +7,7 @@ import com.badlogic.gdx.InputMultiplexer
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.PixmapIO
+import com.crowdmasterarcade.audio.AudioDirector
 import com.crowdmasterarcade.controller.Autopilot
 import com.crowdmasterarcade.controller.GameController
 import com.crowdmasterarcade.controller.InputController
@@ -43,6 +44,8 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
     private var levelIndex = 0
     private var screen = AppScreen.MENU
     private var campaignMode = true
+    /** Silent while footage is being taken. */
+    private var audio: AudioDirector? = null
 
     override fun create() {
         ResourceHome.initialize()
@@ -53,7 +56,9 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         controller = GameController()
         inputController = InputController()
         inputState = InputState()
+        if (capture == null) audio = AudioDirector()
         menuView = createMenuView()
+        menuView.showAudio(audio?.musicOn != false, audio?.soundOn != false)
         support = SupportOverlay()
         listenToMenu()
         capture?.level?.let { wanted ->
@@ -69,8 +74,27 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
     }
 
     override fun render() {
+        // M and N switch the music and the sounds, except while the editor may be typing.
+        if (screen != AppScreen.EDITOR) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.M)) toggleMusic()
+            if (Gdx.input.isKeyJustPressed(Input.Keys.N)) toggleSound()
+        }
         renderScreen()
         capture?.let { captureFrame(it) }
+    }
+
+    override fun dispose() {
+        audio?.dispose()
+    }
+
+    private fun toggleMusic() {
+        audio?.let { it.musicOn = !it.musicOn }
+        menuView.showAudio(audio?.musicOn != false, audio?.soundOn != false)
+    }
+
+    private fun toggleSound() {
+        audio?.let { it.soundOn = !it.soundOn }
+        menuView.showAudio(audio?.musicOn != false, audio?.soundOn != false)
     }
 
     /** Saves the frames the capture asks for, then leaves. */
@@ -115,6 +139,8 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
     }
 
     private fun renderDemo() {
+        // The battle behind the menu is silent scenery; only the title music plays.
+        audio?.menu()
         val index = menuView.selectedIndex
         val battle = demo?.takeIf { demoIndex == index && it.gameState == GameState.RUNNING }
             ?: AppModelFactory.initAppModel(
@@ -174,6 +200,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         if (previousState == GameState.RUNNING && appModel.gameState in setOf(GameState.WON, GameState.LOST)) {
             recordCompletionIfNeeded()
         }
+        audio?.follow(appModel)
         view?.presentAppModel(appModel)
     }
 
@@ -210,6 +237,8 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
             onEdit = { index -> openEditor(index) },
             onCreate = { createLevel() },
             onDelete = { index -> deleteLevel(index) },
+            onToggleMusic = { toggleMusic() },
+            onToggleSound = { toggleSound() },
             onResetHome = {
                 ResourceHome.resetFromPackagedAssets()
                 levels = LevelCatalog.load()
