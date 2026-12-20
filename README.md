@@ -13,7 +13,7 @@ A Kotlin/libGDX prototype for the crowd defense runner described in `SPEC.md`.
 
 ## Support
 
-If you enjoy the game, you can [buy me a coffee](https://buymeacoffee.com/alfu32). The same button sits in the top right corner of the game.
+If you enjoy the game, you can [buy me a coffee](https://buymeacoffee.com/alfu32). The same button sits in the top right corner of the menu.
 
 ## Run
 
@@ -51,14 +51,15 @@ cards:
 
 ## Strongpoints, support and difficulty
 
-Gates that share a `z` and have a `width` form a wall across the road: you take the side you are on.
+Every gate has the same width. It is taken as soon as any soldier of your column touches it, and only
+the gates you touch are taken, so a wide column can take two of a row at once.
 Towers, redoubts and air defences stand beside the road, where small arms cannot reach them. Call in
 the age's artillery or air support with `Space`, `F` or the button, or send aircraft. Air defences
 draw a strike onto themselves. Healers, priests and supply wagons join through gates.
 
 ```yaml
 cards:
-  - op: plus, param: strike, val: 1, x: -4, z: 60, width: 8    # also medic, priest, supply
+  - op: plus, param: strike, val: 1, x: -6, z: 60             # also medic, priest, supply
 emplacements:
   - kind: tower, x: -10, z: 90, health: 1, power: 12           # tower, redoubt, air_defence
 bosses:

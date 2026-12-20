@@ -12,8 +12,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.viewport.ExtendViewport
 
-/** The "Buy me a coffee" button that sits above every screen, and the QR code it opens. */
-class SupportOverlay(private val onOpen: () -> Unit) {
+/** The menu's "Buy me a coffee" button, and the QR code it opens. */
+class SupportOverlay {
     val stage = Stage(ExtendViewport(1280f, 720f))
     private val kit = UiKit()
     private val badge = kit.linear(Texture(Gdx.files.classpath("assets/support/bmc-button.png"), true))
@@ -51,7 +51,6 @@ class SupportOverlay(private val onOpen: () -> Unit) {
     }
 
     fun open() {
-        onOpen()
         popup.isVisible = true
     }
 
@@ -59,11 +58,10 @@ class SupportOverlay(private val onOpen: () -> Unit) {
         popup.isVisible = false
     }
 
-    /** [rightInset] keeps the button clear of whatever already holds the top right corner. */
-    fun render(rightInset: Float) {
+    fun render() {
         stage.viewport.update(Gdx.graphics.width, Gdx.graphics.height, true)
         button.setPosition(
-            stage.viewport.worldWidth - rightInset - button.width,
+            stage.viewport.worldWidth - 18f - button.width,
             stage.viewport.worldHeight - 20f - button.height
         )
         stage.act(Gdx.graphics.deltaTime)

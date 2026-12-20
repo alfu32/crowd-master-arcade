@@ -17,56 +17,56 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: div, param: firepower, val: 2, x: -4, z: 52, width: 8
-  - op: plus, param: manpower, val: 25, x: 4, z: 52, width: 8
-  - op: plus, param: unit, val: 2, x: -4, z: 86, width: 8, unit: champion
-  - op: plus, param: unit, val: 3, x: 4, z: 86, width: 8, unit: marksman
-  - op: plus, param: medic, val: 1, x: -4, z: 120, width: 8
-  - op: minus, param: manpower, val: 20, x: 4, z: 120, width: 8
-  - op: plus, param: soldierlife, val: 4, x: -5, z: 154, width: 5.5
-  - op: times, param: manpower, val: 2, x: 0, z: 154, width: 5.5
-  - op: plus, param: manpower, val: 40, x: 5, z: 154, width: 5.5
-  - op: div, param: firepower, val: 2, x: -4, z: 188, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 188, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 222, width: 8
-  - op: minus, param: manpower, val: 8, x: 4, z: 222, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 256, width: 8, unit: marksman
-  - op: plus, param: strike, val: 1, x: 4, z: 256, width: 8
-  - op: plus, param: manpower, val: 20, x: -4, z: 290, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 290, width: 8
-  - op: plus, param: unit, val: 2, x: -4, z: 324, width: 8, unit: champion
-  - op: minus, param: soldierlife, val: 3, x: 4, z: 324, width: 8
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 358, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 358, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: div, param: firepower, val: 2, x: -6, z: 52
+  - op: plus, param: manpower, val: 25, x: 6, z: 52
+  - op: plus, param: unit, val: 2, x: -6, z: 86, unit: champion
+  - op: plus, param: unit, val: 3, x: 6, z: 86, unit: marksman
+  - op: plus, param: medic, val: 1, x: -6, z: 120
+  - op: minus, param: manpower, val: 20, x: 6, z: 120
+  - op: plus, param: soldierlife, val: 4, x: -6, z: 154
+  - op: times, param: manpower, val: 2, x: 0, z: 154
+  - op: plus, param: manpower, val: 40, x: 6, z: 154
+  - op: div, param: firepower, val: 2, x: -6, z: 188
+  - op: plus, param: manpower, val: 30, x: 6, z: 188
+  - op: div, param: manpower, val: 2, x: -3.5, z: 222
+  - op: minus, param: manpower, val: 8, x: 3.5, z: 222
+  - op: plus, param: unit, val: 3, x: -6, z: 256, unit: marksman
+  - op: plus, param: strike, val: 1, x: 6, z: 256
+  - op: plus, param: manpower, val: 20, x: -6, z: 290
+  - op: div, param: manpower, val: 2, x: 6, z: 290
+  - op: plus, param: unit, val: 2, x: -6, z: 324, unit: champion
+  - op: minus, param: soldierlife, val: 3, x: 6, z: 324
+  - op: minus, param: soldierlife, val: 3, x: -6, z: 358
+  - op: times, param: manpower, val: 2, x: 6, z: 358
 
 enemy_brigades:
-  - name: shieldwall line, effective: 45, strength: 13, x: 0, z: 31, unit: pikeman, color: #D35400FF
-  - name: shieldwall chargers, effective: 29, strength: 13, x: 0, z: 71, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: shieldwall van, effective: 41, strength: 13, x: 2, z: 99, unit: crossbowman, color: #7D3C98FF
-  - name: shieldwall rear, effective: 41, strength: 13, x: -2, z: 110, unit: crossbowman, color: #B03A5BFF
-  - name: shieldwall left column, effective: 41, strength: 13, x: -5, z: 133, unit: pikeman, color: #A93226FF, shape: column
-  - name: shieldwall right column, effective: 41, strength: 13, x: 5, z: 135, unit: pikeman, color: #D35400FF, shape: column
-  - name: shieldwall wedge, effective: 79, strength: 13, x: 4, z: 167, unit: pikeman, color: #8E44ADFF, shape: wedge
-  - name: shieldwall chargers, effective: 36, strength: 13, x: 2, z: 184, unit: knight, color: #D35400FF, shape: wedge, charge: 3
-  - name: shieldwall chargers, effective: 47, strength: 13, x: -4, z: 207, unit: knight, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: shieldwall line, effective: 95, strength: 13, x: 0, z: 235, unit: pikeman, color: #D35400FF
-  - name: shieldwall van, effective: 47, strength: 13, x: 4, z: 246, unit: crossbowman, color: #B03A5BFF
-  - name: shieldwall rear, effective: 47, strength: 13, x: -4, z: 257, unit: crossbowman, color: #7D3C98FF
-  - name: shieldwall chargers, effective: 56, strength: 13, x: 2, z: 275, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2
-  - name: shieldwall chargers, effective: 61, strength: 13, x: 2, z: 309, unit: knight, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: shieldwall wedge, effective: 120, strength: 13, x: -2, z: 337, unit: pikeman, color: #C0392BFF, shape: wedge
-  - name: shieldwall left column, effective: 77, strength: 13, x: -5, z: 371, unit: crossbowman, color: #7D3C98FF, shape: column
-  - name: shieldwall right column, effective: 77, strength: 13, x: 5, z: 373, unit: crossbowman, color: #8E44ADFF, shape: column
-  - name: shieldwall wedge, effective: 95, strength: 13, x: 4, z: 382, unit: crossbowman, color: #C0392BFF, shape: wedge
-  - name: shieldwall household guard, effective: 145, strength: 13, x: 0, z: 398, unit: crossbowman, color: #8E44ADFF
+  - name: shieldwall line, effective: 69, strength: 13, x: 0, z: 31, unit: pikeman, color: #D35400FF
+  - name: shieldwall chargers, effective: 45, strength: 13, x: 0, z: 71, unit: light_cavalry@medieval, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: shieldwall van, effective: 63, strength: 13, x: 2, z: 99, unit: crossbowman, color: #7D3C98FF
+  - name: shieldwall rear, effective: 63, strength: 13, x: -2, z: 110, unit: crossbowman, color: #B03A5BFF
+  - name: shieldwall left column, effective: 63, strength: 13, x: -5, z: 133, unit: pikeman, color: #A93226FF, shape: column
+  - name: shieldwall right column, effective: 63, strength: 13, x: 5, z: 135, unit: pikeman, color: #D35400FF, shape: column
+  - name: shieldwall wedge, effective: 122, strength: 13, x: 4, z: 167, unit: pikeman, color: #8E44ADFF, shape: wedge
+  - name: shieldwall chargers, effective: 55, strength: 13, x: 2, z: 184, unit: knight, color: #D35400FF, shape: wedge, charge: 3
+  - name: shieldwall chargers, effective: 72, strength: 13, x: -4, z: 207, unit: knight, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: shieldwall line, effective: 146, strength: 13, x: 0, z: 235, unit: pikeman, color: #D35400FF
+  - name: shieldwall van, effective: 72, strength: 13, x: 4, z: 246, unit: crossbowman, color: #B03A5BFF
+  - name: shieldwall rear, effective: 72, strength: 13, x: -4, z: 257, unit: crossbowman, color: #7D3C98FF
+  - name: shieldwall chargers, effective: 86, strength: 13, x: 2, z: 275, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2
+  - name: shieldwall chargers, effective: 94, strength: 13, x: 2, z: 309, unit: knight, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: shieldwall wedge, effective: 185, strength: 13, x: -2, z: 337, unit: pikeman, color: #C0392BFF, shape: wedge
+  - name: shieldwall left column, effective: 118, strength: 13, x: -5, z: 371, unit: crossbowman, color: #7D3C98FF, shape: column
+  - name: shieldwall right column, effective: 118, strength: 13, x: 5, z: 373, unit: crossbowman, color: #8E44ADFF, shape: column
+  - name: shieldwall wedge, effective: 146, strength: 13, x: 4, z: 382, unit: crossbowman, color: #C0392BFF, shape: wedge
+  - name: shieldwall household guard, effective: 223, strength: 13, x: 0, z: 398, unit: crossbowman, color: #8E44ADFF
 
 bosses:
-  - name: Shieldwall Lieutenant, power: 2317, x: -4, z: 146, rank: mini, unit: knight
-  - name: Shieldwall Champion, power: 6192, x: -3, z: 218, rank: big, unit: knight
-  - name: Shieldwall Lieutenant, power: 3182, x: -4, z: 282, rank: mini, unit: knight
-  - name: The Last Earl, power: 12862, x: 0, z: 416, rank: ultra, unit: knight
+  - name: Shieldwall Lieutenant, power: 3564, x: -4, z: 146, rank: mini, unit: knight
+  - name: Shieldwall Champion, power: 9525, x: -3, z: 218, rank: big, unit: knight
+  - name: Shieldwall Lieutenant, power: 4895, x: -4, z: 282, rank: mini, unit: knight
+  - name: The Last Earl, power: 19785, x: 0, z: 416, rank: ultra, unit: knight
 
 emplacements:
-  - kind: tower, x: 10, z: 310, health: 1, power: 17
+  - kind: tower, x: 10, z: 310, health: 1, power: 24

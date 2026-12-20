@@ -2,6 +2,8 @@ package com.crowdmasterarcade.controller
 
 import com.crowdmasterarcade.config.GameConfig
 import com.crowdmasterarcade.model.AppModel
+import com.crowdmasterarcade.model.EnemyBrigade
+import com.crowdmasterarcade.model.Road
 import com.crowdmasterarcade.model.InputState
 import com.crowdmasterarcade.model.RegularSoldier
 
@@ -29,7 +31,7 @@ object MovementSystem {
             val advance = dz - if (enemy.position.z < 34f && appModel.finale == 0f) enemy.charge * deltaTime else 0f
             // And it closes in on the column, so a wave cannot simply be walked around.
             val drift = if (enemy.position.z in 0f..22f && appModel.finale == 0f) {
-                (player.position.x - enemy.position.x).coerceIn(-1f, 1f) * HOMING_SPEED * deltaTime
+                onRoad(enemy, appModel.road, (player.position.x - enemy.position.x).coerceIn(-1f, 1f) * HOMING_SPEED * deltaTime)
             } else {
                 0f
             }
@@ -41,13 +43,35 @@ object MovementSystem {
             }
         }
         appModel.enemyBrigades.forEach { enemy ->
-            enemy.soldiers.forEach { react(it, deltaTime) }
+            enemy.soldiers.forEach {
+                react(it, deltaTime)
+                // A blast does not throw anyone off the road.
+                it.worldPosition.x = it.worldPosition.x.coerceIn(appModel.road.leftBoundary, appModel.road.rightBoundary)
+            }
         }
         player.soldiers.forEach { react(it, deltaTime) }
         appModel.bosses.filter { it.active && it.alive }.forEach { boss ->
             boss.hitFlash = (boss.hitFlash - deltaTime).coerceAtLeast(0f)
             boss.position.z += dz
         }
+    }
+
+    /** As much of a sideways step as the brigade can take without anyone leaving the road. */
+    private fun onRoad(enemy: EnemyBrigade, road: Road, step: Float): Float {
+        var left = Float.MAX_VALUE
+        var right = -Float.MAX_VALUE
+        enemy.soldiers.forEach {
+            if (it.alive) {
+                left = minOf(left, it.worldPosition.x)
+                right = maxOf(right, it.worldPosition.x)
+            }
+        }
+        if (left > right) return step
+        val margin = enemy.formationSpacing / 2f
+        return step.coerceIn(
+            minOf(0f, road.leftBoundary + margin - left),
+            maxOf(0f, road.rightBoundary - margin - right)
+        )
     }
 
     /** Knockback from blasts dies away quickly; hit flashes fade. */

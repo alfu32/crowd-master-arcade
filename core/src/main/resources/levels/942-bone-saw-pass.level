@@ -68,12 +68,12 @@ bosses:
   - name: Bone-Saw Pass Vanguard, power: 900000, x: -3, z: 369, color: #FFB347FF
   - name: Bone-Saw Pass Engine, power: 900000, x: 3, z: 407, model: assets/bigbot.obj, color: #FF5C8AFF
   - name: The Bone Mill, power: 900000, x: 0, z: 445, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
-  - name: Lieutenant, power: 92888, x: 0, z: 123, rank: mini, unit: grav_skimmer
-  - name: Lieutenant, power: 92888, x: 4, z: 246, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 900000, x: 0, z: 123, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 900000, x: 4, z: 246, rank: mini, unit: grav_skimmer
 
 emplacements:
-  - kind: tower, x: -10, z: 70, health: 1, power: 27
-  - kind: tower, x: 10, z: 132, health: 1, power: 27
-  - kind: air_defence, x: -10, z: 194, health: 1, power: 31
-  - kind: tower, x: 10, z: 256, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 318, health: 2, power: 34
+  - kind: tower, x: -10, z: 70, health: 1, power: 38
+  - kind: tower, x: 10, z: 132, health: 1, power: 38
+  - kind: air_defence, x: -10, z: 194, health: 1, power: 43
+  - kind: tower, x: 10, z: 256, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 318, health: 2, power: 48

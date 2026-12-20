@@ -68,12 +68,12 @@ bosses:
   - name: Doomsday Circuit Vanguard, power: 900000, x: -4, z: 504, color: #C56CFFFF
   - name: Doomsday Circuit Engine, power: 900000, x: 4, z: 542, model: assets/bigbot.obj, color: #FFB347FF
   - name: Doomsday Clock, power: 900000, x: 0, z: 580, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra
-  - name: Lieutenant, power: 106929, x: 4, z: 168, rank: mini, unit: battleship
-  - name: Lieutenant, power: 106929, x: 4, z: 336, rank: mini, unit: battleship
+  - name: Lieutenant, power: 900000, x: 4, z: 168, rank: mini, unit: battleship
+  - name: Lieutenant, power: 900000, x: 4, z: 336, rank: mini, unit: battleship
 
 emplacements:
-  - kind: tower, x: -10, z: 84, health: 1, power: 28
-  - kind: tower, x: 10, z: 173, health: 1, power: 28
-  - kind: air_defence, x: -10, z: 262, health: 1, power: 32
-  - kind: tower, x: 10, z: 350, health: 1, power: 28
-  - kind: redoubt, x: -10, z: 439, health: 2, power: 35
+  - kind: tower, x: -10, z: 84, health: 1, power: 39
+  - kind: tower, x: 10, z: 173, health: 1, power: 39
+  - kind: air_defence, x: -10, z: 262, health: 1, power: 45
+  - kind: tower, x: 10, z: 350, health: 1, power: 39
+  - kind: redoubt, x: -10, z: 439, health: 2, power: 49

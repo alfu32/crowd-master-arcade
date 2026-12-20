@@ -63,11 +63,11 @@ enemy_brigades:
   - name: final blockade, effective: 260, strength: 24, x: 7, z: 342,  color: #809858FF
 
 bosses:
-  - name: Ravager Spire, power: 246096, x: 0, z: 453,  color: #95C2DDFF
-  - name: Iron Wake, power: 576569, x: 0, z: 501,  color: #CC72DFFF
+  - name: Ravager Spire, power: 431065, x: 0, z: 453,  color: #95C2DDFF
+  - name: Iron Wake, power: 900000, x: 0, z: 501,  color: #CC72DFFF
   - name: Causeway Tyrant, power: 900000, x: 0, z: 549,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 28512, x: -4, z: 226, rank: mini, unit: lancer
+  - name: Lieutenant, power: 49942, x: -4, z: 226, rank: mini, unit: lancer
 
 emplacements:
-  - kind: tower, x: -10, z: 138, health: 1, power: 20
-  - kind: redoubt, x: 10, z: 334, health: 2, power: 27
+  - kind: tower, x: -10, z: 138, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 334, health: 2, power: 38

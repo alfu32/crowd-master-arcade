@@ -87,6 +87,8 @@ class CampaignMenuView(
     private fun build() {
         val root = Table()
         root.setFillParent(true)
+        // The battle behind is scenery: veiled so it does not read as a game in progress.
+        root.background = kit.solid(Color(0f, 0f, 0f, 0.55f))
         root.pad(18f)
 
         val title = Table()

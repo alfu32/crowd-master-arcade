@@ -16,81 +16,81 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: strike, val: 2, x: -4, z: 52, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 52, width: 8
-  - op: plus, param: weapon, val: 1, x: -4, z: 86, width: 8, weapon: explosive
-  - op: minus, param: manpower, val: 14, x: 4, z: 86, width: 8
-  - op: minus, param: manpower, val: 8, x: -4, z: 120, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 120, width: 8
-  - op: plus, param: bulletpower, val: 4, x: -4, z: 154, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 154, width: 8, weapon: explosive
-  - op: minus, param: manpower, val: 8, x: -4, z: 188, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 188, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 222, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 222, width: 8
-  - op: plus, param: soldierlife, val: 4, x: -4, z: 256, width: 8
-  - op: plus, param: unit, val: 2, x: 4, z: 256, width: 8, unit: marksman
-  - op: plus, param: unit, val: 3, x: -4, z: 290, width: 8, unit: siege
-  - op: plus, param: strike, val: 2, x: 4, z: 290, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 324, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 324, width: 8
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 358, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 358, width: 8
-  - op: minus, param: manpower, val: 14, x: -4, z: 392, width: 8
-  - op: minus, param: manpower, val: 14, x: 4, z: 392, width: 8
-  - op: plus, param: weapon, val: 1, x: -4, z: 426, width: 8, weapon: explosive
-  - op: plus, param: supply, val: 1, x: 4, z: 426, width: 8
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 460, width: 8
-  - op: minus, param: soldierlife, val: 3, x: 4, z: 460, width: 8
-  - op: div, param: firepower, val: 2, x: -4, z: 494, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 494, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 528, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 528, width: 8
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 562, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 562, width: 8
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: strike, val: 2, x: -6, z: 52
+  - op: times, param: manpower, val: 2, x: 6, z: 52
+  - op: plus, param: weapon, val: 1, x: -6, z: 86, weapon: explosive
+  - op: minus, param: manpower, val: 14, x: 6, z: 86
+  - op: minus, param: manpower, val: 8, x: -3.5, z: 120
+  - op: minus, param: bulletpower, val: 3, x: 3.5, z: 120
+  - op: plus, param: bulletpower, val: 4, x: -6, z: 154
+  - op: plus, param: weapon, val: 1, x: 6, z: 154, weapon: explosive
+  - op: minus, param: manpower, val: 8, x: -3.5, z: 188
+  - op: div, param: manpower, val: 2, x: 3.5, z: 188
+  - op: times, param: manpower, val: 2, x: -6, z: 222
+  - op: plus, param: strike, val: 2, x: 6, z: 222
+  - op: plus, param: soldierlife, val: 4, x: -6, z: 256
+  - op: plus, param: unit, val: 2, x: 6, z: 256, unit: marksman
+  - op: plus, param: unit, val: 3, x: -6, z: 290, unit: siege
+  - op: plus, param: strike, val: 2, x: 6, z: 290
+  - op: times, param: manpower, val: 2, x: -6, z: 324
+  - op: plus, param: strike, val: 2, x: 6, z: 324
+  - op: minus, param: soldierlife, val: 3, x: -3.5, z: 358
+  - op: div, param: manpower, val: 2, x: 3.5, z: 358
+  - op: minus, param: manpower, val: 14, x: -3.5, z: 392
+  - op: minus, param: manpower, val: 14, x: 3.5, z: 392
+  - op: plus, param: weapon, val: 1, x: -6, z: 426, weapon: explosive
+  - op: plus, param: supply, val: 1, x: 6, z: 426
+  - op: minus, param: soldierlife, val: 3, x: -3.5, z: 460
+  - op: minus, param: soldierlife, val: 3, x: 3.5, z: 460
+  - op: div, param: firepower, val: 2, x: -6, z: 494
+  - op: times, param: manpower, val: 2, x: 6, z: 494
+  - op: times, param: manpower, val: 2, x: -6, z: 528
+  - op: plus, param: strike, val: 2, x: 6, z: 528
+  - op: minus, param: soldierlife, val: 3, x: -3.5, z: 562
+  - op: div, param: manpower, val: 2, x: 3.5, z: 562
 
 enemy_brigades:
-  - name: helios line, effective: 47, strength: 21, x: 2, z: 31, unit: exo_trooper, color: #8E44ADFF
-  - name: helios van, effective: 30, strength: 21, x: -2, z: 65, unit: railgun_team, color: #D35400FF
-  - name: helios rear, effective: 30, strength: 21, x: 2, z: 76, unit: exo_trooper, color: #C0392BFF
-  - name: helios wedge, effective: 50, strength: 21, x: 0, z: 99, unit: railgun_team, color: #A93226FF, shape: wedge
-  - name: helios wedge, effective: 53, strength: 21, x: -4, z: 133, unit: railgun_team, color: #A93226FF, shape: wedge
-  - name: helios van, effective: 37, strength: 21, x: 0, z: 167, unit: railgun_team, color: #8E44ADFF
-  - name: helios rear, effective: 37, strength: 21, x: 0, z: 178, unit: exo_trooper, color: #A93226FF
-  - name: helios chargers, effective: 30, strength: 21, x: 2, z: 184, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: helios chargers, effective: 33, strength: 21, x: 0, z: 207, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: helios chargers, effective: 30, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
-  - name: helios line, effective: 63, strength: 21, x: -2, z: 235, unit: exo_trooper, color: #D35400FF
-  - name: helios wedge, effective: 67, strength: 21, x: 4, z: 269, unit: railgun_team, color: #7D3C98FF, shape: wedge
-  - name: helios chargers, effective: 37, strength: 21, x: 2, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: helios skirmishers, effective: 57, strength: 21, x: 0, z: 337, unit: exo_trooper, color: #A93226FF, shape: loose
-  - name: helios chargers, effective: 40, strength: 21, x: 4, z: 377, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
-  - name: helios wedge, effective: 77, strength: 21, x: -4, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: helios left column, effective: 47, strength: 21, x: -5, z: 439, unit: railgun_team, color: #A93226FF, shape: column
-  - name: helios right column, effective: 47, strength: 21, x: 5, z: 441, unit: railgun_team, color: #A93226FF, shape: column
-  - name: helios chargers, effective: 37, strength: 21, x: 0, z: 456, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: helios chargers, effective: 47, strength: 21, x: -4, z: 479, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: helios wedge, effective: 67, strength: 21, x: 4, z: 484, unit: exo_trooper, color: #B03A5BFF, shape: wedge
-  - name: helios wedge, effective: 87, strength: 21, x: 2, z: 507, unit: exo_trooper, color: #D35400FF, shape: wedge
-  - name: helios chargers, effective: 50, strength: 21, x: 4, z: 547, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
-  - name: helios wedge, effective: 73, strength: 21, x: 0, z: 552, unit: railgun_team, color: #D35400FF, shape: wedge
-  - name: helios wedge, effective: 93, strength: 21, x: -4, z: 575, unit: exo_trooper, color: #8E44ADFF, shape: wedge
-  - name: helios household guard, effective: 140, strength: 21, x: 0, z: 602, unit: railgun_team, color: #C0392BFF
+  - name: helios line, effective: 50, strength: 21, x: 2, z: 31, unit: exo_trooper, color: #8E44ADFF
+  - name: helios van, effective: 32, strength: 21, x: -2, z: 65, unit: railgun_team, color: #D35400FF
+  - name: helios rear, effective: 32, strength: 21, x: 2, z: 76, unit: exo_trooper, color: #C0392BFF
+  - name: helios wedge, effective: 53, strength: 21, x: 0, z: 99, unit: railgun_team, color: #A93226FF, shape: wedge
+  - name: helios wedge, effective: 56, strength: 21, x: -4, z: 133, unit: railgun_team, color: #A93226FF, shape: wedge
+  - name: helios van, effective: 39, strength: 21, x: 0, z: 167, unit: railgun_team, color: #8E44ADFF
+  - name: helios rear, effective: 39, strength: 21, x: 0, z: 178, unit: exo_trooper, color: #A93226FF
+  - name: helios chargers, effective: 32, strength: 21, x: 2, z: 184, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: helios chargers, effective: 35, strength: 21, x: 0, z: 207, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: helios chargers, effective: 32, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
+  - name: helios line, effective: 66, strength: 21, x: -2, z: 235, unit: exo_trooper, color: #D35400FF
+  - name: helios wedge, effective: 71, strength: 21, x: 4, z: 269, unit: railgun_team, color: #7D3C98FF, shape: wedge
+  - name: helios chargers, effective: 39, strength: 21, x: 2, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: helios skirmishers, effective: 60, strength: 21, x: 0, z: 337, unit: exo_trooper, color: #A93226FF, shape: loose
+  - name: helios chargers, effective: 42, strength: 21, x: 4, z: 377, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 81, strength: 21, x: -4, z: 405, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: helios left column, effective: 50, strength: 21, x: -5, z: 439, unit: railgun_team, color: #A93226FF, shape: column
+  - name: helios right column, effective: 50, strength: 21, x: 5, z: 441, unit: railgun_team, color: #A93226FF, shape: column
+  - name: helios chargers, effective: 39, strength: 21, x: 0, z: 456, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: helios chargers, effective: 50, strength: 21, x: -4, z: 479, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 71, strength: 21, x: 4, z: 484, unit: exo_trooper, color: #B03A5BFF, shape: wedge
+  - name: helios wedge, effective: 92, strength: 21, x: 2, z: 507, unit: exo_trooper, color: #D35400FF, shape: wedge
+  - name: helios chargers, effective: 53, strength: 21, x: 4, z: 547, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 2
+  - name: helios wedge, effective: 77, strength: 21, x: 0, z: 552, unit: railgun_team, color: #D35400FF, shape: wedge
+  - name: helios wedge, effective: 98, strength: 21, x: -4, z: 575, unit: exo_trooper, color: #8E44ADFF, shape: wedge
+  - name: helios household guard, effective: 148, strength: 21, x: 0, z: 602, unit: railgun_team, color: #C0392BFF
 
 bosses:
-  - name: Helios Lieutenant, power: 3748, x: 0, z: 146, rank: mini, unit: fusion_tank
-  - name: Helios Lieutenant, power: 4755, x: -4, z: 282, rank: mini, unit: fusion_tank
-  - name: Helios Champion, power: 11117, x: 3, z: 320, rank: big, unit: fusion_tank
-  - name: Helios Lieutenant, power: 5762, x: -4, z: 418, rank: mini, unit: fusion_tank
-  - name: Helios Lieutenant, power: 6769, x: 0, z: 554, rank: mini, unit: fusion_tank
-  - name: The Sun Warden, power: 27373, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
+  - name: Helios Lieutenant, power: 3951, x: 0, z: 146, rank: mini, unit: fusion_tank
+  - name: Helios Lieutenant, power: 5013, x: -4, z: 282, rank: mini, unit: fusion_tank
+  - name: Helios Champion, power: 11720, x: 3, z: 320, rank: big, unit: fusion_tank
+  - name: Helios Lieutenant, power: 6074, x: -4, z: 418, rank: mini, unit: fusion_tank
+  - name: Helios Lieutenant, power: 7136, x: 0, z: 554, rank: mini, unit: fusion_tank
+  - name: The Sun Warden, power: 28857, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
 
 emplacements:
-  - kind: air_defence, x: -10, z: 140, health: 1, power: 21
-  - kind: air_defence, x: -10, z: 208, health: 1, power: 21
-  - kind: tower, x: 10, z: 310, health: 1, power: 18
-  - kind: tower, x: 10, z: 378, health: 1, power: 18
-  - kind: tower, x: -10, z: 385, health: 1, power: 18
-  - kind: redoubt, x: -10, z: 548, health: 2, power: 24
+  - kind: air_defence, x: -10, z: 140, health: 1, power: 22
+  - kind: air_defence, x: -10, z: 208, health: 1, power: 22
+  - kind: tower, x: 10, z: 310, health: 1, power: 19
+  - kind: tower, x: 10, z: 378, health: 1, power: 19
+  - kind: tower, x: -10, z: 385, health: 1, power: 19
+  - kind: redoubt, x: -10, z: 548, health: 2, power: 25

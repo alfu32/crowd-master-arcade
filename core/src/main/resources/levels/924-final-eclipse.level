@@ -65,14 +65,14 @@ enemy_brigades:
   - name: the last eclipse, effective: 260, strength: 25, x: -8, z: 300,  color: #36AD67FF
 
 bosses:
-  - name: Eclipse Herald, power: 270565, x: 0, z: 411,  color: #AE89FFFF
-  - name: Black Sun, power: 644582, x: 0, z: 459,  color: #86DA58FF
+  - name: Eclipse Herald, power: 364586, x: 0, z: 411,  color: #AE89FFFF
+  - name: Black Sun, power: 868574, x: 0, z: 459,  color: #86DA58FF
   - name: Eclipse Throne, power: 900000, x: 0, z: 507,  color: #68E9D4FF
   - name: World Breaker, power: 900000, x: 0, z: 555,  color: #6736ADFF
   - name: The Last Light, power: 900000, x: 0, z: 603,  model: assets/bigbot.obj,  color: #2B362BFF, rank: ultra
-  - name: Lieutenant, power: 41412, x: -4, z: 205, rank: mini, unit: tank
+  - name: Lieutenant, power: 55803, x: -4, z: 205, rank: mini, unit: tank
 
 emplacements:
-  - kind: tower, x: -10, z: 98, health: 1, power: 21
-  - kind: air_defence, x: 10, z: 215, health: 1, power: 25
-  - kind: redoubt, x: -10, z: 332, health: 2, power: 28
+  - kind: tower, x: -10, z: 98, health: 1, power: 28
+  - kind: air_defence, x: 10, z: 215, health: 1, power: 34
+  - kind: redoubt, x: -10, z: 332, health: 2, power: 38

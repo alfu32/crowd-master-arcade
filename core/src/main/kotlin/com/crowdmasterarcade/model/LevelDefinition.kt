@@ -80,8 +80,7 @@ data class CardDefinition(
     val z: Float,
     val modelPath: String?,
     /** The unit class of a unit gate or the perk of a weapon gate. */
-    val variant: String? = null,
-    val halfWidth: Float = 0f
+    val variant: String? = null
 )
 
 data class EnemyBrigadeDefinition(

@@ -37,7 +37,7 @@ crowd runner; arcade; army; strategy; history; battle; level editor
 
 ## What's new in this version
 
-Longer and more varied battles with waves in new formations, lieutenants, champions and a final commander. Forced-choice gate walls. Enemy towers, redoubts and air defences, with artillery and air support to break them. Healers, priests, supply wagons and aircraft. Procedural trees and new landscapes. A new launch screen.
+Longer and more varied battles with waves in new formations, lieutenants, champions and a final commander. Rows of gates where only the ones your army touches count. Enemy towers, redoubts and air defences, with artillery and air support to break them. Healers, priests, supply wagons and aircraft. Procedural trees and new landscapes. A new launch screen.
 
 ## Screenshot captions
 

@@ -61,11 +61,11 @@ enemy_brigades:
   - name: ruin gate, effective: 260, strength: 24, x: 6, z: 311,  color: #878C96FF
 
 bosses:
-  - name: Ruin Marshal, power: 446282, x: 0, z: 422,  color: #AAD1EAFF
-  - name: The Long Scar, power: 898515, x: 0, z: 470,  color: #C778DDFF
+  - name: Ruin Marshal, power: 900000, x: 0, z: 422,  color: #AAD1EAFF
+  - name: The Long Scar, power: 900000, x: 0, z: 470,  color: #C778DDFF
   - name: Breakline Titan, power: 900000, x: 0, z: 518,  model: assets/bigbot.obj,  color: #96878CFF, rank: ultra
-  - name: Lieutenant, power: 16149, x: 4, z: 211, rank: mini, unit: knight
+  - name: Lieutenant, power: 96094, x: 4, z: 211, rank: mini, unit: knight
 
 emplacements:
-  - kind: tower, x: -10, z: 130, health: 1, power: 18
-  - kind: tower, x: 10, z: 311, health: 1, power: 18
+  - kind: tower, x: -10, z: 130, health: 1, power: 25
+  - kind: tower, x: 10, z: 311, health: 1, power: 25

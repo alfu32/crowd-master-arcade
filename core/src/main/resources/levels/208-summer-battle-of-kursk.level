@@ -16,81 +16,81 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 52, width: 8, unit: gunner
-  - op: plus, param: strike, val: 2, x: 4, z: 52, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 86, width: 8, unit: air
-  - op: plus, param: strike, val: 2, x: 4, z: 86, width: 8
-  - op: div, param: firepower, val: 2, x: -4, z: 120, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 120, width: 8, weapon: multishot
-  - op: plus, param: firepower, val: 1, x: -4, z: 154, width: 8
-  - op: plus, param: medic, val: 1, x: 4, z: 154, width: 8
-  - op: plus, param: unit, val: 2, x: -4, z: 188, width: 8, unit: champion
-  - op: plus, param: bulletpower, val: 4, x: 4, z: 188, width: 8
-  - op: plus, param: soldierlife, val: 4, x: -5, z: 222, width: 5.5
-  - op: minus, param: soldierlife, val: 3, x: 0, z: 222, width: 5.5
-  - op: div, param: manpower, val: 2, x: 5, z: 222, width: 5.5
-  - op: plus, param: unit, val: 2, x: -4, z: 256, width: 8, unit: gunner
-  - op: plus, param: firepower, val: 1, x: 4, z: 256, width: 8
-  - op: plus, param: strike, val: 2, x: -4, z: 290, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 290, width: 8
-  - op: plus, param: strike, val: 2, x: -4, z: 324, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 324, width: 8
-  - op: div, param: manpower, val: 2, x: -5, z: 358, width: 5.5
-  - op: div, param: firepower, val: 2, x: 0, z: 358, width: 5.5
-  - op: div, param: manpower, val: 2, x: 5, z: 358, width: 5.5
-  - op: plus, param: strike, val: 2, x: -4, z: 392, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 392, width: 8, unit: gunner
-  - op: plus, param: manpower, val: 40, x: -4, z: 426, width: 8
-  - op: plus, param: priest, val: 1, x: 4, z: 426, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 460, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 460, width: 8
-  - op: plus, param: manpower, val: 10, x: -4, z: 494, width: 8
-  - op: plus, param: manpower, val: 10, x: 4, z: 494, width: 8
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: unit, val: 3, x: -6, z: 52, unit: gunner
+  - op: plus, param: strike, val: 2, x: 6, z: 52
+  - op: plus, param: unit, val: 3, x: -6, z: 86, unit: air
+  - op: plus, param: strike, val: 2, x: 6, z: 86
+  - op: div, param: firepower, val: 2, x: -6, z: 120
+  - op: plus, param: weapon, val: 1, x: 6, z: 120, weapon: multishot
+  - op: plus, param: firepower, val: 1, x: -6, z: 154
+  - op: plus, param: medic, val: 1, x: 6, z: 154
+  - op: plus, param: unit, val: 2, x: -6, z: 188, unit: champion
+  - op: plus, param: bulletpower, val: 4, x: 6, z: 188
+  - op: plus, param: soldierlife, val: 4, x: -6, z: 222
+  - op: minus, param: soldierlife, val: 3, x: 0, z: 222
+  - op: div, param: manpower, val: 2, x: 6, z: 222
+  - op: plus, param: unit, val: 2, x: -6, z: 256, unit: gunner
+  - op: plus, param: firepower, val: 1, x: 6, z: 256
+  - op: plus, param: strike, val: 2, x: -6, z: 290
+  - op: times, param: manpower, val: 2, x: 6, z: 290
+  - op: plus, param: strike, val: 2, x: -6, z: 324
+  - op: plus, param: manpower, val: 30, x: 6, z: 324
+  - op: div, param: manpower, val: 2, x: -6, z: 358
+  - op: div, param: firepower, val: 2, x: 0, z: 358
+  - op: div, param: manpower, val: 2, x: 6, z: 358
+  - op: plus, param: strike, val: 2, x: -6, z: 392
+  - op: plus, param: unit, val: 3, x: 6, z: 392, unit: gunner
+  - op: plus, param: manpower, val: 40, x: -6, z: 426
+  - op: plus, param: priest, val: 1, x: 6, z: 426
+  - op: plus, param: manpower, val: 30, x: -6, z: 460
+  - op: div, param: manpower, val: 2, x: 6, z: 460
+  - op: plus, param: manpower, val: 10, x: -6, z: 494
+  - op: plus, param: manpower, val: 10, x: 6, z: 494
 
 enemy_brigades:
-  - name: wheatfield line, effective: 34, strength: 20, x: -2, z: 31, unit: bazooka_team, color: #D35400FF
-  - name: wheatfield wedge, effective: 37, strength: 20, x: 0, z: 65, unit: infantry, color: #8E44ADFF, shape: wedge
-  - name: wheatfield left column, effective: 23, strength: 20, x: -5, z: 99, unit: bazooka_team, color: #8E44ADFF, shape: column
-  - name: wheatfield right column, effective: 23, strength: 20, x: 5, z: 101, unit: bazooka_team, color: #8E44ADFF, shape: column
-  - name: wheatfield chargers, effective: 23, strength: 20, x: 4, z: 139, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: wheatfield chargers, effective: 24, strength: 20, x: 2, z: 173, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: wheatfield van, effective: 26, strength: 20, x: -4, z: 178, unit: bazooka_team, color: #B03A5BFF
-  - name: wheatfield rear, effective: 26, strength: 20, x: 4, z: 189, unit: infantry, color: #C0392BFF
-  - name: wheatfield wedge, effective: 46, strength: 20, x: 4, z: 201, unit: infantry, color: #D35400FF, shape: wedge
-  - name: wheatfield wedge, effective: 42, strength: 20, x: 0, z: 212, unit: bazooka_team, color: #C0392BFF, shape: wedge
-  - name: wheatfield left column, effective: 30, strength: 20, x: -5, z: 235, unit: bazooka_team, color: #B03A5BFF, shape: column
-  - name: wheatfield right column, effective: 30, strength: 20, x: 5, z: 237, unit: bazooka_team, color: #C0392BFF, shape: column
-  - name: wheatfield left column, effective: 31, strength: 20, x: -5, z: 269, unit: bazooka_team, color: #7D3C98FF, shape: column
-  - name: wheatfield right column, effective: 31, strength: 20, x: 5, z: 271, unit: bazooka_team, color: #C0392BFF, shape: column
-  - name: wheatfield chargers, effective: 30, strength: 20, x: 4, z: 309, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2
-  - name: wheatfield line, effective: 57, strength: 20, x: 4, z: 337, unit: bazooka_team, color: #C0392BFF
-  - name: wheatfield skirmishers, effective: 39, strength: 20, x: 0, z: 348, unit: infantry, color: #C0392BFF, shape: loose
-  - name: wheatfield left column, effective: 36, strength: 20, x: -5, z: 371, unit: infantry, color: #D35400FF, shape: column
-  - name: wheatfield right column, effective: 36, strength: 20, x: 5, z: 373, unit: infantry, color: #8E44ADFF, shape: column
-  - name: wheatfield chargers, effective: 35, strength: 20, x: 2, z: 411, unit: scout_car@modern, color: #C0392BFF, shape: wedge, charge: 3
-  - name: wheatfield chargers, effective: 36, strength: 20, x: 2, z: 445, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: wheatfield skirmishers, effective: 54, strength: 20, x: 0, z: 473, unit: bazooka_team, color: #A93226FF, shape: loose
-  - name: wheatfield wedge, effective: 54, strength: 20, x: 0, z: 484, unit: bazooka_team, color: #D35400FF, shape: wedge
-  - name: wheatfield skirmishers, effective: 56, strength: 20, x: 0, z: 507, unit: infantry, color: #A93226FF, shape: loose
-  - name: wheatfield household guard, effective: 104, strength: 20, x: 0, z: 534, unit: bazooka_team, color: #8E44ADFF
+  - name: wheatfield line, effective: 121, strength: 20, x: -2, z: 31, unit: bazooka_team, color: #D35400FF
+  - name: wheatfield wedge, effective: 132, strength: 20, x: 0, z: 65, unit: infantry, color: #8E44ADFF, shape: wedge
+  - name: wheatfield left column, effective: 82, strength: 20, x: -5, z: 99, unit: bazooka_team, color: #8E44ADFF, shape: column
+  - name: wheatfield right column, effective: 82, strength: 20, x: 5, z: 101, unit: bazooka_team, color: #8E44ADFF, shape: column
+  - name: wheatfield chargers, effective: 82, strength: 20, x: 4, z: 139, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: wheatfield chargers, effective: 85, strength: 20, x: 2, z: 173, unit: scout_car@modern, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: wheatfield van, effective: 92, strength: 20, x: -4, z: 178, unit: bazooka_team, color: #B03A5BFF
+  - name: wheatfield rear, effective: 92, strength: 20, x: 4, z: 189, unit: infantry, color: #C0392BFF
+  - name: wheatfield wedge, effective: 164, strength: 20, x: 4, z: 201, unit: infantry, color: #D35400FF, shape: wedge
+  - name: wheatfield wedge, effective: 149, strength: 20, x: 0, z: 212, unit: bazooka_team, color: #C0392BFF, shape: wedge
+  - name: wheatfield left column, effective: 107, strength: 20, x: -5, z: 235, unit: bazooka_team, color: #B03A5BFF, shape: column
+  - name: wheatfield right column, effective: 107, strength: 20, x: 5, z: 237, unit: bazooka_team, color: #C0392BFF, shape: column
+  - name: wheatfield left column, effective: 110, strength: 20, x: -5, z: 269, unit: bazooka_team, color: #7D3C98FF, shape: column
+  - name: wheatfield right column, effective: 110, strength: 20, x: 5, z: 271, unit: bazooka_team, color: #C0392BFF, shape: column
+  - name: wheatfield chargers, effective: 107, strength: 20, x: 4, z: 309, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2
+  - name: wheatfield line, effective: 203, strength: 20, x: 4, z: 337, unit: bazooka_team, color: #C0392BFF
+  - name: wheatfield skirmishers, effective: 139, strength: 20, x: 0, z: 348, unit: infantry, color: #C0392BFF, shape: loose
+  - name: wheatfield left column, effective: 128, strength: 20, x: -5, z: 371, unit: infantry, color: #D35400FF, shape: column
+  - name: wheatfield right column, effective: 128, strength: 20, x: 5, z: 373, unit: infantry, color: #8E44ADFF, shape: column
+  - name: wheatfield chargers, effective: 124, strength: 20, x: 2, z: 411, unit: scout_car@modern, color: #C0392BFF, shape: wedge, charge: 3
+  - name: wheatfield chargers, effective: 128, strength: 20, x: 2, z: 445, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: wheatfield skirmishers, effective: 192, strength: 20, x: 0, z: 473, unit: bazooka_team, color: #A93226FF, shape: loose
+  - name: wheatfield wedge, effective: 192, strength: 20, x: 0, z: 484, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: wheatfield skirmishers, effective: 199, strength: 20, x: 0, z: 507, unit: infantry, color: #A93226FF, shape: loose
+  - name: wheatfield household guard, effective: 260, strength: 20, x: 0, z: 534, unit: bazooka_team, color: #8E44ADFF
 
 bosses:
-  - name: Wheatfield Lieutenant, power: 2795, x: -4, z: 146, rank: mini, unit: scout_car@modern
-  - name: Wheatfield Lieutenant, power: 3209, x: 4, z: 214, rank: mini, unit: scout_car@modern
-  - name: Wheatfield Lieutenant, power: 3624, x: 0, z: 282, rank: mini, unit: tank
-  - name: Wheatfield Champion, power: 8077, x: -3, z: 286, rank: big, unit: tank
-  - name: Wheatfield Lieutenant, power: 4038, x: 4, z: 350, rank: mini, unit: scout_car@modern
-  - name: Wheatfield Lieutenant, power: 4452, x: -4, z: 418, rank: mini, unit: tank
-  - name: Wheatfield Lieutenant, power: 4867, x: -4, z: 486, rank: mini, unit: tank
-  - name: The Iron Wedge, power: 13669, x: 0, z: 552, rank: ultra, unit: tank
+  - name: Wheatfield Lieutenant, power: 9940, x: -4, z: 146, rank: mini, unit: scout_car@modern
+  - name: Wheatfield Lieutenant, power: 11413, x: 4, z: 214, rank: mini, unit: scout_car@modern
+  - name: Wheatfield Lieutenant, power: 12889, x: 0, z: 282, rank: mini, unit: tank
+  - name: Wheatfield Champion, power: 28726, x: -3, z: 286, rank: big, unit: tank
+  - name: Wheatfield Lieutenant, power: 14361, x: 4, z: 350, rank: mini, unit: scout_car@modern
+  - name: Wheatfield Lieutenant, power: 15833, x: -4, z: 418, rank: mini, unit: tank
+  - name: Wheatfield Lieutenant, power: 17309, x: -4, z: 486, rank: mini, unit: tank
+  - name: The Iron Wedge, power: 48613, x: 0, z: 552, rank: ultra, unit: tank
 
 emplacements:
-  - kind: tower, x: 10, z: 106, health: 1, power: 17
-  - kind: tower, x: -10, z: 140, health: 1, power: 17
-  - kind: air_defence, x: 10, z: 174, health: 1, power: 20
-  - kind: tower, x: -10, z: 276, health: 1, power: 17
-  - kind: redoubt, x: -10, z: 344, health: 2, power: 22
-  - kind: air_defence, x: 10, z: 378, health: 1, power: 20
-  - kind: redoubt, x: -10, z: 480, health: 2, power: 22
+  - kind: tower, x: 10, z: 106, health: 1, power: 24
+  - kind: tower, x: -10, z: 140, health: 1, power: 24
+  - kind: air_defence, x: 10, z: 174, health: 1, power: 28
+  - kind: tower, x: -10, z: 276, health: 1, power: 24
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 31
+  - kind: air_defence, x: 10, z: 378, health: 1, power: 28
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 31

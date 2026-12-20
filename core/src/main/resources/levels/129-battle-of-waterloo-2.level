@@ -16,35 +16,35 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: plus, param: soldierlife, val: 4, x: -5, z: 52, width: 5.5
-  - op: div, param: firepower, val: 2, x: 0, z: 52, width: 5.5
-  - op: minus, param: manpower, val: 20, x: 5, z: 52, width: 5.5
-  - op: plus, param: bulletpower, val: 4, x: -4, z: 86, width: 8
-  - op: div, param: firepower, val: 2, x: 4, z: 86, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 120, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 120, width: 8
-  - op: plus, param: bulletpower, val: 3, x: -4, z: 154, width: 8
-  - op: plus, param: supply, val: 1, x: 4, z: 154, width: 8
-  - op: plus, param: soldierlife, val: 6, x: -4, z: 188, width: 8
-  - op: plus, param: priest, val: 1, x: 4, z: 188, width: 8
-  - op: plus, param: medic, val: 1, x: -4, z: 222, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 222, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 256, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 256, width: 8
-  - op: div, param: firepower, val: 2, x: -5, z: 290, width: 5.5
-  - op: times, param: manpower, val: 2, x: 0, z: 290, width: 5.5
-  - op: div, param: firepower, val: 2, x: 5, z: 290, width: 5.5
-  - op: minus, param: manpower, val: 20, x: -4, z: 324, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 324, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 358, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 358, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 392, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 392, width: 8
-  - op: plus, param: supply, val: 1, x: -5, z: 426, width: 5.5
-  - op: plus, param: medic, val: 1, x: 0, z: 426, width: 5.5
-  - op: times, param: manpower, val: 2, x: 5, z: 426, width: 5.5
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: plus, param: soldierlife, val: 4, x: -6, z: 52
+  - op: div, param: firepower, val: 2, x: 0, z: 52
+  - op: minus, param: manpower, val: 20, x: 6, z: 52
+  - op: plus, param: bulletpower, val: 4, x: -6, z: 86
+  - op: div, param: firepower, val: 2, x: 6, z: 86
+  - op: plus, param: strike, val: 1, x: -6, z: 120
+  - op: plus, param: manpower, val: 30, x: 6, z: 120
+  - op: plus, param: bulletpower, val: 3, x: -6, z: 154
+  - op: plus, param: supply, val: 1, x: 6, z: 154
+  - op: plus, param: soldierlife, val: 6, x: -6, z: 188
+  - op: plus, param: priest, val: 1, x: 6, z: 188
+  - op: plus, param: medic, val: 1, x: -6, z: 222
+  - op: plus, param: manpower, val: 14, x: 6, z: 222
+  - op: div, param: manpower, val: 2, x: -3.5, z: 256
+  - op: div, param: manpower, val: 2, x: 3.5, z: 256
+  - op: div, param: firepower, val: 2, x: -6, z: 290
+  - op: times, param: manpower, val: 2, x: 0, z: 290
+  - op: div, param: firepower, val: 2, x: 6, z: 290
+  - op: minus, param: manpower, val: 20, x: -6, z: 324
+  - op: plus, param: manpower, val: 14, x: 6, z: 324
+  - op: times, param: manpower, val: 2, x: -6, z: 358
+  - op: plus, param: strike, val: 1, x: 6, z: 358
+  - op: plus, param: strike, val: 1, x: -6, z: 392
+  - op: plus, param: manpower, val: 30, x: 6, z: 392
+  - op: plus, param: supply, val: 1, x: -6, z: 426
+  - op: plus, param: medic, val: 1, x: 0, z: 426
+  - op: times, param: manpower, val: 2, x: 6, z: 426
 
 enemy_brigades:
   - name: imperial line, effective: 43, strength: 15, x: 2, z: 31, unit: light_infantry@enlightenment, color: #C0392BFF
@@ -71,11 +71,11 @@ enemy_brigades:
   - name: imperial household guard, effective: 134, strength: 15, x: 0, z: 466, unit: light_infantry@enlightenment, color: #8E44ADFF
 
 bosses:
-  - name: Imperial Lieutenant, power: 2919, x: 0, z: 146, rank: mini, unit: lancer
-  - name: Imperial Champion, power: 8154, x: 3, z: 252, rank: big, unit: cannon
-  - name: Imperial Lieutenant, power: 3884, x: 4, z: 282, rank: mini, unit: lancer
-  - name: Imperial Lieutenant, power: 4850, x: 0, z: 418, rank: mini, unit: lancer
-  - name: The Old Guard, power: 16939, x: 0, z: 484, rank: ultra, unit: cannon
+  - name: Imperial Lieutenant, power: 2929, x: 0, z: 146, rank: mini, unit: lancer
+  - name: Imperial Champion, power: 8181, x: 3, z: 252, rank: big, unit: cannon
+  - name: Imperial Lieutenant, power: 3897, x: 4, z: 282, rank: mini, unit: lancer
+  - name: Imperial Lieutenant, power: 4866, x: 0, z: 418, rank: mini, unit: lancer
+  - name: The Old Guard, power: 16995, x: 0, z: 484, rank: ultra, unit: cannon
 
 emplacements:
   - kind: tower, x: -10, z: 208, health: 1, power: 18

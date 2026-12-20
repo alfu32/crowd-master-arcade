@@ -18,66 +18,66 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 52, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 52, width: 8
-  - op: minus, param: manpower, val: 14, x: -5, z: 86, width: 5.5
-  - op: plus, param: manpower, val: 14, x: 0, z: 86, width: 5.5
-  - op: minus, param: bulletpower, val: 3, x: 5, z: 86, width: 5.5
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 120, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 120, width: 8, weapon: explosive
-  - op: plus, param: manpower, val: 10, x: -4, z: 154, width: 8
-  - op: plus, param: soldierlife, val: 6, x: 4, z: 154, width: 8
-  - op: div, param: firepower, val: 2, x: -4, z: 188, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 188, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 222, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 222, width: 8, weapon: pierce
-  - op: plus, param: strike, val: 1, x: -4, z: 256, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 256, width: 8
-  - op: plus, param: medic, val: 1, x: -4, z: 290, width: 8
-  - op: plus, param: soldierlife, val: 6, x: 4, z: 290, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 324, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 324, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 358, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 358, width: 8
-  - op: plus, param: bulletpower, val: 3, x: -4, z: 392, width: 8
-  - op: plus, param: manpower, val: 20, x: 4, z: 392, width: 8
-  - op: plus, param: supply, val: 1, x: -4, z: 426, width: 8
-  - op: plus, param: manpower, val: 10, x: 4, z: 426, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: plus, param: strike, val: 1, x: -6, z: 52
+  - op: plus, param: manpower, val: 30, x: 6, z: 52
+  - op: minus, param: manpower, val: 14, x: -6, z: 86
+  - op: plus, param: manpower, val: 14, x: 0, z: 86
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 86
+  - op: minus, param: soldierlife, val: 3, x: -6, z: 120
+  - op: plus, param: weapon, val: 1, x: 6, z: 120, weapon: explosive
+  - op: plus, param: manpower, val: 10, x: -6, z: 154
+  - op: plus, param: soldierlife, val: 6, x: 6, z: 154
+  - op: div, param: firepower, val: 2, x: -6, z: 188
+  - op: times, param: manpower, val: 2, x: 6, z: 188
+  - op: div, param: manpower, val: 2, x: -6, z: 222
+  - op: plus, param: weapon, val: 1, x: 6, z: 222, weapon: pierce
+  - op: plus, param: strike, val: 1, x: -6, z: 256
+  - op: times, param: manpower, val: 2, x: 6, z: 256
+  - op: plus, param: medic, val: 1, x: -6, z: 290
+  - op: plus, param: soldierlife, val: 6, x: 6, z: 290
+  - op: plus, param: strike, val: 1, x: -6, z: 324
+  - op: plus, param: manpower, val: 30, x: 6, z: 324
+  - op: plus, param: strike, val: 1, x: -6, z: 358
+  - op: plus, param: manpower, val: 30, x: 6, z: 358
+  - op: plus, param: bulletpower, val: 3, x: -6, z: 392
+  - op: plus, param: manpower, val: 20, x: 6, z: 392
+  - op: plus, param: supply, val: 1, x: -6, z: 426
+  - op: plus, param: manpower, val: 10, x: 6, z: 426
 
 enemy_brigades:
-  - name: western line, effective: 38, strength: 14, x: -2, z: 31, unit: arquebusier, color: #C0392BFF
-  - name: western wedge, effective: 42, strength: 14, x: 4, z: 65, unit: arquebusier, color: #A93226FF, shape: wedge
-  - name: western line, effective: 47, strength: 14, x: 0, z: 99, unit: arquebusier, color: #D35400FF
-  - name: western wedge, effective: 52, strength: 14, x: 4, z: 133, unit: arquebusier, color: #7D3C98FF, shape: wedge
-  - name: western chargers, effective: 31, strength: 14, x: -2, z: 173, unit: hussar, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: western left column, effective: 36, strength: 14, x: -5, z: 201, unit: arquebusier, color: #7D3C98FF, shape: column
-  - name: western right column, effective: 36, strength: 14, x: 5, z: 203, unit: arquebusier, color: #7D3C98FF, shape: column
-  - name: western wedge, effective: 66, strength: 14, x: -4, z: 235, unit: arquebusier, color: #A93226FF, shape: wedge
-  - name: western skirmishers, effective: 56, strength: 14, x: 0, z: 269, unit: arquebusier, color: #C0392BFF, shape: loose
-  - name: western skirmishers, effective: 61, strength: 14, x: 0, z: 303, unit: arquebusier, color: #A93226FF, shape: loose
-  - name: western chargers, effective: 33, strength: 14, x: 4, z: 320, unit: hussar, color: #C0392BFF, shape: wedge, charge: 2
-  - name: western skirmishers, effective: 64, strength: 14, x: 0, z: 337, unit: arquebusier, color: #C0392BFF, shape: loose
-  - name: western line, effective: 86, strength: 14, x: 2, z: 371, unit: arquebusier, color: #8E44ADFF
-  - name: western van, effective: 58, strength: 14, x: 4, z: 405, unit: arquebusier, color: #D35400FF
-  - name: western rear, effective: 58, strength: 14, x: -4, z: 416, unit: arquebusier, color: #C0392BFF
-  - name: western left column, effective: 41, strength: 14, x: -5, z: 416, unit: arquebusier, color: #A93226FF, shape: column
-  - name: western right column, effective: 41, strength: 14, x: 5, z: 418, unit: arquebusier, color: #8E44ADFF, shape: column
-  - name: western van, effective: 61, strength: 14, x: -4, z: 439, unit: arquebusier, color: #8E44ADFF
-  - name: western rear, effective: 61, strength: 14, x: 4, z: 450, unit: arquebusier, color: #8E44ADFF
-  - name: western household guard, effective: 116, strength: 14, x: 0, z: 466, unit: arquebusier, color: #D35400FF
+  - name: western line, effective: 41, strength: 14, x: -2, z: 31, unit: arquebusier, color: #C0392BFF
+  - name: western wedge, effective: 45, strength: 14, x: 4, z: 65, unit: arquebusier, color: #A93226FF, shape: wedge
+  - name: western line, effective: 50, strength: 14, x: 0, z: 99, unit: arquebusier, color: #D35400FF
+  - name: western wedge, effective: 56, strength: 14, x: 4, z: 133, unit: arquebusier, color: #7D3C98FF, shape: wedge
+  - name: western chargers, effective: 33, strength: 14, x: -2, z: 173, unit: hussar, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: western left column, effective: 38, strength: 14, x: -5, z: 201, unit: arquebusier, color: #7D3C98FF, shape: column
+  - name: western right column, effective: 38, strength: 14, x: 5, z: 203, unit: arquebusier, color: #7D3C98FF, shape: column
+  - name: western wedge, effective: 70, strength: 14, x: -4, z: 235, unit: arquebusier, color: #A93226FF, shape: wedge
+  - name: western skirmishers, effective: 60, strength: 14, x: 0, z: 269, unit: arquebusier, color: #C0392BFF, shape: loose
+  - name: western skirmishers, effective: 65, strength: 14, x: 0, z: 303, unit: arquebusier, color: #A93226FF, shape: loose
+  - name: western chargers, effective: 35, strength: 14, x: 4, z: 320, unit: hussar, color: #C0392BFF, shape: wedge, charge: 2
+  - name: western skirmishers, effective: 68, strength: 14, x: 0, z: 337, unit: arquebusier, color: #C0392BFF, shape: loose
+  - name: western line, effective: 92, strength: 14, x: 2, z: 371, unit: arquebusier, color: #8E44ADFF
+  - name: western van, effective: 62, strength: 14, x: 4, z: 405, unit: arquebusier, color: #D35400FF
+  - name: western rear, effective: 62, strength: 14, x: -4, z: 416, unit: arquebusier, color: #C0392BFF
+  - name: western left column, effective: 44, strength: 14, x: -5, z: 416, unit: arquebusier, color: #A93226FF, shape: column
+  - name: western right column, effective: 44, strength: 14, x: 5, z: 418, unit: arquebusier, color: #8E44ADFF, shape: column
+  - name: western van, effective: 65, strength: 14, x: -4, z: 439, unit: arquebusier, color: #8E44ADFF
+  - name: western rear, effective: 65, strength: 14, x: 4, z: 450, unit: arquebusier, color: #8E44ADFF
+  - name: western household guard, effective: 124, strength: 14, x: 0, z: 466, unit: arquebusier, color: #D35400FF
 
 bosses:
-  - name: Western Lieutenant, power: 2329, x: -4, z: 146, rank: mini, unit: cuirassier
-  - name: Western Lieutenant, power: 2714, x: 0, z: 214, rank: mini, unit: cuirassier
-  - name: Western Champion, power: 6506, x: -3, z: 252, rank: big, unit: bombard
-  - name: Western Lieutenant, power: 3098, x: 4, z: 282, rank: mini, unit: cuirassier
-  - name: Western Lieutenant, power: 3484, x: 0, z: 350, rank: mini, unit: cuirassier
-  - name: Western Lieutenant, power: 3869, x: 4, z: 418, rank: mini, unit: cuirassier
-  - name: The Daimyo, power: 16015, x: 0, z: 484, rank: ultra, unit: bombard
+  - name: Western Lieutenant, power: 2486, x: -4, z: 146, rank: mini, unit: cuirassier
+  - name: Western Lieutenant, power: 2897, x: 0, z: 214, rank: mini, unit: cuirassier
+  - name: Western Champion, power: 6945, x: -3, z: 252, rank: big, unit: bombard
+  - name: Western Lieutenant, power: 3307, x: 4, z: 282, rank: mini, unit: cuirassier
+  - name: Western Lieutenant, power: 3719, x: 0, z: 350, rank: mini, unit: cuirassier
+  - name: Western Lieutenant, power: 4130, x: 4, z: 418, rank: mini, unit: cuirassier
+  - name: The Daimyo, power: 17096, x: 0, z: 484, rank: ultra, unit: bombard
 
 emplacements:
-  - kind: tower, x: 10, z: 106, health: 1, power: 18
-  - kind: tower, x: -10, z: 344, health: 1, power: 18
-  - kind: redoubt, x: -10, z: 412, health: 2, power: 25
+  - kind: tower, x: 10, z: 106, health: 1, power: 19
+  - kind: tower, x: -10, z: 344, health: 1, power: 19
+  - kind: redoubt, x: -10, z: 412, health: 2, power: 27

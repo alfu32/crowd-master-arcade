@@ -66,11 +66,11 @@ enemy_brigades:
   - name: final shield, effective: 260, strength: 22, x: -4, z: 330,  color: #3C2733FF
 
 bosses:
-  - name: Marshal Ferrum, power: 246278, x: 0, z: 417,  color: #95C2DDFF
-  - name: Duchess Vanta, power: 415025, x: 0, z: 465,  color: #CC72DFFF
-  - name: The Gate Engine, power: 752517, x: 0, z: 513,  color: #8A7A7BFF
+  - name: Marshal Ferrum, power: 900000, x: 0, z: 417,  color: #95C2DDFF
+  - name: Duchess Vanta, power: 900000, x: 0, z: 465,  color: #CC72DFFF
+  - name: The Gate Engine, power: 900000, x: 0, z: 513,  color: #8A7A7BFF
   - name: Iron Crown, power: 900000, x: 0, z: 561,  model: assets/clown-head.obj,  color: #588098FF, rank: ultra
-  - name: Lieutenant, power: 4520, x: 0, z: 208, rank: mini, unit: scout
+  - name: Lieutenant, power: 20614, x: 0, z: 208, rank: mini, unit: scout
 
 emplacements:
-  - kind: tower, x: -10, z: 218, health: 1, power: 15
+  - kind: tower, x: -10, z: 218, health: 1, power: 21

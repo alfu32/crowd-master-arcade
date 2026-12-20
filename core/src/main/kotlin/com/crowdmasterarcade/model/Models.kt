@@ -105,9 +105,7 @@ data class Card(
     var position: Vector3,
     var speed: Float,
     var active: Boolean,
-    val variant: String? = null,
-    /** Half the width of a gate wall; 0 for a gate that stands on its own. */
-    val halfWidth: Float = 0f
+    val variant: String? = null
 )
 
 data class Projectile(

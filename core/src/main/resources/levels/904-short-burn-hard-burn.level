@@ -60,9 +60,9 @@ enemy_brigades:
   - name: final flame, effective: 260, strength: 24, x: 4, z: 191,  color: #9C46F3FF
 
 bosses:
-  - name: Captain Flashpoint, power: 374954, x: 0, z: 287,  color: #F39C46FF
+  - name: Captain Flashpoint, power: 900000, x: 0, z: 287,  color: #F39C46FF
   - name: The Furnace Duke, power: 900000, x: 0, z: 335,  model: assets/clown-head.obj,  color: #3D2EA9FF, rank: ultra
-  - name: Lieutenant, power: 6691, x: 4, z: 143, rank: mini, unit: scout
+  - name: Lieutenant, power: 32582, x: 4, z: 143, rank: mini, unit: scout
 
 emplacements:
-  - kind: tower, x: -10, z: 153, health: 1, power: 17
+  - kind: tower, x: -10, z: 153, health: 1, power: 24

@@ -57,9 +57,9 @@ enemy_brigades:
   - name: ridge seal, effective: 260, strength: 22, x: -6, z: 285,  color: #72DFCCFF
 
 bosses:
-  - name: Needle Baron, power: 552877, x: 0, z: 414,  color: #95C2DDFF
+  - name: Needle Baron, power: 900000, x: 0, z: 414,  color: #95C2DDFF
   - name: Ridge Suture, power: 900000, x: 0, z: 462,  model: assets/clown-head.obj,  color: #CC72DFFF, rank: ultra
-  - name: Lieutenant, power: 13151, x: 0, z: 207, rank: mini, unit: knight
+  - name: Lieutenant, power: 74193, x: 0, z: 207, rank: mini, unit: knight
 
 emplacements:
-  - kind: tower, x: -10, z: 217, health: 1, power: 18
+  - kind: tower, x: -10, z: 217, health: 1, power: 25

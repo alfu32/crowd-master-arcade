@@ -62,11 +62,11 @@ enemy_brigades:
   - name: ridge crown, effective: 260, strength: 24, x: -4, z: 280,  color: #7A7B8AFF
 
 bosses:
-  - name: Ridge Captain, power: 147300, x: 0, z: 362,  color: #95C2DDFF
-  - name: The Relentless, power: 298328, x: 0, z: 410,  color: #CC72DFFF
-  - name: Summit Breaker, power: 807351, x: 0, z: 458,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 6133, x: 0, z: 181, rank: mini, unit: cuirassier
+  - name: Ridge Captain, power: 217860, x: 0, z: 362,  color: #95C2DDFF
+  - name: The Relentless, power: 441234, x: 0, z: 410,  color: #CC72DFFF
+  - name: Summit Breaker, power: 900000, x: 0, z: 458,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
+  - name: Lieutenant, power: 9071, x: 0, z: 181, rank: mini, unit: cuirassier
 
 emplacements:
-  - kind: tower, x: -10, z: 115, health: 1, power: 18
-  - kind: tower, x: 10, z: 266, health: 1, power: 18
+  - kind: tower, x: -10, z: 115, health: 1, power: 25
+  - kind: tower, x: 10, z: 266, health: 1, power: 25

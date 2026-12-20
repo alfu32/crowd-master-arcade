@@ -68,12 +68,12 @@ bosses:
   - name: Gravity Well Vanguard, power: 900000, x: -5, z: 514, color: #FFE66DFF
   - name: Gravity Well Engine, power: 900000, x: 5, z: 552, model: assets/bigbot.obj, color: #5CE1E6FF
   - name: The Event Horizon, power: 900000, x: 0, z: 590, model: assets/clown-head.obj, color: #A8FF60FF, rank: ultra
-  - name: Lieutenant, power: 89520, x: 0, z: 171, rank: mini, unit: grav_skimmer
-  - name: Lieutenant, power: 89520, x: 4, z: 342, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 900000, x: 0, z: 171, rank: mini, unit: grav_skimmer
+  - name: Lieutenant, power: 900000, x: 4, z: 342, rank: mini, unit: grav_skimmer
 
 emplacements:
-  - kind: tower, x: -10, z: 85, health: 1, power: 27
-  - kind: tower, x: 10, z: 176, health: 1, power: 27
-  - kind: air_defence, x: -10, z: 267, health: 1, power: 31
-  - kind: tower, x: 10, z: 357, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 448, health: 2, power: 34
+  - kind: tower, x: -10, z: 85, health: 1, power: 38
+  - kind: tower, x: 10, z: 176, health: 1, power: 38
+  - kind: air_defence, x: -10, z: 267, health: 1, power: 43
+  - kind: tower, x: 10, z: 357, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 448, health: 2, power: 48

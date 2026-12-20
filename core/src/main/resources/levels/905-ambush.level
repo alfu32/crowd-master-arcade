@@ -64,10 +64,10 @@ enemy_brigades:
   - name: no escape line, effective: 260, strength: 24, x: 0, z: 341,  color: #8B5337FF
 
 bosses:
-  - name: Lady Snare, power: 381820, x: 0, z: 415,  color: #99D454FF
-  - name: Baron Crossfire, power: 542587, x: 0, z: 463,  color: #C666DAFF
+  - name: Lady Snare, power: 900000, x: 0, z: 415,  color: #99D454FF
+  - name: Baron Crossfire, power: 900000, x: 0, z: 463,  color: #C666DAFF
   - name: The Netmaker, power: 900000, x: 0, z: 511,  model: assets/bigbot.obj,  color: #307655FF, rank: ultra
-  - name: Lieutenant, power: 7862, x: 0, z: 207, rank: mini, unit: cataphract
+  - name: Lieutenant, power: 39498, x: 0, z: 207, rank: mini, unit: cataphract
 
 emplacements:
-  - kind: tower, x: -10, z: 217, health: 1, power: 17
+  - kind: tower, x: -10, z: 217, health: 1, power: 24

@@ -16,89 +16,89 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: manpower, val: 30, x: -5, z: 52, width: 5.5
-  - op: plus, param: firepower, val: 1, x: 0, z: 52, width: 5.5
-  - op: plus, param: unit, val: 3, x: 5, z: 52, width: 5.5, unit: siege
-  - op: plus, param: strike, val: 2, x: -4, z: 86, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 86, width: 8
-  - op: plus, param: priest, val: 1, x: -4, z: 120, width: 8
-  - op: plus, param: supply, val: 1, x: 4, z: 120, width: 8
-  - op: plus, param: supply, val: 1, x: -4, z: 154, width: 8
-  - op: plus, param: priest, val: 1, x: 4, z: 154, width: 8
-  - op: plus, param: soldierlife, val: 6, x: -5, z: 188, width: 5.5
-  - op: plus, param: medic, val: 1, x: 0, z: 188, width: 5.5
-  - op: minus, param: soldierlife, val: 3, x: 5, z: 188, width: 5.5
-  - op: minus, param: manpower, val: 14, x: -4, z: 222, width: 8
-  - op: minus, param: manpower, val: 8, x: 4, z: 222, width: 8
-  - op: minus, param: manpower, val: 14, x: -4, z: 256, width: 8
-  - op: plus, param: medic, val: 1, x: 4, z: 256, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 290, width: 8, unit: siege
-  - op: plus, param: strike, val: 2, x: 4, z: 290, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 324, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 324, width: 8, weapon: explosive
-  - op: plus, param: manpower, val: 40, x: -4, z: 358, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 358, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 392, width: 8, unit: siege
-  - op: plus, param: strike, val: 2, x: 4, z: 392, width: 8
-  - op: div, param: firepower, val: 2, x: -4, z: 426, width: 8
-  - op: div, param: firepower, val: 2, x: 4, z: 426, width: 8
-  - op: plus, param: manpower, val: 25, x: -4, z: 460, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 460, width: 8
-  - op: plus, param: manpower, val: 10, x: -4, z: 494, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 494, width: 8
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: manpower, val: 30, x: -6, z: 52
+  - op: plus, param: firepower, val: 1, x: 0, z: 52
+  - op: plus, param: unit, val: 3, x: 6, z: 52, unit: siege
+  - op: plus, param: strike, val: 2, x: -6, z: 86
+  - op: plus, param: manpower, val: 30, x: 6, z: 86
+  - op: plus, param: priest, val: 1, x: -6, z: 120
+  - op: plus, param: supply, val: 1, x: 6, z: 120
+  - op: plus, param: supply, val: 1, x: -6, z: 154
+  - op: plus, param: priest, val: 1, x: 6, z: 154
+  - op: plus, param: soldierlife, val: 6, x: -6, z: 188
+  - op: plus, param: medic, val: 1, x: 0, z: 188
+  - op: minus, param: soldierlife, val: 3, x: 6, z: 188
+  - op: minus, param: manpower, val: 14, x: -3.5, z: 222
+  - op: minus, param: manpower, val: 8, x: 3.5, z: 222
+  - op: minus, param: manpower, val: 14, x: -6, z: 256
+  - op: plus, param: medic, val: 1, x: 6, z: 256
+  - op: plus, param: unit, val: 3, x: -6, z: 290, unit: siege
+  - op: plus, param: strike, val: 2, x: 6, z: 290
+  - op: minus, param: bulletpower, val: 3, x: -6, z: 324
+  - op: plus, param: weapon, val: 1, x: 6, z: 324, weapon: explosive
+  - op: plus, param: manpower, val: 40, x: -6, z: 358
+  - op: div, param: manpower, val: 2, x: 6, z: 358
+  - op: plus, param: unit, val: 3, x: -6, z: 392, unit: siege
+  - op: plus, param: strike, val: 2, x: 6, z: 392
+  - op: div, param: firepower, val: 2, x: -3.5, z: 426
+  - op: div, param: firepower, val: 2, x: 3.5, z: 426
+  - op: plus, param: manpower, val: 25, x: -6, z: 460
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 460
+  - op: plus, param: manpower, val: 10, x: -6, z: 494
+  - op: plus, param: firepower, val: 1, x: 6, z: 494
 
 enemy_brigades:
-  - name: frozen front line, effective: 48, strength: 17, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
-  - name: frozen front chargers, effective: 28, strength: 17, x: 4, z: 71, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: frozen front left column, effective: 35, strength: 17, x: -5, z: 99, unit: infantry, color: #D35400FF, shape: column
-  - name: frozen front right column, effective: 35, strength: 17, x: 5, z: 101, unit: infantry, color: #8E44ADFF, shape: column
-  - name: frozen front van, effective: 40, strength: 17, x: -2, z: 133, unit: infantry, color: #7D3C98FF
-  - name: frozen front rear, effective: 40, strength: 17, x: 2, z: 144, unit: infantry, color: #A93226FF
-  - name: frozen front skirmishers, effective: 44, strength: 17, x: 0, z: 144, unit: infantry, color: #C0392BFF, shape: loose
-  - name: frozen front line, effective: 66, strength: 17, x: 2, z: 167, unit: infantry, color: #D35400FF
-  - name: frozen front line, effective: 71, strength: 17, x: 4, z: 201, unit: bazooka_team, color: #8E44ADFF
-  - name: frozen front chargers, effective: 33, strength: 17, x: -4, z: 218, unit: scout_car@modern, color: #B03A5BFF, shape: wedge, charge: 2
-  - name: frozen front left column, effective: 44, strength: 17, x: -5, z: 235, unit: infantry, color: #D35400FF, shape: column
-  - name: frozen front right column, effective: 44, strength: 17, x: 5, z: 237, unit: infantry, color: #C0392BFF, shape: column
-  - name: frozen front van, effective: 42, strength: 17, x: -2, z: 246, unit: bazooka_team, color: #B03A5BFF
-  - name: frozen front rear, effective: 42, strength: 17, x: 2, z: 257, unit: bazooka_team, color: #7D3C98FF
-  - name: frozen front left column, effective: 48, strength: 17, x: -5, z: 269, unit: infantry, color: #7D3C98FF, shape: column
-  - name: frozen front right column, effective: 48, strength: 17, x: 5, z: 271, unit: infantry, color: #A93226FF, shape: column
-  - name: frozen front skirmishers, effective: 53, strength: 17, x: 0, z: 280, unit: infantry, color: #C0392BFF, shape: loose
-  - name: frozen front left column, effective: 50, strength: 17, x: -5, z: 303, unit: bazooka_team, color: #7D3C98FF, shape: column
-  - name: frozen front right column, effective: 50, strength: 17, x: 5, z: 305, unit: bazooka_team, color: #B03A5BFF, shape: column
-  - name: frozen front chargers, effective: 38, strength: 17, x: -4, z: 320, unit: scout_car@modern, color: #C0392BFF, shape: wedge, charge: 2
-  - name: frozen front left column, effective: 53, strength: 17, x: -5, z: 337, unit: infantry, color: #7D3C98FF, shape: column
-  - name: frozen front right column, effective: 53, strength: 17, x: 5, z: 339, unit: infantry, color: #A93226FF, shape: column
-  - name: frozen front van, effective: 46, strength: 17, x: 4, z: 348, unit: infantry, color: #B03A5BFF
-  - name: frozen front rear, effective: 46, strength: 17, x: -4, z: 359, unit: infantry, color: #D35400FF
-  - name: frozen front left column, effective: 54, strength: 17, x: -5, z: 371, unit: bazooka_team, color: #8E44ADFF, shape: column
-  - name: frozen front right column, effective: 54, strength: 17, x: 5, z: 373, unit: bazooka_team, color: #A93226FF, shape: column
-  - name: frozen front line, effective: 97, strength: 17, x: 2, z: 405, unit: bazooka_team, color: #7D3C98FF
-  - name: frozen front chargers, effective: 43, strength: 17, x: -4, z: 422, unit: scout_car@modern, color: #C0392BFF, shape: wedge, charge: 2
-  - name: frozen front left column, effective: 61, strength: 17, x: -5, z: 439, unit: infantry, color: #8E44ADFF, shape: column
-  - name: frozen front right column, effective: 61, strength: 17, x: 5, z: 441, unit: infantry, color: #C0392BFF, shape: column
-  - name: frozen front left column, effective: 48, strength: 17, x: -5, z: 450, unit: infantry, color: #A93226FF, shape: column
-  - name: frozen front right column, effective: 48, strength: 17, x: 5, z: 452, unit: infantry, color: #B03A5BFF, shape: column
-  - name: frozen front left column, effective: 63, strength: 17, x: -5, z: 473, unit: bazooka_team, color: #C0392BFF, shape: column
-  - name: frozen front right column, effective: 63, strength: 17, x: 5, z: 475, unit: bazooka_team, color: #A93226FF, shape: column
-  - name: frozen front skirmishers, effective: 87, strength: 17, x: 0, z: 507, unit: bazooka_team, color: #C0392BFF, shape: loose
-  - name: frozen front household guard, effective: 150, strength: 17, x: 0, z: 534, unit: bazooka_team, color: #A93226FF
+  - name: frozen front line, effective: 70, strength: 17, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
+  - name: frozen front chargers, effective: 41, strength: 17, x: 4, z: 71, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: frozen front left column, effective: 51, strength: 17, x: -5, z: 99, unit: infantry, color: #D35400FF, shape: column
+  - name: frozen front right column, effective: 51, strength: 17, x: 5, z: 101, unit: infantry, color: #8E44ADFF, shape: column
+  - name: frozen front van, effective: 58, strength: 17, x: -2, z: 133, unit: infantry, color: #7D3C98FF
+  - name: frozen front rear, effective: 58, strength: 17, x: 2, z: 144, unit: infantry, color: #A93226FF
+  - name: frozen front skirmishers, effective: 64, strength: 17, x: 0, z: 144, unit: infantry, color: #C0392BFF, shape: loose
+  - name: frozen front line, effective: 96, strength: 17, x: 2, z: 167, unit: infantry, color: #D35400FF
+  - name: frozen front line, effective: 104, strength: 17, x: 4, z: 201, unit: bazooka_team, color: #8E44ADFF
+  - name: frozen front chargers, effective: 48, strength: 17, x: -4, z: 218, unit: scout_car@modern, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: frozen front left column, effective: 64, strength: 17, x: -5, z: 235, unit: infantry, color: #D35400FF, shape: column
+  - name: frozen front right column, effective: 64, strength: 17, x: 5, z: 237, unit: infantry, color: #C0392BFF, shape: column
+  - name: frozen front van, effective: 61, strength: 17, x: -2, z: 246, unit: bazooka_team, color: #B03A5BFF
+  - name: frozen front rear, effective: 61, strength: 17, x: 2, z: 257, unit: bazooka_team, color: #7D3C98FF
+  - name: frozen front left column, effective: 70, strength: 17, x: -5, z: 269, unit: infantry, color: #7D3C98FF, shape: column
+  - name: frozen front right column, effective: 70, strength: 17, x: 5, z: 271, unit: infantry, color: #A93226FF, shape: column
+  - name: frozen front skirmishers, effective: 77, strength: 17, x: 0, z: 280, unit: infantry, color: #C0392BFF, shape: loose
+  - name: frozen front left column, effective: 73, strength: 17, x: -5, z: 303, unit: bazooka_team, color: #7D3C98FF, shape: column
+  - name: frozen front right column, effective: 73, strength: 17, x: 5, z: 305, unit: bazooka_team, color: #B03A5BFF, shape: column
+  - name: frozen front chargers, effective: 56, strength: 17, x: -4, z: 320, unit: scout_car@modern, color: #C0392BFF, shape: wedge, charge: 2
+  - name: frozen front left column, effective: 77, strength: 17, x: -5, z: 337, unit: infantry, color: #7D3C98FF, shape: column
+  - name: frozen front right column, effective: 77, strength: 17, x: 5, z: 339, unit: infantry, color: #A93226FF, shape: column
+  - name: frozen front van, effective: 67, strength: 17, x: 4, z: 348, unit: infantry, color: #B03A5BFF
+  - name: frozen front rear, effective: 67, strength: 17, x: -4, z: 359, unit: infantry, color: #D35400FF
+  - name: frozen front left column, effective: 79, strength: 17, x: -5, z: 371, unit: bazooka_team, color: #8E44ADFF, shape: column
+  - name: frozen front right column, effective: 79, strength: 17, x: 5, z: 373, unit: bazooka_team, color: #A93226FF, shape: column
+  - name: frozen front line, effective: 142, strength: 17, x: 2, z: 405, unit: bazooka_team, color: #7D3C98FF
+  - name: frozen front chargers, effective: 63, strength: 17, x: -4, z: 422, unit: scout_car@modern, color: #C0392BFF, shape: wedge, charge: 2
+  - name: frozen front left column, effective: 89, strength: 17, x: -5, z: 439, unit: infantry, color: #8E44ADFF, shape: column
+  - name: frozen front right column, effective: 89, strength: 17, x: 5, z: 441, unit: infantry, color: #C0392BFF, shape: column
+  - name: frozen front left column, effective: 70, strength: 17, x: -5, z: 450, unit: infantry, color: #A93226FF, shape: column
+  - name: frozen front right column, effective: 70, strength: 17, x: 5, z: 452, unit: infantry, color: #B03A5BFF, shape: column
+  - name: frozen front left column, effective: 92, strength: 17, x: -5, z: 473, unit: bazooka_team, color: #C0392BFF, shape: column
+  - name: frozen front right column, effective: 92, strength: 17, x: 5, z: 475, unit: bazooka_team, color: #A93226FF, shape: column
+  - name: frozen front skirmishers, effective: 127, strength: 17, x: 0, z: 507, unit: bazooka_team, color: #C0392BFF, shape: loose
+  - name: frozen front household guard, effective: 219, strength: 17, x: 0, z: 534, unit: bazooka_team, color: #A93226FF
 
 bosses:
-  - name: Frozen Front Lieutenant, power: 3585, x: 0, z: 146, rank: mini, unit: scout_car@modern
-  - name: Frozen Front Lieutenant, power: 4116, x: 0, z: 214, rank: mini, unit: scout_car@modern
-  - name: Frozen Front Lieutenant, power: 4646, x: 0, z: 282, rank: mini, unit: scout_car@modern
-  - name: Frozen Front Champion, power: 10358, x: -3, z: 286, rank: big, unit: howitzer@modern
-  - name: Frozen Front Lieutenant, power: 5179, x: 4, z: 350, rank: mini, unit: scout_car@modern
-  - name: Frozen Front Lieutenant, power: 5710, x: 0, z: 418, rank: mini, unit: tank
-  - name: Frozen Front Lieutenant, power: 6241, x: 0, z: 486, rank: mini, unit: tank
-  - name: The Steel Column, power: 25498, x: 0, z: 552, rank: ultra, unit: tank
+  - name: Frozen Front Lieutenant, power: 5238, x: 0, z: 146, rank: mini, unit: scout_car@modern
+  - name: Frozen Front Lieutenant, power: 6014, x: 0, z: 214, rank: mini, unit: scout_car@modern
+  - name: Frozen Front Lieutenant, power: 6789, x: 0, z: 282, rank: mini, unit: scout_car@modern
+  - name: Frozen Front Champion, power: 15135, x: -3, z: 286, rank: big, unit: howitzer@modern
+  - name: Frozen Front Lieutenant, power: 7568, x: 4, z: 350, rank: mini, unit: scout_car@modern
+  - name: Frozen Front Lieutenant, power: 8343, x: 0, z: 418, rank: mini, unit: tank
+  - name: Frozen Front Lieutenant, power: 9119, x: 0, z: 486, rank: mini, unit: tank
+  - name: The Steel Column, power: 37258, x: 0, z: 552, rank: ultra, unit: tank
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 24
-  - kind: air_defence, x: -10, z: 208, health: 1, power: 28
-  - kind: tower, x: 10, z: 378, health: 1, power: 24
-  - kind: redoubt, x: -10, z: 480, health: 2, power: 32
+  - kind: tower, x: 10, z: 174, health: 1, power: 34
+  - kind: air_defence, x: -10, z: 208, health: 1, power: 39
+  - kind: tower, x: 10, z: 378, health: 1, power: 34
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 45

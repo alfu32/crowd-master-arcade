@@ -20,69 +20,69 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 52, width: 8, unit: champion
-  - op: plus, param: soldierlife, val: 6, x: 4, z: 52, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 86, width: 8, unit: marksman
-  - op: plus, param: strike, val: 1, x: 4, z: 86, width: 8
-  - op: plus, param: firepower, val: 1, x: -4, z: 120, width: 8
-  - op: div, param: firepower, val: 2, x: 4, z: 120, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 154, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 154, width: 8, weapon: shield
-  - op: times, param: manpower, val: 2, x: -4, z: 188, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 188, width: 8
-  - op: times, param: manpower, val: 2, x: -5, z: 222, width: 5.5
-  - op: div, param: manpower, val: 2, x: 0, z: 222, width: 5.5
-  - op: times, param: manpower, val: 2, x: 5, z: 222, width: 5.5
-  - op: times, param: manpower, val: 2, x: -4, z: 256, width: 8
-  - op: plus, param: manpower, val: 20, x: 4, z: 256, width: 8
-  - op: plus, param: soldierlife, val: 6, x: -4, z: 290, width: 8
-  - op: plus, param: priest, val: 1, x: 4, z: 290, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 324, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 324, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 358, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 358, width: 8, unit: gunner
-  - op: minus, param: manpower, val: 8, x: -4, z: 392, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 392, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 426, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 426, width: 8, unit: champion
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: unit, val: 3, x: -6, z: 52, unit: champion
+  - op: plus, param: soldierlife, val: 6, x: 6, z: 52
+  - op: plus, param: unit, val: 3, x: -6, z: 86, unit: marksman
+  - op: plus, param: strike, val: 1, x: 6, z: 86
+  - op: plus, param: firepower, val: 1, x: -6, z: 120
+  - op: div, param: firepower, val: 2, x: 6, z: 120
+  - op: minus, param: bulletpower, val: 3, x: -6, z: 154
+  - op: plus, param: weapon, val: 1, x: 6, z: 154, weapon: shield
+  - op: times, param: manpower, val: 2, x: -6, z: 188
+  - op: plus, param: strike, val: 1, x: 6, z: 188
+  - op: times, param: manpower, val: 2, x: -6, z: 222
+  - op: div, param: manpower, val: 2, x: 0, z: 222
+  - op: times, param: manpower, val: 2, x: 6, z: 222
+  - op: times, param: manpower, val: 2, x: -6, z: 256
+  - op: plus, param: manpower, val: 20, x: 6, z: 256
+  - op: plus, param: soldierlife, val: 6, x: -6, z: 290
+  - op: plus, param: priest, val: 1, x: 6, z: 290
+  - op: plus, param: strike, val: 1, x: -6, z: 324
+  - op: times, param: manpower, val: 2, x: 6, z: 324
+  - op: plus, param: strike, val: 1, x: -6, z: 358
+  - op: plus, param: unit, val: 3, x: 6, z: 358, unit: gunner
+  - op: minus, param: manpower, val: 8, x: -3.5, z: 392
+  - op: minus, param: bulletpower, val: 3, x: 3.5, z: 392
+  - op: minus, param: bulletpower, val: 3, x: -6, z: 426
+  - op: plus, param: unit, val: 3, x: 6, z: 426, unit: champion
 
 enemy_brigades:
-  - name: charging line, effective: 32, strength: 16, x: 2, z: 31, unit: machine_gunner, color: #C0392BFF
-  - name: charging van, effective: 22, strength: 16, x: -2, z: 65, unit: machine_gunner, color: #7D3C98FF
-  - name: charging rear, effective: 22, strength: 16, x: 2, z: 76, unit: machine_gunner, color: #C0392BFF
-  - name: charging van, effective: 25, strength: 16, x: 2, z: 99, unit: rifleman, color: #D35400FF
-  - name: charging rear, effective: 25, strength: 16, x: -2, z: 110, unit: rifleman, color: #D35400FF
-  - name: charging van, effective: 27, strength: 16, x: 2, z: 133, unit: rifleman, color: #C0392BFF
-  - name: charging rear, effective: 27, strength: 16, x: -2, z: 144, unit: rifleman, color: #A93226FF
-  - name: charging skirmishers, effective: 37, strength: 16, x: 0, z: 167, unit: machine_gunner, color: #8E44ADFF, shape: loose
-  - name: charging van, effective: 32, strength: 16, x: 0, z: 201, unit: machine_gunner, color: #B03A5BFF
-  - name: charging rear, effective: 32, strength: 16, x: 0, z: 212, unit: rifleman, color: #D35400FF
-  - name: charging line, effective: 53, strength: 16, x: 0, z: 235, unit: rifleman, color: #8E44ADFF
-  - name: charging line, effective: 57, strength: 16, x: 4, z: 269, unit: machine_gunner, color: #B03A5BFF
-  - name: charging van, effective: 39, strength: 16, x: -2, z: 303, unit: machine_gunner, color: #8E44ADFF
-  - name: charging rear, effective: 39, strength: 16, x: 2, z: 314, unit: machine_gunner, color: #7D3C98FF
-  - name: charging skirmishers, effective: 39, strength: 16, x: 0, z: 314, unit: rifleman, color: #8E44ADFF, shape: loose
-  - name: charging left column, effective: 38, strength: 16, x: -5, z: 337, unit: rifleman, color: #8E44ADFF, shape: column
-  - name: charging right column, effective: 38, strength: 16, x: 5, z: 339, unit: rifleman, color: #B03A5BFF, shape: column
-  - name: charging wedge, effective: 67, strength: 16, x: 0, z: 371, unit: machine_gunner, color: #C0392BFF, shape: wedge
-  - name: charging wedge, effective: 53, strength: 16, x: -4, z: 382, unit: rifleman, color: #B03A5BFF, shape: wedge
-  - name: charging chargers, effective: 39, strength: 16, x: 2, z: 411, unit: cuirassier@gunpowder, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: charging wedge, effective: 56, strength: 16, x: 4, z: 416, unit: machine_gunner, color: #D35400FF, shape: wedge
-  - name: charging left column, effective: 45, strength: 16, x: -5, z: 439, unit: machine_gunner, color: #D35400FF, shape: column
-  - name: charging right column, effective: 45, strength: 16, x: 5, z: 441, unit: machine_gunner, color: #D35400FF, shape: column
-  - name: charging skirmishers, effective: 46, strength: 16, x: 0, z: 450, unit: rifleman, color: #A93226FF, shape: loose
-  - name: charging household guard, effective: 98, strength: 16, x: 0, z: 466, unit: rifleman, color: #B03A5BFF
+  - name: charging line, effective: 49, strength: 16, x: 2, z: 31, unit: machine_gunner, color: #C0392BFF
+  - name: charging van, effective: 34, strength: 16, x: -2, z: 65, unit: machine_gunner, color: #7D3C98FF
+  - name: charging rear, effective: 34, strength: 16, x: 2, z: 76, unit: machine_gunner, color: #C0392BFF
+  - name: charging van, effective: 38, strength: 16, x: 2, z: 99, unit: rifleman, color: #D35400FF
+  - name: charging rear, effective: 38, strength: 16, x: -2, z: 110, unit: rifleman, color: #D35400FF
+  - name: charging van, effective: 41, strength: 16, x: 2, z: 133, unit: rifleman, color: #C0392BFF
+  - name: charging rear, effective: 41, strength: 16, x: -2, z: 144, unit: rifleman, color: #A93226FF
+  - name: charging skirmishers, effective: 57, strength: 16, x: 0, z: 167, unit: machine_gunner, color: #8E44ADFF, shape: loose
+  - name: charging van, effective: 49, strength: 16, x: 0, z: 201, unit: machine_gunner, color: #B03A5BFF
+  - name: charging rear, effective: 49, strength: 16, x: 0, z: 212, unit: rifleman, color: #D35400FF
+  - name: charging line, effective: 81, strength: 16, x: 0, z: 235, unit: rifleman, color: #8E44ADFF
+  - name: charging line, effective: 87, strength: 16, x: 4, z: 269, unit: machine_gunner, color: #B03A5BFF
+  - name: charging van, effective: 60, strength: 16, x: -2, z: 303, unit: machine_gunner, color: #8E44ADFF
+  - name: charging rear, effective: 60, strength: 16, x: 2, z: 314, unit: machine_gunner, color: #7D3C98FF
+  - name: charging skirmishers, effective: 60, strength: 16, x: 0, z: 314, unit: rifleman, color: #8E44ADFF, shape: loose
+  - name: charging left column, effective: 58, strength: 16, x: -5, z: 337, unit: rifleman, color: #8E44ADFF, shape: column
+  - name: charging right column, effective: 58, strength: 16, x: 5, z: 339, unit: rifleman, color: #B03A5BFF, shape: column
+  - name: charging wedge, effective: 102, strength: 16, x: 0, z: 371, unit: machine_gunner, color: #C0392BFF, shape: wedge
+  - name: charging wedge, effective: 81, strength: 16, x: -4, z: 382, unit: rifleman, color: #B03A5BFF, shape: wedge
+  - name: charging chargers, effective: 60, strength: 16, x: 2, z: 411, unit: cuirassier@gunpowder, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: charging wedge, effective: 86, strength: 16, x: 4, z: 416, unit: machine_gunner, color: #D35400FF, shape: wedge
+  - name: charging left column, effective: 69, strength: 16, x: -5, z: 439, unit: machine_gunner, color: #D35400FF, shape: column
+  - name: charging right column, effective: 69, strength: 16, x: 5, z: 441, unit: machine_gunner, color: #D35400FF, shape: column
+  - name: charging skirmishers, effective: 70, strength: 16, x: 0, z: 450, unit: rifleman, color: #A93226FF, shape: loose
+  - name: charging household guard, effective: 150, strength: 16, x: 0, z: 466, unit: rifleman, color: #B03A5BFF
 
 bosses:
-  - name: Charging Lieutenant, power: 2238, x: 4, z: 146, rank: mini, unit: field_gun
-  - name: Charging Champion, power: 6250, x: -3, z: 252, rank: big, unit: cuirassier@gunpowder
-  - name: Charging Lieutenant, power: 2976, x: -4, z: 282, rank: mini, unit: field_gun
-  - name: Charging Lieutenant, power: 3716, x: 0, z: 418, rank: mini, unit: field_gun
-  - name: The General, power: 12981, x: 0, z: 484, rank: ultra, unit: field_gun
+  - name: Charging Lieutenant, power: 3422, x: 4, z: 146, rank: mini, unit: field_gun
+  - name: Charging Champion, power: 9557, x: -3, z: 252, rank: big, unit: cuirassier@gunpowder
+  - name: Charging Lieutenant, power: 4551, x: -4, z: 282, rank: mini, unit: field_gun
+  - name: Charging Lieutenant, power: 5682, x: 0, z: 418, rank: mini, unit: field_gun
+  - name: The General, power: 19850, x: 0, z: 484, rank: ultra, unit: field_gun
 
 emplacements:
-  - kind: tower, x: 10, z: 106, health: 1, power: 17
-  - kind: tower, x: 10, z: 242, health: 1, power: 17
-  - kind: redoubt, x: -10, z: 412, health: 2, power: 22
+  - kind: tower, x: 10, z: 106, health: 1, power: 24
+  - kind: tower, x: 10, z: 242, health: 1, power: 24
+  - kind: redoubt, x: -10, z: 412, health: 2, power: 31

@@ -68,12 +68,12 @@ bosses:
   - name: Heartbreak Ridge Vanguard, power: 900000, x: -2, z: 354, color: #A8FF60FF
   - name: Heartbreak Ridge Engine, power: 900000, x: 2, z: 392, model: assets/bigbot.obj, color: #FFE66DFF
   - name: The Last Beat, power: 900000, x: 0, z: 430, model: assets/clown-head.obj, color: #5CE1E6FF, rank: ultra
-  - name: Lieutenant, power: 103324, x: 4, z: 118, rank: mini, unit: space_cruiser
-  - name: Lieutenant, power: 103324, x: 4, z: 236, rank: mini, unit: space_cruiser
+  - name: Lieutenant, power: 900000, x: 4, z: 118, rank: mini, unit: space_cruiser
+  - name: Lieutenant, power: 900000, x: 4, z: 236, rank: mini, unit: space_cruiser
 
 emplacements:
-  - kind: tower, x: -10, z: 69, health: 1, power: 27
-  - kind: tower, x: 10, z: 128, health: 1, power: 27
-  - kind: air_defence, x: -10, z: 187, health: 1, power: 31
-  - kind: tower, x: 10, z: 245, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 304, health: 2, power: 34
+  - kind: tower, x: -10, z: 69, health: 1, power: 38
+  - kind: tower, x: 10, z: 128, health: 1, power: 38
+  - kind: air_defence, x: -10, z: 187, health: 1, power: 43
+  - kind: tower, x: 10, z: 245, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 304, health: 2, power: 48

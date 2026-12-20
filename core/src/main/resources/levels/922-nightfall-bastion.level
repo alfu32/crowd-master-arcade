@@ -65,13 +65,13 @@ enemy_brigades:
   - name: final bastion, effective: 260, strength: 24, x: 0, z: 313,  color: #36AD67FF
 
 bosses:
-  - name: Night Warden, power: 237118, x: 0, z: 387,  color: #AE89FFFF
-  - name: Shadow Wall, power: 558375, x: 0, z: 435,  color: #86DA58FF
-  - name: Bastion Heart, power: 787845, x: 0, z: 483,  color: #68E9D4FF
+  - name: Night Warden, power: 488093, x: 0, z: 387,  color: #AE89FFFF
+  - name: Shadow Wall, power: 900000, x: 0, z: 435,  color: #86DA58FF
+  - name: Bastion Heart, power: 900000, x: 0, z: 483,  color: #68E9D4FF
   - name: Dusk Emperor, power: 900000, x: 0, z: 531,  model: assets/clown-head.obj,  color: #6736ADFF, rank: ultra
-  - name: Lieutenant, power: 36876, x: 4, z: 193, rank: mini, unit: scout_car@modern
+  - name: Lieutenant, power: 75907, x: 4, z: 193, rank: mini, unit: scout_car@modern
 
 emplacements:
-  - kind: tower, x: -10, z: 94, health: 1, power: 21
-  - kind: air_defence, x: 10, z: 203, health: 1, power: 25
-  - kind: redoubt, x: -10, z: 312, health: 2, power: 28
+  - kind: tower, x: -10, z: 94, health: 1, power: 29
+  - kind: air_defence, x: 10, z: 203, health: 1, power: 35
+  - kind: redoubt, x: -10, z: 312, health: 2, power: 39

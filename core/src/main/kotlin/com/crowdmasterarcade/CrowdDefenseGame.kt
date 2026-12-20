@@ -4,7 +4,6 @@ import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Input
 import com.badlogic.gdx.InputMultiplexer
-import com.badlogic.gdx.InputProcessor
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.PixmapIO
@@ -55,8 +54,8 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         inputController = InputController()
         inputState = InputState()
         menuView = createMenuView()
-        support = SupportOverlay { pauseGame() }
-        listenTo(menuView.stage)
+        support = SupportOverlay()
+        listenToMenu()
         capture?.level?.let { wanted ->
             if (wanted == "support") {
                 support.open()
@@ -91,30 +90,13 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
             AppScreen.GAME -> renderGame()
             AppScreen.EDITOR -> renderEditor()
         }
-        // The pause button holds the corner during a game.
-        support.render(
-            when (screen) {
-                AppScreen.GAME -> 92f
-                // The editor's prototype column runs down the right side.
-                AppScreen.EDITOR -> 270f
-                AppScreen.MENU -> 18f
-            }
-        )
+        // The coffee button belongs to the menu alone.
+        if (screen == AppScreen.MENU) support.render()
     }
 
-    /** The coffee button hears the pointer before whatever screen lies under it. */
-    private fun listenTo(processor: InputProcessor?) {
-        Gdx.input.inputProcessor = InputMultiplexer().apply {
-            addProcessor(support.stage)
-            processor?.let(::addProcessor)
-        }
-    }
-
-    override fun dispose() {
-        editorView?.dispose()
-        view?.dispose()
-        menuView.dispose()
-        support.dispose()
+    /** The coffee button hears the pointer before the menu under it. */
+    private fun listenToMenu() {
+        Gdx.input.inputProcessor = InputMultiplexer(support.stage, menuView.stage)
     }
 
     private fun renderMenu() {
@@ -249,7 +231,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
             onExit = { closeEditor() },
             onSaved = { reloadLevels(index) }
         )
-        listenTo(editorView?.inputProcessor)
+        Gdx.input.inputProcessor = editorView?.inputProcessor
         screen = AppScreen.EDITOR
     }
 
@@ -282,7 +264,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         editorView?.dispose()
         editorView = null
         reloadLevels(levelIndex)
-        listenTo(menuView.stage)
+        listenToMenu()
         screen = AppScreen.MENU
     }
 
@@ -300,7 +282,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         campaignMode = campaign
         appModel = loadLevel(levelIndex)
         gameView()
-        listenTo(view?.uiStage)
+        Gdx.input.inputProcessor = view?.uiStage
         screen = AppScreen.GAME
     }
 
@@ -360,7 +342,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
         campaignStats.recordSelectedLevel(levelIndex + 1)
         campaignStats = CampaignStats()
         menuView.refresh(levels, campaignStats)
-        listenTo(menuView.stage)
+        listenToMenu()
         screen = AppScreen.MENU
     }
 

@@ -43,7 +43,6 @@ object LevelTextWriter {
                 CardTarget.WEAPON -> append(", weapon: ${card.variant ?: "explosive"}")
                 else -> Unit
             }
-            if (card.halfWidth > 0f) append(", width: ${number(card.halfWidth * 2f)}")
             card.modelPath?.takeIf { it.isNotBlank() }?.let { append(", model: $it") }
             appendLine()
         }

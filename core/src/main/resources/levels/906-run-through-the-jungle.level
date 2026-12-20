@@ -68,10 +68,10 @@ enemy_brigades:
   - name: last jungle tide, effective: 260, strength: 25, x: 4, z: 300,  color: #311B43FF
 
 bosses:
-  - name: Colonel Vine, power: 346950, x: 0, z: 379,  color: #99D454FF
-  - name: River Mother, power: 579977, x: 0, z: 427,  color: #C666DAFF
+  - name: Colonel Vine, power: 900000, x: 0, z: 379,  color: #99D454FF
+  - name: River Mother, power: 900000, x: 0, z: 427,  color: #C666DAFF
   - name: The Green Thunder, power: 900000, x: 0, z: 475,  model: assets/bigbot.obj,  color: #307655FF, rank: ultra
-  - name: Lieutenant, power: 9098, x: -4, z: 189, rank: mini, unit: cataphract
+  - name: Lieutenant, power: 47113, x: -4, z: 189, rank: mini, unit: cataphract
 
 emplacements:
-  - kind: tower, x: -10, z: 199, health: 1, power: 17
+  - kind: tower, x: -10, z: 199, health: 1, power: 24

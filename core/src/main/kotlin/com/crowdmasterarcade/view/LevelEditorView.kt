@@ -782,7 +782,7 @@ class LevelEditorView(
                 season = season,
                 campaign = campaign,
                 unlocked = unlocked,
-                cards = cards.map { CardDefinition(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant, it.halfWidth) },
+                cards = cards.map { CardDefinition(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant) },
                 decorations = decorations.map { DecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
                 backgroundDecorations = backgroundDecorations.map { BackgroundDecorationDefinition(it.name, it.power, it.x, it.z, it.modelPath, it.color) },
                 enemyBrigades = enemies.map { EnemyBrigadeDefinition(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color, it.unit, it.charge, it.shape) },
@@ -815,7 +815,7 @@ class LevelEditorView(
                     season = level.season,
                     campaign = level.campaign,
                     unlocked = level.unlocked,
-                    cards = level.cards.map { EditableCard(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant, it.halfWidth) }.toMutableList(),
+                    cards = level.cards.map { EditableCard(it.operation, it.target, it.value, it.x, it.z, it.modelPath, it.variant) }.toMutableList(),
                     decorations = level.decorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
                     backgroundDecorations = level.backgroundDecorations.map { EditableDecoration(it.name, it.power, it.x, it.z, it.modelPath, it.color) }.toMutableList(),
                     enemies = level.enemyBrigades.map { EditableEnemy(it.effective, it.unitStrength, it.name, it.x, it.z, it.modelPath, it.color, it.unit, it.charge, it.shape) }.toMutableList(),
@@ -825,7 +825,7 @@ class LevelEditorView(
         }
     }
 
-    private data class EditableCard(var operation: CardOperation, var target: CardTarget, var value: Float, var x: Float, var z: Float, var modelPath: String?, var variant: String?, var halfWidth: Float = 0f)
+    private data class EditableCard(var operation: CardOperation, var target: CardTarget, var value: Float, var x: Float, var z: Float, var modelPath: String?, var variant: String?)
     private data class EditableEnemy(
         var effective: Int, var unitStrength: Float, var name: String?, var x: Float, var z: Float, var modelPath: String?, var color: LevelColor?,
         var unit: String? = null, var charge: Float = 0f, var shape: String? = null

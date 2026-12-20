@@ -34,7 +34,7 @@ fun autoplay(model: AppModel, careless: Int? = null, maxSteps: Int = 40000): Gam
                 val index = model.cards.indexOfFirst { it === gate }
                 if (row != index.toFloat()) {
                     row = index.toFloat()
-                    side = if (Random(careless * 1000 + index).nextBoolean()) 4f else -4f
+                    side = if (Random(careless * 1000 + index).nextBoolean()) 6f else -6f
                 }
                 input.moveX = ((side - model.player.position.x) * 1.5f).coerceIn(-1f, 1f)
             }

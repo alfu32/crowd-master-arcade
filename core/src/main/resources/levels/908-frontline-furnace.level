@@ -57,9 +57,9 @@ enemy_brigades:
   - name: furnace gate, effective: 260, strength: 22, x: -3, z: 207,  color: #369848FF
 
 bosses:
-  - name: Captain Cinder, power: 526770, x: 0, z: 375,  color: #F4A955FF, rank: ultra
+  - name: Captain Cinder, power: 900000, x: 0, z: 375,  color: #F4A955FF, rank: ultra
   - name: Furnace Warden, power: 900000, x: 0, z: 375,  model: assets/clown-head.obj,  color: #483698FF
-  - name: Lieutenant, power: 11743, x: -4, z: 187, rank: mini, unit: knight
+  - name: Lieutenant, power: 64436, x: -4, z: 187, rank: mini, unit: knight
 
 emplacements:
-  - kind: tower, x: -10, z: 197, health: 1, power: 17
+  - kind: tower, x: -10, z: 197, health: 1, power: 24

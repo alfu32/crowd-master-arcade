@@ -64,14 +64,14 @@ enemy_brigades:
   - name: viper death guard, effective: 260, strength: 30, x: 0, z: 371, color: #FFB347FF
 
 bosses:
-  - name: Viper's Nest Vanguard, power: 819199, x: -3, z: 404, color: #FFB347FF
+  - name: Viper's Nest Vanguard, power: 900000, x: -3, z: 404, color: #FFB347FF
   - name: Viper's Nest Engine, power: 900000, x: 3, z: 442, model: assets/bigbot.obj, color: #FF5C8AFF
   - name: The Death Adder, power: 900000, x: 0, z: 480, model: assets/clown-head.obj, color: #C56CFFFF, rank: ultra
-  - name: Lieutenant, power: 73600, x: 4, z: 134, rank: mini, unit: grav_tank
-  - name: Lieutenant, power: 73600, x: 0, z: 269, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 722072, x: 4, z: 134, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 722072, x: 0, z: 269, rank: mini, unit: grav_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 83, health: 1, power: 25
-  - kind: tower, x: 10, z: 169, health: 1, power: 25
-  - kind: air_defence, x: -10, z: 255, health: 1, power: 29
-  - kind: redoubt, x: 10, z: 341, health: 2, power: 32
+  - kind: tower, x: -10, z: 83, health: 1, power: 35
+  - kind: tower, x: 10, z: 169, health: 1, power: 35
+  - kind: air_defence, x: -10, z: 255, health: 1, power: 41
+  - kind: redoubt, x: 10, z: 341, health: 2, power: 45

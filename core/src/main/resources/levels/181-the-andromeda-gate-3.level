@@ -16,110 +16,110 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: plus, param: unit, val: 2, x: -4, z: 52, width: 8, unit: air
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 52, width: 8
-  - op: plus, param: soldierlife, val: 6, x: -4, z: 86, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 86, width: 8
-  - op: div, param: firepower, val: 2, x: -4, z: 120, width: 8
-  - op: minus, param: soldierlife, val: 3, x: 4, z: 120, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 154, width: 8
-  - op: plus, param: medic, val: 1, x: 4, z: 154, width: 8
-  - op: plus, param: medic, val: 1, x: -4, z: 188, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 188, width: 8, weapon: multishot
-  - op: plus, param: bulletpower, val: 4, x: -4, z: 222, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 222, width: 8, weapon: shield
-  - op: plus, param: firepower, val: 1, x: -4, z: 256, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 256, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 290, width: 8
-  - op: minus, param: soldierlife, val: 3, x: 4, z: 290, width: 8
-  - op: plus, param: manpower, val: 30, x: -5, z: 324, width: 5.5
-  - op: plus, param: priest, val: 1, x: 0, z: 324, width: 5.5
-  - op: plus, param: weapon, val: 1, x: 5, z: 324, width: 5.5, weapon: multishot
-  - op: plus, param: firepower, val: 1, x: -5, z: 358, width: 5.5
-  - op: minus, param: bulletpower, val: 3, x: 0, z: 358, width: 5.5
-  - op: plus, param: manpower, val: 40, x: 5, z: 358, width: 5.5
-  - op: plus, param: manpower, val: 30, x: -4, z: 392, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 392, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 426, width: 8
-  - op: plus, param: manpower, val: 40, x: 4, z: 426, width: 8
-  - op: plus, param: medic, val: 1, x: -4, z: 460, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 460, width: 8
-  - op: plus, param: strike, val: 2, x: -4, z: 494, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 494, width: 8
-  - op: plus, param: manpower, val: 14, x: -4, z: 528, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 528, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 562, width: 8, unit: siege
-  - op: plus, param: strike, val: 2, x: 4, z: 562, width: 8
-  - op: minus, param: manpower, val: 8, x: -4, z: 596, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 596, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 630, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 630, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 664, width: 8, unit: siege
-  - op: plus, param: strike, val: 2, x: 4, z: 664, width: 8
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 698, width: 8
-  - op: div, param: firepower, val: 2, x: 4, z: 698, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: plus, param: unit, val: 2, x: -6, z: 52, unit: air
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 52
+  - op: plus, param: soldierlife, val: 6, x: -6, z: 86
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 86
+  - op: div, param: firepower, val: 2, x: -3.5, z: 120
+  - op: minus, param: soldierlife, val: 3, x: 3.5, z: 120
+  - op: times, param: manpower, val: 2, x: -6, z: 154
+  - op: plus, param: medic, val: 1, x: 6, z: 154
+  - op: plus, param: medic, val: 1, x: -6, z: 188
+  - op: plus, param: weapon, val: 1, x: 6, z: 188, weapon: multishot
+  - op: plus, param: bulletpower, val: 4, x: -6, z: 222
+  - op: plus, param: weapon, val: 1, x: 6, z: 222, weapon: shield
+  - op: plus, param: firepower, val: 1, x: -6, z: 256
+  - op: div, param: manpower, val: 2, x: 6, z: 256
+  - op: minus, param: bulletpower, val: 3, x: -3.5, z: 290
+  - op: minus, param: soldierlife, val: 3, x: 3.5, z: 290
+  - op: plus, param: manpower, val: 30, x: -6, z: 324
+  - op: plus, param: priest, val: 1, x: 0, z: 324
+  - op: plus, param: weapon, val: 1, x: 6, z: 324, weapon: multishot
+  - op: plus, param: firepower, val: 1, x: -6, z: 358
+  - op: minus, param: bulletpower, val: 3, x: 0, z: 358
+  - op: plus, param: manpower, val: 40, x: 6, z: 358
+  - op: plus, param: manpower, val: 30, x: -6, z: 392
+  - op: plus, param: strike, val: 2, x: 6, z: 392
+  - op: minus, param: bulletpower, val: 3, x: -6, z: 426
+  - op: plus, param: manpower, val: 40, x: 6, z: 426
+  - op: plus, param: medic, val: 1, x: -6, z: 460
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 460
+  - op: plus, param: strike, val: 2, x: -6, z: 494
+  - op: plus, param: manpower, val: 30, x: 6, z: 494
+  - op: plus, param: manpower, val: 14, x: -6, z: 528
+  - op: div, param: manpower, val: 2, x: 6, z: 528
+  - op: plus, param: unit, val: 3, x: -6, z: 562, unit: siege
+  - op: plus, param: strike, val: 2, x: 6, z: 562
+  - op: minus, param: manpower, val: 8, x: -6, z: 596
+  - op: plus, param: firepower, val: 1, x: 6, z: 596
+  - op: times, param: manpower, val: 2, x: -6, z: 630
+  - op: plus, param: strike, val: 2, x: 6, z: 630
+  - op: plus, param: unit, val: 3, x: -6, z: 664, unit: siege
+  - op: plus, param: strike, val: 2, x: 6, z: 664
+  - op: minus, param: soldierlife, val: 3, x: -3.5, z: 698
+  - op: div, param: firepower, val: 2, x: 3.5, z: 698
 
 enemy_brigades:
-  - name: andromedan line, effective: 95, strength: 25, x: -2, z: 31, unit: shock_marine, color: #B03A5BFF
-  - name: andromedan skirmishers, effective: 80, strength: 25, x: 0, z: 65, unit: shock_marine, color: #8E44ADFF, shape: loose
-  - name: andromedan chargers, effective: 56, strength: 25, x: -4, z: 105, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 2.5
-  - name: andromedan skirmishers, effective: 86, strength: 25, x: 0, z: 133, unit: shock_marine, color: #B03A5BFF, shape: loose
-  - name: andromedan line, effective: 103, strength: 25, x: 2, z: 144, unit: shock_marine, color: #8E44ADFF
-  - name: andromedan line, effective: 112, strength: 25, x: 0, z: 167, unit: shock_marine, color: #8E44ADFF
-  - name: andromedan van, effective: 69, strength: 25, x: 2, z: 178, unit: shock_marine, color: #D35400FF
-  - name: andromedan rear, effective: 69, strength: 25, x: -2, z: 189, unit: shock_marine, color: #C0392BFF
-  - name: andromedan skirmishers, effective: 93, strength: 25, x: 0, z: 201, unit: shock_marine, color: #7D3C98FF, shape: loose
-  - name: andromedan left column, effective: 71, strength: 25, x: -5, z: 235, unit: shock_marine, color: #C0392BFF, shape: column
-  - name: andromedan right column, effective: 71, strength: 25, x: 5, z: 237, unit: shock_marine, color: #C0392BFF, shape: column
-  - name: andromedan line, effective: 110, strength: 25, x: -2, z: 246, unit: shock_marine, color: #8E44ADFF
-  - name: andromedan line, effective: 125, strength: 25, x: 4, z: 269, unit: shock_marine, color: #A93226FF
-  - name: andromedan left column, effective: 67, strength: 25, x: -5, z: 280, unit: shock_marine, color: #D35400FF, shape: column
-  - name: andromedan right column, effective: 67, strength: 25, x: 5, z: 282, unit: shock_marine, color: #A93226FF, shape: column
-  - name: andromedan line, effective: 129, strength: 25, x: 2, z: 303, unit: shock_marine, color: #C0392BFF
-  - name: andromedan van, effective: 86, strength: 25, x: -4, z: 337, unit: shock_marine, color: #C0392BFF
-  - name: andromedan rear, effective: 86, strength: 25, x: 4, z: 348, unit: shock_marine, color: #C0392BFF
-  - name: andromedan wedge, effective: 136, strength: 25, x: 2, z: 371, unit: shock_marine, color: #D35400FF, shape: wedge
-  - name: andromedan skirmishers, effective: 112, strength: 25, x: 0, z: 405, unit: shock_marine, color: #C0392BFF, shape: loose
-  - name: andromedan skirmishers, effective: 97, strength: 25, x: 0, z: 416, unit: shock_marine, color: #7D3C98FF, shape: loose
-  - name: andromedan skirmishers, effective: 116, strength: 25, x: 0, z: 439, unit: shock_marine, color: #C0392BFF, shape: loose
-  - name: andromedan van, effective: 82, strength: 25, x: 4, z: 450, unit: shock_marine, color: #D35400FF
-  - name: andromedan rear, effective: 82, strength: 25, x: -4, z: 461, unit: shock_marine, color: #D35400FF
-  - name: andromedan line, effective: 149, strength: 25, x: 0, z: 473, unit: shock_marine, color: #7D3C98FF
-  - name: andromedan left column, effective: 91, strength: 25, x: -5, z: 507, unit: shock_marine, color: #B03A5BFF, shape: column
-  - name: andromedan right column, effective: 91, strength: 25, x: 5, z: 509, unit: shock_marine, color: #7D3C98FF, shape: column
-  - name: andromedan skirmishers, effective: 103, strength: 25, x: 0, z: 518, unit: shock_marine, color: #B03A5BFF, shape: loose
-  - name: andromedan line, effective: 157, strength: 25, x: 0, z: 541, unit: shock_marine, color: #7D3C98FF
-  - name: andromedan line, effective: 162, strength: 25, x: 4, z: 575, unit: shock_marine, color: #D35400FF
-  - name: andromedan van, effective: 88, strength: 25, x: 4, z: 586, unit: shock_marine, color: #B03A5BFF
-  - name: andromedan rear, effective: 88, strength: 25, x: -4, z: 597, unit: shock_marine, color: #A93226FF
-  - name: andromedan skirmishers, effective: 131, strength: 25, x: 0, z: 609, unit: shock_marine, color: #C0392BFF, shape: loose
-  - name: andromedan van, effective: 88, strength: 25, x: 0, z: 620, unit: shock_marine, color: #A93226FF
-  - name: andromedan rear, effective: 88, strength: 25, x: 0, z: 631, unit: shock_marine, color: #A93226FF
-  - name: andromedan van, effective: 110, strength: 25, x: -4, z: 643, unit: shock_marine, color: #8E44ADFF
-  - name: andromedan rear, effective: 110, strength: 25, x: 4, z: 654, unit: shock_marine, color: #A93226FF
-  - name: andromedan wedge, effective: 175, strength: 25, x: 2, z: 677, unit: shock_marine, color: #C0392BFF, shape: wedge
-  - name: andromedan skirmishers, effective: 114, strength: 25, x: 0, z: 688, unit: shock_marine, color: #D35400FF, shape: loose
-  - name: andromedan chargers, effective: 97, strength: 25, x: -2, z: 717, unit: shock_marine, color: #8E44ADFF, shape: wedge, charge: 3
-  - name: andromedan skirmishers, effective: 116, strength: 25, x: 0, z: 722, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: andromedan line, effective: 180, strength: 25, x: -2, z: 31, unit: shock_marine, color: #B03A5BFF
+  - name: andromedan skirmishers, effective: 152, strength: 25, x: 0, z: 65, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: andromedan chargers, effective: 106, strength: 25, x: -4, z: 105, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 2.5
+  - name: andromedan skirmishers, effective: 163, strength: 25, x: 0, z: 133, unit: shock_marine, color: #B03A5BFF, shape: loose
+  - name: andromedan line, effective: 195, strength: 25, x: 2, z: 144, unit: shock_marine, color: #8E44ADFF
+  - name: andromedan line, effective: 212, strength: 25, x: 0, z: 167, unit: shock_marine, color: #8E44ADFF
+  - name: andromedan van, effective: 131, strength: 25, x: 2, z: 178, unit: shock_marine, color: #D35400FF
+  - name: andromedan rear, effective: 131, strength: 25, x: -2, z: 189, unit: shock_marine, color: #C0392BFF
+  - name: andromedan skirmishers, effective: 176, strength: 25, x: 0, z: 201, unit: shock_marine, color: #7D3C98FF, shape: loose
+  - name: andromedan left column, effective: 135, strength: 25, x: -5, z: 235, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: andromedan right column, effective: 135, strength: 25, x: 5, z: 237, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: andromedan line, effective: 209, strength: 25, x: -2, z: 246, unit: shock_marine, color: #8E44ADFF
+  - name: andromedan line, effective: 237, strength: 25, x: 4, z: 269, unit: shock_marine, color: #A93226FF
+  - name: andromedan left column, effective: 127, strength: 25, x: -5, z: 280, unit: shock_marine, color: #D35400FF, shape: column
+  - name: andromedan right column, effective: 127, strength: 25, x: 5, z: 282, unit: shock_marine, color: #A93226FF, shape: column
+  - name: andromedan line, effective: 245, strength: 25, x: 2, z: 303, unit: shock_marine, color: #C0392BFF
+  - name: andromedan van, effective: 163, strength: 25, x: -4, z: 337, unit: shock_marine, color: #C0392BFF
+  - name: andromedan rear, effective: 163, strength: 25, x: 4, z: 348, unit: shock_marine, color: #C0392BFF
+  - name: andromedan wedge, effective: 258, strength: 25, x: 2, z: 371, unit: shock_marine, color: #D35400FF, shape: wedge
+  - name: andromedan skirmishers, effective: 212, strength: 25, x: 0, z: 405, unit: shock_marine, color: #C0392BFF, shape: loose
+  - name: andromedan skirmishers, effective: 184, strength: 25, x: 0, z: 416, unit: shock_marine, color: #7D3C98FF, shape: loose
+  - name: andromedan skirmishers, effective: 220, strength: 25, x: 0, z: 439, unit: shock_marine, color: #C0392BFF, shape: loose
+  - name: andromedan van, effective: 156, strength: 25, x: 4, z: 450, unit: shock_marine, color: #D35400FF
+  - name: andromedan rear, effective: 156, strength: 25, x: -4, z: 461, unit: shock_marine, color: #D35400FF
+  - name: andromedan line, effective: 260, strength: 25, x: 0, z: 473, unit: shock_marine, color: #7D3C98FF
+  - name: andromedan left column, effective: 173, strength: 25, x: -5, z: 507, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: andromedan right column, effective: 173, strength: 25, x: 5, z: 509, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: andromedan skirmishers, effective: 195, strength: 25, x: 0, z: 518, unit: shock_marine, color: #B03A5BFF, shape: loose
+  - name: andromedan line, effective: 260, strength: 25, x: 0, z: 541, unit: shock_marine, color: #7D3C98FF
+  - name: andromedan line, effective: 260, strength: 25, x: 4, z: 575, unit: shock_marine, color: #D35400FF
+  - name: andromedan van, effective: 167, strength: 25, x: 4, z: 586, unit: shock_marine, color: #B03A5BFF
+  - name: andromedan rear, effective: 167, strength: 25, x: -4, z: 597, unit: shock_marine, color: #A93226FF
+  - name: andromedan skirmishers, effective: 248, strength: 25, x: 0, z: 609, unit: shock_marine, color: #C0392BFF, shape: loose
+  - name: andromedan van, effective: 167, strength: 25, x: 0, z: 620, unit: shock_marine, color: #A93226FF
+  - name: andromedan rear, effective: 167, strength: 25, x: 0, z: 631, unit: shock_marine, color: #A93226FF
+  - name: andromedan van, effective: 209, strength: 25, x: -4, z: 643, unit: shock_marine, color: #8E44ADFF
+  - name: andromedan rear, effective: 209, strength: 25, x: 4, z: 654, unit: shock_marine, color: #A93226FF
+  - name: andromedan wedge, effective: 260, strength: 25, x: 2, z: 677, unit: shock_marine, color: #C0392BFF, shape: wedge
+  - name: andromedan skirmishers, effective: 216, strength: 25, x: 0, z: 688, unit: shock_marine, color: #D35400FF, shape: loose
+  - name: andromedan chargers, effective: 184, strength: 25, x: -2, z: 717, unit: shock_marine, color: #8E44ADFF, shape: wedge, charge: 3
+  - name: andromedan skirmishers, effective: 220, strength: 25, x: 0, z: 722, unit: shock_marine, color: #8E44ADFF, shape: loose
   - name: andromedan household guard, effective: 260, strength: 25, x: 0, z: 738, unit: shock_marine, color: #C0392BFF
 
 bosses:
-  - name: Andromedan Lieutenant, power: 8514, x: 0, z: 146, rank: mini, unit: battleship
-  - name: Andromedan Lieutenant, power: 10439, x: 4, z: 282, rank: mini, unit: battleship
-  - name: Andromedan Champion, power: 26269, x: 3, z: 388, rank: big, unit: battleship
-  - name: Andromedan Lieutenant, power: 12364, x: 0, z: 418, rank: mini, unit: battleship
-  - name: Andromedan Lieutenant, power: 14289, x: 4, z: 554, rank: mini, unit: battleship
-  - name: Andromedan Lieutenant, power: 16214, x: 0, z: 690, rank: mini, unit: battleship
-  - name: The Gatekeeper, power: 64662, x: 0, z: 756, rank: ultra, unit: battleship
+  - name: Andromedan Lieutenant, power: 16148, x: 0, z: 146, rank: mini, unit: battleship
+  - name: Andromedan Lieutenant, power: 19799, x: 4, z: 282, rank: mini, unit: battleship
+  - name: Andromedan Champion, power: 49822, x: 3, z: 388, rank: big, unit: battleship
+  - name: Andromedan Lieutenant, power: 23450, x: 0, z: 418, rank: mini, unit: battleship
+  - name: Andromedan Lieutenant, power: 27101, x: 4, z: 554, rank: mini, unit: battleship
+  - name: Andromedan Lieutenant, power: 30752, x: 0, z: 690, rank: mini, unit: battleship
+  - name: The Gatekeeper, power: 122638, x: 0, z: 756, rank: ultra, unit: battleship
 
 emplacements:
-  - kind: tower, x: -10, z: 480, health: 1, power: 28
-  - kind: tower, x: 10, z: 487, health: 1, power: 28
-  - kind: air_defence, x: -10, z: 494, health: 1, power: 32
-  - kind: redoubt, x: -10, z: 548, health: 2, power: 35
-  - kind: tower, x: 10, z: 582, health: 1, power: 28
-  - kind: tower, x: -10, z: 589, health: 1, power: 28
-  - kind: air_defence, x: -10, z: 616, health: 1, power: 32
-  - kind: redoubt, x: -10, z: 684, health: 2, power: 35
+  - kind: tower, x: -10, z: 480, health: 1, power: 39
+  - kind: tower, x: 10, z: 487, health: 1, power: 39
+  - kind: air_defence, x: -10, z: 494, health: 1, power: 45
+  - kind: redoubt, x: -10, z: 548, health: 2, power: 49
+  - kind: tower, x: 10, z: 582, health: 1, power: 39
+  - kind: tower, x: -10, z: 589, health: 1, power: 39
+  - kind: air_defence, x: -10, z: 616, health: 1, power: 45
+  - kind: redoubt, x: -10, z: 684, health: 2, power: 49

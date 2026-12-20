@@ -16,60 +16,60 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: -4, z: 52, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 52, width: 8
-  - op: plus, param: manpower, val: 25, x: -4, z: 86, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 86, width: 8, weapon: multishot
-  - op: plus, param: manpower, val: 30, x: -4, z: 120, width: 8
-  - op: plus, param: medic, val: 1, x: 4, z: 120, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 154, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 154, width: 8
-  - op: times, param: manpower, val: 2, x: -5, z: 188, width: 5.5
-  - op: plus, param: manpower, val: 30, x: 0, z: 188, width: 5.5
-  - op: minus, param: bulletpower, val: 3, x: 5, z: 188, width: 5.5
-  - op: plus, param: manpower, val: 20, x: -4, z: 222, width: 8
-  - op: div, param: firepower, val: 2, x: 4, z: 222, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 256, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 256, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 290, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 290, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 324, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 324, width: 8, unit: marksman
-  - op: times, param: manpower, val: 2, x: -4, z: 358, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 358, width: 8
-  - op: plus, param: weapon, val: 1, x: -4, z: 392, width: 8, weapon: shield
-  - op: minus, param: manpower, val: 8, x: 4, z: 392, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: plus, param: firepower, val: 1, x: -6, z: 52
+  - op: div, param: manpower, val: 2, x: 6, z: 52
+  - op: plus, param: manpower, val: 25, x: -6, z: 86
+  - op: plus, param: weapon, val: 1, x: 6, z: 86, weapon: multishot
+  - op: plus, param: manpower, val: 30, x: -6, z: 120
+  - op: plus, param: medic, val: 1, x: 6, z: 120
+  - op: plus, param: strike, val: 1, x: -6, z: 154
+  - op: times, param: manpower, val: 2, x: 6, z: 154
+  - op: times, param: manpower, val: 2, x: -6, z: 188
+  - op: plus, param: manpower, val: 30, x: 0, z: 188
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 188
+  - op: plus, param: manpower, val: 20, x: -6, z: 222
+  - op: div, param: firepower, val: 2, x: 6, z: 222
+  - op: div, param: manpower, val: 2, x: -6, z: 256
+  - op: plus, param: firepower, val: 1, x: 6, z: 256
+  - op: times, param: manpower, val: 2, x: -6, z: 290
+  - op: plus, param: strike, val: 1, x: 6, z: 290
+  - op: plus, param: strike, val: 1, x: -6, z: 324
+  - op: plus, param: unit, val: 3, x: 6, z: 324, unit: marksman
+  - op: times, param: manpower, val: 2, x: -6, z: 358
+  - op: plus, param: strike, val: 1, x: 6, z: 358
+  - op: plus, param: weapon, val: 1, x: -6, z: 392, weapon: shield
+  - op: minus, param: manpower, val: 8, x: 6, z: 392
 
 enemy_brigades:
-  - name: tercio line, effective: 63, strength: 14, x: 4, z: 31, unit: arquebusier, color: #D35400FF
-  - name: tercio chargers, effective: 38, strength: 14, x: -2, z: 71, unit: hussar, color: #D35400FF, shape: wedge, charge: 2.5
-  - name: tercio chargers, effective: 44, strength: 14, x: 0, z: 105, unit: hussar, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: tercio line, effective: 90, strength: 14, x: 4, z: 133, unit: arquebusier, color: #B03A5BFF
-  - name: tercio left column, effective: 60, strength: 14, x: -5, z: 167, unit: arquebusier, color: #C0392BFF, shape: column
-  - name: tercio right column, effective: 60, strength: 14, x: 5, z: 169, unit: arquebusier, color: #C0392BFF, shape: column
-  - name: tercio line, effective: 110, strength: 14, x: 2, z: 201, unit: arquebusier, color: #7D3C98FF
-  - name: tercio skirmishers, effective: 96, strength: 14, x: 0, z: 235, unit: arquebusier, color: #B03A5BFF, shape: loose
-  - name: tercio left column, effective: 77, strength: 14, x: -5, z: 269, unit: arquebusier, color: #7D3C98FF, shape: column
-  - name: tercio right column, effective: 77, strength: 14, x: 5, z: 271, unit: arquebusier, color: #D35400FF, shape: column
-  - name: tercio chargers, effective: 55, strength: 14, x: 2, z: 286, unit: hussar, color: #D35400FF, shape: wedge, charge: 2
-  - name: tercio van, effective: 88, strength: 14, x: 4, z: 303, unit: arquebusier, color: #A93226FF
-  - name: tercio rear, effective: 88, strength: 14, x: -4, z: 314, unit: arquebusier, color: #A93226FF
-  - name: tercio line, effective: 145, strength: 14, x: 4, z: 337, unit: arquebusier, color: #B03A5BFF
-  - name: tercio line, effective: 156, strength: 14, x: -2, z: 371, unit: arquebusier, color: #B03A5BFF
-  - name: tercio chargers, effective: 90, strength: 14, x: -4, z: 411, unit: hussar, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: tercio household guard, effective: 200, strength: 14, x: 0, z: 432, unit: arquebusier, color: #C0392BFF
+  - name: tercio line, effective: 173, strength: 14, x: 4, z: 31, unit: arquebusier, color: #D35400FF
+  - name: tercio chargers, effective: 104, strength: 14, x: -2, z: 71, unit: hussar, color: #D35400FF, shape: wedge, charge: 2.5
+  - name: tercio chargers, effective: 121, strength: 14, x: 0, z: 105, unit: hussar, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: tercio line, effective: 247, strength: 14, x: 4, z: 133, unit: arquebusier, color: #B03A5BFF
+  - name: tercio left column, effective: 164, strength: 14, x: -5, z: 167, unit: arquebusier, color: #C0392BFF, shape: column
+  - name: tercio right column, effective: 164, strength: 14, x: 5, z: 169, unit: arquebusier, color: #C0392BFF, shape: column
+  - name: tercio line, effective: 260, strength: 14, x: 2, z: 201, unit: arquebusier, color: #7D3C98FF
+  - name: tercio skirmishers, effective: 260, strength: 14, x: 0, z: 235, unit: arquebusier, color: #B03A5BFF, shape: loose
+  - name: tercio left column, effective: 211, strength: 14, x: -5, z: 269, unit: arquebusier, color: #7D3C98FF, shape: column
+  - name: tercio right column, effective: 211, strength: 14, x: 5, z: 271, unit: arquebusier, color: #D35400FF, shape: column
+  - name: tercio chargers, effective: 151, strength: 14, x: 2, z: 286, unit: hussar, color: #D35400FF, shape: wedge, charge: 2
+  - name: tercio van, effective: 241, strength: 14, x: 4, z: 303, unit: arquebusier, color: #A93226FF
+  - name: tercio rear, effective: 241, strength: 14, x: -4, z: 314, unit: arquebusier, color: #A93226FF
+  - name: tercio line, effective: 260, strength: 14, x: 4, z: 337, unit: arquebusier, color: #B03A5BFF
+  - name: tercio line, effective: 260, strength: 14, x: -2, z: 371, unit: arquebusier, color: #B03A5BFF
+  - name: tercio chargers, effective: 247, strength: 14, x: -4, z: 411, unit: hussar, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: tercio household guard, effective: 260, strength: 14, x: 0, z: 432, unit: arquebusier, color: #C0392BFF
 
 bosses:
-  - name: Tercio Lieutenant, power: 3958, x: 4, z: 146, rank: mini, unit: cuirassier
-  - name: Tercio Champion, power: 10833, x: 3, z: 252, rank: big, unit: cuirassier
-  - name: Tercio Lieutenant, power: 5345, x: -4, z: 282, rank: mini, unit: cuirassier
-  - name: The Old Count, power: 22499, x: 0, z: 450, rank: ultra, unit: bombard
+  - name: Tercio Lieutenant, power: 10849, x: 4, z: 146, rank: mini, unit: cuirassier
+  - name: Tercio Champion, power: 29694, x: 3, z: 252, rank: big, unit: cuirassier
+  - name: Tercio Lieutenant, power: 14651, x: -4, z: 282, rank: mini, unit: cuirassier
+  - name: The Old Count, power: 61671, x: 0, z: 450, rank: ultra, unit: bombard
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 18
-  - kind: tower, x: -10, z: 181, health: 1, power: 18
-  - kind: tower, x: 10, z: 242, health: 1, power: 18
-  - kind: redoubt, x: -10, z: 249, health: 2, power: 25
-  - kind: redoubt, x: 10, z: 378, health: 2, power: 25
+  - kind: tower, x: 10, z: 174, health: 1, power: 25
+  - kind: tower, x: -10, z: 181, health: 1, power: 25
+  - kind: tower, x: 10, z: 242, health: 1, power: 25
+  - kind: redoubt, x: -10, z: 249, health: 2, power: 35
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 35

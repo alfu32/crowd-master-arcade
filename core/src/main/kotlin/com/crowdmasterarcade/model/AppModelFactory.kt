@@ -130,8 +130,7 @@ object AppModelFactory {
             position = Vector3(definition.x, 0.7f, definition.z + zOffset),
             speed = GameConfig.CARD_SPEED,
             active = true,
-            variant = definition.variant,
-            halfWidth = definition.halfWidth
+            variant = definition.variant
         )
 
     private fun enemy(

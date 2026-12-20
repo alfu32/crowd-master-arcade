@@ -66,13 +66,13 @@ enemy_brigades:
   - name: final breach, effective: 260, strength: 24, x: -2, z: 366,  color: #46B576FF
 
 bosses:
-  - name: Rift Sapper, power: 249709, x: 0, z: 443,  color: #B578FFFF
-  - name: Rift King, power: 593058, x: 0, z: 491,  color: #92E554FF
-  - name: Rift Machine, power: 834963, x: 0, z: 539,  color: #69DAB9FF
+  - name: Rift Sapper, power: 900000, x: 0, z: 443,  color: #B578FFFF
+  - name: Rift King, power: 900000, x: 0, z: 491,  color: #92E554FF
+  - name: Rift Machine, power: 900000, x: 0, z: 539,  color: #69DAB9FF
   - name: Deep Breach, power: 900000, x: 0, z: 587,  model: assets/clown-head.obj,  color: #7646B5FF, rank: ultra
-  - name: Lieutenant, power: 39111, x: 0, z: 221, rank: mini, unit: tank
+  - name: Lieutenant, power: 305198, x: 0, z: 221, rank: mini, unit: tank
 
 emplacements:
-  - kind: tower, x: -10, z: 103, health: 1, power: 21
-  - kind: air_defence, x: 10, z: 231, health: 1, power: 25
-  - kind: redoubt, x: -10, z: 359, health: 2, power: 28
+  - kind: tower, x: -10, z: 103, health: 1, power: 29
+  - kind: air_defence, x: 10, z: 231, health: 1, power: 35
+  - kind: redoubt, x: -10, z: 359, health: 2, power: 39

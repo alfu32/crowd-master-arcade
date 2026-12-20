@@ -61,11 +61,11 @@ enemy_brigades:
   - name: canyon throat, effective: 260, strength: 24, x: 6, z: 280,  color: #7A7B8AFF
 
 bosses:
-  - name: Shard Marshal, power: 481963, x: 0, z: 380,  color: #95C2DDFF
+  - name: Shard Marshal, power: 900000, x: 0, z: 380,  color: #95C2DDFF
   - name: Canyon Prism, power: 900000, x: 0, z: 428,  color: #CC72DFFF
   - name: The Glass King, power: 900000, x: 0, z: 476,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 19385, x: 0, z: 190, rank: mini, unit: cuirassier
+  - name: Lieutenant, power: 121336, x: 0, z: 190, rank: mini, unit: cuirassier
 
 emplacements:
-  - kind: tower, x: -10, z: 120, health: 1, power: 18
-  - kind: tower, x: 10, z: 280, health: 1, power: 18
+  - kind: tower, x: -10, z: 120, health: 1, power: 25
+  - kind: tower, x: 10, z: 280, health: 1, power: 25

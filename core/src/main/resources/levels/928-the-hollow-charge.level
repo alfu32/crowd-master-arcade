@@ -62,13 +62,13 @@ enemy_brigades:
   - name: hollow death guard, effective: 260, strength: 26, x: 0, z: 343, color: #C56CFFFF
 
 bosses:
-  - name: The Hollow Charge Vanguard, power: 475938, x: -3, z: 374, color: #C56CFFFF
+  - name: The Hollow Charge Vanguard, power: 900000, x: -3, z: 374, color: #C56CFFFF
   - name: The Hollow Charge Engine, power: 900000, x: 3, z: 412, model: assets/bigbot.obj, color: #FFB347FF
   - name: The Empty Crown, power: 900000, x: 0, z: 450, model: assets/clown-head.obj, color: #FF5C8AFF, rank: ultra
-  - name: Lieutenant, power: 51195, x: -4, z: 124, rank: mini, unit: main_battle_tank
-  - name: Lieutenant, power: 51195, x: -4, z: 249, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 439021, x: -4, z: 124, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 439021, x: -4, z: 249, rank: mini, unit: main_battle_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 92, health: 1, power: 22
-  - kind: air_defence, x: 10, z: 197, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 301, health: 2, power: 29
+  - kind: tower, x: -10, z: 92, health: 1, power: 31
+  - kind: air_defence, x: 10, z: 197, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 301, health: 2, power: 41

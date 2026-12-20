@@ -18,43 +18,43 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: plus, param: weapon, val: 1, x: -4, z: 52, width: 8, weapon: shield
-  - op: plus, param: unit, val: 2, x: 4, z: 52, width: 8, unit: champion
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 86, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 86, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 120, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 120, width: 8
-  - op: plus, param: unit, val: 2, x: -4, z: 154, width: 8, unit: champion
-  - op: plus, param: supply, val: 1, x: 4, z: 154, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 188, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 188, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 222, width: 8
-  - op: plus, param: bulletpower, val: 4, x: 4, z: 222, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 256, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 256, width: 8
-  - op: plus, param: priest, val: 1, x: -4, z: 290, width: 8
-  - op: plus, param: medic, val: 1, x: 4, z: 290, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: plus, param: weapon, val: 1, x: -6, z: 52, weapon: shield
+  - op: plus, param: unit, val: 2, x: 6, z: 52, unit: champion
+  - op: minus, param: soldierlife, val: 3, x: -6, z: 86
+  - op: times, param: manpower, val: 2, x: 6, z: 86
+  - op: plus, param: manpower, val: 30, x: -6, z: 120
+  - op: plus, param: strike, val: 1, x: 6, z: 120
+  - op: plus, param: unit, val: 2, x: -6, z: 154, unit: champion
+  - op: plus, param: supply, val: 1, x: 6, z: 154
+  - op: div, param: manpower, val: 2, x: -6, z: 188
+  - op: plus, param: firepower, val: 1, x: 6, z: 188
+  - op: times, param: manpower, val: 2, x: -6, z: 222
+  - op: plus, param: bulletpower, val: 4, x: 6, z: 222
+  - op: minus, param: bulletpower, val: 3, x: -6, z: 256
+  - op: plus, param: firepower, val: 1, x: 6, z: 256
+  - op: plus, param: priest, val: 1, x: -6, z: 290
+  - op: plus, param: medic, val: 1, x: 6, z: 290
 
 enemy_brigades:
-  - name: river guard line, effective: 38, strength: 11, x: 0, z: 31, unit: archer, color: #A93226FF
-  - name: river guard van, effective: 29, strength: 11, x: 4, z: 65, unit: archer, color: #7D3C98FF
-  - name: river guard rear, effective: 29, strength: 11, x: -4, z: 76, unit: hoplite, color: #B03A5BFF
-  - name: river guard skirmishers, effective: 44, strength: 11, x: 0, z: 99, unit: hoplite, color: #D35400FF, shape: loose
-  - name: river guard wedge, effective: 65, strength: 11, x: 4, z: 133, unit: hoplite, color: #A93226FF, shape: wedge
-  - name: river guard wedge, effective: 75, strength: 11, x: -4, z: 167, unit: archer, color: #8E44ADFF, shape: wedge
-  - name: river guard left column, effective: 50, strength: 11, x: -5, z: 201, unit: hoplite, color: #8E44ADFF, shape: column
-  - name: river guard right column, effective: 50, strength: 11, x: 5, z: 203, unit: hoplite, color: #7D3C98FF, shape: column
-  - name: river guard chargers, effective: 50, strength: 11, x: -4, z: 241, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: river guard chargers, effective: 56, strength: 11, x: 4, z: 275, unit: horseman, color: #D35400FF, shape: wedge, charge: 2
-  - name: river guard chargers, effective: 61, strength: 11, x: 2, z: 309, unit: cataphract, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: river guard household guard, effective: 119, strength: 11, x: 0, z: 330, unit: hoplite, color: #C0392BFF
+  - name: river guard line, effective: 48, strength: 11, x: 0, z: 31, unit: archer, color: #A93226FF
+  - name: river guard van, effective: 36, strength: 11, x: 4, z: 65, unit: archer, color: #7D3C98FF
+  - name: river guard rear, effective: 36, strength: 11, x: -4, z: 76, unit: hoplite, color: #B03A5BFF
+  - name: river guard skirmishers, effective: 55, strength: 11, x: 0, z: 99, unit: hoplite, color: #D35400FF, shape: loose
+  - name: river guard wedge, effective: 81, strength: 11, x: 4, z: 133, unit: hoplite, color: #A93226FF, shape: wedge
+  - name: river guard wedge, effective: 94, strength: 11, x: -4, z: 167, unit: archer, color: #8E44ADFF, shape: wedge
+  - name: river guard left column, effective: 63, strength: 11, x: -5, z: 201, unit: hoplite, color: #8E44ADFF, shape: column
+  - name: river guard right column, effective: 63, strength: 11, x: 5, z: 203, unit: hoplite, color: #7D3C98FF, shape: column
+  - name: river guard chargers, effective: 63, strength: 11, x: -4, z: 241, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: river guard chargers, effective: 70, strength: 11, x: 4, z: 275, unit: horseman, color: #D35400FF, shape: wedge, charge: 2
+  - name: river guard chargers, effective: 76, strength: 11, x: 2, z: 309, unit: cataphract, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: river guard household guard, effective: 149, strength: 11, x: 0, z: 330, unit: hoplite, color: #C0392BFF
 
 bosses:
-  - name: River Guard Lieutenant, power: 1532, x: -4, z: 146, rank: mini, unit: cataphract
-  - name: River Guard Lieutenant, power: 2193, x: -4, z: 282, rank: mini, unit: cataphract
-  - name: The River Satrap, power: 6531, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: River Guard Lieutenant, power: 1920, x: -4, z: 146, rank: mini, unit: cataphract
+  - name: River Guard Lieutenant, power: 2748, x: -4, z: 282, rank: mini, unit: cataphract
+  - name: The River Satrap, power: 8184, x: 0, z: 348, rank: ultra, unit: cataphract
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 17
+  - kind: tower, x: 10, z: 174, health: 1, power: 21

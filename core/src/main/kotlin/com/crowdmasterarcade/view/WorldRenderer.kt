@@ -22,6 +22,7 @@ import com.badlogic.gdx.math.Matrix4
 import com.badlogic.gdx.math.Plane
 import com.badlogic.gdx.math.Vector3
 import com.badlogic.gdx.utils.GdxRuntimeException
+import com.crowdmasterarcade.config.GameConfig
 import com.crowdmasterarcade.controller.CardEffectSystem
 import com.crowdmasterarcade.view.gfx.Trees
 import com.crowdmasterarcade.model.Support
@@ -635,7 +636,7 @@ class WorldRenderer {
         val c = gateColor(card)
         val x = card.position.x
         val z = card.position.z
-        val half = if (card.halfWidth > 0f) card.halfWidth - 0.15f else 1.3f
+        val half = GameConfig.GATE_HALF_WIDTH
         models.gatePost().add(x - half, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
         models.gatePost().add(x + half, 0f, z, 0f, 1f, c.r, c.g, c.b, 1f, glow = 0.55f)
         models.beam().add(x, 2.2f, z, PI_F / 2f, 1.3f, c.r, c.g, c.b, 1f, glow = 0.35f, length = half * 2f / 1.3f)

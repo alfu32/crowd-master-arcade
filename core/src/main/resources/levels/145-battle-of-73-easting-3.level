@@ -16,93 +16,93 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: manpower, val: 40, x: -4, z: 52, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 52, width: 8, weapon: explosive
-  - op: plus, param: unit, val: 3, x: -5, z: 86, width: 5.5, unit: gunner
-  - op: minus, param: soldierlife, val: 3, x: 0, z: 86, width: 5.5
-  - op: plus, param: priest, val: 1, x: 5, z: 86, width: 5.5
-  - op: div, param: manpower, val: 2, x: -5, z: 120, width: 5.5
-  - op: times, param: manpower, val: 2, x: 0, z: 120, width: 5.5
-  - op: times, param: manpower, val: 2, x: 5, z: 120, width: 5.5
-  - op: plus, param: weapon, val: 1, x: -5, z: 154, width: 5.5, weapon: pierce
-  - op: minus, param: bulletpower, val: 3, x: 0, z: 154, width: 5.5
-  - op: minus, param: bulletpower, val: 3, x: 5, z: 154, width: 5.5
-  - op: plus, param: unit, val: 3, x: -4, z: 188, width: 8, unit: siege
-  - op: plus, param: strike, val: 2, x: 4, z: 188, width: 8
-  - op: div, param: manpower, val: 2, x: -5, z: 222, width: 5.5
-  - op: plus, param: medic, val: 1, x: 0, z: 222, width: 5.5
-  - op: plus, param: manpower, val: 40, x: 5, z: 222, width: 5.5
-  - op: plus, param: manpower, val: 10, x: -5, z: 256, width: 5.5
-  - op: plus, param: manpower, val: 18, x: 0, z: 256, width: 5.5
-  - op: plus, param: soldierlife, val: 4, x: 5, z: 256, width: 5.5
-  - op: plus, param: strike, val: 2, x: -4, z: 290, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 290, width: 8
-  - op: plus, param: manpower, val: 14, x: -5, z: 324, width: 5.5
-  - op: plus, param: unit, val: 3, x: 0, z: 324, width: 5.5, unit: siege
-  - op: plus, param: weapon, val: 1, x: 5, z: 324, width: 5.5, weapon: explosive
-  - op: div, param: manpower, val: 2, x: -5, z: 358, width: 5.5
-  - op: minus, param: manpower, val: 20, x: 0, z: 358, width: 5.5
-  - op: plus, param: manpower, val: 40, x: 5, z: 358, width: 5.5
-  - op: plus, param: firepower, val: 1, x: -5, z: 392, width: 5.5
-  - op: plus, param: manpower, val: 20, x: 0, z: 392, width: 5.5
-  - op: div, param: firepower, val: 2, x: 5, z: 392, width: 5.5
-  - op: times, param: manpower, val: 2, x: -4, z: 426, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 426, width: 8
-  - op: minus, param: soldierlife, val: 3, x: -5, z: 460, width: 5.5
-  - op: plus, param: soldierlife, val: 6, x: 0, z: 460, width: 5.5
-  - op: plus, param: supply, val: 1, x: 5, z: 460, width: 5.5
-  - op: div, param: firepower, val: 2, x: -4, z: 494, width: 8
-  - op: div, param: firepower, val: 2, x: 4, z: 494, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 528, width: 8
-  - op: plus, param: unit, val: 2, x: 4, z: 528, width: 8, unit: siege
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: manpower, val: 40, x: -6, z: 52
+  - op: plus, param: weapon, val: 1, x: 6, z: 52, weapon: explosive
+  - op: plus, param: unit, val: 3, x: -6, z: 86, unit: gunner
+  - op: minus, param: soldierlife, val: 3, x: 0, z: 86
+  - op: plus, param: priest, val: 1, x: 6, z: 86
+  - op: div, param: manpower, val: 2, x: -6, z: 120
+  - op: times, param: manpower, val: 2, x: 0, z: 120
+  - op: times, param: manpower, val: 2, x: 6, z: 120
+  - op: plus, param: weapon, val: 1, x: -6, z: 154, weapon: pierce
+  - op: minus, param: bulletpower, val: 3, x: 0, z: 154
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 154
+  - op: plus, param: unit, val: 3, x: -6, z: 188, unit: siege
+  - op: plus, param: strike, val: 2, x: 6, z: 188
+  - op: div, param: manpower, val: 2, x: -6, z: 222
+  - op: plus, param: medic, val: 1, x: 0, z: 222
+  - op: plus, param: manpower, val: 40, x: 6, z: 222
+  - op: plus, param: manpower, val: 10, x: -6, z: 256
+  - op: plus, param: manpower, val: 18, x: 0, z: 256
+  - op: plus, param: soldierlife, val: 4, x: 6, z: 256
+  - op: plus, param: strike, val: 2, x: -6, z: 290
+  - op: plus, param: manpower, val: 30, x: 6, z: 290
+  - op: plus, param: manpower, val: 14, x: -6, z: 324
+  - op: plus, param: unit, val: 3, x: 0, z: 324, unit: siege
+  - op: plus, param: weapon, val: 1, x: 6, z: 324, weapon: explosive
+  - op: div, param: manpower, val: 2, x: -6, z: 358
+  - op: minus, param: manpower, val: 20, x: 0, z: 358
+  - op: plus, param: manpower, val: 40, x: 6, z: 358
+  - op: plus, param: firepower, val: 1, x: -6, z: 392
+  - op: plus, param: manpower, val: 20, x: 0, z: 392
+  - op: div, param: firepower, val: 2, x: 6, z: 392
+  - op: times, param: manpower, val: 2, x: -6, z: 426
+  - op: plus, param: strike, val: 2, x: 6, z: 426
+  - op: minus, param: soldierlife, val: 3, x: -6, z: 460
+  - op: plus, param: soldierlife, val: 6, x: 0, z: 460
+  - op: plus, param: supply, val: 1, x: 6, z: 460
+  - op: div, param: firepower, val: 2, x: -3.5, z: 494
+  - op: div, param: firepower, val: 2, x: 3.5, z: 494
+  - op: plus, param: manpower, val: 30, x: -6, z: 528
+  - op: plus, param: unit, val: 2, x: 6, z: 528, unit: siege
 
 enemy_brigades:
-  - name: desert armour line, effective: 55, strength: 18, x: 2, z: 31, unit: missile_team, color: #B03A5BFF
-  - name: desert armour line, effective: 60, strength: 18, x: 2, z: 65, unit: assault_infantry, color: #A93226FF
-  - name: desert armour wedge, effective: 64, strength: 18, x: -4, z: 99, unit: missile_team, color: #C0392BFF, shape: wedge
-  - name: desert armour van, effective: 44, strength: 18, x: 0, z: 133, unit: assault_infantry, color: #C0392BFF
-  - name: desert armour rear, effective: 44, strength: 18, x: 0, z: 144, unit: assault_infantry, color: #A93226FF
-  - name: desert armour van, effective: 48, strength: 18, x: 4, z: 167, unit: assault_infantry, color: #A93226FF
-  - name: desert armour rear, effective: 48, strength: 18, x: -4, z: 178, unit: missile_team, color: #A93226FF
-  - name: desert armour left column, effective: 39, strength: 18, x: -5, z: 178, unit: missile_team, color: #8E44ADFF, shape: column
-  - name: desert armour right column, effective: 39, strength: 18, x: 5, z: 180, unit: missile_team, color: #B03A5BFF, shape: column
-  - name: desert armour skirmishers, effective: 62, strength: 18, x: 0, z: 201, unit: missile_team, color: #8E44ADFF, shape: loose
-  - name: desert armour line, effective: 69, strength: 18, x: 0, z: 212, unit: assault_infantry, color: #A93226FF
-  - name: desert armour chargers, effective: 44, strength: 18, x: -2, z: 241, unit: gun_drone, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: desert armour wedge, effective: 87, strength: 18, x: -2, z: 269, unit: assault_infantry, color: #C0392BFF, shape: wedge
-  - name: desert armour line, effective: 90, strength: 18, x: 2, z: 303, unit: assault_infantry, color: #B03A5BFF
-  - name: desert armour skirmishers, effective: 76, strength: 18, x: 0, z: 337, unit: assault_infantry, color: #B03A5BFF, shape: loose
-  - name: desert armour left column, effective: 48, strength: 18, x: -5, z: 348, unit: missile_team, color: #8E44ADFF, shape: column
-  - name: desert armour right column, effective: 48, strength: 18, x: 5, z: 350, unit: missile_team, color: #8E44ADFF, shape: column
-  - name: desert armour line, effective: 99, strength: 18, x: 2, z: 371, unit: assault_infantry, color: #B03A5BFF
-  - name: desert armour left column, effective: 50, strength: 18, x: -5, z: 382, unit: missile_team, color: #B03A5BFF, shape: column
-  - name: desert armour right column, effective: 50, strength: 18, x: 5, z: 384, unit: missile_team, color: #B03A5BFF, shape: column
-  - name: desert armour left column, effective: 62, strength: 18, x: -5, z: 405, unit: assault_infantry, color: #D35400FF, shape: column
-  - name: desert armour right column, effective: 62, strength: 18, x: 5, z: 407, unit: assault_infantry, color: #B03A5BFF, shape: column
-  - name: desert armour skirmishers, effective: 67, strength: 18, x: 0, z: 416, unit: missile_team, color: #B03A5BFF, shape: loose
-  - name: desert armour left column, effective: 66, strength: 18, x: -5, z: 439, unit: missile_team, color: #8E44ADFF, shape: column
-  - name: desert armour right column, effective: 66, strength: 18, x: 5, z: 441, unit: missile_team, color: #A93226FF, shape: column
-  - name: desert armour wedge, effective: 87, strength: 18, x: 0, z: 450, unit: assault_infantry, color: #C0392BFF, shape: wedge
-  - name: desert armour left column, effective: 67, strength: 18, x: -5, z: 473, unit: assault_infantry, color: #D35400FF, shape: column
-  - name: desert armour right column, effective: 67, strength: 18, x: 5, z: 475, unit: assault_infantry, color: #D35400FF, shape: column
-  - name: desert armour van, effective: 76, strength: 18, x: -4, z: 507, unit: assault_infantry, color: #B03A5BFF
-  - name: desert armour rear, effective: 76, strength: 18, x: 4, z: 518, unit: assault_infantry, color: #8E44ADFF
-  - name: desert armour skirmishers, effective: 74, strength: 18, x: 0, z: 518, unit: assault_infantry, color: #A93226FF, shape: loose
-  - name: desert armour skirmishers, effective: 98, strength: 18, x: 0, z: 541, unit: missile_team, color: #D35400FF, shape: loose
-  - name: desert armour household guard, effective: 172, strength: 18, x: 0, z: 568, unit: missile_team, color: #D35400FF
+  - name: desert armour line, effective: 126, strength: 18, x: 2, z: 31, unit: missile_team, color: #B03A5BFF
+  - name: desert armour line, effective: 137, strength: 18, x: 2, z: 65, unit: assault_infantry, color: #A93226FF
+  - name: desert armour wedge, effective: 147, strength: 18, x: -4, z: 99, unit: missile_team, color: #C0392BFF, shape: wedge
+  - name: desert armour van, effective: 101, strength: 18, x: 0, z: 133, unit: assault_infantry, color: #C0392BFF
+  - name: desert armour rear, effective: 101, strength: 18, x: 0, z: 144, unit: assault_infantry, color: #A93226FF
+  - name: desert armour van, effective: 110, strength: 18, x: 4, z: 167, unit: assault_infantry, color: #A93226FF
+  - name: desert armour rear, effective: 110, strength: 18, x: -4, z: 178, unit: missile_team, color: #A93226FF
+  - name: desert armour left column, effective: 89, strength: 18, x: -5, z: 178, unit: missile_team, color: #8E44ADFF, shape: column
+  - name: desert armour right column, effective: 89, strength: 18, x: 5, z: 180, unit: missile_team, color: #B03A5BFF, shape: column
+  - name: desert armour skirmishers, effective: 142, strength: 18, x: 0, z: 201, unit: missile_team, color: #8E44ADFF, shape: loose
+  - name: desert armour line, effective: 158, strength: 18, x: 0, z: 212, unit: assault_infantry, color: #A93226FF
+  - name: desert armour chargers, effective: 101, strength: 18, x: -2, z: 241, unit: gun_drone, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: desert armour wedge, effective: 199, strength: 18, x: -2, z: 269, unit: assault_infantry, color: #C0392BFF, shape: wedge
+  - name: desert armour line, effective: 206, strength: 18, x: 2, z: 303, unit: assault_infantry, color: #B03A5BFF
+  - name: desert armour skirmishers, effective: 174, strength: 18, x: 0, z: 337, unit: assault_infantry, color: #B03A5BFF, shape: loose
+  - name: desert armour left column, effective: 110, strength: 18, x: -5, z: 348, unit: missile_team, color: #8E44ADFF, shape: column
+  - name: desert armour right column, effective: 110, strength: 18, x: 5, z: 350, unit: missile_team, color: #8E44ADFF, shape: column
+  - name: desert armour line, effective: 227, strength: 18, x: 2, z: 371, unit: assault_infantry, color: #B03A5BFF
+  - name: desert armour left column, effective: 115, strength: 18, x: -5, z: 382, unit: missile_team, color: #B03A5BFF, shape: column
+  - name: desert armour right column, effective: 115, strength: 18, x: 5, z: 384, unit: missile_team, color: #B03A5BFF, shape: column
+  - name: desert armour left column, effective: 142, strength: 18, x: -5, z: 405, unit: assault_infantry, color: #D35400FF, shape: column
+  - name: desert armour right column, effective: 142, strength: 18, x: 5, z: 407, unit: assault_infantry, color: #B03A5BFF, shape: column
+  - name: desert armour skirmishers, effective: 153, strength: 18, x: 0, z: 416, unit: missile_team, color: #B03A5BFF, shape: loose
+  - name: desert armour left column, effective: 151, strength: 18, x: -5, z: 439, unit: missile_team, color: #8E44ADFF, shape: column
+  - name: desert armour right column, effective: 151, strength: 18, x: 5, z: 441, unit: missile_team, color: #A93226FF, shape: column
+  - name: desert armour wedge, effective: 199, strength: 18, x: 0, z: 450, unit: assault_infantry, color: #C0392BFF, shape: wedge
+  - name: desert armour left column, effective: 153, strength: 18, x: -5, z: 473, unit: assault_infantry, color: #D35400FF, shape: column
+  - name: desert armour right column, effective: 153, strength: 18, x: 5, z: 475, unit: assault_infantry, color: #D35400FF, shape: column
+  - name: desert armour van, effective: 174, strength: 18, x: -4, z: 507, unit: assault_infantry, color: #B03A5BFF
+  - name: desert armour rear, effective: 174, strength: 18, x: 4, z: 518, unit: assault_infantry, color: #8E44ADFF
+  - name: desert armour skirmishers, effective: 169, strength: 18, x: 0, z: 518, unit: assault_infantry, color: #A93226FF, shape: loose
+  - name: desert armour skirmishers, effective: 224, strength: 18, x: 0, z: 541, unit: missile_team, color: #D35400FF, shape: loose
+  - name: desert armour household guard, effective: 260, strength: 18, x: 0, z: 568, unit: missile_team, color: #D35400FF
 
 bosses:
-  - name: Desert Armour Lieutenant, power: 4304, x: 4, z: 146, rank: mini, unit: main_battle_tank
-  - name: Desert Armour Lieutenant, power: 5517, x: 0, z: 282, rank: mini, unit: main_battle_tank
-  - name: Desert Armour Champion, power: 12612, x: 3, z: 320, rank: big, unit: rocket_artillery
-  - name: Desert Armour Lieutenant, power: 6730, x: -4, z: 418, rank: mini, unit: main_battle_tank
-  - name: The Armoured Spearhead, power: 31046, x: 0, z: 586, rank: ultra, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 9858, x: 4, z: 146, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Lieutenant, power: 12637, x: 0, z: 282, rank: mini, unit: main_battle_tank
+  - name: Desert Armour Champion, power: 28888, x: 3, z: 320, rank: big, unit: rocket_artillery
+  - name: Desert Armour Lieutenant, power: 15415, x: -4, z: 418, rank: mini, unit: main_battle_tank
+  - name: The Armoured Spearhead, power: 71111, x: 0, z: 586, rank: ultra, unit: main_battle_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 276, health: 1, power: 22
-  - kind: air_defence, x: 10, z: 310, health: 1, power: 27
-  - kind: tower, x: -10, z: 344, health: 1, power: 22
-  - kind: tower, x: -10, z: 412, health: 1, power: 22
-  - kind: redoubt, x: 10, z: 514, health: 2, power: 29
+  - kind: tower, x: -10, z: 276, health: 1, power: 31
+  - kind: air_defence, x: 10, z: 310, health: 1, power: 38
+  - kind: tower, x: -10, z: 344, health: 1, power: 31
+  - kind: tower, x: -10, z: 412, health: 1, power: 31
+  - kind: redoubt, x: 10, z: 514, health: 2, power: 41

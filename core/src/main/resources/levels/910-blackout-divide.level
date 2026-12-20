@@ -58,10 +58,10 @@ enemy_brigades:
   - name: last blackout, effective: 260, strength: 16, x: 0, z: 266,  color: #72DFCCFF
 
 bosses:
-  - name: Divider General, power: 334720, x: 0, z: 341,  color: #95C2DDFF
-  - name: Blackout Engine, power: 639011, x: 0, z: 389,  color: #CC72DFFF
+  - name: Divider General, power: 900000, x: 0, z: 341,  color: #95C2DDFF
+  - name: Blackout Engine, power: 900000, x: 0, z: 389,  color: #CC72DFFF
   - name: Night Splitter, power: 900000, x: 0, z: 437,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 14623, x: 0, z: 170, rank: mini, unit: knight
+  - name: Lieutenant, power: 84755, x: 0, z: 170, rank: mini, unit: knight
 
 emplacements:
-  - kind: tower, x: -10, z: 180, health: 1, power: 18
+  - kind: tower, x: -10, z: 180, health: 1, power: 25

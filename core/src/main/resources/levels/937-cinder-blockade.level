@@ -64,14 +64,14 @@ enemy_brigades:
   - name: cinder death guard, effective: 260, strength: 31, x: 0, z: 333, color: #5CE1E6FF
 
 bosses:
-  - name: Cinder Blockade Vanguard, power: 866971, x: -3, z: 364, color: #5CE1E6FF
+  - name: Cinder Blockade Vanguard, power: 900000, x: -3, z: 364, color: #5CE1E6FF
   - name: Cinder Blockade Engine, power: 900000, x: 3, z: 402, model: assets/bigbot.obj, color: #A8FF60FF
   - name: Cinder Titan, power: 900000, x: 0, z: 440, model: assets/clown-head.obj, color: #FFE66DFF, rank: ultra
-  - name: Lieutenant, power: 76662, x: 4, z: 121, rank: mini, unit: grav_tank
-  - name: Lieutenant, power: 76662, x: 4, z: 242, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 763951, x: 4, z: 121, rank: mini, unit: grav_tank
+  - name: Lieutenant, power: 763951, x: 4, z: 242, rank: mini, unit: grav_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 78, health: 1, power: 25
-  - kind: tower, x: 10, z: 154, health: 1, power: 25
-  - kind: air_defence, x: -10, z: 230, health: 1, power: 29
-  - kind: redoubt, x: 10, z: 306, health: 2, power: 32
+  - kind: tower, x: -10, z: 78, health: 1, power: 35
+  - kind: tower, x: 10, z: 154, health: 1, power: 35
+  - kind: air_defence, x: -10, z: 230, health: 1, power: 41
+  - kind: redoubt, x: 10, z: 306, health: 2, power: 45

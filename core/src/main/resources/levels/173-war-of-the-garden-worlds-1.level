@@ -16,96 +16,96 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: weapon, val: 1, x: -4, z: 52, width: 8, weapon: multishot
-  - op: div, param: firepower, val: 2, x: 4, z: 52, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 86, width: 8, unit: air
-  - op: plus, param: manpower, val: 18, x: 4, z: 86, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 120, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 120, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 154, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 154, width: 8
-  - op: plus, param: manpower, val: 20, x: -4, z: 188, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 188, width: 8, weapon: pierce
-  - op: div, param: manpower, val: 2, x: -4, z: 222, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 222, width: 8
-  - op: plus, param: unit, val: 2, x: -4, z: 256, width: 8, unit: siege
-  - op: plus, param: unit, val: 2, x: 4, z: 256, width: 8, unit: air
-  - op: plus, param: unit, val: 3, x: -4, z: 290, width: 8, unit: siege
-  - op: plus, param: weapon, val: 1, x: 4, z: 290, width: 8, weapon: shield
-  - op: plus, param: supply, val: 1, x: -5, z: 324, width: 5.5
-  - op: plus, param: supply, val: 1, x: 0, z: 324, width: 5.5
-  - op: minus, param: soldierlife, val: 3, x: 5, z: 324, width: 5.5
-  - op: plus, param: manpower, val: 30, x: -4, z: 358, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 358, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 392, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 392, width: 8
-  - op: plus, param: bulletpower, val: 6, x: -4, z: 426, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 426, width: 8, weapon: pierce
-  - op: plus, param: bulletpower, val: 3, x: -4, z: 460, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 460, width: 8, unit: siege
-  - op: times, param: manpower, val: 2, x: -4, z: 494, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 494, width: 8
-  - op: plus, param: weapon, val: 1, x: -4, z: 528, width: 8, weapon: multishot
-  - op: minus, param: manpower, val: 20, x: 4, z: 528, width: 8
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 562, width: 8
-  - op: plus, param: manpower, val: 10, x: 4, z: 562, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 596, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 596, width: 8
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: weapon, val: 1, x: -6, z: 52, weapon: multishot
+  - op: div, param: firepower, val: 2, x: 6, z: 52
+  - op: plus, param: unit, val: 3, x: -6, z: 86, unit: air
+  - op: plus, param: manpower, val: 18, x: 6, z: 86
+  - op: times, param: manpower, val: 2, x: -6, z: 120
+  - op: plus, param: strike, val: 2, x: 6, z: 120
+  - op: times, param: manpower, val: 2, x: -6, z: 154
+  - op: plus, param: strike, val: 2, x: 6, z: 154
+  - op: plus, param: manpower, val: 20, x: -6, z: 188
+  - op: plus, param: weapon, val: 1, x: 6, z: 188, weapon: pierce
+  - op: div, param: manpower, val: 2, x: -3.5, z: 222
+  - op: div, param: manpower, val: 2, x: 3.5, z: 222
+  - op: plus, param: unit, val: 2, x: -6, z: 256, unit: siege
+  - op: plus, param: unit, val: 2, x: 6, z: 256, unit: air
+  - op: plus, param: unit, val: 3, x: -6, z: 290, unit: siege
+  - op: plus, param: weapon, val: 1, x: 6, z: 290, weapon: shield
+  - op: plus, param: supply, val: 1, x: -6, z: 324
+  - op: plus, param: supply, val: 1, x: 0, z: 324
+  - op: minus, param: soldierlife, val: 3, x: 6, z: 324
+  - op: plus, param: manpower, val: 30, x: -6, z: 358
+  - op: plus, param: strike, val: 2, x: 6, z: 358
+  - op: plus, param: manpower, val: 30, x: -6, z: 392
+  - op: plus, param: strike, val: 2, x: 6, z: 392
+  - op: plus, param: bulletpower, val: 6, x: -6, z: 426
+  - op: plus, param: weapon, val: 1, x: 6, z: 426, weapon: pierce
+  - op: plus, param: bulletpower, val: 3, x: -6, z: 460
+  - op: plus, param: unit, val: 3, x: 6, z: 460, unit: siege
+  - op: times, param: manpower, val: 2, x: -6, z: 494
+  - op: plus, param: strike, val: 2, x: 6, z: 494
+  - op: plus, param: weapon, val: 1, x: -6, z: 528, weapon: multishot
+  - op: minus, param: manpower, val: 20, x: 6, z: 528
+  - op: minus, param: soldierlife, val: 3, x: -6, z: 562
+  - op: plus, param: manpower, val: 10, x: 6, z: 562
+  - op: minus, param: bulletpower, val: 3, x: -3.5, z: 596
+  - op: minus, param: bulletpower, val: 3, x: 3.5, z: 596
 
 enemy_brigades:
-  - name: verdant line, effective: 66, strength: 24, x: 4, z: 31, unit: shock_marine, color: #D35400FF
-  - name: verdant skirmishers, effective: 55, strength: 24, x: 0, z: 65, unit: shock_marine, color: #8E44ADFF, shape: loose
-  - name: verdant chargers, effective: 39, strength: 24, x: 0, z: 105, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: verdant left column, effective: 45, strength: 24, x: -5, z: 133, unit: shock_marine, color: #8E44ADFF, shape: column
-  - name: verdant right column, effective: 45, strength: 24, x: 5, z: 135, unit: shock_marine, color: #7D3C98FF, shape: column
-  - name: verdant line, effective: 78, strength: 24, x: 2, z: 167, unit: shock_marine, color: #7D3C98FF
-  - name: verdant left column, effective: 49, strength: 24, x: -5, z: 201, unit: shock_marine, color: #B03A5BFF, shape: column
-  - name: verdant right column, effective: 49, strength: 24, x: 5, z: 203, unit: shock_marine, color: #B03A5BFF, shape: column
-  - name: verdant skirmishers, effective: 60, strength: 24, x: 0, z: 212, unit: shock_marine, color: #7D3C98FF, shape: loose
-  - name: verdant left column, effective: 52, strength: 24, x: -5, z: 235, unit: shock_marine, color: #A93226FF, shape: column
-  - name: verdant right column, effective: 52, strength: 24, x: 5, z: 237, unit: shock_marine, color: #B03A5BFF, shape: column
-  - name: verdant line, effective: 78, strength: 24, x: 2, z: 246, unit: shock_marine, color: #D35400FF
-  - name: verdant line, effective: 89, strength: 24, x: -4, z: 269, unit: shock_marine, color: #8E44ADFF
-  - name: verdant skirmishers, effective: 64, strength: 24, x: 0, z: 280, unit: shock_marine, color: #8E44ADFF, shape: loose
-  - name: verdant chargers, effective: 50, strength: 24, x: 2, z: 309, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 3
-  - name: verdant chargers, effective: 53, strength: 24, x: -4, z: 343, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: verdant chargers, effective: 45, strength: 24, x: -4, z: 354, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 3
-  - name: verdant wedge, effective: 100, strength: 24, x: 2, z: 371, unit: shock_marine, color: #B03A5BFF, shape: wedge
-  - name: verdant skirmishers, effective: 69, strength: 24, x: 0, z: 382, unit: shock_marine, color: #B03A5BFF, shape: loose
-  - name: verdant van, effective: 67, strength: 24, x: 4, z: 405, unit: shock_marine, color: #A93226FF
-  - name: verdant rear, effective: 67, strength: 24, x: -4, z: 416, unit: shock_marine, color: #8E44ADFF
-  - name: verdant chargers, effective: 58, strength: 24, x: -4, z: 445, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 3
-  - name: verdant skirmishers, effective: 72, strength: 24, x: 0, z: 450, unit: shock_marine, color: #C0392BFF, shape: loose
-  - name: verdant left column, effective: 66, strength: 24, x: -5, z: 473, unit: shock_marine, color: #C0392BFF, shape: column
-  - name: verdant right column, effective: 66, strength: 24, x: 5, z: 475, unit: shock_marine, color: #C0392BFF, shape: column
-  - name: verdant left column, effective: 55, strength: 24, x: -5, z: 484, unit: shock_marine, color: #D35400FF, shape: column
-  - name: verdant right column, effective: 55, strength: 24, x: 5, z: 486, unit: shock_marine, color: #C0392BFF, shape: column
-  - name: verdant skirmishers, effective: 91, strength: 24, x: 0, z: 507, unit: shock_marine, color: #A93226FF, shape: loose
-  - name: verdant line, effective: 117, strength: 24, x: 0, z: 541, unit: shock_marine, color: #C0392BFF
-  - name: verdant wedge, effective: 121, strength: 24, x: 2, z: 575, unit: shock_marine, color: #8E44ADFF, shape: wedge
-  - name: verdant line, effective: 99, strength: 24, x: 2, z: 586, unit: shock_marine, color: #8E44ADFF
-  - name: verdant skirmishers, effective: 99, strength: 24, x: 0, z: 609, unit: shock_marine, color: #B03A5BFF, shape: loose
-  - name: verdant household guard, effective: 201, strength: 24, x: 0, z: 636, unit: shock_marine, color: #B03A5BFF
+  - name: verdant line, effective: 260, strength: 24, x: 4, z: 31, unit: shock_marine, color: #D35400FF
+  - name: verdant skirmishers, effective: 240, strength: 24, x: 0, z: 65, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: verdant chargers, effective: 170, strength: 24, x: 0, z: 105, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: verdant left column, effective: 196, strength: 24, x: -5, z: 133, unit: shock_marine, color: #8E44ADFF, shape: column
+  - name: verdant right column, effective: 196, strength: 24, x: 5, z: 135, unit: shock_marine, color: #7D3C98FF, shape: column
+  - name: verdant line, effective: 260, strength: 24, x: 2, z: 167, unit: shock_marine, color: #7D3C98FF
+  - name: verdant left column, effective: 214, strength: 24, x: -5, z: 201, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: verdant right column, effective: 214, strength: 24, x: 5, z: 203, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: verdant skirmishers, effective: 260, strength: 24, x: 0, z: 212, unit: shock_marine, color: #7D3C98FF, shape: loose
+  - name: verdant left column, effective: 227, strength: 24, x: -5, z: 235, unit: shock_marine, color: #A93226FF, shape: column
+  - name: verdant right column, effective: 227, strength: 24, x: 5, z: 237, unit: shock_marine, color: #B03A5BFF, shape: column
+  - name: verdant line, effective: 260, strength: 24, x: 2, z: 246, unit: shock_marine, color: #D35400FF
+  - name: verdant line, effective: 260, strength: 24, x: -4, z: 269, unit: shock_marine, color: #8E44ADFF
+  - name: verdant skirmishers, effective: 260, strength: 24, x: 0, z: 280, unit: shock_marine, color: #8E44ADFF, shape: loose
+  - name: verdant chargers, effective: 218, strength: 24, x: 2, z: 309, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 3
+  - name: verdant chargers, effective: 231, strength: 24, x: -4, z: 343, unit: shock_marine, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: verdant chargers, effective: 196, strength: 24, x: -4, z: 354, unit: shock_marine, color: #A93226FF, shape: wedge, charge: 3
+  - name: verdant wedge, effective: 260, strength: 24, x: 2, z: 371, unit: shock_marine, color: #B03A5BFF, shape: wedge
+  - name: verdant skirmishers, effective: 260, strength: 24, x: 0, z: 382, unit: shock_marine, color: #B03A5BFF, shape: loose
+  - name: verdant van, effective: 260, strength: 24, x: 4, z: 405, unit: shock_marine, color: #A93226FF
+  - name: verdant rear, effective: 260, strength: 24, x: -4, z: 416, unit: shock_marine, color: #8E44ADFF
+  - name: verdant chargers, effective: 253, strength: 24, x: -4, z: 445, unit: shock_marine, color: #B03A5BFF, shape: wedge, charge: 3
+  - name: verdant skirmishers, effective: 260, strength: 24, x: 0, z: 450, unit: shock_marine, color: #C0392BFF, shape: loose
+  - name: verdant left column, effective: 260, strength: 24, x: -5, z: 473, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: verdant right column, effective: 260, strength: 24, x: 5, z: 475, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: verdant left column, effective: 240, strength: 24, x: -5, z: 484, unit: shock_marine, color: #D35400FF, shape: column
+  - name: verdant right column, effective: 240, strength: 24, x: 5, z: 486, unit: shock_marine, color: #C0392BFF, shape: column
+  - name: verdant skirmishers, effective: 260, strength: 24, x: 0, z: 507, unit: shock_marine, color: #A93226FF, shape: loose
+  - name: verdant line, effective: 260, strength: 24, x: 0, z: 541, unit: shock_marine, color: #C0392BFF
+  - name: verdant wedge, effective: 260, strength: 24, x: 2, z: 575, unit: shock_marine, color: #8E44ADFF, shape: wedge
+  - name: verdant line, effective: 260, strength: 24, x: 2, z: 586, unit: shock_marine, color: #8E44ADFF
+  - name: verdant skirmishers, effective: 260, strength: 24, x: 0, z: 609, unit: shock_marine, color: #B03A5BFF, shape: loose
+  - name: verdant household guard, effective: 260, strength: 24, x: 0, z: 636, unit: shock_marine, color: #B03A5BFF
 
 bosses:
-  - name: Verdant Lieutenant, power: 5774, x: 0, z: 146, rank: mini, unit: space_cruiser
-  - name: Verdant Lieutenant, power: 6515, x: 0, z: 214, rank: mini, unit: space_cruiser
-  - name: Verdant Lieutenant, power: 7254, x: 0, z: 282, rank: mini, unit: space_cruiser
-  - name: Verdant Lieutenant, power: 7995, x: -4, z: 350, rank: mini, unit: space_cruiser
-  - name: Verdant Champion, power: 17323, x: 3, z: 354, rank: big, unit: space_cruiser
-  - name: Verdant Lieutenant, power: 8734, x: -4, z: 418, rank: mini, unit: space_cruiser
-  - name: Verdant Lieutenant, power: 9475, x: -4, z: 486, rank: mini, unit: space_cruiser
-  - name: Verdant Lieutenant, power: 10216, x: 4, z: 554, rank: mini, unit: space_cruiser
-  - name: The Gardener, power: 29316, x: 0, z: 654, rank: ultra, unit: space_cruiser
+  - name: Verdant Lieutenant, power: 25173, x: 0, z: 146, rank: mini, unit: space_cruiser
+  - name: Verdant Lieutenant, power: 28403, x: 0, z: 214, rank: mini, unit: space_cruiser
+  - name: Verdant Lieutenant, power: 31625, x: 0, z: 282, rank: mini, unit: space_cruiser
+  - name: Verdant Lieutenant, power: 34855, x: -4, z: 350, rank: mini, unit: space_cruiser
+  - name: Verdant Champion, power: 75522, x: 3, z: 354, rank: big, unit: space_cruiser
+  - name: Verdant Lieutenant, power: 38077, x: -4, z: 418, rank: mini, unit: space_cruiser
+  - name: Verdant Lieutenant, power: 41308, x: -4, z: 486, rank: mini, unit: space_cruiser
+  - name: Verdant Lieutenant, power: 44538, x: 4, z: 554, rank: mini, unit: space_cruiser
+  - name: The Gardener, power: 127807, x: 0, z: 654, rank: ultra, unit: space_cruiser
 
 emplacements:
-  - kind: tower, x: -10, z: 208, health: 1, power: 27
-  - kind: tower, x: 10, z: 242, health: 1, power: 27
-  - kind: tower, x: -10, z: 249, health: 1, power: 27
-  - kind: air_defence, x: 10, z: 378, health: 1, power: 31
-  - kind: redoubt, x: 10, z: 446, health: 2, power: 34
-  - kind: air_defence, x: -10, z: 453, health: 1, power: 31
-  - kind: tower, x: 10, z: 582, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 589, health: 2, power: 34
+  - kind: tower, x: -10, z: 208, health: 1, power: 38
+  - kind: tower, x: 10, z: 242, health: 1, power: 38
+  - kind: tower, x: -10, z: 249, health: 1, power: 38
+  - kind: air_defence, x: 10, z: 378, health: 1, power: 43
+  - kind: redoubt, x: 10, z: 446, health: 2, power: 48
+  - kind: air_defence, x: -10, z: 453, health: 1, power: 43
+  - kind: tower, x: 10, z: 582, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 589, health: 2, power: 48

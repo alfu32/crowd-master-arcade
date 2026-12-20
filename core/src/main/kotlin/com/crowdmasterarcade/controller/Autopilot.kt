@@ -1,5 +1,6 @@
 package com.crowdmasterarcade.controller
 
+import com.crowdmasterarcade.config.GameConfig
 import com.crowdmasterarcade.model.AppModel
 import com.crowdmasterarcade.model.Card
 import com.crowdmasterarcade.model.CardOperation
@@ -8,6 +9,9 @@ import com.crowdmasterarcade.model.EmplacementKind
 import com.crowdmasterarcade.model.InputState
 import com.crowdmasterarcade.model.Support
 import com.crowdmasterarcade.model.UnitClass
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.min
 
 /**
  * A competent player: takes the gate that strengthens the column most and keeps support in hand
@@ -16,19 +20,46 @@ import com.crowdmasterarcade.model.UnitClass
 object Autopilot {
     fun steer(model: AppModel, input: InputState) {
         val x = model.player.position.x
-        val row = model.cards.filter { it.active && it.position.z > -0.5f && it.position.z < 16f }
-        val nearest = row.minOfOrNull { it.position.z }
-        val choice = nearest?.let { z -> row.filter { it.position.z - z < 1f }.maxByOrNull { worth(model, it) } }
-        val target = when {
-            choice != null && choice.halfWidth > 0f -> choice.position.x
-            choice != null && worth(model, choice) > 0f -> choice.position.x
-            choice != null -> if (choice.position.x > 0f) choice.position.x - 5f else choice.position.x + 5f
-            else -> model.bosses.firstOrNull { it.active && it.alive && it.position.z < 40f }?.position?.x
+        val front = model.player.soldiers.maxOfOrNull { it.worldPosition.z } ?: 0f
+        // A gate stays in mind until the whole column is past: the flanks can still run into it.
+        val rear = model.player.soldiers.minOfOrNull { it.worldPosition.z } ?: 0f
+        val ahead = model.cards.filter { it.active && it.position.z > rear - 0.5f && it.position.z < front + 14f }
+        val nearest = ahead.minOfOrNull { it.position.z }
+        val target = if (nearest != null) {
+            bestPath(model, ahead.filter { it.position.z - nearest < 1f })
+        } else {
+            model.bosses.firstOrNull { it.active && it.alive && it.position.z < 40f }?.position?.x
                 ?: model.enemyBrigades.firstOrNull { it.alive && it.position.z > 0f }?.position?.x
                 ?: 0f
         }
         input.moveX = ((target - x) * 1.5f).coerceIn(-1f, 1f)
         input.strike = shouldStrike(model)
+    }
+
+    /** Where to march so that the gates the column runs into add up to the most. */
+    private fun bestPath(model: AppModel, row: List<Card>): Float {
+        val road = model.road
+        val x = model.player.position.x
+        val worths = row.map { it to worth(model, it) }
+        val troopers = model.player.soldiers.count { it.unitClass == UnitClass.TROOPER }
+        var best = x
+        var bestScore = -Float.MAX_VALUE
+        var at = road.leftBoundary + 0.5f
+        while (at <= road.rightBoundary - 0.5f) {
+            // As wide as the soldiers really stand: a small column does not fill its share of the road.
+            val spacing = model.player.formationSpacing
+            val width = FormationSystem.playerFormationWidth(at, road, spacing)
+            val abreast = min(ceil((width - spacing) / spacing).toInt().coerceAtLeast(1), troopers)
+            val reach = (abreast - 1).coerceAtLeast(0) * spacing / 2f + GameConfig.GATE_HALF_WIDTH
+            val score = worths.sumOf { (card, value) -> if (abs(card.position.x - at) <= reach) value.toDouble() else 0.0 }
+                .toFloat() - abs(at - x) * 0.001f
+            if (score > bestScore) {
+                bestScore = score
+                best = at
+            }
+            at += 0.5f
+        }
+        return best
     }
 
     /** How much stronger a gate leaves the column, roughly, as a share of what it is now. */

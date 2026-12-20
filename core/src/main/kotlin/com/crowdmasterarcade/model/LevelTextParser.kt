@@ -36,8 +36,7 @@ object LevelTextParser {
                                 value = item.float("val"),
                                 x = item.coordinate("x", 0f),
                                 z = item.coordinate("z"),
-                                modelPath = item["model"],
-                                halfWidth = item.float("width", 0f) / 2f
+                                modelPath = item["model"]
                             )
                             "emplacements" -> emplacements += EmplacementDefinition(
                                 kind = EmplacementKind.entries.firstOrNull { it.name.equals(item.required("kind"), ignoreCase = true) }

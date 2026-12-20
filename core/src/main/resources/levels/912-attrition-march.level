@@ -61,11 +61,11 @@ enemy_brigades:
   - name: attrition crest, effective: 260, strength: 24, x: 2, z: 237,  color: #7A7B8AFF
 
 bosses:
-  - name: Colonel Wear, power: 159478, x: 0, z: 315,  color: #95C2DDFF
-  - name: General Fray, power: 318955, x: 0, z: 363,  color: #CC72DFFF
-  - name: The Dry End, power: 861593, x: 0, z: 411,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 6019, x: 4, z: 157, rank: mini, unit: cuirassier
+  - name: Colonel Wear, power: 164858, x: 0, z: 315,  color: #95C2DDFF
+  - name: General Fray, power: 329715, x: 0, z: 363,  color: #CC72DFFF
+  - name: The Dry End, power: 890660, x: 0, z: 411,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
+  - name: Lieutenant, power: 6222, x: 4, z: 157, rank: mini, unit: cuirassier
 
 emplacements:
-  - kind: tower, x: -10, z: 103, health: 1, power: 18
-  - kind: tower, x: 10, z: 231, health: 1, power: 18
+  - kind: tower, x: -10, z: 103, health: 1, power: 19
+  - kind: tower, x: 10, z: 231, health: 1, power: 19

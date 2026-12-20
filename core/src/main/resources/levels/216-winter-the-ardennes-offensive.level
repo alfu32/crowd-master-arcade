@@ -16,81 +16,81 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 52, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 52, width: 8, unit: siege
-  - op: plus, param: strike, val: 2, x: -4, z: 86, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 86, width: 8, unit: gunner
-  - op: plus, param: medic, val: 1, x: -4, z: 120, width: 8
-  - op: plus, param: unit, val: 2, x: 4, z: 120, width: 8, unit: air
-  - op: plus, param: manpower, val: 20, x: -4, z: 154, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 154, width: 8
-  - op: plus, param: strike, val: 2, x: -4, z: 188, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 188, width: 8, unit: champion
-  - op: minus, param: soldierlife, val: 3, x: -4, z: 222, width: 8
-  - op: plus, param: weapon, val: 1, x: 4, z: 222, width: 8, weapon: explosive
-  - op: times, param: manpower, val: 2, x: -4, z: 256, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 256, width: 8
-  - op: plus, param: soldierlife, val: 6, x: -5, z: 290, width: 5.5
-  - op: plus, param: weapon, val: 1, x: 0, z: 290, width: 5.5, weapon: explosive
-  - op: plus, param: unit, val: 3, x: 5, z: 290, width: 5.5, unit: champion
-  - op: plus, param: medic, val: 1, x: -5, z: 324, width: 5.5
-  - op: minus, param: soldierlife, val: 3, x: 0, z: 324, width: 5.5
-  - op: plus, param: unit, val: 3, x: 5, z: 324, width: 5.5, unit: gunner
-  - op: minus, param: manpower, val: 20, x: -4, z: 358, width: 8
-  - op: minus, param: soldierlife, val: 3, x: 4, z: 358, width: 8
-  - op: plus, param: supply, val: 1, x: -4, z: 392, width: 8
-  - op: plus, param: soldierlife, val: 6, x: 4, z: 392, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 426, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 426, width: 8
-  - op: plus, param: supply, val: 1, x: -4, z: 460, width: 8
-  - op: plus, param: soldierlife, val: 4, x: 4, z: 460, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 494, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 494, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: div, param: manpower, val: 2, x: -6, z: 52
+  - op: plus, param: unit, val: 3, x: 6, z: 52, unit: siege
+  - op: plus, param: strike, val: 2, x: -6, z: 86
+  - op: plus, param: unit, val: 3, x: 6, z: 86, unit: gunner
+  - op: plus, param: medic, val: 1, x: -6, z: 120
+  - op: plus, param: unit, val: 2, x: 6, z: 120, unit: air
+  - op: plus, param: manpower, val: 20, x: -6, z: 154
+  - op: times, param: manpower, val: 2, x: 6, z: 154
+  - op: plus, param: strike, val: 2, x: -6, z: 188
+  - op: plus, param: unit, val: 3, x: 6, z: 188, unit: champion
+  - op: minus, param: soldierlife, val: 3, x: -6, z: 222
+  - op: plus, param: weapon, val: 1, x: 6, z: 222, weapon: explosive
+  - op: times, param: manpower, val: 2, x: -6, z: 256
+  - op: plus, param: strike, val: 2, x: 6, z: 256
+  - op: plus, param: soldierlife, val: 6, x: -6, z: 290
+  - op: plus, param: weapon, val: 1, x: 0, z: 290, weapon: explosive
+  - op: plus, param: unit, val: 3, x: 6, z: 290, unit: champion
+  - op: plus, param: medic, val: 1, x: -6, z: 324
+  - op: minus, param: soldierlife, val: 3, x: 0, z: 324
+  - op: plus, param: unit, val: 3, x: 6, z: 324, unit: gunner
+  - op: minus, param: manpower, val: 20, x: -3.5, z: 358
+  - op: minus, param: soldierlife, val: 3, x: 3.5, z: 358
+  - op: plus, param: supply, val: 1, x: -6, z: 392
+  - op: plus, param: soldierlife, val: 6, x: 6, z: 392
+  - op: plus, param: manpower, val: 30, x: -6, z: 426
+  - op: plus, param: strike, val: 2, x: 6, z: 426
+  - op: plus, param: supply, val: 1, x: -6, z: 460
+  - op: plus, param: soldierlife, val: 4, x: 6, z: 460
+  - op: times, param: manpower, val: 2, x: -6, z: 494
+  - op: plus, param: strike, val: 2, x: 6, z: 494
 
 enemy_brigades:
-  - name: forest front line, effective: 106, strength: 20, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
-  - name: forest front van, effective: 75, strength: 20, x: 0, z: 65, unit: infantry, color: #8E44ADFF
-  - name: forest front rear, effective: 75, strength: 20, x: 0, z: 76, unit: infantry, color: #C0392BFF
-  - name: forest front chargers, effective: 66, strength: 20, x: 2, z: 105, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: forest front chargers, effective: 72, strength: 20, x: -4, z: 139, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: forest front wedge, effective: 141, strength: 20, x: 0, z: 167, unit: bazooka_team, color: #D35400FF, shape: wedge
-  - name: forest front line, effective: 147, strength: 20, x: -2, z: 201, unit: infantry, color: #B03A5BFF
-  - name: forest front wedge, effective: 156, strength: 20, x: 0, z: 235, unit: infantry, color: #8E44ADFF, shape: wedge
-  - name: forest front van, effective: 88, strength: 20, x: 2, z: 246, unit: bazooka_team, color: #B03A5BFF
-  - name: forest front rear, effective: 88, strength: 20, x: -2, z: 257, unit: infantry, color: #C0392BFF
-  - name: forest front chargers, effective: 91, strength: 20, x: -4, z: 275, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2
-  - name: forest front wedge, effective: 141, strength: 20, x: 0, z: 280, unit: bazooka_team, color: #A93226FF, shape: wedge
-  - name: forest front chargers, effective: 94, strength: 20, x: 4, z: 309, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: forest front wedge, effective: 147, strength: 20, x: 2, z: 314, unit: infantry, color: #7D3C98FF, shape: wedge
-  - name: forest front wedge, effective: 182, strength: 20, x: 4, z: 337, unit: bazooka_team, color: #D35400FF, shape: wedge
-  - name: forest front wedge, effective: 191, strength: 20, x: 4, z: 371, unit: infantry, color: #7D3C98FF, shape: wedge
-  - name: forest front van, effective: 100, strength: 20, x: 2, z: 382, unit: bazooka_team, color: #B03A5BFF
-  - name: forest front rear, effective: 100, strength: 20, x: -2, z: 393, unit: infantry, color: #D35400FF
-  - name: forest front wedge, effective: 197, strength: 20, x: 4, z: 405, unit: bazooka_team, color: #D35400FF, shape: wedge
-  - name: forest front van, effective: 135, strength: 20, x: 0, z: 439, unit: bazooka_team, color: #A93226FF
-  - name: forest front rear, effective: 135, strength: 20, x: 0, z: 450, unit: infantry, color: #8E44ADFF
-  - name: forest front wedge, effective: 166, strength: 20, x: -2, z: 450, unit: bazooka_team, color: #7D3C98FF, shape: wedge
-  - name: forest front line, effective: 216, strength: 20, x: -2, z: 473, unit: infantry, color: #C0392BFF
-  - name: forest front left column, effective: 135, strength: 20, x: -5, z: 507, unit: infantry, color: #B03A5BFF, shape: column
-  - name: forest front right column, effective: 135, strength: 20, x: 5, z: 509, unit: infantry, color: #A93226FF, shape: column
-  - name: forest front left column, effective: 106, strength: 20, x: -5, z: 518, unit: infantry, color: #8E44ADFF, shape: column
-  - name: forest front right column, effective: 106, strength: 20, x: 5, z: 520, unit: infantry, color: #D35400FF, shape: column
+  - name: forest front line, effective: 226, strength: 20, x: -4, z: 31, unit: bazooka_team, color: #B03A5BFF
+  - name: forest front van, effective: 160, strength: 20, x: 0, z: 65, unit: infantry, color: #8E44ADFF
+  - name: forest front rear, effective: 160, strength: 20, x: 0, z: 76, unit: infantry, color: #C0392BFF
+  - name: forest front chargers, effective: 141, strength: 20, x: 2, z: 105, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: forest front chargers, effective: 153, strength: 20, x: -4, z: 139, unit: scout_car@modern, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: forest front wedge, effective: 260, strength: 20, x: 0, z: 167, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: forest front line, effective: 260, strength: 20, x: -2, z: 201, unit: infantry, color: #B03A5BFF
+  - name: forest front wedge, effective: 260, strength: 20, x: 0, z: 235, unit: infantry, color: #8E44ADFF, shape: wedge
+  - name: forest front van, effective: 188, strength: 20, x: 2, z: 246, unit: bazooka_team, color: #B03A5BFF
+  - name: forest front rear, effective: 188, strength: 20, x: -2, z: 257, unit: infantry, color: #C0392BFF
+  - name: forest front chargers, effective: 194, strength: 20, x: -4, z: 275, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2
+  - name: forest front wedge, effective: 260, strength: 20, x: 0, z: 280, unit: bazooka_team, color: #A93226FF, shape: wedge
+  - name: forest front chargers, effective: 200, strength: 20, x: 4, z: 309, unit: scout_car@modern, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: forest front wedge, effective: 260, strength: 20, x: 2, z: 314, unit: infantry, color: #7D3C98FF, shape: wedge
+  - name: forest front wedge, effective: 260, strength: 20, x: 4, z: 337, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: forest front wedge, effective: 260, strength: 20, x: 4, z: 371, unit: infantry, color: #7D3C98FF, shape: wedge
+  - name: forest front van, effective: 213, strength: 20, x: 2, z: 382, unit: bazooka_team, color: #B03A5BFF
+  - name: forest front rear, effective: 213, strength: 20, x: -2, z: 393, unit: infantry, color: #D35400FF
+  - name: forest front wedge, effective: 260, strength: 20, x: 4, z: 405, unit: bazooka_team, color: #D35400FF, shape: wedge
+  - name: forest front van, effective: 260, strength: 20, x: 0, z: 439, unit: bazooka_team, color: #A93226FF
+  - name: forest front rear, effective: 260, strength: 20, x: 0, z: 450, unit: infantry, color: #8E44ADFF
+  - name: forest front wedge, effective: 260, strength: 20, x: -2, z: 450, unit: bazooka_team, color: #7D3C98FF, shape: wedge
+  - name: forest front line, effective: 260, strength: 20, x: -2, z: 473, unit: infantry, color: #C0392BFF
+  - name: forest front left column, effective: 260, strength: 20, x: -5, z: 507, unit: infantry, color: #B03A5BFF, shape: column
+  - name: forest front right column, effective: 260, strength: 20, x: 5, z: 509, unit: infantry, color: #A93226FF, shape: column
+  - name: forest front left column, effective: 226, strength: 20, x: -5, z: 518, unit: infantry, color: #8E44ADFF, shape: column
+  - name: forest front right column, effective: 226, strength: 20, x: 5, z: 520, unit: infantry, color: #D35400FF, shape: column
   - name: forest front household guard, effective: 260, strength: 20, x: 0, z: 534, unit: infantry, color: #B03A5BFF
 
 bosses:
-  - name: Forest Front Lieutenant, power: 8840, x: -4, z: 146, rank: mini, unit: scout_car@modern
-  - name: Forest Front Lieutenant, power: 11463, x: -4, z: 282, rank: mini, unit: tank
-  - name: Forest Front Champion, power: 25548, x: -3, z: 286, rank: big, unit: tank
-  - name: Forest Front Lieutenant, power: 14082, x: 4, z: 418, rank: mini, unit: tank
-  - name: The Fog Column, power: 43235, x: 0, z: 552, rank: ultra, unit: tank
+  - name: Forest Front Lieutenant, power: 18845, x: -4, z: 146, rank: mini, unit: scout_car@modern
+  - name: Forest Front Lieutenant, power: 24437, x: -4, z: 282, rank: mini, unit: tank
+  - name: Forest Front Champion, power: 54464, x: -3, z: 286, rank: big, unit: tank
+  - name: Forest Front Lieutenant, power: 30020, x: 4, z: 418, rank: mini, unit: tank
+  - name: The Fog Column, power: 92169, x: 0, z: 552, rank: ultra, unit: tank
 
 emplacements:
-  - kind: air_defence, x: 10, z: 174, health: 1, power: 28
-  - kind: tower, x: -10, z: 276, health: 1, power: 24
-  - kind: tower, x: 10, z: 283, health: 1, power: 24
-  - kind: redoubt, x: -10, z: 344, health: 2, power: 31
-  - kind: tower, x: 10, z: 446, health: 1, power: 24
-  - kind: redoubt, x: -10, z: 480, health: 2, power: 31
-  - kind: air_defence, x: 10, z: 487, health: 1, power: 28
+  - kind: air_defence, x: 10, z: 174, health: 1, power: 39
+  - kind: tower, x: -10, z: 276, health: 1, power: 34
+  - kind: tower, x: 10, z: 283, health: 1, power: 34
+  - kind: redoubt, x: -10, z: 344, health: 2, power: 43
+  - kind: tower, x: 10, z: 446, health: 1, power: 34
+  - kind: redoubt, x: -10, z: 480, health: 2, power: 43
+  - kind: air_defence, x: 10, z: 487, health: 1, power: 39

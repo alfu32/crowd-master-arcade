@@ -160,11 +160,12 @@ def card(op, param, val, extra=""):
 
 
 def gate_wall(cards, z):
-    """Gates side by side, spanning the road."""
-    spots = {2: ([-4, 4], 8), 3: ([-5, 0, 5], 5.5)}[len(cards)]
+    """Gates abreast. A centred column passes between a pair of choices, but not between two banes."""
+    bad = all(c["op"] in ("minus", "div") for c in cards)
+    spots = [-6, 0, 6] if len(cards) == 3 else ([-3.5, 3.5] if bad else [-6, 6])
     return "".join(
-        f"  - op: {c['op']}, param: {c['param']}, val: {c['val']}, x: {x}, z: {z}, width: {spots[1]}{c['extra']}\n"
-        for c, x in zip(cards, spots[0]))
+        f"  - op: {c['op']}, param: {c['param']}, val: {c['val']}, x: {x}, z: {z}{c['extra']}\n"
+        for c, x in zip(cards, spots))
 
 
 class Level:

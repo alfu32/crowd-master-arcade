@@ -17,59 +17,59 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 52, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 52, width: 8
-  - op: plus, param: strike, val: 1, x: -4, z: 86, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 86, width: 8
-  - op: plus, param: weapon, val: 1, x: -5, z: 120, width: 5.5, weapon: multishot
-  - op: plus, param: medic, val: 1, x: 0, z: 120, width: 5.5
-  - op: plus, param: manpower, val: 14, x: 5, z: 120, width: 5.5
-  - op: plus, param: strike, val: 1, x: -4, z: 154, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 154, width: 8, unit: champion
-  - op: div, param: manpower, val: 2, x: -4, z: 188, width: 8
-  - op: plus, param: soldierlife, val: 6, x: 4, z: 188, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 222, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 222, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 256, width: 8, unit: marksman
-  - op: plus, param: strike, val: 1, x: 4, z: 256, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 290, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 290, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 324, width: 8, unit: champion
-  - op: plus, param: strike, val: 1, x: 4, z: 324, width: 8
-  - op: plus, param: bulletpower, val: 3, x: -4, z: 358, width: 8
-  - op: plus, param: medic, val: 1, x: 4, z: 358, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 392, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 392, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: plus, param: strike, val: 1, x: -6, z: 52
+  - op: times, param: manpower, val: 2, x: 6, z: 52
+  - op: plus, param: strike, val: 1, x: -6, z: 86
+  - op: plus, param: manpower, val: 30, x: 6, z: 86
+  - op: plus, param: weapon, val: 1, x: -6, z: 120, weapon: multishot
+  - op: plus, param: medic, val: 1, x: 0, z: 120
+  - op: plus, param: manpower, val: 14, x: 6, z: 120
+  - op: plus, param: strike, val: 1, x: -6, z: 154
+  - op: plus, param: unit, val: 3, x: 6, z: 154, unit: champion
+  - op: div, param: manpower, val: 2, x: -6, z: 188
+  - op: plus, param: soldierlife, val: 6, x: 6, z: 188
+  - op: plus, param: manpower, val: 30, x: -6, z: 222
+  - op: plus, param: strike, val: 1, x: 6, z: 222
+  - op: plus, param: unit, val: 3, x: -6, z: 256, unit: marksman
+  - op: plus, param: strike, val: 1, x: 6, z: 256
+  - op: plus, param: manpower, val: 30, x: -6, z: 290
+  - op: plus, param: strike, val: 1, x: 6, z: 290
+  - op: plus, param: unit, val: 3, x: -6, z: 324, unit: champion
+  - op: plus, param: strike, val: 1, x: 6, z: 324
+  - op: plus, param: bulletpower, val: 3, x: -6, z: 358
+  - op: plus, param: medic, val: 1, x: 6, z: 358
+  - op: minus, param: bulletpower, val: 3, x: -3.5, z: 392
+  - op: minus, param: bulletpower, val: 3, x: 3.5, z: 392
 
 enemy_brigades:
-  - name: armoured line, effective: 41, strength: 13, x: 0, z: 31, unit: crossbowman, color: #B03A5BFF
-  - name: armoured chargers, effective: 26, strength: 13, x: -4, z: 71, unit: knight, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: armoured left column, effective: 32, strength: 13, x: -5, z: 99, unit: crossbowman, color: #7D3C98FF, shape: column
-  - name: armoured right column, effective: 32, strength: 13, x: 5, z: 101, unit: crossbowman, color: #A93226FF, shape: column
-  - name: armoured line, effective: 59, strength: 13, x: 2, z: 133, unit: pikeman, color: #8E44ADFF
-  - name: armoured skirmishers, effective: 52, strength: 13, x: 0, z: 167, unit: pikeman, color: #D35400FF, shape: loose
-  - name: armoured line, effective: 71, strength: 13, x: 0, z: 201, unit: pikeman, color: #8E44ADFF
-  - name: armoured line, effective: 78, strength: 13, x: 0, z: 235, unit: crossbowman, color: #7D3C98FF
-  - name: armoured skirmishers, effective: 67, strength: 13, x: 0, z: 269, unit: pikeman, color: #D35400FF, shape: loose
-  - name: armoured line, effective: 89, strength: 13, x: -4, z: 303, unit: crossbowman, color: #B03A5BFF
-  - name: armoured van, effective: 61, strength: 13, x: 0, z: 337, unit: crossbowman, color: #8E44ADFF
-  - name: armoured rear, effective: 61, strength: 13, x: 0, z: 348, unit: pikeman, color: #A93226FF
-  - name: armoured chargers, effective: 41, strength: 13, x: -2, z: 354, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 3
-  - name: armoured line, effective: 102, strength: 13, x: -2, z: 371, unit: pikeman, color: #A93226FF
-  - name: armoured chargers, effective: 59, strength: 13, x: 2, z: 411, unit: light_cavalry@medieval, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: armoured household guard, effective: 126, strength: 13, x: 0, z: 432, unit: pikeman, color: #C0392BFF
+  - name: armoured line, effective: 98, strength: 13, x: 0, z: 31, unit: crossbowman, color: #B03A5BFF
+  - name: armoured chargers, effective: 62, strength: 13, x: -4, z: 71, unit: knight, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: armoured left column, effective: 77, strength: 13, x: -5, z: 99, unit: crossbowman, color: #7D3C98FF, shape: column
+  - name: armoured right column, effective: 77, strength: 13, x: 5, z: 101, unit: crossbowman, color: #A93226FF, shape: column
+  - name: armoured line, effective: 142, strength: 13, x: 2, z: 133, unit: pikeman, color: #8E44ADFF
+  - name: armoured skirmishers, effective: 125, strength: 13, x: 0, z: 167, unit: pikeman, color: #D35400FF, shape: loose
+  - name: armoured line, effective: 170, strength: 13, x: 0, z: 201, unit: pikeman, color: #8E44ADFF
+  - name: armoured line, effective: 187, strength: 13, x: 0, z: 235, unit: crossbowman, color: #7D3C98FF
+  - name: armoured skirmishers, effective: 161, strength: 13, x: 0, z: 269, unit: pikeman, color: #D35400FF, shape: loose
+  - name: armoured line, effective: 214, strength: 13, x: -4, z: 303, unit: crossbowman, color: #B03A5BFF
+  - name: armoured van, effective: 146, strength: 13, x: 0, z: 337, unit: crossbowman, color: #8E44ADFF
+  - name: armoured rear, effective: 146, strength: 13, x: 0, z: 348, unit: pikeman, color: #A93226FF
+  - name: armoured chargers, effective: 98, strength: 13, x: -2, z: 354, unit: light_cavalry@medieval, color: #D35400FF, shape: wedge, charge: 3
+  - name: armoured line, effective: 245, strength: 13, x: -2, z: 371, unit: pikeman, color: #A93226FF
+  - name: armoured chargers, effective: 142, strength: 13, x: 2, z: 411, unit: light_cavalry@medieval, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: armoured household guard, effective: 260, strength: 13, x: 0, z: 432, unit: pikeman, color: #C0392BFF
 
 bosses:
-  - name: Armoured Lieutenant, power: 2245, x: -4, z: 146, rank: mini, unit: knight
-  - name: Armoured Champion, power: 6144, x: -3, z: 252, rank: big, unit: knight
-  - name: Armoured Lieutenant, power: 3031, x: 0, z: 282, rank: mini, unit: knight
-  - name: The Constable, power: 15125, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Armoured Lieutenant, power: 5389, x: -4, z: 146, rank: mini, unit: knight
+  - name: Armoured Champion, power: 14749, x: -3, z: 252, rank: big, unit: knight
+  - name: Armoured Lieutenant, power: 7276, x: 0, z: 282, rank: mini, unit: knight
+  - name: The Constable, power: 36308, x: 0, z: 450, rank: ultra, unit: knight
 
 emplacements:
-  - kind: tower, x: -10, z: 140, health: 1, power: 18
-  - kind: tower, x: 10, z: 174, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 242, health: 2, power: 25
-  - kind: tower, x: 10, z: 310, health: 1, power: 18
-  - kind: redoubt, x: 10, z: 378, health: 2, power: 25
+  - kind: tower, x: -10, z: 140, health: 1, power: 25
+  - kind: tower, x: 10, z: 174, health: 1, power: 25
+  - kind: redoubt, x: 10, z: 242, health: 2, power: 35
+  - kind: tower, x: 10, z: 310, health: 1, power: 25
+  - kind: redoubt, x: 10, z: 378, health: 2, power: 35

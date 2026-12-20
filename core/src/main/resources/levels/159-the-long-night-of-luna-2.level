@@ -16,86 +16,86 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: plus, param: soldierlife, val: 4, x: -4, z: 52, width: 8
-  - op: minus, param: soldierlife, val: 3, x: 4, z: 52, width: 8
-  - op: plus, param: firepower, val: 1, x: -5, z: 86, width: 5.5
-  - op: plus, param: weapon, val: 1, x: 0, z: 86, width: 5.5, weapon: shield
-  - op: plus, param: unit, val: 2, x: 5, z: 86, width: 5.5, unit: gunner
-  - op: minus, param: manpower, val: 20, x: -5, z: 120, width: 5.5
-  - op: plus, param: medic, val: 1, x: 0, z: 120, width: 5.5
-  - op: minus, param: soldierlife, val: 3, x: 5, z: 120, width: 5.5
-  - op: plus, param: strike, val: 2, x: -4, z: 154, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 154, width: 8
-  - op: plus, param: weapon, val: 1, x: -4, z: 188, width: 8, weapon: pierce
-  - op: plus, param: unit, val: 2, x: 4, z: 188, width: 8, unit: marksman
-  - op: div, param: firepower, val: 2, x: -4, z: 222, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 222, width: 8
-  - op: plus, param: strike, val: 2, x: -4, z: 256, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 256, width: 8, unit: air
-  - op: plus, param: firepower, val: 1, x: -4, z: 290, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 290, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 324, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 324, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 358, width: 8, unit: air
-  - op: plus, param: strike, val: 2, x: 4, z: 358, width: 8
-  - op: plus, param: unit, val: 3, x: -5, z: 392, width: 5.5, unit: marksman
-  - op: plus, param: unit, val: 3, x: 0, z: 392, width: 5.5, unit: gunner
-  - op: minus, param: soldierlife, val: 3, x: 5, z: 392, width: 5.5
-  - op: plus, param: manpower, val: 18, x: -4, z: 426, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 426, width: 8
-  - op: times, param: manpower, val: 2, x: -4, z: 460, width: 8
-  - op: plus, param: strike, val: 2, x: 4, z: 460, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -5, z: 494, width: 5.5
-  - op: div, param: manpower, val: 2, x: 0, z: 494, width: 5.5
-  - op: plus, param: medic, val: 1, x: 5, z: 494, width: 5.5
-  - op: plus, param: weapon, val: 1, x: -4, z: 528, width: 8, weapon: shield
-  - op: minus, param: manpower, val: 20, x: 4, z: 528, width: 8
-  - op: plus, param: manpower, val: 18, x: -4, z: 562, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 562, width: 8, unit: air
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: plus, param: soldierlife, val: 4, x: -6, z: 52
+  - op: minus, param: soldierlife, val: 3, x: 6, z: 52
+  - op: plus, param: firepower, val: 1, x: -6, z: 86
+  - op: plus, param: weapon, val: 1, x: 0, z: 86, weapon: shield
+  - op: plus, param: unit, val: 2, x: 6, z: 86, unit: gunner
+  - op: minus, param: manpower, val: 20, x: -6, z: 120
+  - op: plus, param: medic, val: 1, x: 0, z: 120
+  - op: minus, param: soldierlife, val: 3, x: 6, z: 120
+  - op: plus, param: strike, val: 2, x: -6, z: 154
+  - op: times, param: manpower, val: 2, x: 6, z: 154
+  - op: plus, param: weapon, val: 1, x: -6, z: 188, weapon: pierce
+  - op: plus, param: unit, val: 2, x: 6, z: 188, unit: marksman
+  - op: div, param: firepower, val: 2, x: -3.5, z: 222
+  - op: minus, param: bulletpower, val: 3, x: 3.5, z: 222
+  - op: plus, param: strike, val: 2, x: -6, z: 256
+  - op: plus, param: unit, val: 3, x: 6, z: 256, unit: air
+  - op: plus, param: firepower, val: 1, x: -6, z: 290
+  - op: times, param: manpower, val: 2, x: 6, z: 290
+  - op: plus, param: manpower, val: 30, x: -6, z: 324
+  - op: plus, param: strike, val: 2, x: 6, z: 324
+  - op: plus, param: unit, val: 3, x: -6, z: 358, unit: air
+  - op: plus, param: strike, val: 2, x: 6, z: 358
+  - op: plus, param: unit, val: 3, x: -6, z: 392, unit: marksman
+  - op: plus, param: unit, val: 3, x: 0, z: 392, unit: gunner
+  - op: minus, param: soldierlife, val: 3, x: 6, z: 392
+  - op: plus, param: manpower, val: 18, x: -6, z: 426
+  - op: plus, param: manpower, val: 14, x: 6, z: 426
+  - op: times, param: manpower, val: 2, x: -6, z: 460
+  - op: plus, param: strike, val: 2, x: 6, z: 460
+  - op: minus, param: bulletpower, val: 3, x: -6, z: 494
+  - op: div, param: manpower, val: 2, x: 0, z: 494
+  - op: plus, param: medic, val: 1, x: 6, z: 494
+  - op: plus, param: weapon, val: 1, x: -6, z: 528, weapon: shield
+  - op: minus, param: manpower, val: 20, x: 6, z: 528
+  - op: plus, param: manpower, val: 18, x: -6, z: 562
+  - op: plus, param: unit, val: 3, x: 6, z: 562, unit: air
 
 enemy_brigades:
-  - name: lunar line, effective: 28, strength: 21, x: -4, z: 31, unit: exo_trooper, color: #8E44ADFF
-  - name: lunar wedge, effective: 31, strength: 21, x: -4, z: 65, unit: exo_trooper, color: #A93226FF, shape: wedge
-  - name: lunar chargers, effective: 17, strength: 21, x: 2, z: 105, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2
-  - name: lunar chargers, effective: 19, strength: 21, x: 4, z: 139, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
-  - name: lunar chargers, effective: 19, strength: 21, x: 4, z: 173, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: lunar wedge, effective: 38, strength: 21, x: -2, z: 201, unit: railgun_team, color: #D35400FF, shape: wedge
-  - name: lunar chargers, effective: 19, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 3
-  - name: lunar wedge, effective: 40, strength: 21, x: -4, z: 235, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: lunar chargers, effective: 23, strength: 21, x: 0, z: 275, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2.5
-  - name: lunar chargers, effective: 24, strength: 21, x: 4, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2.5
-  - name: lunar line, effective: 38, strength: 21, x: 2, z: 314, unit: exo_trooper, color: #A93226FF
-  - name: lunar chargers, effective: 25, strength: 21, x: 4, z: 343, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
-  - name: lunar wedge, effective: 47, strength: 21, x: -4, z: 371, unit: exo_trooper, color: #D35400FF, shape: wedge
-  - name: lunar van, effective: 31, strength: 21, x: -4, z: 405, unit: railgun_team, color: #7D3C98FF
-  - name: lunar rear, effective: 31, strength: 21, x: 4, z: 416, unit: exo_trooper, color: #7D3C98FF
-  - name: lunar wedge, effective: 41, strength: 21, x: -2, z: 416, unit: railgun_team, color: #C0392BFF, shape: wedge
-  - name: lunar wedge, effective: 52, strength: 21, x: 4, z: 439, unit: railgun_team, color: #D35400FF, shape: wedge
-  - name: lunar chargers, effective: 23, strength: 21, x: 2, z: 456, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: lunar wedge, effective: 53, strength: 21, x: -2, z: 473, unit: railgun_team, color: #B03A5BFF, shape: wedge
-  - name: lunar chargers, effective: 30, strength: 21, x: 0, z: 513, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
-  - name: lunar van, effective: 37, strength: 21, x: 4, z: 541, unit: railgun_team, color: #8E44ADFF
-  - name: lunar rear, effective: 37, strength: 21, x: -4, z: 552, unit: exo_trooper, color: #D35400FF
-  - name: lunar wedge, effective: 45, strength: 21, x: 0, z: 552, unit: exo_trooper, color: #7D3C98FF, shape: wedge
-  - name: lunar van, effective: 38, strength: 21, x: -4, z: 575, unit: railgun_team, color: #A93226FF
-  - name: lunar rear, effective: 38, strength: 21, x: 4, z: 586, unit: exo_trooper, color: #D35400FF
-  - name: lunar household guard, effective: 88, strength: 21, x: 0, z: 602, unit: exo_trooper, color: #B03A5BFF
+  - name: lunar line, effective: 108, strength: 21, x: -4, z: 31, unit: exo_trooper, color: #8E44ADFF
+  - name: lunar wedge, effective: 120, strength: 21, x: -4, z: 65, unit: exo_trooper, color: #A93226FF, shape: wedge
+  - name: lunar chargers, effective: 66, strength: 21, x: 2, z: 105, unit: pulse_gunner, color: #B03A5BFF, shape: wedge, charge: 2
+  - name: lunar chargers, effective: 73, strength: 21, x: 4, z: 139, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2
+  - name: lunar chargers, effective: 73, strength: 21, x: 4, z: 173, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: lunar wedge, effective: 147, strength: 21, x: -2, z: 201, unit: railgun_team, color: #D35400FF, shape: wedge
+  - name: lunar chargers, effective: 73, strength: 21, x: -4, z: 218, unit: pulse_gunner, color: #D35400FF, shape: wedge, charge: 3
+  - name: lunar wedge, effective: 154, strength: 21, x: -4, z: 235, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: lunar chargers, effective: 89, strength: 21, x: 0, z: 275, unit: pulse_gunner, color: #8E44ADFF, shape: wedge, charge: 2.5
+  - name: lunar chargers, effective: 93, strength: 21, x: 4, z: 309, unit: pulse_gunner, color: #7D3C98FF, shape: wedge, charge: 2.5
+  - name: lunar line, effective: 147, strength: 21, x: 2, z: 314, unit: exo_trooper, color: #A93226FF
+  - name: lunar chargers, effective: 97, strength: 21, x: 4, z: 343, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2
+  - name: lunar wedge, effective: 181, strength: 21, x: -4, z: 371, unit: exo_trooper, color: #D35400FF, shape: wedge
+  - name: lunar van, effective: 120, strength: 21, x: -4, z: 405, unit: railgun_team, color: #7D3C98FF
+  - name: lunar rear, effective: 120, strength: 21, x: 4, z: 416, unit: exo_trooper, color: #7D3C98FF
+  - name: lunar wedge, effective: 158, strength: 21, x: -2, z: 416, unit: railgun_team, color: #C0392BFF, shape: wedge
+  - name: lunar wedge, effective: 201, strength: 21, x: 4, z: 439, unit: railgun_team, color: #D35400FF, shape: wedge
+  - name: lunar chargers, effective: 89, strength: 21, x: 2, z: 456, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: lunar wedge, effective: 205, strength: 21, x: -2, z: 473, unit: railgun_team, color: #B03A5BFF, shape: wedge
+  - name: lunar chargers, effective: 116, strength: 21, x: 0, z: 513, unit: pulse_gunner, color: #C0392BFF, shape: wedge, charge: 2.5
+  - name: lunar van, effective: 143, strength: 21, x: 4, z: 541, unit: railgun_team, color: #8E44ADFF
+  - name: lunar rear, effective: 143, strength: 21, x: -4, z: 552, unit: exo_trooper, color: #D35400FF
+  - name: lunar wedge, effective: 174, strength: 21, x: 0, z: 552, unit: exo_trooper, color: #7D3C98FF, shape: wedge
+  - name: lunar van, effective: 147, strength: 21, x: -4, z: 575, unit: railgun_team, color: #A93226FF
+  - name: lunar rear, effective: 147, strength: 21, x: 4, z: 586, unit: exo_trooper, color: #D35400FF
+  - name: lunar household guard, effective: 260, strength: 21, x: 0, z: 602, unit: exo_trooper, color: #B03A5BFF
 
 bosses:
-  - name: Lunar Lieutenant, power: 2406, x: 0, z: 146, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 3054, x: 4, z: 282, rank: mini, unit: fusion_tank
-  - name: Lunar Champion, power: 7139, x: -3, z: 320, rank: big, unit: hover_frigate@fusion
-  - name: Lunar Lieutenant, power: 3699, x: 0, z: 418, rank: mini, unit: fusion_tank
-  - name: Lunar Lieutenant, power: 4345, x: -4, z: 554, rank: mini, unit: fusion_tank
-  - name: The Night Marshal, power: 14829, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 9289, x: 0, z: 146, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 11791, x: 4, z: 282, rank: mini, unit: fusion_tank
+  - name: Lunar Champion, power: 27563, x: -3, z: 320, rank: big, unit: hover_frigate@fusion
+  - name: Lunar Lieutenant, power: 14282, x: 0, z: 418, rank: mini, unit: fusion_tank
+  - name: Lunar Lieutenant, power: 16776, x: -4, z: 554, rank: mini, unit: fusion_tank
+  - name: The Night Marshal, power: 57254, x: 0, z: 620, rank: ultra, unit: hover_frigate@fusion
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 14
-  - kind: air_defence, x: -10, z: 249, health: 1, power: 16
-  - kind: tower, x: -10, z: 344, health: 1, power: 14
-  - kind: redoubt, x: -10, z: 412, health: 2, power: 18
-  - kind: tower, x: 10, z: 446, health: 1, power: 14
-  - kind: air_defence, x: -10, z: 453, health: 1, power: 16
-  - kind: redoubt, x: -10, z: 548, health: 2, power: 18
+  - kind: tower, x: 10, z: 242, health: 1, power: 20
+  - kind: air_defence, x: -10, z: 249, health: 1, power: 22
+  - kind: tower, x: -10, z: 344, health: 1, power: 20
+  - kind: redoubt, x: -10, z: 412, health: 2, power: 25
+  - kind: tower, x: 10, z: 446, health: 1, power: 20
+  - kind: air_defence, x: -10, z: 453, health: 1, power: 22
+  - kind: redoubt, x: -10, z: 548, health: 2, power: 25

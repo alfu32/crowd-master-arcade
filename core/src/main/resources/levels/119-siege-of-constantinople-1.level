@@ -17,59 +17,59 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: weapon, val: 1, x: -5, z: 52, width: 5.5, weapon: explosive
-  - op: minus, param: manpower, val: 20, x: 0, z: 52, width: 5.5
-  - op: minus, param: manpower, val: 20, x: 5, z: 52, width: 5.5
-  - op: plus, param: medic, val: 1, x: -5, z: 86, width: 5.5
-  - op: plus, param: priest, val: 1, x: 0, z: 86, width: 5.5
-  - op: plus, param: supply, val: 1, x: 5, z: 86, width: 5.5
-  - op: plus, param: strike, val: 1, x: -4, z: 120, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 120, width: 8
-  - op: plus, param: bulletpower, val: 6, x: -5, z: 154, width: 5.5
-  - op: plus, param: supply, val: 1, x: 0, z: 154, width: 5.5
-  - op: div, param: firepower, val: 2, x: 5, z: 154, width: 5.5
-  - op: times, param: manpower, val: 2, x: -5, z: 188, width: 5.5
-  - op: div, param: firepower, val: 2, x: 0, z: 188, width: 5.5
-  - op: minus, param: bulletpower, val: 3, x: 5, z: 188, width: 5.5
-  - op: plus, param: weapon, val: 1, x: -5, z: 222, width: 5.5, weapon: explosive
-  - op: plus, param: manpower, val: 40, x: 0, z: 222, width: 5.5
-  - op: plus, param: manpower, val: 14, x: 5, z: 222, width: 5.5
-  - op: times, param: manpower, val: 2, x: -5, z: 256, width: 5.5
-  - op: minus, param: soldierlife, val: 3, x: 0, z: 256, width: 5.5
-  - op: div, param: firepower, val: 2, x: 5, z: 256, width: 5.5
-  - op: plus, param: supply, val: 1, x: -5, z: 290, width: 5.5
-  - op: plus, param: weapon, val: 1, x: 0, z: 290, width: 5.5, weapon: shield
-  - op: plus, param: unit, val: 3, x: 5, z: 290, width: 5.5, unit: marksman
-  - op: plus, param: weapon, val: 1, x: -4, z: 324, width: 8, weapon: explosive
-  - op: plus, param: unit, val: 3, x: 4, z: 324, width: 8, unit: siege
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: weapon, val: 1, x: -6, z: 52, weapon: explosive
+  - op: minus, param: manpower, val: 20, x: 0, z: 52
+  - op: minus, param: manpower, val: 20, x: 6, z: 52
+  - op: plus, param: medic, val: 1, x: -6, z: 86
+  - op: plus, param: priest, val: 1, x: 0, z: 86
+  - op: plus, param: supply, val: 1, x: 6, z: 86
+  - op: plus, param: strike, val: 1, x: -6, z: 120
+  - op: times, param: manpower, val: 2, x: 6, z: 120
+  - op: plus, param: bulletpower, val: 6, x: -6, z: 154
+  - op: plus, param: supply, val: 1, x: 0, z: 154
+  - op: div, param: firepower, val: 2, x: 6, z: 154
+  - op: times, param: manpower, val: 2, x: -6, z: 188
+  - op: div, param: firepower, val: 2, x: 0, z: 188
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 188
+  - op: plus, param: weapon, val: 1, x: -6, z: 222, weapon: explosive
+  - op: plus, param: manpower, val: 40, x: 0, z: 222
+  - op: plus, param: manpower, val: 14, x: 6, z: 222
+  - op: times, param: manpower, val: 2, x: -6, z: 256
+  - op: minus, param: soldierlife, val: 3, x: 0, z: 256
+  - op: div, param: firepower, val: 2, x: 6, z: 256
+  - op: plus, param: supply, val: 1, x: -6, z: 290
+  - op: plus, param: weapon, val: 1, x: 0, z: 290, weapon: shield
+  - op: plus, param: unit, val: 3, x: 6, z: 290, unit: marksman
+  - op: plus, param: weapon, val: 1, x: -6, z: 324, weapon: explosive
+  - op: plus, param: unit, val: 3, x: 6, z: 324, unit: siege
 
 enemy_brigades:
-  - name: rampart line, effective: 69, strength: 13, x: 4, z: 31, unit: arquebusier, color: #7D3C98FF
-  - name: rampart van, effective: 53, strength: 13, x: 0, z: 65, unit: arquebusier, color: #B03A5BFF
-  - name: rampart rear, effective: 53, strength: 13, x: 0, z: 76, unit: arquebusier, color: #D35400FF
-  - name: rampart chargers, effective: 50, strength: 13, x: 0, z: 105, unit: arquebusier, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: rampart left column, effective: 63, strength: 13, x: -5, z: 133, unit: arquebusier, color: #A93226FF, shape: column
-  - name: rampart right column, effective: 63, strength: 13, x: 5, z: 135, unit: arquebusier, color: #C0392BFF, shape: column
-  - name: rampart wedge, effective: 91, strength: 13, x: -2, z: 144, unit: arquebusier, color: #B03A5BFF, shape: wedge
-  - name: rampart van, effective: 78, strength: 13, x: -4, z: 167, unit: arquebusier, color: #B03A5BFF
-  - name: rampart rear, effective: 78, strength: 13, x: 4, z: 178, unit: arquebusier, color: #8E44ADFF
-  - name: rampart wedge, effective: 100, strength: 13, x: 2, z: 178, unit: arquebusier, color: #8E44ADFF, shape: wedge
-  - name: rampart left column, effective: 78, strength: 13, x: -5, z: 201, unit: arquebusier, color: #7D3C98FF, shape: column
-  - name: rampart right column, effective: 78, strength: 13, x: 5, z: 203, unit: arquebusier, color: #A93226FF, shape: column
-  - name: rampart left column, effective: 85, strength: 13, x: -5, z: 235, unit: arquebusier, color: #D35400FF, shape: column
-  - name: rampart right column, effective: 85, strength: 13, x: 5, z: 237, unit: arquebusier, color: #8E44ADFF, shape: column
-  - name: rampart skirmishers, effective: 125, strength: 13, x: 0, z: 269, unit: arquebusier, color: #A93226FF, shape: loose
-  - name: rampart skirmishers, effective: 135, strength: 13, x: 0, z: 303, unit: arquebusier, color: #A93226FF, shape: loose
-  - name: rampart wedge, effective: 181, strength: 13, x: 2, z: 337, unit: arquebusier, color: #7D3C98FF, shape: wedge
-  - name: rampart household guard, effective: 216, strength: 13, x: 0, z: 364, unit: arquebusier, color: #B03A5BFF
+  - name: rampart line, effective: 32, strength: 13, x: 4, z: 31, unit: arquebusier, color: #7D3C98FF
+  - name: rampart van, effective: 24, strength: 13, x: 0, z: 65, unit: arquebusier, color: #B03A5BFF
+  - name: rampart rear, effective: 24, strength: 13, x: 0, z: 76, unit: arquebusier, color: #D35400FF
+  - name: rampart chargers, effective: 23, strength: 13, x: 0, z: 105, unit: arquebusier, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: rampart left column, effective: 29, strength: 13, x: -5, z: 133, unit: arquebusier, color: #A93226FF, shape: column
+  - name: rampart right column, effective: 29, strength: 13, x: 5, z: 135, unit: arquebusier, color: #C0392BFF, shape: column
+  - name: rampart wedge, effective: 42, strength: 13, x: -2, z: 144, unit: arquebusier, color: #B03A5BFF, shape: wedge
+  - name: rampart van, effective: 36, strength: 13, x: -4, z: 167, unit: arquebusier, color: #B03A5BFF
+  - name: rampart rear, effective: 36, strength: 13, x: 4, z: 178, unit: arquebusier, color: #8E44ADFF
+  - name: rampart wedge, effective: 46, strength: 13, x: 2, z: 178, unit: arquebusier, color: #8E44ADFF, shape: wedge
+  - name: rampart left column, effective: 36, strength: 13, x: -5, z: 201, unit: arquebusier, color: #7D3C98FF, shape: column
+  - name: rampart right column, effective: 36, strength: 13, x: 5, z: 203, unit: arquebusier, color: #A93226FF, shape: column
+  - name: rampart left column, effective: 39, strength: 13, x: -5, z: 235, unit: arquebusier, color: #D35400FF, shape: column
+  - name: rampart right column, effective: 39, strength: 13, x: 5, z: 237, unit: arquebusier, color: #8E44ADFF, shape: column
+  - name: rampart skirmishers, effective: 58, strength: 13, x: 0, z: 269, unit: arquebusier, color: #A93226FF, shape: loose
+  - name: rampart skirmishers, effective: 62, strength: 13, x: 0, z: 303, unit: arquebusier, color: #A93226FF, shape: loose
+  - name: rampart wedge, effective: 84, strength: 13, x: 2, z: 337, unit: arquebusier, color: #7D3C98FF, shape: wedge
+  - name: rampart household guard, effective: 100, strength: 13, x: 0, z: 364, unit: arquebusier, color: #B03A5BFF
 
 bosses:
-  - name: Rampart Lieutenant, power: 4148, x: 4, z: 146, rank: mini, unit: cuirassier
-  - name: Rampart Champion, power: 10789, x: -3, z: 218, rank: big, unit: cuirassier
-  - name: Rampart Lieutenant, power: 5810, x: -4, z: 282, rank: mini, unit: cuirassier
-  - name: The Warden of the Walls, power: 18258, x: 0, z: 382, rank: ultra, unit: bombard
+  - name: Rampart Lieutenant, power: 1915, x: 4, z: 146, rank: mini, unit: cuirassier
+  - name: Rampart Champion, power: 4981, x: -3, z: 218, rank: big, unit: cuirassier
+  - name: Rampart Lieutenant, power: 2682, x: -4, z: 282, rank: mini, unit: cuirassier
+  - name: The Warden of the Walls, power: 8429, x: 0, z: 382, rank: ultra, unit: bombard
 
 emplacements:
-  - kind: tower, x: 10, z: 174, health: 1, power: 23
+  - kind: tower, x: 10, z: 174, health: 1, power: 17

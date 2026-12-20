@@ -60,23 +60,42 @@ object FormationSystem {
     fun recalculateEnemyFormation(enemy: EnemyBrigade, road: Road) {
         val spacing = enemy.formationSpacing.coerceAtLeast(GameConfig.SOLDIER_SPACING)
         when (enemy.shape) {
-            "column" -> return recalculateFormation(enemy.soldiers, spacing * 5.5f, 1f, spacing)
-            "wedge" -> return enemy.soldiers.forEachIndexed { index, soldier ->
-                // Rows of one, three, five: the point leads.
-                val row = kotlin.math.sqrt(index.toFloat()).toInt()
-                soldier.localOffset.set((index - row * row - row) * spacing, 0f, row * spacing)
-            }
-            "loose" -> {
-                recalculateFormation(enemy.soldiers, maxFormationWidthAt(enemy.position.x, road, spacing), 1f, spacing * 1.9f)
-                return
-            }
+            "column" -> recalculateFormation(enemy.soldiers, min(spacing * 5.5f, road.width), 1f, spacing)
+            "wedge" -> wedge(enemy.soldiers, spacing, road)
+            "loose" -> recalculateFormation(enemy.soldiers, maxFormationWidthAt(enemy.position.x, road, spacing), 1f, spacing * 1.9f)
+            else -> recalculateFormation(
+                enemy.soldiers,
+                maxFormationWidthAt(enemy.position.x, road, enemy.formationSpacing),
+                zDirection = 1f,
+                spacing = enemy.formationSpacing
+            )
         }
-        recalculateFormation(
-            enemy.soldiers,
-            maxFormationWidthAt(enemy.position.x, road, enemy.formationSpacing),
-            zDirection = 1f,
-            spacing = enemy.formationSpacing
-        )
+        keepOnRoad(enemy, road)
+    }
+
+    /** Rows of one, three, five: the point leads. Once as wide as the road, the rows stay that wide. */
+    private fun wedge(soldiers: List<RegularSoldier>, spacing: Float, road: Road) {
+        val widest = ((road.width - spacing) / spacing).toInt().coerceAtLeast(1)
+        var first = 0
+        var row = 0
+        while (first < soldiers.size) {
+            val places = min(row * 2 + 1, widest)
+            val filled = min(places, soldiers.size - first)
+            for (i in 0 until filled) {
+                soldiers[first + i].localOffset.set((i - (places - 1) / 2f) * spacing, 0f, row * spacing)
+            }
+            first += filled
+            row++
+        }
+    }
+
+    /** Moves the whole brigade sideways until no soldier stands off the road. */
+    private fun keepOnRoad(enemy: EnemyBrigade, road: Road) {
+        if (enemy.soldiers.isEmpty()) return
+        val margin = enemy.formationSpacing / 2f
+        val low = road.leftBoundary + margin - enemy.soldiers.minOf { it.localOffset.x }
+        val high = road.rightBoundary - margin - enemy.soldiers.maxOf { it.localOffset.x }
+        enemy.position.x = if (low <= high) enemy.position.x.coerceIn(low, high) else (low + high) / 2f
     }
 
     fun updatePlayerFormation(player: PlayerBrigade, road: Road, alpha: Float) {

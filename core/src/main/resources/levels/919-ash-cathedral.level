@@ -63,12 +63,12 @@ enemy_brigades:
   - name: final choir, effective: 260, strength: 24, x: -2, z: 377,  color: #652DE2FF
 
 bosses:
-  - name: Ash Deacon, power: 208386, x: 0, z: 454,  color: #F39C46FF
-  - name: Choir Engine, power: 481444, x: 0, z: 502,  color: #3D2EA9FF
-  - name: Cathedral Heart, power: 732945, x: 0, z: 550,  color: #66FFD2FF
+  - name: Ash Deacon, power: 900000, x: 0, z: 454,  color: #F39C46FF
+  - name: Choir Engine, power: 900000, x: 0, z: 502,  color: #3D2EA9FF
+  - name: Cathedral Heart, power: 900000, x: 0, z: 550,  color: #66FFD2FF
   - name: Fallen Bell, power: 900000, x: 0, z: 598,  model: assets/clown-head.obj,  color: #E2652DFF, rank: ultra
-  - name: Lieutenant, power: 30511, x: 0, z: 227, rank: mini, unit: field_gun
+  - name: Lieutenant, power: 219244, x: 0, z: 227, rank: mini, unit: field_gun
 
 emplacements:
-  - kind: tower, x: -10, z: 138, health: 1, power: 20
-  - kind: redoubt, x: 10, z: 335, health: 2, power: 27
+  - kind: tower, x: -10, z: 138, health: 1, power: 28
+  - kind: redoubt, x: 10, z: 335, health: 2, power: 38

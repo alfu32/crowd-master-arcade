@@ -62,13 +62,13 @@ enemy_brigades:
   - name: thunder death guard, effective: 260, strength: 26, x: 0, z: 380, color: #A8FF60FF
 
 bosses:
-  - name: Thunderhead Alley Vanguard, power: 437894, x: -4, z: 414, color: #A8FF60FF
+  - name: Thunderhead Alley Vanguard, power: 900000, x: -4, z: 414, color: #A8FF60FF
   - name: Thunderhead Alley Engine, power: 900000, x: 4, z: 452, model: assets/bigbot.obj, color: #FFE66DFF
   - name: Thunderhead, power: 900000, x: 0, z: 490, model: assets/clown-head.obj, color: #5CE1E6FF, rank: ultra
-  - name: Lieutenant, power: 48657, x: -4, z: 138, rank: mini, unit: main_battle_tank
-  - name: Lieutenant, power: 48657, x: 4, z: 276, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 409743, x: -4, z: 138, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 409743, x: 4, z: 276, rank: mini, unit: main_battle_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 99, health: 1, power: 22
-  - kind: air_defence, x: 10, z: 217, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 335, health: 2, power: 29
+  - kind: tower, x: -10, z: 99, health: 1, power: 31
+  - kind: air_defence, x: 10, z: 217, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 335, health: 2, power: 41

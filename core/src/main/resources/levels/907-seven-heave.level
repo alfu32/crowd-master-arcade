@@ -62,10 +62,10 @@ enemy_brigades:
   - effective: 260, strength: 104, x: 0, z: 488,  color: #588098FF
 
 bosses:
-  - name: Arrrrah, power: 271972, x: 0, z: 563,  color: #95C2DDFF
-  - power: 191980, x: 0, z: 611,  color: #CC72DFFF
+  - name: Arrrrah, power: 455490, x: 0, z: 563,  color: #95C2DDFF
+  - power: 321522, x: 0, z: 611,  color: #CC72DFFF
   - name: ARCHENEMY, power: 900000, x: 0, z: 659,  model: assets/bigbot.obj,  color: #8A7A7BFF, rank: ultra
-  - name: Lieutenant, power: 10388, x: 0, z: 281, rank: mini, unit: cataphract
+  - name: Lieutenant, power: 17397, x: 0, z: 281, rank: mini, unit: cataphract
 
 emplacements:
-  - kind: tower, x: -10, z: 291, health: 1, power: 17
+  - kind: tower, x: -10, z: 291, health: 1, power: 24

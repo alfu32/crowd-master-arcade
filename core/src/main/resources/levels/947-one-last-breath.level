@@ -68,12 +68,12 @@ bosses:
   - name: One Last Breath Vanguard, power: 900000, x: -3, z: 394, color: #FFE66DFF
   - name: One Last Breath Engine, power: 900000, x: 3, z: 432, model: assets/bigbot.obj, color: #5CE1E6FF
   - name: The Suffocation, power: 900000, x: 0, z: 470, model: assets/clown-head.obj, color: #A8FF60FF, rank: ultra
-  - name: Lieutenant, power: 110581, x: -4, z: 131, rank: mini, unit: battleship
-  - name: Lieutenant, power: 110581, x: 0, z: 262, rank: mini, unit: battleship
+  - name: Lieutenant, power: 900000, x: -4, z: 131, rank: mini, unit: battleship
+  - name: Lieutenant, power: 900000, x: 0, z: 262, rank: mini, unit: battleship
 
 emplacements:
-  - kind: tower, x: -10, z: 73, health: 1, power: 28
-  - kind: tower, x: 10, z: 140, health: 1, power: 28
-  - kind: air_defence, x: -10, z: 207, health: 1, power: 32
-  - kind: tower, x: 10, z: 273, health: 1, power: 28
-  - kind: redoubt, x: -10, z: 340, health: 2, power: 35
+  - kind: tower, x: -10, z: 73, health: 1, power: 39
+  - kind: tower, x: 10, z: 140, health: 1, power: 39
+  - kind: air_defence, x: -10, z: 207, health: 1, power: 45
+  - kind: tower, x: 10, z: 273, health: 1, power: 39
+  - kind: redoubt, x: -10, z: 340, health: 2, power: 49

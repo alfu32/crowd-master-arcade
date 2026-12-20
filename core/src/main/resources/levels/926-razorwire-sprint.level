@@ -62,13 +62,13 @@ enemy_brigades:
   - name: razor death guard, effective: 260, strength: 25, x: 0, z: 268, color: #FF5C8AFF
 
 bosses:
-  - name: Razorwire Sprint Vanguard, power: 400932, x: -3, z: 294, color: #FF5C8AFF
+  - name: Razorwire Sprint Vanguard, power: 900000, x: -3, z: 294, color: #FF5C8AFF
   - name: Razorwire Sprint Engine, power: 900000, x: 3, z: 332, model: assets/bigbot.obj, color: #C56CFFFF
   - name: Razor King, power: 900000, x: 0, z: 370, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
-  - name: Lieutenant, power: 46186, x: 4, z: 98, rank: mini, unit: main_battle_tank
-  - name: Lieutenant, power: 46186, x: 0, z: 196, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 381803, x: 4, z: 98, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 381803, x: 0, z: 196, rank: mini, unit: main_battle_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 79, health: 1, power: 22
-  - kind: air_defence, x: 10, z: 157, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 235, health: 2, power: 29
+  - kind: tower, x: -10, z: 79, health: 1, power: 31
+  - kind: air_defence, x: 10, z: 157, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 235, health: 2, power: 41

@@ -16,62 +16,62 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: firepower, val: 1, x: -4, z: 18, width: 8
-  - op: plus, param: manpower, val: 14, x: 4, z: 18, width: 8
-  - op: plus, param: manpower, val: 30, x: -4, z: 52, width: 8
-  - op: plus, param: strike, val: 1, x: 4, z: 52, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 86, width: 8
-  - op: plus, param: supply, val: 1, x: 4, z: 86, width: 8
-  - op: div, param: firepower, val: 2, x: -4, z: 120, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 120, width: 8
-  - op: plus, param: manpower, val: 14, x: -4, z: 154, width: 8
-  - op: minus, param: bulletpower, val: 3, x: 4, z: 154, width: 8
-  - op: plus, param: medic, val: 1, x: -4, z: 188, width: 8
-  - op: plus, param: bulletpower, val: 6, x: 4, z: 188, width: 8
-  - op: minus, param: manpower, val: 20, x: -4, z: 222, width: 8
-  - op: plus, param: bulletpower, val: 3, x: 4, z: 222, width: 8
-  - op: plus, param: manpower, val: 10, x: -5, z: 256, width: 5.5
-  - op: div, param: manpower, val: 2, x: 0, z: 256, width: 5.5
-  - op: plus, param: medic, val: 1, x: 5, z: 256, width: 5.5
-  - op: plus, param: strike, val: 1, x: -4, z: 290, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 290, width: 8, unit: marksman
-  - op: plus, param: strike, val: 1, x: -4, z: 324, width: 8
-  - op: plus, param: unit, val: 3, x: 4, z: 324, width: 8, unit: marksman
-  - op: plus, param: strike, val: 1, x: -4, z: 358, width: 8
-  - op: plus, param: manpower, val: 30, x: 4, z: 358, width: 8
-  - op: plus, param: medic, val: 1, x: -4, z: 392, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 392, width: 8
+  - op: plus, param: firepower, val: 1, x: -6, z: 18
+  - op: plus, param: manpower, val: 14, x: 6, z: 18
+  - op: plus, param: manpower, val: 30, x: -6, z: 52
+  - op: plus, param: strike, val: 1, x: 6, z: 52
+  - op: div, param: manpower, val: 2, x: -6, z: 86
+  - op: plus, param: supply, val: 1, x: 6, z: 86
+  - op: div, param: firepower, val: 2, x: -3.5, z: 120
+  - op: div, param: manpower, val: 2, x: 3.5, z: 120
+  - op: plus, param: manpower, val: 14, x: -6, z: 154
+  - op: minus, param: bulletpower, val: 3, x: 6, z: 154
+  - op: plus, param: medic, val: 1, x: -6, z: 188
+  - op: plus, param: bulletpower, val: 6, x: 6, z: 188
+  - op: minus, param: manpower, val: 20, x: -6, z: 222
+  - op: plus, param: bulletpower, val: 3, x: 6, z: 222
+  - op: plus, param: manpower, val: 10, x: -6, z: 256
+  - op: div, param: manpower, val: 2, x: 0, z: 256
+  - op: plus, param: medic, val: 1, x: 6, z: 256
+  - op: plus, param: strike, val: 1, x: -6, z: 290
+  - op: plus, param: unit, val: 3, x: 6, z: 290, unit: marksman
+  - op: plus, param: strike, val: 1, x: -6, z: 324
+  - op: plus, param: unit, val: 3, x: 6, z: 324, unit: marksman
+  - op: plus, param: strike, val: 1, x: -6, z: 358
+  - op: plus, param: manpower, val: 30, x: 6, z: 358
+  - op: plus, param: medic, val: 1, x: -6, z: 392
+  - op: plus, param: firepower, val: 1, x: 6, z: 392
 
 enemy_brigades:
   - name: dune line, effective: 33, strength: 14, x: 2, z: 31, unit: pikeman, color: #B03A5BFF
-  - name: dune wedge, effective: 39, strength: 14, x: 4, z: 65, unit: pikeman, color: #8E44ADFF, shape: wedge
+  - name: dune wedge, effective: 38, strength: 14, x: 4, z: 65, unit: pikeman, color: #8E44ADFF, shape: wedge
   - name: dune chargers, effective: 23, strength: 14, x: -2, z: 105, unit: knight, color: #C0392BFF, shape: wedge, charge: 3
-  - name: dune wedge, effective: 48, strength: 14, x: 2, z: 133, unit: crossbowman, color: #D35400FF, shape: wedge
+  - name: dune wedge, effective: 47, strength: 14, x: 2, z: 133, unit: crossbowman, color: #D35400FF, shape: wedge
   - name: dune chargers, effective: 23, strength: 14, x: 0, z: 150, unit: knight, color: #A93226FF, shape: wedge, charge: 2
-  - name: dune wedge, effective: 53, strength: 14, x: 4, z: 167, unit: pikeman, color: #C0392BFF, shape: wedge
+  - name: dune wedge, effective: 52, strength: 14, x: 4, z: 167, unit: pikeman, color: #C0392BFF, shape: wedge
   - name: dune left column, effective: 27, strength: 14, x: -5, z: 178, unit: pikeman, color: #A93226FF, shape: column
   - name: dune right column, effective: 27, strength: 14, x: 5, z: 180, unit: pikeman, color: #B03A5BFF, shape: column
-  - name: dune left column, effective: 35, strength: 14, x: -5, z: 201, unit: crossbowman, color: #A93226FF, shape: column
-  - name: dune right column, effective: 35, strength: 14, x: 5, z: 203, unit: crossbowman, color: #7D3C98FF, shape: column
-  - name: dune wedge, effective: 62, strength: 14, x: 4, z: 235, unit: pikeman, color: #7D3C98FF, shape: wedge
-  - name: dune skirmishers, effective: 40, strength: 14, x: 0, z: 246, unit: crossbowman, color: #D35400FF, shape: loose
-  - name: dune line, effective: 68, strength: 14, x: -4, z: 269, unit: pikeman, color: #C0392BFF
-  - name: dune skirmishers, effective: 58, strength: 14, x: 0, z: 303, unit: pikeman, color: #7D3C98FF, shape: loose
-  - name: dune chargers, effective: 42, strength: 14, x: -4, z: 343, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
-  - name: dune left column, effective: 36, strength: 14, x: -5, z: 348, unit: pikeman, color: #7D3C98FF, shape: column
-  - name: dune right column, effective: 36, strength: 14, x: 5, z: 350, unit: pikeman, color: #A93226FF, shape: column
-  - name: dune van, effective: 53, strength: 14, x: 2, z: 371, unit: pikeman, color: #C0392BFF
-  - name: dune rear, effective: 53, strength: 14, x: -2, z: 382, unit: crossbowman, color: #C0392BFF
-  - name: dune skirmishers, effective: 69, strength: 14, x: 0, z: 405, unit: crossbowman, color: #A93226FF, shape: loose
-  - name: dune household guard, effective: 106, strength: 14, x: 0, z: 432, unit: pikeman, color: #7D3C98FF
+  - name: dune left column, effective: 34, strength: 14, x: -5, z: 201, unit: crossbowman, color: #A93226FF, shape: column
+  - name: dune right column, effective: 34, strength: 14, x: 5, z: 203, unit: crossbowman, color: #7D3C98FF, shape: column
+  - name: dune wedge, effective: 61, strength: 14, x: 4, z: 235, unit: pikeman, color: #7D3C98FF, shape: wedge
+  - name: dune skirmishers, effective: 39, strength: 14, x: 0, z: 246, unit: crossbowman, color: #D35400FF, shape: loose
+  - name: dune line, effective: 67, strength: 14, x: -4, z: 269, unit: pikeman, color: #C0392BFF
+  - name: dune skirmishers, effective: 57, strength: 14, x: 0, z: 303, unit: pikeman, color: #7D3C98FF, shape: loose
+  - name: dune chargers, effective: 41, strength: 14, x: -4, z: 343, unit: light_cavalry@medieval, color: #A93226FF, shape: wedge, charge: 2.5
+  - name: dune left column, effective: 35, strength: 14, x: -5, z: 348, unit: pikeman, color: #7D3C98FF, shape: column
+  - name: dune right column, effective: 35, strength: 14, x: 5, z: 350, unit: pikeman, color: #A93226FF, shape: column
+  - name: dune van, effective: 52, strength: 14, x: 2, z: 371, unit: pikeman, color: #C0392BFF
+  - name: dune rear, effective: 52, strength: 14, x: -2, z: 382, unit: crossbowman, color: #C0392BFF
+  - name: dune skirmishers, effective: 68, strength: 14, x: 0, z: 405, unit: crossbowman, color: #A93226FF, shape: loose
+  - name: dune household guard, effective: 104, strength: 14, x: 0, z: 432, unit: pikeman, color: #7D3C98FF
 
 bosses:
-  - name: Dune Lieutenant, power: 2088, x: 4, z: 146, rank: mini, unit: knight
-  - name: Dune Lieutenant, power: 2453, x: 4, z: 214, rank: mini, unit: knight
-  - name: Dune Champion, power: 5713, x: 3, z: 252, rank: big, unit: knight
-  - name: Dune Lieutenant, power: 2819, x: -4, z: 282, rank: mini, unit: knight
-  - name: Dune Lieutenant, power: 3186, x: -4, z: 350, rank: mini, unit: knight
-  - name: The Sultan's Shield, power: 11866, x: 0, z: 450, rank: ultra, unit: knight
+  - name: Dune Lieutenant, power: 2056, x: 4, z: 146, rank: mini, unit: knight
+  - name: Dune Lieutenant, power: 2416, x: 4, z: 214, rank: mini, unit: knight
+  - name: Dune Champion, power: 5627, x: 3, z: 252, rank: big, unit: knight
+  - name: Dune Lieutenant, power: 2776, x: -4, z: 282, rank: mini, unit: knight
+  - name: Dune Lieutenant, power: 3138, x: -4, z: 350, rank: mini, unit: knight
+  - name: The Sultan's Shield, power: 11687, x: 0, z: 450, rank: ultra, unit: knight
 
 emplacements:
   - kind: tower, x: -10, z: 140, health: 1, power: 18

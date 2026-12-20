@@ -20,6 +20,9 @@ import kotlin.math.sqrt
 object CollisionSystem {
     private const val HIT_FLASH_SECONDS = 0.12f
     private const val BOSS_HEIGHT = 4f
+    private const val SOLDIER_RADIUS = 0.25f
+    /** How far behind a soldier a gate still catches them; more than it travels in one step. */
+    private const val GATE_REACH = 1.8f
 
     fun update(appModel: AppModel) {
         handleCards(appModel)
@@ -32,33 +35,18 @@ object CollisionSystem {
         }
     }
 
+    /** Only the gates the column actually runs into are taken; the others march past. */
     private fun handleCards(appModel: AppModel) {
-        passWalls(appModel)
-        appModel.cards.filter { it.active && it.halfWidth <= 0f }.forEach { card ->
-            if (playerFormationOverlapsCard(appModel, card.position)) {
-                CardEffectSystem.applyCard(appModel, card)
-            }
-        }
+        val column = appModel.player.soldiers.filter { it.alive && it.unitClass != UnitClass.AIR }
+        // Decided before any is applied, so that reinforcements do not reach a second gate on the same step.
+        val touched = appModel.cards.filter { card -> card.active && column.any { touches(it.worldPosition, card.position) } }
+        touched.forEach { CardEffectSystem.applyCard(appModel, it) }
     }
 
-    /** A wall of gates spans the road: the side the column is on is taken and the rest vanish. */
-    private fun passWalls(appModel: AppModel) {
-        val walls = appModel.cards.filter { it.active && it.halfWidth > 0f && it.position.z <= 1f }
-        if (walls.isEmpty()) return
-        val x = appModel.player.position.x
-        val first = walls.minOf { it.position.z }
-        val row = appModel.cards.filter { it.active && it.halfWidth > 0f && it.position.z - first < 0.5f }
-        val chosen = row.minByOrNull { kotlin.math.abs(it.position.x - x) } ?: return
-        CardEffectSystem.applyCard(appModel, chosen)
-        row.forEach { it.active = false }
-    }
-
-    private fun playerFormationOverlapsCard(appModel: AppModel, cardPosition: Vector3): Boolean {
-        val aliveSoldiers = appModel.player.soldiers.asSequence().filter { it.alive && it.unitClass != UnitClass.AIR }
-        return aliveSoldiers.any { soldier ->
-            overlaps(soldier.worldPosition, cardPosition, GameConfig.CARD_COLLISION_RADIUS)
-        }
-    }
+    /** A gate is taken as soon as the first soldier reaches any part of it. */
+    private fun touches(soldier: Vector3, gate: Vector3): Boolean =
+        kotlin.math.abs(soldier.x - gate.x) <= GameConfig.GATE_HALF_WIDTH + SOLDIER_RADIUS &&
+            soldier.z - gate.z in -SOLDIER_RADIUS..GATE_REACH
 
     /** Living enemy soldiers bucketed by ground cell, so a hit test looks only at neighbours. */
     private class Target(val brigade: EnemyBrigade, val soldier: RegularSoldier)
@@ -200,7 +188,7 @@ object CollisionSystem {
         boss.alive = boss.health > 0f
         if (wasAlive && !boss.alive) {
             appModel.emit(GameEvent.BossDown(boss.position.cpy(), boss.hitHalfWidth, boss.rank))
-            if (boss.rank == BossRank.ULTRA && appModel.bosses.none { it.alive }) rout(appModel)
+            if (boss.rank == BossRank.ULTRA && appModel.bosses.none { it.rank == BossRank.ULTRA && it.alive }) rout(appModel)
         }
     }
 
@@ -220,6 +208,8 @@ object CollisionSystem {
                 soldier.alive = false
             }
         }
+        // Lieutenants who were passed by or not yet reached flee with their host.
+        appModel.bosses.forEach { it.alive = false }
         appModel.emplacements.forEach { WarfareSystem.damage(appModel, it, it.health) }
         appModel.incoming.clear()
     }

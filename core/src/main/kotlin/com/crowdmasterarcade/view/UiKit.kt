@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.Disposable
 
@@ -38,6 +39,15 @@ class UiKit : Disposable {
             minHeight = 0f
             leftWidth = 0f; rightWidth = 0f; topHeight = 0f; bottomHeight = 0f
         }
+    }
+
+    fun solid(color: Color): TextureRegionDrawable {
+        val pixmap = Pixmap(1, 1, Pixmap.Format.RGBA8888)
+        pixmap.blending = Pixmap.Blending.None
+        pixmap.drawPixel(0, 0, Color.rgba8888(color))
+        val texture = linear(Texture(pixmap))
+        pixmap.dispose()
+        return TextureRegionDrawable(TextureRegion(texture))
     }
 
     /** A texture filtered for scaling, disposed with the kit. */

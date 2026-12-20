@@ -62,13 +62,13 @@ enemy_brigades:
   - name: storm death guard, effective: 260, strength: 25, x: 0, z: 305, color: #5CE1E6FF
 
 bosses:
-  - name: Storm Gate Vanguard, power: 365050, x: -2, z: 334, color: #5CE1E6FF
-  - name: Storm Gate Engine, power: 851783, x: 2, z: 372, model: assets/bigbot.obj, color: #A8FF60FF
+  - name: Storm Gate Vanguard, power: 900000, x: -2, z: 334, color: #5CE1E6FF
+  - name: Storm Gate Engine, power: 900000, x: 2, z: 372, model: assets/bigbot.obj, color: #A8FF60FF
   - name: Eye of the Storm, power: 900000, x: 0, z: 410, model: assets/clown-head.obj, color: #FFE66DFF, rank: ultra
-  - name: Lieutenant, power: 43765, x: 0, z: 111, rank: mini, unit: main_battle_tank
-  - name: Lieutenant, power: 43765, x: -4, z: 222, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 355031, x: 0, z: 111, rank: mini, unit: main_battle_tank
+  - name: Lieutenant, power: 355031, x: -4, z: 222, rank: mini, unit: main_battle_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 85, health: 1, power: 22
-  - kind: air_defence, x: 10, z: 177, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 268, health: 2, power: 29
+  - kind: tower, x: -10, z: 85, health: 1, power: 31
+  - kind: air_defence, x: 10, z: 177, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 268, health: 2, power: 41

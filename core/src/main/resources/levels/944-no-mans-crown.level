@@ -68,12 +68,12 @@ bosses:
   - name: No Man's Crown Vanguard, power: 900000, x: -3, z: 444, color: #FF5C8AFF
   - name: No Man's Crown Engine, power: 900000, x: 3, z: 482, model: assets/bigbot.obj, color: #C56CFFFF
   - name: No Man, power: 900000, x: 0, z: 520, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
-  - name: Lieutenant, power: 99790, x: 0, z: 148, rank: mini, unit: space_cruiser
-  - name: Lieutenant, power: 99790, x: -4, z: 296, rank: mini, unit: space_cruiser
+  - name: Lieutenant, power: 900000, x: 0, z: 148, rank: mini, unit: space_cruiser
+  - name: Lieutenant, power: 900000, x: -4, z: 296, rank: mini, unit: space_cruiser
 
 emplacements:
-  - kind: tower, x: -10, z: 78, health: 1, power: 27
-  - kind: tower, x: 10, z: 155, health: 1, power: 27
-  - kind: air_defence, x: -10, z: 232, health: 1, power: 31
-  - kind: tower, x: 10, z: 308, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 385, health: 2, power: 34
+  - kind: tower, x: -10, z: 78, health: 1, power: 38
+  - kind: tower, x: 10, z: 155, health: 1, power: 38
+  - kind: air_defence, x: -10, z: 232, health: 1, power: 43
+  - kind: tower, x: 10, z: 308, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 385, health: 2, power: 48

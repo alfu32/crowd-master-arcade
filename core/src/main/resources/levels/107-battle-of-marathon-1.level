@@ -18,47 +18,47 @@ enemy_color: #C0392BFF
 boss_color: #7D3C98FF
 
 cards:
-  - op: plus, param: manpower, val: 14, x: -4, z: 18, width: 8
-  - op: plus, param: firepower, val: 1, x: 4, z: 18, width: 8
-  - op: minus, param: bulletpower, val: 3, x: -4, z: 52, width: 8
-  - op: plus, param: soldierlife, val: 4, x: 4, z: 52, width: 8
-  - op: plus, param: priest, val: 1, x: -4, z: 86, width: 8
-  - op: minus, param: manpower, val: 8, x: 4, z: 86, width: 8
-  - op: plus, param: manpower, val: 25, x: -5, z: 120, width: 5.5
-  - op: div, param: firepower, val: 2, x: 0, z: 120, width: 5.5
-  - op: div, param: firepower, val: 2, x: 5, z: 120, width: 5.5
-  - op: plus, param: strike, val: 1, x: -4, z: 154, width: 8
-  - op: times, param: manpower, val: 2, x: 4, z: 154, width: 8
-  - op: plus, param: unit, val: 3, x: -4, z: 188, width: 8, unit: marksman
-  - op: plus, param: strike, val: 1, x: 4, z: 188, width: 8
-  - op: plus, param: priest, val: 1, x: -5, z: 222, width: 5.5
-  - op: minus, param: bulletpower, val: 3, x: 0, z: 222, width: 5.5
-  - op: plus, param: priest, val: 1, x: 5, z: 222, width: 5.5
-  - op: plus, param: manpower, val: 40, x: -4, z: 256, width: 8
-  - op: div, param: manpower, val: 2, x: 4, z: 256, width: 8
-  - op: div, param: manpower, val: 2, x: -4, z: 290, width: 8
-  - op: minus, param: soldierlife, val: 3, x: 4, z: 290, width: 8
+  - op: plus, param: manpower, val: 14, x: -6, z: 18
+  - op: plus, param: firepower, val: 1, x: 6, z: 18
+  - op: minus, param: bulletpower, val: 3, x: -6, z: 52
+  - op: plus, param: soldierlife, val: 4, x: 6, z: 52
+  - op: plus, param: priest, val: 1, x: -6, z: 86
+  - op: minus, param: manpower, val: 8, x: 6, z: 86
+  - op: plus, param: manpower, val: 25, x: -6, z: 120
+  - op: div, param: firepower, val: 2, x: 0, z: 120
+  - op: div, param: firepower, val: 2, x: 6, z: 120
+  - op: plus, param: strike, val: 1, x: -6, z: 154
+  - op: times, param: manpower, val: 2, x: 6, z: 154
+  - op: plus, param: unit, val: 3, x: -6, z: 188, unit: marksman
+  - op: plus, param: strike, val: 1, x: 6, z: 188
+  - op: plus, param: priest, val: 1, x: -6, z: 222
+  - op: minus, param: bulletpower, val: 3, x: 0, z: 222
+  - op: plus, param: priest, val: 1, x: 6, z: 222
+  - op: plus, param: manpower, val: 40, x: -6, z: 256
+  - op: div, param: manpower, val: 2, x: 6, z: 256
+  - op: div, param: manpower, val: 2, x: -3.5, z: 290
+  - op: minus, param: soldierlife, val: 3, x: 3.5, z: 290
 
 enemy_brigades:
-  - name: persian line, effective: 36, strength: 11, x: 0, z: 31, unit: archer, color: #C0392BFF
-  - name: persian wedge, effective: 44, strength: 11, x: -4, z: 65, unit: hoplite, color: #C0392BFF, shape: wedge
-  - name: persian van, effective: 34, strength: 11, x: 2, z: 99, unit: hoplite, color: #7D3C98FF
-  - name: persian rear, effective: 34, strength: 11, x: -2, z: 110, unit: archer, color: #8E44ADFF
-  - name: persian chargers, effective: 34, strength: 11, x: -2, z: 139, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2
-  - name: persian skirmishers, effective: 56, strength: 11, x: 0, z: 167, unit: hoplite, color: #C0392BFF, shape: loose
-  - name: persian van, effective: 52, strength: 11, x: 0, z: 201, unit: hoplite, color: #C0392BFF
-  - name: persian rear, effective: 52, strength: 11, x: 0, z: 212, unit: archer, color: #A93226FF
-  - name: persian wedge, effective: 62, strength: 11, x: -2, z: 212, unit: archer, color: #C0392BFF, shape: wedge
-  - name: persian skirmishers, effective: 70, strength: 11, x: 0, z: 235, unit: archer, color: #8E44ADFF, shape: loose
-  - name: persian wedge, effective: 98, strength: 11, x: 0, z: 269, unit: archer, color: #8E44ADFF, shape: wedge
-  - name: persian wedge, effective: 106, strength: 11, x: 2, z: 303, unit: hoplite, color: #7D3C98FF, shape: wedge
-  - name: persian household guard, effective: 112, strength: 11, x: 0, z: 330, unit: archer, color: #D35400FF
+  - name: persian line, effective: 30, strength: 11, x: 0, z: 31, unit: archer, color: #C0392BFF
+  - name: persian wedge, effective: 36, strength: 11, x: -4, z: 65, unit: hoplite, color: #C0392BFF, shape: wedge
+  - name: persian van, effective: 28, strength: 11, x: 2, z: 99, unit: hoplite, color: #7D3C98FF
+  - name: persian rear, effective: 28, strength: 11, x: -2, z: 110, unit: archer, color: #8E44ADFF
+  - name: persian chargers, effective: 28, strength: 11, x: -2, z: 139, unit: horseman, color: #8E44ADFF, shape: wedge, charge: 2
+  - name: persian skirmishers, effective: 46, strength: 11, x: 0, z: 167, unit: hoplite, color: #C0392BFF, shape: loose
+  - name: persian van, effective: 43, strength: 11, x: 0, z: 201, unit: hoplite, color: #C0392BFF
+  - name: persian rear, effective: 43, strength: 11, x: 0, z: 212, unit: archer, color: #A93226FF
+  - name: persian wedge, effective: 51, strength: 11, x: -2, z: 212, unit: archer, color: #C0392BFF, shape: wedge
+  - name: persian skirmishers, effective: 57, strength: 11, x: 0, z: 235, unit: archer, color: #8E44ADFF, shape: loose
+  - name: persian wedge, effective: 80, strength: 11, x: 0, z: 269, unit: archer, color: #8E44ADFF, shape: wedge
+  - name: persian wedge, effective: 87, strength: 11, x: 2, z: 303, unit: hoplite, color: #7D3C98FF, shape: wedge
+  - name: persian household guard, effective: 92, strength: 11, x: 0, z: 330, unit: archer, color: #D35400FF
 
 bosses:
-  - name: Persian Lieutenant, power: 1400, x: 0, z: 146, rank: mini, unit: cataphract
-  - name: Persian Lieutenant, power: 2003, x: 4, z: 282, rank: mini, unit: cataphract
-  - name: The Satrap, power: 5968, x: 0, z: 348, rank: ultra, unit: cataphract
+  - name: Persian Lieutenant, power: 1148, x: 0, z: 146, rank: mini, unit: cataphract
+  - name: Persian Lieutenant, power: 1643, x: 4, z: 282, rank: mini, unit: cataphract
+  - name: The Satrap, power: 4895, x: 0, z: 348, rank: ultra, unit: cataphract
 
 emplacements:
-  - kind: tower, x: 10, z: 242, health: 1, power: 17
-  - kind: tower, x: -10, z: 276, health: 1, power: 17
+  - kind: tower, x: 10, z: 242, health: 1, power: 14
+  - kind: tower, x: -10, z: 276, health: 1, power: 14

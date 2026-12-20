@@ -63,14 +63,14 @@ enemy_brigades:
   - name: widow death guard, effective: 260, strength: 28, x: 0, z: 319, color: #FF5C8AFF
 
 bosses:
-  - name: Widow's Corridor Vanguard, power: 638921, x: -2, z: 349, color: #FF5C8AFF
+  - name: Widow's Corridor Vanguard, power: 900000, x: -2, z: 349, color: #FF5C8AFF
   - name: Widow's Corridor Engine, power: 900000, x: 2, z: 387, model: assets/bigbot.obj, color: #C56CFFFF
   - name: The Black Widow, power: 900000, x: 0, z: 425, model: assets/clown-head.obj, color: #FFB347FF, rank: ultra
-  - name: Lieutenant, power: 61925, x: -4, z: 116, rank: mini, unit: fusion_tank
-  - name: Lieutenant, power: 61925, x: -4, z: 232, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 569283, x: -4, z: 116, rank: mini, unit: fusion_tank
+  - name: Lieutenant, power: 569283, x: -4, z: 232, rank: mini, unit: fusion_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 76, health: 1, power: 24
-  - kind: tower, x: 10, z: 148, health: 1, power: 24
-  - kind: air_defence, x: -10, z: 220, health: 1, power: 28
-  - kind: redoubt, x: 10, z: 292, health: 2, power: 31
+  - kind: tower, x: -10, z: 76, health: 1, power: 34
+  - kind: tower, x: 10, z: 148, health: 1, power: 34
+  - kind: air_defence, x: -10, z: 220, health: 1, power: 39
+  - kind: redoubt, x: 10, z: 292, health: 2, power: 43

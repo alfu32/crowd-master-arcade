@@ -62,13 +62,13 @@ enemy_brigades:
   - name: serpent death guard, effective: 260, strength: 27, x: 0, z: 329, color: #FFE66DFF
 
 bosses:
-  - name: Serpent's Switchback Vanguard, power: 515062, x: -3, z: 359, color: #FFE66DFF
+  - name: Serpent's Switchback Vanguard, power: 900000, x: -3, z: 359, color: #FFE66DFF
   - name: Serpent's Switchback Engine, power: 900000, x: 3, z: 397, model: assets/bigbot.obj, color: #5CE1E6FF
   - name: World Serpent, power: 900000, x: 0, z: 435, model: assets/clown-head.obj, color: #A8FF60FF, rank: ultra
-  - name: Lieutenant, power: 53785, x: 4, z: 119, rank: mini, unit: robot_tank
-  - name: Lieutenant, power: 53785, x: 4, z: 239, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 469536, x: 4, z: 119, rank: mini, unit: robot_tank
+  - name: Lieutenant, power: 469536, x: 4, z: 239, rank: mini, unit: robot_tank
 
 emplacements:
-  - kind: tower, x: -10, z: 89, health: 1, power: 22
-  - kind: air_defence, x: 10, z: 189, health: 1, power: 27
-  - kind: redoubt, x: -10, z: 289, health: 2, power: 29
+  - kind: tower, x: -10, z: 89, health: 1, power: 31
+  - kind: air_defence, x: 10, z: 189, health: 1, power: 38
+  - kind: redoubt, x: -10, z: 289, health: 2, power: 41
