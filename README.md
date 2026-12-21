@@ -13,7 +13,8 @@ A Kotlin/libGDX prototype for the crowd defense runner described in `SPEC.md`.
 
 ## Support
 
-If you enjoy the game, you can [buy me a coffee](https://buymeacoffee.com/alfu32). The same button sits in the top right corner of the menu.
+If you enjoy the game, you can [buy me a coffee](https://buymeacoffee.com/alfu32). The same button sits in the top right corner of the menu. The Microsoft Store package leaves it out, as
+the Store allows tips there only through its own commerce.
 
 ## Run
 

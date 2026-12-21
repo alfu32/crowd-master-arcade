@@ -27,6 +27,7 @@ import com.crowdmasterarcade.view.LevelEditorView
 
 class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapter() {
     private var frame = 0
+    private var graphicsOk = true
     private lateinit var appModel: AppModel
     private lateinit var levels: List<LevelDefinition>
     private lateinit var controller: GameController
@@ -49,6 +50,11 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
 
     override fun create() {
         ResourceHome.initialize()
+        if (!GraphicsCheck.passes()) {
+            graphicsOk = false
+            Gdx.app.exit()
+            return
+        }
         levels = LevelCatalog.load()
         campaignStats = CampaignStats()
         campaignStats.reindex(levels.map { it.name })
@@ -74,6 +80,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
     }
 
     override fun render() {
+        if (!graphicsOk) return
         // M and N switch the music and the sounds, except while the editor may be typing.
         if (screen != AppScreen.EDITOR) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.M)) toggleMusic()
@@ -84,6 +91,7 @@ class CrowdDefenseGame(private val capture: Capture? = null) : ApplicationAdapte
     }
 
     override fun dispose() {
+        if (!graphicsOk) return
         audio?.dispose()
     }
 

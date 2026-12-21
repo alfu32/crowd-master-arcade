@@ -11,8 +11,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable
 import com.badlogic.gdx.utils.viewport.ExtendViewport
+import com.crowdmasterarcade.store.StorePackage
 
-/** The menu's "Buy me a coffee" button, and the QR code it opens. */
+/**
+ * The menu's "Buy me a coffee" button, and the QR code it opens. Inside the Microsoft Store package it
+ * is absent: the Store allows tips there only through its own commerce.
+ */
 class SupportOverlay {
     val stage = Stage(ExtendViewport(1280f, 720f))
     private val kit = UiKit()
@@ -20,6 +24,9 @@ class SupportOverlay {
     private val code = kit.linear(Texture(Gdx.files.classpath("assets/support/bmc-qr.png")))
     private val button = Button(TextureRegionDrawable(TextureRegion(badge)))
     private val popup = Table()
+
+    /** False in the Store package. */
+    val available: Boolean = !StorePackage.packaged
 
     val isOpen: Boolean get() = popup.isVisible
 
@@ -51,6 +58,7 @@ class SupportOverlay {
     }
 
     fun open() {
+        if (!available) return
         popup.isVisible = true
     }
 
@@ -59,6 +67,7 @@ class SupportOverlay {
     }
 
     fun render() {
+        if (!available) return
         stage.viewport.update(Gdx.graphics.width, Gdx.graphics.height, true)
         button.setPosition(
             stage.viewport.worldWidth - 18f - button.width,

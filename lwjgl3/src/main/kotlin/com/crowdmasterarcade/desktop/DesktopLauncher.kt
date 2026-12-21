@@ -21,8 +21,9 @@ fun main() {
         }
         val config = Lwjgl3ApplicationConfiguration().apply {
             setTitle("Crowd Master Arcade")
-            // Instanced drawing needs OpenGL 3.
-            setOpenGLEmulation(Lwjgl3ApplicationConfiguration.GLEmulation.GL30, 3, 2)
+            // Instanced drawing needs OpenGL 3.3: asked for exactly, since some drivers (Microsoft's
+            // OpenGL-on-DirectX layer, Mesa) give no more than the version requested.
+            setOpenGLEmulation(Lwjgl3ApplicationConfiguration.GLEmulation.GL30, 3, 3)
             setBackBufferConfig(8, 8, 8, 8, 24, 0, 4)
             setWindowIcon(*listOf(128, 64, 32).map { "icons/icon-$it.png" }.toTypedArray())
             setWindowedMode(capture?.let { System.getProperty("cma.width")?.toInt() } ?: 1280,
