@@ -61,7 +61,10 @@ import kotlin.random.Random
 /** Draws the battlefield: instanced models with shadows, scenery for the age, effects and gate text. */
 class WorldRenderer {
     private companion object {
+        private val HIDDEN_EDGE = Color(1f, 1f, 0f, 0.25f)
         const val SHADOW_SIZE = 2048
+        const val GATE_TALL = 2.66f
+        const val GATEWAY_TALL = 5f
         const val ROAD_START_Z = -28f
         const val VIEW_DISTANCE = 110f
         const val PI_F = PI.toFloat()
@@ -505,6 +508,41 @@ class WorldRenderer {
         val scale = min(boss.hitHalfWidth * 2.3f / mesh.data.width.coerceAtLeast(0.3f), tall / mesh.data.height.coerceAtLeast(0.3f))
         return mesh to scale
     }
+
+    // ---- what the editor draws its selection box around, sized as drawn ----
+
+    fun gateBox(card: Card): EditorSelectionBox =
+        boxOn(card.position.x, card.position.z, GameConfig.GATE_HALF_WIDTH + 0.25f, GATE_TALL, 0.3f)
+
+    fun bossBox(appModel: AppModel, boss: Boss, index: Int): EditorSelectionBox {
+        val (mesh, scale) = bossMesh(appModel, boss, index)
+        return boxOn(
+            boss.position.x, boss.position.z,
+            max(boss.hitHalfWidth, mesh.data.width * scale / 2f), mesh.data.height * scale, boss.hitHalfDepth
+        )
+    }
+
+    fun decorationBox(appModel: AppModel, decoration: Decoration): EditorSelectionBox {
+        val p = decoration.position
+        val half = appModel.road.width / 2f
+        val mesh: InstancedMesh
+        var scale = 1f
+        if (decoration.modelPath !in PLACEHOLDER_SCENERY) {
+            mesh = models.obj(decoration.modelPath)
+        } else if (abs(p.x) < half - 1f) {
+            // The gateway spans the whole road, wherever on it the landmark was put.
+            return boxOn(0f, p.z, half + 1.2f, GATEWAY_TALL, 0.5f)
+        } else if (appModel.age.buildings.isNotEmpty()) {
+            mesh = models.baked(appModel.age.buildingKey(appModel.age.buildings.first()))
+            scale = 3.5f / max(mesh.data.width, 0.5f)
+        } else {
+            return boxOn(p.x, p.z, 0.5f, 1f, 0.5f)
+        }
+        return boxOn(p.x, p.z, mesh.data.width * scale / 2f, mesh.data.height * scale, mesh.data.depth * scale / 2f)
+    }
+
+    private fun boxOn(x: Float, z: Float, halfWidth: Float, height: Float, halfDepth: Float) =
+        EditorSelectionBox(x - halfWidth, 0f, z - halfDepth, x + halfWidth, height, z + halfDepth)
 
     private fun addBoss(appModel: AppModel, boss: Boss, index: Int) {
         val (mesh, scale) = bossMesh(appModel, boss, index)
@@ -1077,17 +1115,34 @@ class WorldRenderer {
         editorCamera.position.add(editorTarget.x - before.x, editorTarget.y - before.y, editorTarget.z - before.z)
     }
 
+    /**
+     * The box stands around what is selected: edges in front of it are drawn solid over it, edges it
+     * hides only show faintly through. Needs the scene's depth still in the buffer.
+     */
     private fun renderSelectionBox(selection: EditorSelectionBox) {
-        Gdx.gl.glDisable(GL20.GL_DEPTH_TEST)
         Gdx.gl.glLineWidth(2f)
+        Gdx.gl.glEnable(GL20.GL_BLEND)
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA)
+        Gdx.gl.glDisable(GL20.GL_DEPTH_TEST)
+        drawEdges(selection, HIDDEN_EDGE)
+        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST)
+        // The bottom edges lie on the ground, at the same depth as it.
+        Gdx.gl.glDepthFunc(GL20.GL_LEQUAL)
+        drawEdges(selection, Color.YELLOW)
+        Gdx.gl.glDepthFunc(GL20.GL_LESS)
+        Gdx.gl.glDisable(GL20.GL_DEPTH_TEST)
+        Gdx.gl.glDisable(GL20.GL_BLEND)
+        Gdx.gl.glLineWidth(1f)
+    }
+
+    private fun drawEdges(selection: EditorSelectionBox, color: Color) {
         selectionRenderer.projectionMatrix = editorCamera.combined
         selectionRenderer.begin(ShapeRenderer.ShapeType.Line)
-        selectionRenderer.color = Color.YELLOW
+        selectionRenderer.color = color
         selection.edges().forEach { edge ->
             selectionRenderer.line(edge.first, edge.second)
         }
         selectionRenderer.end()
-        Gdx.gl.glLineWidth(1f)
     }
 
     private fun maxSceneZ(appModel: AppModel): Float {

@@ -33,7 +33,6 @@ import com.crowdmasterarcade.model.LevelDefinition
 import com.crowdmasterarcade.model.LevelModelPaths
 import com.crowdmasterarcade.model.LevelTextParser
 import com.crowdmasterarcade.model.LevelTextWriter
-import com.crowdmasterarcade.model.ModelFootprintCatalog
 import com.crowdmasterarcade.model.ResourceHome
 import com.crowdmasterarcade.config.GameConfig
 import com.kotcrab.vis.ui.widget.VisDialog
@@ -586,9 +585,7 @@ class LevelEditorView(
         }
 
     private fun cardBox(index: Int): WorldRenderer.EditorSelectionBox? =
-        previewModel.cards.getOrNull(index)?.let {
-            boxAt(it.position.x, it.position.y, it.position.z, 0.75f, 0.75f, 0.45f)
-        }
+        previewModel.cards.getOrNull(index)?.let(worldRenderer::gateBox)
 
     private fun enemyBox(index: Int): WorldRenderer.EditorSelectionBox? =
         previewModel.enemyBrigades.getOrNull(index)?.soldiers
@@ -607,31 +604,13 @@ class LevelEditorView(
             }
 
     private fun decorationBox(index: Int): WorldRenderer.EditorSelectionBox? =
-        previewModel.decorations.getOrNull(index)?.let {
-            val footprint = ModelFootprintCatalog.footprint(it.modelPath, 1f)
-            boxAt(it.position.x, it.position.y, it.position.z, footprint.halfWidth, 1.25f, footprint.halfDepth)
-        }
+        previewModel.decorations.getOrNull(index)?.let { worldRenderer.decorationBox(previewModel, it) }
 
     private fun backgroundDecorationBox(index: Int): WorldRenderer.EditorSelectionBox? =
-        previewModel.backgroundDecorations.getOrNull(index)?.let {
-            val footprint = ModelFootprintCatalog.footprint(it.modelPath, 1f)
-            boxAt(it.position.x, it.position.y, it.position.z, footprint.halfWidth, 1.25f, footprint.halfDepth)
-        }
+        previewModel.backgroundDecorations.getOrNull(index)?.let { worldRenderer.decorationBox(previewModel, it) }
 
     private fun bossBox(index: Int): WorldRenderer.EditorSelectionBox? =
-        previewModel.bosses.getOrNull(index)?.let {
-            boxAt(it.position.x, it.position.y, it.position.z, it.hitHalfWidth, 3.2f, it.hitHalfDepth)
-        }
-
-    private fun boxAt(x: Float, y: Float, z: Float, halfWidth: Float, height: Float, halfDepth: Float): WorldRenderer.EditorSelectionBox =
-        WorldRenderer.EditorSelectionBox(
-            minX = x - halfWidth,
-            minY = y,
-            minZ = z - halfDepth,
-            maxX = x + halfWidth,
-            maxY = y + height,
-            maxZ = z + halfDepth
-        )
+        previewModel.bosses.getOrNull(index)?.let { worldRenderer.bossBox(previewModel, it, index) }
 
     private fun sceneViewportX(): Int = LEFT_PANEL
 
